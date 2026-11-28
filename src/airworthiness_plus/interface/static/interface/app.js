@@ -373,6 +373,12 @@
           row.cells[index].classList.add("in-detail");
         }
       });
+      Array.prototype.forEach.call(row.cells, function (cell) {
+        var links = cell.querySelectorAll("a");
+        if (links.length === 1 && cell.children.length === 1 && cell.textContent.trim() === links[0].textContent.trim()) {
+          cell.classList.add("link-only");
+        }
+      });
       var cell = document.createElement("td");
       cell.className = "disclosure";
       var button = document.createElement("button");

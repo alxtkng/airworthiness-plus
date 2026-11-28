@@ -575,9 +575,10 @@ td {
   display: none;
 }
 
-/* A link in a one-line cell is clipped to its cell, so it never reaches into the next (SC 2.5.8). */
+/* A cell that holds only a link clips the link to the cell, so it never reaches into the
+   next (SC 2.5.8). The script marks such cells; a link after other words is left inline. */
 
-.js table.compact td > a {
+.js table.compact td.link-only > a {
   display: inline-block;
   max-width: 100%;
   overflow: hidden;
