@@ -186,6 +186,7 @@ Not decided here, and so not built until Alex King says: the per-flight technica
 
 Recorded 27 November 2026. Moved here from Navigation, where it was first written, so that each phase's decisions sit together.
 
+- **Work package review.** Pair Work Performed with Release to Service under the same package reference. Link pending inspection and open work to their card rows. Keep Tool Accountability linked to its custody record and show retained signed General Verification separately from earlier release notes. Use the approved Airworthiness+ mark in the application sidebar and browser tab.
 - **Independent inspection on work cards** (REQ-322). Work Packages use independent inspection as the error-capturing method for critical cards in this workflow. Record a second person's identity, qualification evidence and satisfactory findings. Capture work performed separately from final card status. A combined inspection can cover several cards. Allocate its hours once.
 - **Package release** (REQ-322, REQ-333). Package release records the existing certificate with each signed card and its aircraft work evidence. The certificate for the package is indexed once. A named inspector and qualification reference attest evidence held by the organisation. Recording that evidence grants no privilege.
 - **Staffing Plan, named and scoped by Alex King** (REQ-324 to REQ-326). Alex King confirmed on 27 November 2026 that all approval types need adequate staff and asked for current terminology. Use Staffing Plan and Staffing and Capacity in the interface. Apply approval-specific sources and show Part-145 thresholds under Part-145.
@@ -374,7 +375,7 @@ Decided 28 November 2026 under the accessibility brief (REQ-383 to REQ-410). The
 - the search above a table shows the word Search as its label; the placeholder is gone
 - display settings belong to the person, not the organisation: Appearance, Contrast, Text Size, Density and Reduce Motion are kept on the user account, set on the Display page beside Change Password and Passkeys, and written on `<html>` as data attributes. Until a person chooses, the device decides. On the canvas the page is under Settings, as the brief asks; in the application the Settings section is the organisation’s, so the page sits with the person’s other settings
 - no dyslexia font. The evidence does not support one, and Geist with good line spacing and left-aligned text already follows the British Dyslexia Association Style Guide
-- automated checks are axe-core and our own tests (ADR-0014). They are not a claim of conformance: the manual pass in Accessibility.md is still to be done
+- automated checks are axe-core and our own tests (ADR-0015). They are not a claim of conformance: the manual pass in Accessibility.md is still to be done
 
 ## Roles and Permissions
 
@@ -454,6 +455,7 @@ Decided 18 November 2026 (REQ-006, REQ-007). Write access by role is a condition
 | Record Tool Provider Scope | No | Yes | No | Yes | No |
 | Record Tool Calibration | No | Yes | No | Yes | No |
 | Record Tool Custody and Use | No | Yes | No | Yes | No |
+| Record Affected Work Review | No | Yes | No | Yes | No |
 | Record Tool Control Evidence and Condition | No | Yes | No | Yes | No |
 | Record Subcontractor Assessment | No | Yes | No | No | No |
 | Record Supplier Evaluation | No | Yes | No | No | No |

@@ -352,6 +352,9 @@ The boards of Phase 1 (`prompts/canvas-build.md`, Part 5). Each board group take
 | REQ-371 | Record attributable actual use against a work card, aircraft and current revision. Require one applicable passing inspection for each use where before-use control applies. Keep sourced historical claims and evidence gaps. | CAO.A.060, 145.A.48, ADR-0013 | Must | Test |
 | REQ-372 | Record return distinctly with recipient, person returning, location and observed condition. Keep adverse condition and refuse future use until reinstatement. | CAP 2375 §2.6, ADR-0013 | Must | Test |
 | REQ-373 | Require tool accountability and separate signed general verification at prospective organisation release. Retain both in the release transaction alongside the existing certification evidence. Preserve legacy releases and their original evidence. | CAO.A.060(i), 145.A.48(c)(1), ADR-0013 | Must | Test |
+| REQ-374 | Retain the inclusive affected-work search from the defensible in-tolerance evidence through removal from use. Preserve actual use, overlapping custody, disputed claims, work and released records, external sources and coverage gaps. |
+| REQ-375 | Record signed task-level dispositions, independently evidenced conformity or recheck, linked corrective work and verified follow-up, including reporting and communications. |
+| REQ-376 | Require scoped delegated closure after accounting for the search, unresolved evidence and follow-up. Retain reopening history and original releases. Prevent prospective release of linked unresolved affected work. Keep tool reinstatement independent. |
 
 ## Open Points
 

@@ -34,6 +34,7 @@ from airworthiness_plus.staffing import roster_views as roster
 from airworthiness_plus.staffing import views as staffing
 from airworthiness_plus.tooling import calibration_views as calibration
 from airworthiness_plus.tooling import custody_views as custody
+from airworthiness_plus.tooling import impact_views as impact
 from airworthiness_plus.tooling import views as tooling
 
 urlpatterns: list[URLPattern | URLResolver] = [
@@ -70,6 +71,35 @@ urlpatterns: list[URLPattern | URLResolver] = [
         custody.assign_approval,
         name="assign_tooling_approval",
     ),
+    path("tools/impact/<uuid:case_id>/", impact.case_detail, name="tool_impact_case"),
+    path("tools/impact/<uuid:case_id>/search/", impact.record_search, name="tool_impact_search"),
+    path(
+        "tools/impact/<uuid:case_id>/candidate/",
+        impact.record_candidate,
+        name="record_tool_impact_candidate",
+    ),
+    path(
+        "tools/impact/<uuid:case_id>/candidates/<uuid:candidate_id>/",
+        impact.candidate_detail,
+        name="tool_impact_candidate",
+    ),
+    path(
+        "tools/impact/<uuid:case_id>/candidates/<uuid:candidate_id>/disposition/",
+        impact.record_disposition,
+        name="tool_impact_disposition",
+    ),
+    path(
+        "tools/impact/<uuid:case_id>/candidates/<uuid:candidate_id>/follow-up/",
+        impact.record_follow_up,
+        name="tool_impact_follow_up",
+    ),
+    path(
+        "tools/impact/<uuid:case_id>/candidates/<uuid:candidate_id>/follow-ups/<uuid:follow_up_id>/verify/",
+        impact.verify_follow_up,
+        name="verify_tool_impact_follow_up",
+    ),
+    path("tools/impact/<uuid:case_id>/close/", impact.close_case, name="close_tool_impact"),
+    path("tools/impact/<uuid:case_id>/reopen/", impact.reopen_case, name="reopen_tool_impact"),
     path("tools/providers/", calibration.providers, name="tool_providers"),
     path(
         "tools/providers/authorise/", calibration.authorise_provider, name="authorise_tool_provider"

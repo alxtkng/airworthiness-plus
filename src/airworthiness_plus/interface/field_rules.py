@@ -41,12 +41,20 @@ from airworthiness_plus.staffing import roster_forms as roster
 from airworthiness_plus.tooling import calibration_forms as calibration
 from airworthiness_plus.tooling import custody_forms as custody
 from airworthiness_plus.tooling import forms as tooling
+from airworthiness_plus.tooling import impact_forms as impact
 
 Sets = tuple[type[forms.Form] | str, ...]
 
 # Every address that changes something, by its name, with what it may set: the
 # fields of a form, or a value named in words where the address takes it itself.
 WRITES: dict[str, Sets] = {
+    "tool_impact_search": (impact.SearchForm,),
+    "record_tool_impact_candidate": (impact.CandidateForm,),
+    "tool_impact_disposition": (impact.DispositionForm,),
+    "tool_impact_follow_up": (impact.FollowUpForm,),
+    "verify_tool_impact_follow_up": (impact.VerifyFollowUpForm,),
+    "close_tool_impact": (impact.TransitionForm,),
+    "reopen_tool_impact": (impact.TransitionForm,),
     "issue_tool": (custody.IssueForm,),
     "tool_pre_use_inspection": (custody.InspectionForm,),
     "tool_actual_use": (custody.UseForm,),
@@ -269,6 +277,8 @@ READS = frozenset(
         "calibration_certificate",
         "tool_record",
         "tool_issue",
+        "tool_impact_case",
+        "tool_impact_candidate",
         "tool_delegations",
         "supplier",
         "staffing_plan",

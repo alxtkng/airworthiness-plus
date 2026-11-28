@@ -33,10 +33,13 @@ from airworthiness_plus.organisations.models import Organisation
 from airworthiness_plus.sample import (
     build,
     calibration,
+    counterfoil,
     goods_in,
+    impact,
     planning,
     second,
     staffing,
+    stores,
     suppliers,
     tools,
     top_up,
@@ -178,6 +181,18 @@ def bring_goods_in(administrator: User) -> str:
     return ""
 
 
+def bring_stores(administrator: User) -> str:
+    """Add the sample Stores locations to an earlier primary test-site sample."""
+    try:
+        with working_for(administrator.organisation_id, administrator.id):
+            organisation = Organisation.objects.get(pk=administrator.organisation_id)
+            if count := stores.add(organisation, administrator):
+                return f"Stores Locations of the Sample Added, {count} Locations"
+    except Exception as error:
+        return f"Sample Stores Locations Not Added: {type(error).__name__}"
+    return ""
+
+
 def bring_tools(administrator: User) -> str:
     """Add fictitious tooling to an earlier marked test site."""
     try:
@@ -199,6 +214,18 @@ def bring_calibration(administrator: User) -> str:
                 return f"Calibration Orders of the Sample Added, {count} Orders"
     except Exception as error:
         return f"Sample Calibration Orders Not Added: {type(error).__name__}"
+    return ""
+
+
+def bring_tool_impact(administrator: User) -> str:
+    """Add the reported investigation evidence to the marked sample site."""
+    try:
+        with working_for(administrator.organisation_id, administrator.id):
+            organisation = Organisation.objects.get(pk=administrator.organisation_id)
+            if count := impact.add(organisation, administrator):
+                return f"Affected-Work Claims of the Sample Added, {count} Claims"
+    except Exception as error:
+        return f"Sample Affected-Work Claims Not Added: {type(error).__name__}"
     return ""
 
 
@@ -323,10 +350,14 @@ class Command(BaseCommand):
             receiving_result = bring_goods_in(first)
             if receiving_result:
                 self.stdout.write(receiving_result)
+            if stores_result := bring_stores(first):
+                self.stdout.write(stores_result)
             if tool_result := bring_tools(first):
                 self.stdout.write(tool_result)
             if calibration_result := bring_calibration(first):
                 self.stdout.write(calibration_result)
+            if impact_result := bring_tool_impact(first):
+                self.stdout.write(impact_result)
             work_packages = bring_work_packages(first)
             if work_packages:
                 self.stdout.write(work_packages)
@@ -334,6 +365,12 @@ class Command(BaseCommand):
             seed(administrator)
             self.stdout.write("Sample Organisation Set Up")
             self.stdout.write(f"Administrator {ADMINISTRATOR}")
+        if first := administrator_named(ADMINISTRATOR):
+            try:
+                if package_id := counterfoil.add_review_package(first):
+                    self.stdout.write(f"Counterfoil Sample Added /work-packages/{package_id}/")
+            except Exception as error:
+                self.stderr.write(f"Counterfoil Sample Not Added: {type(error).__name__}")
         # The second sample organisation holds Part-CAMO and Part-145 (REQ-218).
         self.stdout.write(second_organisation())
         for username, reference in (
