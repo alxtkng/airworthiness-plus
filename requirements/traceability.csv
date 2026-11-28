@@ -249,6 +249,9 @@ REQ-370,Tools and Equipment,Must,Test,WorkPackageApproval and ToolIssue,tests/te
 REQ-371,Tools and Equipment,Must,Test,ToolUse and ToolPreUseInspection and HistoricalToolClaim,tests/test_tool_custody.py and tests/e2e/test_records.py,ADR-0013,Tested
 REQ-372,Tools and Equipment,Must,Test,ToolReturn and tooling.status,tests/test_tool_custody.py and tests/e2e/test_records.py,ADR-0013,Tested
 REQ-373,Tools and Equipment,Must,Test,ReleaseGeneralVerification and release_evidence,tests/test_tool_custody.py and tests/test_releases.py and tests/e2e/test_records.py,ADR-0013,Tested
+REQ-374,Tools and Equipment,Must,Test,ImpactSearch and ImpactCandidate,tests/test_tool_impact.py and tests/e2e/test_calibration.py,ADR-0014,Tested
+REQ-375,Tools and Equipment,Must,Test,ImpactDisposition and ImpactFollowUpEvidence,tests/test_tool_impact.py and tests/e2e/test_calibration.py,ADR-0014,Tested
+REQ-376,Tools and Equipment,Must,Test,ImpactTransition and record_certificate,tests/test_tool_impact.py and tests/e2e/test_calibration.py,ADR-0014,Tested
 REQ-380,Planning,Must,Test,planning.attestation; planning.signing_provider; planning.services.sign_step and record_inspection; planning migrations 0005–0007 and exports.registry,tests/test_work_card_attestation.py and test_synthetic_work_card_attestation_at_mobile_width,ADR-0011,Tested
 REQ-381,Maintenance History,Should,Test,"Defect ATA section and maintenance history filters, aircraft and Planning entry points","e2e: test_maintenance_history_combines_ata_and_aircraft_with_separate_text_filters; test_work_packages: the_maintenance_history_links_the_original_order_and_package",research/amos-uk-authority.md,Implemented
 REQ-382,Aircraft Transfer,Must,Test,programme.WorkDone; tools.receive_handover; tools/reconcile_handover.mjs,test_signed_gejkl_trial_reconstructs_and_verifies_both_readings_offline; e2e: test_programme_review_and_recorded_release,ADR-0012,Tested

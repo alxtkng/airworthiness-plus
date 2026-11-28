@@ -225,6 +225,8 @@ As the Administrator, open **Tool Delegations** to review the sample procedure a
 
 Open **Tools and Equipment → Service Providers**. Compare C07's expected return, the previously reported deadline and the blank physical return. C06 has a physical return with a missing-traceability rejection and a calibration hold. Its order links to the original certificate revision. Record any trial certificate or point results against a new fictitious order. The order keeps prospective reinstatement separate from the open affected-work case.
 
+On 0142, inspect the three attributed canvas claims and their evidence gaps. The 1 September despatch and disputed 12 September use remain separate. In a fictitious calibration order with an adverse result, follow **Review Affected Work**. With **Assess Affected Work** delegated, record the inclusive window and cited sources, retain a missing-ledger gap, and record its technical disposition and required follow-up. Verify the follow-up against signed evidence. With the separate **Close or Reopen Affected Work** delegation, sign closure and reopen against a late source. Reinstatement on the order remains independent.
+
 On a fictitious calibration order that requires measurement uncertainty, enter an as-found conformity claim without uncertainty. Attempt acceptance and check that the form asks for uncertainty and coverage. Retain the original source and submit the supported evidence as a corrected certificate version.
 
 ## What Cannot Be Shown Yet

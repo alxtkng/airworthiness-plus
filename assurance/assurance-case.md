@@ -151,6 +151,7 @@ Hazards answered: H-005.
 | C9.4 A tooling register label and physical restriction can be reproduced | Retained control revisions, calendar anchors, interim checks and separate physical events provide the evidence. The signed decision references a procedure and current delegation | REQ-360 to REQ-363, H-039 and H-040, tooling browser tests and independent verification | Available for the register |
 | C9.5 Calibration acceptance, custody and affected-work triggers remain attributable and distinguishable | The signed decision checks scope, controlled component identity, traceability and ordered uncertainty for as-found conformity claims and as-left evidence. A PostgreSQL trigger retains the first adverse finding and episode hold. A separate reinstatement records the prospective decision | REQ-364 to REQ-369, H-041 and H-042, calibration tests and independent recomputation | Provider and calibration workflows available |
 | C9.6 Tool use and organisation release follow retained work evidence | Serialised custody, pinned approval, versioned use evidence, specific inspections and signed general verification at release | REQ-370 to REQ-373, H-048 and H-049 | Verification in progress |
+| C9.7 Affected work is traced and accounted for before case closure | Inclusive search, separate technical and closure delegations, linked corrective work and follow-up, append-only history and a prospective release guard | REQ-374 to REQ-376, H-050, ADR-0014 | Verification in progress |
 
 ## Maintaining This Case
 

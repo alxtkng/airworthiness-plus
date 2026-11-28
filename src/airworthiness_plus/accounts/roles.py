@@ -54,6 +54,7 @@ class Action(Enum):
     RECORD_TOOL_PROVIDER = "Record Tool Provider Scope"
     RECORD_TOOL_CALIBRATION = "Record Tool Calibration"
     RECORD_TOOL_CUSTODY = "Record Tool Custody and Use"
+    RECORD_TOOL_IMPACT = "Record Affected Work Review"
     RECORD_TOOL_EVENT = "Record Tool Control Evidence and Condition"
     RECORD_SUPPLIER_EVALUATION = "Record Supplier Evaluation"
     RECORD_GOODS_IN = "Record Goods In"
@@ -112,6 +113,7 @@ MATRIX: dict[Action, frozenset[Role]] = {
     Action.RECORD_TOOL_PROVIDER: frozenset({_MANAGER, _RECORDS}),
     Action.RECORD_TOOL_CALIBRATION: frozenset({_MANAGER, _RECORDS}),
     Action.RECORD_TOOL_CUSTODY: frozenset({_MANAGER, _RECORDS}),
+    Action.RECORD_TOOL_IMPACT: frozenset({_MANAGER, _RECORDS}),
     Action.RECORD_TOOL_EVENT: frozenset({_MANAGER, _RECORDS}),
     Action.RECORD_SUPPLIER_EVALUATION: frozenset({_MANAGER}),
     Action.RECORD_GOODS_IN: frozenset({_MANAGER, _RECORDS}),

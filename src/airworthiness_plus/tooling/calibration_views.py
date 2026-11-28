@@ -16,7 +16,7 @@ from airworthiness_plus.accounts.roles import Action
 from airworthiness_plus.aircraft import services as aircraft_services
 from airworthiness_plus.interface.forms import Form
 from airworthiness_plus.logistics.services import maintenance_approvals
-from airworthiness_plus.tooling import calibration, status
+from airworthiness_plus.tooling import calibration, impact, status
 from airworthiness_plus.tooling.calibration_forms import (
     CertificateForm,
     DecisionForm,
@@ -205,6 +205,8 @@ def order(request: HttpRequest, order_id: UUID) -> HttpResponse:
         "tooling/order.html",
         {
             "order": record,
+            "impact_closed": hasattr(record, "impact_case")
+            and impact.is_closed(record.impact_case),
             "sent": sent,
             "returned": returned,
             "calibration_due": completion,
