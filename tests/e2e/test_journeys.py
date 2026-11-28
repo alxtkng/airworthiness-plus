@@ -288,6 +288,9 @@ def test_every_page_passes_the_accessibility_scan(
     (SC 1.4.10), in light and dark and with high contrast asked for by the device.
     The pull request scans the Dashboard and the Fleet; the full walk scans every page.
     With AIRWORTHINESS_ACCESSIBILITY_REPORT set, what is found is also written there."""
+    full = bool(os.environ.get("AIRWORTHINESS_E2E_FULL"))
+    if not full and role != Role.CONTINUING_AIRWORTHINESS_MANAGER:
+        pytest.skip("The pull request scans as one role; the full walk scans as both")
     found: dict[str, list[str]] = {}
     account = next(person for person in personas[organisation] if person.role == role)
     with signed_in(chromium, live_site, account, width=320) as page:
@@ -312,7 +315,7 @@ def test_every_page_passes_the_accessibility_scan(
                     problems.append("the page scrolls sideways at 320 pixels")
                 if problems:
                     found[f"{path} {scheme} {contrast}"] = problems
-            if not os.environ.get("AIRWORTHINESS_E2E_FULL"):
+            if not full:
                 continue
             for href in page.locator("a[href]").evaluate_all(
                 "(links) => links.map(link => link.getAttribute('href'))"
