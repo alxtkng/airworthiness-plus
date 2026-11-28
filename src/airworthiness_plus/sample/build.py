@@ -653,5 +653,6 @@ def build(ours: Organisation, administrator: User) -> Staff:
     stores.add(ours, administrator)
     tools.add(ours, administrator)
     calibration.add(ours, administrator)
+    stores.add_postings(ours, administrator)
     impact.add(ours, administrator)
     return people

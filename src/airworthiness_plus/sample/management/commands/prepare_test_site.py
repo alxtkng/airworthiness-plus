@@ -217,6 +217,18 @@ def bring_calibration(administrator: User) -> str:
     return ""
 
 
+def bring_stores_postings(administrator: User) -> str:
+    """Add the fictitious Stores appointments and postings to an earlier test site."""
+    try:
+        with working_for(administrator.organisation_id, administrator.id):
+            organisation = Organisation.objects.get(pk=administrator.organisation_id)
+            if count := stores.add_postings(organisation, administrator):
+                return f"Stores of the Sample Added, {count} Postings"
+    except Exception as error:
+        return f"Sample Stores Not Added: {type(error).__name__}"
+    return ""
+
+
 def bring_tool_impact(administrator: User) -> str:
     """Add the reported investigation evidence to the marked sample site."""
     try:
@@ -356,6 +368,8 @@ class Command(BaseCommand):
                 self.stdout.write(tool_result)
             if calibration_result := bring_calibration(first):
                 self.stdout.write(calibration_result)
+            if postings_result := bring_stores_postings(first):
+                self.stdout.write(postings_result)
             if impact_result := bring_tool_impact(first):
                 self.stdout.write(impact_result)
             work_packages = bring_work_packages(first)
