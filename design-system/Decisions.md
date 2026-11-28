@@ -365,7 +365,7 @@ Decided 28 November 2026 under the accessibility brief (REQ-383 to REQ-410). The
 - the search above a table shows the word Search as its label; the placeholder is gone
 - display settings belong to the person, not the organisation: Appearance, Contrast, Text Size, Density and Reduce Motion are kept on the user account, set on the Display page beside Change Password and Passkeys, and written on `<html>` as data attributes. Until a person chooses, the device decides. On the canvas the page is under Settings, as the brief asks; in the application the Settings section is the organisation’s, so the page sits with the person’s other settings
 - no dyslexia font. The evidence does not support one, and Geist with good line spacing and left-aligned text already follows the British Dyslexia Association Style Guide
-- automated checks are axe-core and our own tests (ADR-0014). They are not a claim of conformance: the manual pass in Accessibility.md is still to be done
+- automated checks are axe-core and our own tests (ADR-0015). They are not a claim of conformance: the manual pass in Accessibility.md is still to be done
 
 ## Roles and Permissions
 
