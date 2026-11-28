@@ -1,4 +1,4 @@
-# ADR-0014. Accessibility checks in the build
+# ADR-0015. Accessibility checks in the build
 
 Status: Proposed for review, 28 November 2026
 

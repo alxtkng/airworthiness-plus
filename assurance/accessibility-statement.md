@@ -42,6 +42,6 @@ Airworthiness Limited is committed to making Airworthiness+ accessible.
 
 ## How This Service Was Tested
 
-Automated checks on every pull request with axe-core 4.14.0 and the project's own tests (ADR-0014). A manual pass with a keyboard, NVDA and VoiceOver is [to be done, by whom, on what date].
+Automated checks on every pull request with axe-core 4.14.0 and the project's own tests (ADR-0015). A manual pass with a keyboard, NVDA and VoiceOver is [to be done, by whom, on what date].
 
 This statement was prepared on [Date]. It was last reviewed on [Date].
