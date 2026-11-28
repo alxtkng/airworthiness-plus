@@ -1,0 +1,62 @@
+{% load static %}<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026-F03 | Airworthiness+</title><link rel="icon" href="{% static 'interface/brand/favicon.svg' %}">
+<link rel="stylesheet" href="{% static 'sample/f03.css' %}">
+<script src="{% static 'sample/f03.js' %}" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to finding</a>
+<div class="app">
+<aside aria-label="Airworthiness+"><div class="brand"><img alt="" src="{% static 'interface/brand/favicon.svg' %}">Airworthiness+</div><p class="aside-head">Management System</p>
+<nav aria-label="Finding navigation"><a class="nav-item" href="#content" aria-current="page">Compliance Monitoring</a><a class="nav-item" href="#corrective-action">Corrective Action</a><a class="nav-item" href="#history">Finding History</a></nav>
+<p class="context">Sample organisation<br>Phase 5 prototype</p></aside>
+<div><header class="topbar"><div class="crumb">Management System <span aria-hidden="true">/</span> <b>Compliance Monitoring</b></div><button type="button" class="reset" id="reset">Reset sample</button></header>
+<main id="content" tabindex="-1">
+<div class="viewbar"><div class="segment" role="group" aria-label="Prototype role"><button type="button" id="owner-tab" aria-pressed="true">Action owner</button><button type="button" id="verifier-tab" aria-pressed="false">Verifier</button></div><p>Sample exercise. Changes reset when you reload.</p></div>
+<header><div class="headref"><h1 class="ref">2026-F03</h1><span id="finding-status" class="status" data-state="open" role="status">Open</span></div><p class="subtitle">Certificates of Release to Service Sent Late on Three Occasions</p></header>
+<dl class="facts">
+<div><dt>Source Audit</dt><dd>Contracted Maintenance Audit, Unannounced</dd></div><div><dt>Finding Raised</dt><dd>23 September 2026</dd></div><div><dt>Agreed Due Date</dt><dd>23 December 2026</dd></div>
+</dl>
+<div class="pair">
+<section aria-labelledby="finding-evidence"><h2 id="finding-evidence">Finding and Evidence</h2><p class="ref section-ref">2026-F03</p>
+<dl class="record">
+<div><dt>Classification</dt><dd>Level 2</dd></div><div><dt>Recorded Cause</dt><dd>Contract deadline not followed in practice</dd></div><div><dt>Immediate Correction</dt><dd>Outstanding releases obtained for all three aircraft</dd></div>
+</dl>
+<div class="evidence"><h3>Supporting Records</h3>
+<details open><summary>Contracted maintenance evidence</summary>
+<dl class="record">
+<div><dt>Organisation</dt><dd>[Contracted Maintenance Organisation]</dd></div>
+<div><dt>Contract Control</dt><dd>A deadline for sending the release certificate is already in the contract.</dd></div>
+<div><dt>Audit Observation</dt><dd>Three certificates were sent late. The sample omits individual certificate references.</dd></div>
+</dl></details>
+<details><summary>Subcontractor Assessment</summary><p>The F03 sample leaves the assessment reference open. On a populated record, the verifier can check the maintenance scope, exposition reference, qualification evidence and controls in the supplier’s assessment history.</p></details>
+<details><summary>Linked Hazard <span class="ref">2026-0006</span></summary><p>Late release certificates from the contracted maintenance organisation. The sample lists the same monthly review and aircraft hold as further controls. This finding has its own closure decision.</p></details>
+</div>
+</section>
+<section aria-labelledby="corrective-action"><h2 id="corrective-action" tabindex="-1">Corrective Action and Verification</h2><p class="ref section-ref">2026-F03</p>
+<div class="action"><p class="plan">Review contractor performance monthly. Hold the aircraft until the release certificate is received.</p><p class="small">Action owner · Compliance Monitoring Manager<br>Plan accepted 30 September 2026</p></div>
+<div id="handover" class="note" hidden><h3 id="handover-title"></h3><p id="handover-body" class="recorded"></p><details id="previous-evidence" hidden><summary>Evidence Submitted by Action Owner</summary><p id="previous-evidence-text" class="recorded"></p></details></div>
+<div class="control" id="owner-area"><h3 id="owner-heading">Record Implementation</h3>
+<form id="owner-form" novalidate>
+<div class="field"><label for="evidence-text">Implementation Evidence</label><textarea id="evidence-text" required maxlength="800" aria-describedby="evidence-help owner-error"></textarea><p class="small" id="evidence-help">Record what changed and give the references the verifier should check.</p><p id="owner-error" class="error" hidden>Enter implementation evidence before sending.</p></div>
+<div class="buttons"><button class="primary" type="submit">Send for Verification</button><button id="use-example" type="button">Use Sample Evidence</button></div>
+</form>
+<p class="small" id="owner-wait" hidden></p>
+<div class="buttons" id="owner-next" hidden><button type="button" id="go-verifier">Open Verifier View</button></div>
+</div>
+<div class="control" id="verifier-area" hidden><h3 id="verifier-heading">Record Verification</h3>
+<p class="small" id="verifier-wait"></p>
+<form id="verifier-form" novalidate hidden>
+<fieldset><legend>Verification Decision</legend>
+<label class="option"><input name="decision" type="radio" value="closed">Close Finding</label>
+<label class="option"><input name="decision" type="radio" value="reopened">Reopen and Return to Owner</label>
+</fieldset>
+<div class="field"><label for="verification-note">Verification Evidence or Reason</label><textarea id="verification-note" required maxlength="800" aria-describedby="decision-help verifier-error"></textarea><p class="small" id="decision-help">Identify what you checked or what the owner still needs to supply.</p><p class="error" id="verifier-error" hidden></p></div>
+<div class="buttons"><button class="primary" type="submit">Record Decision</button></div>
+</form>
+</div>
+</section>
+</div>
+<section id="history" class="history" aria-labelledby="history-title"><h2 id="history-title">Finding History</h2><ol id="history-entries"></ol></section>
+</main></div></div>
+</body></html>

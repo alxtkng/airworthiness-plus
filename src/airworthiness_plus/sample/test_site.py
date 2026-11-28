@@ -43,6 +43,7 @@ DATABASE_USER = "AIRWORTHINESS_DATABASE_USER"
 DATABASE_PASSWORD = "AIRWORTHINESS_DATABASE_PASSWORD"  # noqa: S105  # pragma: allowlist secret
 OWNER_WORK = "AIRWORTHINESS_DATABASE_OWNER_WORK"
 ALLOWED_HOSTS = "AIRWORTHINESS_ALLOWED_HOSTS"
+SAMPLE_PREVIEWS = "AIRWORTHINESS_SAMPLE_PREVIEWS"
 
 # The host name the host gives the service, used when none is set by hand.
 HOST_NAME_FROM_THE_HOST = "RENDER_EXTERNAL_HOSTNAME"
@@ -83,6 +84,7 @@ def service_environment(environment: Mapping[str, str]) -> dict[str, str]:
     }
     if not kept.get(ALLOWED_HOSTS) and environment.get(HOST_NAME_FROM_THE_HOST):
         kept[ALLOWED_HOSTS] = environment[HOST_NAME_FROM_THE_HOST]
+    kept[SAMPLE_PREVIEWS] = "true"
     return kept
 
 

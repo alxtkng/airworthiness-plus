@@ -1,5 +1,6 @@
 """Addresses of the application."""
 
+from django.conf import settings as django_settings
 from django.urls import URLPattern, URLResolver, path
 
 from airworthiness_plus.acceptance import views as acceptance
@@ -757,3 +758,8 @@ urlpatterns: list[URLPattern | URLResolver] = [
     path("sign-in/set-up/", accounts.set_up_page, name="set_up"),
     path("sign-out/", accounts.sign_out, name="sign_out"),
 ]
+
+if django_settings.SAMPLE_PREVIEWS:
+    from airworthiness_plus.sample import previews
+
+    urlpatterns.append(path("sample/f03/", previews.finding_f03, name="sample_finding_f03"))

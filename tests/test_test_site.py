@@ -141,6 +141,7 @@ def test_the_owners_work_comes_first_and_then_the_service_takes_over(start: dict
     assert start["owner_environment"]["AIRWORTHINESS_DATABASE_OWNER_WORK"] == "true"
     assert start["service_command"] == ["gunicorn", "airworthiness_plus.wsgi:application"]
     assert start["service_environment"]["AIRWORTHINESS_DATABASE_USER"] == "airworthiness_service"
+    assert start["service_environment"][test_site.SAMPLE_PREVIEWS] == "true"
     assert OWNERS not in " ".join(start["service_environment"].values())
 
 
