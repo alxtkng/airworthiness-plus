@@ -4,6 +4,7 @@ Everything here is from design-system/SampleData.md. Today in the sample
 world is 18 November 2026.
 """
 
+import re
 from dataclasses import dataclass
 
 from django.http import HttpResponse
@@ -159,3 +160,12 @@ def page(client: Client, path: str) -> str:
 
 def call(client: Client, method: str, path: str) -> HttpResponse:
     return get(client, path) if method == "GET" else post(client, path)
+
+
+def sidebar_of(body: str, label: str = "Sections") -> str:
+    """The sidebar navigation named ``label``, without its icons (REQ-420).
+
+    ``Sections`` is the groups; ``Settings and Help`` is the foot (REQ-421).
+    """
+    nav = body.split(f'<nav aria-label="{label}">', 1)[1].split("</nav>", 1)[0]
+    return re.sub(r"<svg .*?</svg>", "", nav)

@@ -215,12 +215,30 @@ a {
   list-style: none;
 }
 
-.sidebar li a {
-  display: block;
+.sidebar li a,
+.sidebar li .unbuilt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   padding: var(--space-2);
   border-radius: var(--material-base);
   color: var(--gray-900);
   text-decoration: none;
+}
+
+.sidebar li svg {
+  flex: none;
+}
+
+/* An item not yet built: shown so the whole system is visible, with no link and no
+   hover (REQ-420). Its text keeps 4.5:1 (WCAG 2.2 SC 1.4.3); its icon, which carries
+   no meaning of its own, is lighter. */
+.sidebar li .unbuilt {
+  cursor: default;
+}
+
+.sidebar li .unbuilt svg {
+  color: var(--gray-500);
 }
 
 .sidebar li a:hover {
@@ -234,9 +252,44 @@ a {
   color: var(--gray-1000);
 }
 
+.sidebar .foot ul {
+  margin-bottom: var(--space-2);
+}
+
 .sidebar .account {
-  margin-top: auto;
   padding: var(--space-2);
+}
+
+/* The sidebar stays in view, the sections scroll inside it, and Settings, Help and
+   the account are pinned at its foot (REQ-421). Only where the window is wide and
+   tall enough: otherwise the sidebar is in the flow of the page, foot last, so
+   nothing is cut off at 200% zoom or on a short screen (WCAG 2.2 SC 1.4.4, 1.4.10). */
+@media (min-width: 801px) and (min-height: 560px) {
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    box-sizing: border-box;
+    overflow: hidden;
+    gap: var(--space-4);
+  }
+
+  .sidebar nav[aria-label="Sections"] {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    /* Room for the focus ring of the first and last item (SC 2.4.7, 2.4.11). */
+    margin: 0 calc(-1 * var(--space-1));
+    padding: var(--space-1);
+  }
+
+  .sidebar .foot {
+    flex: none;
+    padding-top: var(--space-3);
+    border-top: var(--hairline) solid var(--gray-400);
+  }
 }
 
 .sidebar .account p {

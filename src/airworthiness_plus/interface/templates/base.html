@@ -18,10 +18,16 @@
 {% for group, items in sidebar %}
 {% if group %}<h2>{{ group }}</h2>{% endif %}
 <ul>
-{% for item, current in items %}<li><a href="{% url item.address %}"{% if current %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+{% for item, current, path in items %}{% include "interface/sidebar_item.html" %}
 {% endfor %}</ul>
 {% endfor %}
 </nav>
+<div class="foot">
+{% if sidebar_foot %}<nav aria-label="Settings and Help">
+<ul>
+{% for item, current, path in sidebar_foot %}{% include "interface/sidebar_item.html" %}
+{% endfor %}</ul>
+</nav>{% endif %}
 <div class="account">
 <p>{{ request.user.full_name }}</p>
 <p class="roles">{{ request.user.roles|join:", " }}</p>
@@ -32,6 +38,7 @@
 {% csrf_token %}
 <button type="submit">Sign Out</button>
 </form>
+</div>
 </div>
 </aside>
 <div class="page">

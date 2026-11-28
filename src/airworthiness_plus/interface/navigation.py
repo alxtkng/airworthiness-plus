@@ -9,8 +9,12 @@ Every address of the application belongs to exactly one item;
 ``BOARD`` is the whole sidebar as the Sidebar board of the canvas gives it,
 with the approvals each item is shown for (REQ-201) and the tabs of the
 Tabs board (REQ-202). An item or a tab has an address once its page is
-built; until then it is recorded here and not shown. ``GROUPS`` is what is
-built. ``tests/test_navigation.py`` holds the board written out by hand.
+built. The sidebar shows every item of the board, with its icon; one not yet
+built is shown as Not Yet Built, with no link (REQ-420). Its tabs are not
+shown until their views are built. ``GROUPS`` is what is built, and is where a
+page is placed. The last group of the board, Settings and Help, stands at the
+foot of the sidebar (REQ-421). ``tests/test_navigation.py`` holds the board
+written out by hand.
 """
 
 from collections.abc import Callable, Iterable
@@ -20,6 +24,7 @@ from django.http import HttpRequest
 
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.accounts.roles import Action
+from airworthiness_plus.interface.icons import icon
 from airworthiness_plus.organisations import approvals
 from airworthiness_plus.organisations.models import ApprovalType, Privilege
 
@@ -625,15 +630,36 @@ def navigation(request: HttpRequest) -> dict[str, object]:
     address = match.url_name if match and match.url_name else ""
     found = place(address)
     held = approvals.types_held(user.organisation)
-    groups = GROUPS
+    # Every item of the board, built or not (REQ-420); the foot apart (REQ-421).
+    groups = BOARD
     if (
         ApprovalType.PART_145 not in held
         and Privilege.MAINTENANCE not in user.organisation.privileges
     ):
         groups = tuple(group for group in groups if group.label != "Logistics")
-    sidebar = [
-        (label, [(item, found is not None and item is found[1]) for item in items])
-        for label, items in shown(groups, approvals=held, may=user.may)
+    foot = BOARD[-1]
+    entries = [
+        (
+            label,
+            [
+                (
+                    item,
+                    found is not None and item.label == found[1].label,
+                    icon(item.label),
+                )
+                for item in items
+            ],
+        )
+        for label, items in shown(
+            tuple(group for group in groups if group is not foot),
+            approvals=held,
+            may=user.may,
+        )
+    ]
+    sidebar_foot = [
+        (item, found is not None and item.label == found[1].label, icon(item.label))
+        for _, items in shown((foot,), approvals=held, may=user.may)
+        for item in items
     ]
     tabs: list[tuple[Tab, bool]] = []
     # One tab is no choice of views, so it is not shown.
@@ -644,7 +670,8 @@ def navigation(request: HttpRequest) -> dict[str, object]:
     current = [tab.label for tab, chosen in tabs if chosen]
     title = current[0] if current else found[1].label if found else "Your Account"
     return {
-        "sidebar": sidebar,
+        "sidebar": entries,
+        "sidebar_foot": sidebar_foot,
         "place": found,
         "section_tabs": tabs,
         "page_title": title,
