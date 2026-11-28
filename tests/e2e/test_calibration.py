@@ -35,6 +35,8 @@ def test_calibration_scope_order_and_certificate_workflows(
             "Record a Calibration Result",
             "Decide Certificate Acceptance",
             "Authorise Return to Use",
+            "Assess Affected Work",
+            "Close or Reopen Affected Work",
         ):
             page.goto("/tools/delegations/add/")
             save(
@@ -232,3 +234,93 @@ def test_calibration_scope_order_and_certificate_workflows(
         expect(page.locator("main")).to_contain_text("Open affected-work case")
         page.goto(tool)
         expect(page.locator("main")).to_contain_text("14 May 2027")
+
+        page.goto(order)
+        page.get_by_role("link", name="Review Affected Work").click()
+        review = page.url
+        page.get_by_role("link", name="Record Inclusive Search").click()
+        save(
+            page,
+            "Record Inclusive Search",
+            {
+                "starts_on": "2025-11-12",
+                "ends_on": "2026-11-14",
+                "known_good": "Fictitious earlier signed result",
+                "removed": "Despatch preceded the reported use; search through discovery",
+                "sources": "Fictitious workshop and release register",
+                "rationale": "Include both boundary days",
+            },
+            "Include both boundary days",
+        )
+        page.get_by_role("link", name="Record External Evidence or Gap").click()
+        save(
+            page,
+            "Record External Evidence or Gap",
+            {
+                "kind": "Coverage gap",
+                "occurred_on": "2026-11-12",
+                "period_end": "2026-11-14",
+                "subject": "Fictitious missing ledger pages",
+                "source": "Workshop ledger index",
+                "evidence": "Pages could not be retrieved at the first inspection",
+            },
+            "Fictitious missing ledger pages",
+        )
+        page.get_by_role("link", name="Require a Follow-Up").click()
+        save(
+            page,
+            "Require a Follow-Up",
+            {
+                "kind": "Communication",
+                "requirement": "Obtain the missing pages from the supervisor",
+            },
+            "Obtain the missing pages from the supervisor",
+        )
+        page.get_by_role("link", name="Record a Technical Disposition").click()
+        save(
+            page,
+            "Record a Technical Disposition",
+            {
+                "outcome": "Gap resolved",
+                "evidence": "Dated duplicate accounted for the gap",
+            },
+            "Dated duplicate accounted for the gap",
+        )
+        page.get_by_role("link", name="Close Affected-Work Review").click()
+        button = page.get_by_role("button", name="Close Affected-Work Review")
+        fill(
+            button.locator("xpath=ancestor::form"), {"evidence": "Reviewed the search and coverage"}
+        )
+        button.click()
+        expect(page.get_by_role("alert")).to_contain_text("required follow-up")
+        page.goto(review)
+        page.get_by_role("link", name="Verify the Follow-Up").click()
+        save(
+            page,
+            "Verify the Follow-Up",
+            {"evidence": "Supervisor supplied a signed duplicate"},
+            "Supervisor supplied a signed duplicate",
+        )
+        page.get_by_role("link", name="Close Affected-Work Review").click()
+        closure = page.get_by_role("button", name="Close Affected-Work Review")
+        form = closure.locator("xpath=ancestor::form")
+        fill(form, {"evidence": "Reviewed the signed scope and follow-up"})
+        responses = form.evaluate("""async form => {
+            const submit = () => fetch(form.action, {method: "POST", body: new FormData(form)});
+            return (await Promise.all([submit(), submit()])).map(response => ({
+                redirected: response.redirected, url: response.url,
+            }));
+        }""")
+        assert responses == [{"redirected": True, "url": review}] * 2
+        page.goto(review)
+        expect(
+            page.get_by_text("Reviewed the signed scope and follow-up", exact=False)
+        ).to_have_count(1)
+        page.get_by_role("link", name="Reopen Affected-Work Review").click()
+        save(
+            page,
+            "Reopen Affected-Work Review",
+            {"evidence": "A late signed claim needs review"},
+            "A late signed claim needs review",
+        )
+        expect(page.locator("main")).to_contain_text("Original Calibration Finding")

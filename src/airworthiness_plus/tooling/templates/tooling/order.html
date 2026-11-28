@@ -28,7 +28,8 @@
 {% if order.impact_case %}
 <section aria-labelledby="impact-case">
 <h2 id="impact-case">Affected-Work Review</h2>
-<p><strong>Open affected-work case</strong> · {{ order.impact_case.opened_on|long_date }}{% if order.impact_case.provisional %} · Provisional finding{% endif %}</p>
+<p><strong>{% if impact_closed %}Closed affected-work case{% else %}Open affected-work case{% endif %}</strong> · {{ order.impact_case.opened_on|long_date }}{% if order.impact_case.provisional %} · Provisional finding{% endif %}</p>
+<p><a href="{% url 'tool_impact_case' order.impact_case.id %}">Review Affected Work</a></p>
 <p>{{ order.impact_case.trigger.get_phase_display }} at {{ order.impact_case.trigger.reference_value|floatformat:"-6" }} {{ order.unit }}, signed error {{ order.impact_case.trigger.error|floatformat:"-6" }} {{ order.error_unit }} · <a href="{% url 'calibration_certificate' order.id order.impact_case.trigger.certificate_id %}">Original Finding</a></p>
 <p>Review previous work from the last defensible in-tolerance evidence through removal from use. Include unresolved history and conflicting custody dates.</p>
 </section>

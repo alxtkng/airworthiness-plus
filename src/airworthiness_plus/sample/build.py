@@ -36,6 +36,7 @@ from airworthiness_plus.reviews.models import Certificate, ReviewStaff
 from airworthiness_plus.sample import (
     calibration,
     goods_in,
+    impact,
     phase1,
     planning,
     stores,
@@ -652,4 +653,5 @@ def build(ours: Organisation, administrator: User) -> Staff:
     stores.add(ours, administrator)
     tools.add(ours, administrator)
     calibration.add(ours, administrator)
+    impact.add(ours, administrator)
     return people

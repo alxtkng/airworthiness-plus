@@ -548,7 +548,8 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
         setup_workshop,
         submitted,
     )
-    from tests.test_tool_custody import exercise_custody, exercise_release, make_job
+    from tests.test_tool_custody import exercise_custody, exercise_release, grant, make_job
+    from tests.test_tool_impact import search_fields
 
     card, user = make_job(sample, monkeypatch, fleet["G-EJKL"])
     exercise_custody(sample, card, user)
@@ -562,6 +563,43 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
     complete_results(writer, cert)
     submitted(writer, cert + "decision/", outcome="Accepted", reason="Fictitious verified scope")
     submitted(writer, order + "reinstate/", evidence="Fictitious restored tool")
+    from airworthiness_plus.tooling.calibration_models import ToolImpactCase
+
+    with working_for(sample.ours.id, sample.lucy.id):
+        case = f"/tools/impact/{ToolImpactCase.objects.get().pk}/"
+        card.refresh_from_db()
+    for action in ("ImpactReview", "ImpactClose"):
+        grant(signed_in(sample.administrator), user, action)
+    submitted(writer, case + "search/", **{**search_fields(), "ends_on": "2026-11-18"})
+    candidate = submitted(
+        writer,
+        case + "candidate/",
+        kind="External record",
+        occurred_on="2026-11-18",
+        subject="Fictitious export candidate",
+        source="Signed worksheet",
+        evidence="No affected use",
+        work=str(card.work_id),
+    )
+    submitted(
+        writer, candidate + "disposition/", outcome="Excluded", evidence="Signed custody check"
+    )
+    submitted(
+        writer,
+        candidate + "follow-up/",
+        kind="Communication",
+        requirement="Inform the recorder",
+    )
+    from airworthiness_plus.tooling.impact_models import ImpactFollowUp
+
+    with working_for(sample.ours.id, sample.lucy.id):
+        follow_up = ImpactFollowUp.objects.get()
+    submitted(
+        writer,
+        candidate + f"follow-ups/{follow_up.pk}/verify/",
+        evidence="Acknowledged in writing",
+    )
+    submitted(writer, case + "close/", evidence="Reviewed the source and signed follow-up")
     with working_for(sample.ours.id, sample.lucy.id):
         export = build(sample.ours, by=sample.lucy)
     files = opened(export.content)

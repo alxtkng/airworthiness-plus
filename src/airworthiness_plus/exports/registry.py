@@ -114,6 +114,14 @@ from airworthiness_plus.tooling.custody_models import (
     ToolUse,
     WorkPackageApproval,
 )
+from airworthiness_plus.tooling.impact_models import (
+    ImpactCandidate,
+    ImpactDisposition,
+    ImpactFollowUp,
+    ImpactFollowUpEvidence,
+    ImpactSearch,
+    ImpactTransition,
+)
 from airworthiness_plus.tooling.models import (
     Tool,
     ToolControlEvent,
@@ -162,6 +170,21 @@ def _maintenance_data(prefix: str = "") -> Callable[[Aircraft], Q]:
             }
         )
     )
+
+
+def _impact_candidate(prefix: str = "") -> Callable[[Aircraft], Q]:
+    paths = (
+        "work__aircraft",
+        "use__card__package__aircraft",
+        "issue__work_approval__package__aircraft",
+        "claim__work__aircraft",
+        "claim__card__package__aircraft",
+    )
+
+    def belongs_to(aircraft: Aircraft) -> Q:
+        return Q(*(Q(**{prefix + path: aircraft}) for path in paths), _connector=Q.OR)
+
+    return belongs_to
 
 
 REGISTRY: tuple[Exported, ...] = (
@@ -289,6 +312,12 @@ REGISTRY: tuple[Exported, ...] = (
     Exported(CalibrationResult, None),
     Exported(CertificateDecision, None),
     Exported(ToolImpactCase, None),
+    Exported(ImpactSearch, None),
+    Exported(ImpactCandidate, _impact_candidate()),
+    Exported(ImpactDisposition, _impact_candidate("candidate__")),
+    Exported(ImpactFollowUp, _impact_candidate("candidate__")),
+    Exported(ImpactFollowUpEvidence, _impact_candidate("follow_up__candidate__")),
+    Exported(ImpactTransition, None),
     Exported(CalibrationReinstatement, None),
     Exported(ToolControlRevision, None),
     Exported(ToolControlEvent, None),

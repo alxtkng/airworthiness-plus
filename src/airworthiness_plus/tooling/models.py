@@ -21,6 +21,8 @@ class ToolAction(models.TextChoices):
     ISSUE = "Issue", "Issue a Tool"
     USE = "Use", "Record Use and Pre-use Inspection"
     RETURN = "Return", "Accept Tool Return"
+    IMPACT_REVIEW = "ImpactReview", "Assess Affected Work"
+    IMPACT_CLOSE = "ImpactClose", "Close or Reopen Affected Work"
 
 
 class ControlKind(models.TextChoices):
@@ -233,4 +235,4 @@ class ToolControlEvent(SubmittedToolRecord):
 
 
 # Django discovers the associated calibration records with the tooling app.
-from airworthiness_plus.tooling import calibration_models, custody_models  # noqa: E402, F401
+from airworthiness_plus.tooling import calibration_models, custody_models, impact_models  # noqa: E402, F401
