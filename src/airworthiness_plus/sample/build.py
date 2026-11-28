@@ -649,7 +649,8 @@ def build(ours: Organisation, administrator: User) -> Staff:
     planning.add_work_packages(ours, people.planner, fleet["G-EJKL"])
     suppliers.add(ours, administrator)
     goods_in.add(ours, administrator)
+    stores.add(ours, administrator)
     tools.add(ours, administrator)
     calibration.add(ours, administrator)
-    stores.add(ours, administrator)
+    stores.add_postings(ours, administrator)
     return people

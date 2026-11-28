@@ -330,6 +330,8 @@ def test_a_test_site_seeded_before_the_canvas_build_is_given_what_is_missing(
             "Sources of Directives of the Sample Added, 4 Records",
             "Suppliers of the Sample Added, 5 Suppliers",
             "Goods In of the Sample Added, 5 Receipts",
+            # From 28 November 2026 the start adds the two Stores locations Goods In named.
+            "Stores Locations of the Sample Added, 2 Locations",
             "Tools of the Sample Added, 5 Tools",
             "Calibration Orders of the Sample Added, 2 Orders",
             "Second Sample Organisation Set Up",
@@ -379,7 +381,9 @@ def test_a_new_test_site_is_given_both_organisations(given: None) -> None:
     """REQ-218. An empty database, as after a remake (Issue 100)."""
     with as_owner():
         mark_the_database()
-        assert prepare() == [
+        lines = prepare()
+        assert lines[3].startswith("Counterfoil Sample Added /work-packages/")
+        assert lines[:3] + lines[4:] == [
             "Service Role Made",
             "Sample Organisation Set Up",
             f"Administrator {ADMINISTRATOR}",
@@ -387,5 +391,5 @@ def test_a_new_test_site_is_given_both_organisations(given: None) -> None:
             f"Administrator {second.ADMINISTRATOR}",
         ]
         assert Organisation.objects.count() == 2
-        assert Person.objects.count() == 15 + 5
+        assert Person.objects.count() == 16 + 5
         assert Customer.objects.count() == 7 + 2

@@ -1,9 +1,10 @@
-"""Fictitious Stores appointments, locations and postings for the primary sample (REQ-358).
+"""The illustrative Stores locations, appointments and postings of the primary sample.
 
-RX-002 stays Awaiting Stock Posting and RX-004 stays a quarantine hold with details
-to verify, as the Goods In sample left them. RX-006 is engine oil posted to Bay C, so
-a move between oil stores can be shown. RX-007 is a batch of bolts posted at 50 and
-counted at 46, with the adjustment left for the person who holds that appointment.
+``add`` gives the two locations Goods In named, and posts nothing, so RX-002 stays
+Awaiting Stock Posting and the demonstration starts from the approved contract.
+``add_postings`` then gives Lucy Grant fictitious Stores appointments, a hangar oil
+store, engine oil RX-006 posted as 24 L and bolts RX-007 posted at 50 with a count of
+46 left for an authorised adjustment (REQ-358). RX-004 stays a quarantine hold.
 """
 
 from datetime import date, timedelta
@@ -14,7 +15,7 @@ from django.db import transaction
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.accounts.roles import Action
 from airworthiness_plus.history.session import working_for
-from airworthiness_plus.logistics import receiving, stock_appointments, stores
+from airworthiness_plus.logistics import receiving, services, stock_appointments, stores
 from airworthiness_plus.logistics.models import (
     CheckKind,
     CheckOutcome,
@@ -29,50 +30,49 @@ from airworthiness_plus.logistics.models import (
     StockUnit,
     StoreLocation,
 )
-from airworthiness_plus.logistics.services import maintenance_approvals
 from airworthiness_plus.organisations.models import ApprovalType, Organisation
 from airworthiness_plus.people.models import Person, StaffGroup
 
+# The primary sample's approval reference and day (sample.build), kept here to avoid a cycle.
+APPROVAL_REFERENCE = "UK.CAO.[Number]"
 DAY = date(2026, 11, 18)
+
+LOCATIONS = (
+    ("[Serviceable Stores Bay]", LocationKind.SERVICEABLE, "Dry, Controlled Temperature"),
+    ("[Secure Quarantine Store]", LocationKind.QUARANTINE, "Locked, Access Restricted"),
+)
+
+
+def add(organisation: Organisation, actor: User) -> int:
+    """Add the two sample locations once, to the primary sample organisation only."""
+    if organisation.approval_reference != APPROVAL_REFERENCE:
+        return 0
+    with working_for(organisation.id, actor.id), transaction.atomic():
+        organisation = Organisation.objects.select_for_update(no_key=True).get(pk=organisation.pk)
+        if not services.maintenance_approvals(organisation, DAY):
+            return 0
+        count = 0
+        for name, kind, conditions in LOCATIONS:
+            if StoreLocation.objects.filter(organisation=organisation, name__iexact=name).exists():
+                continue
+            stores.add_location(
+                organisation,
+                name=name,
+                kind=kind,
+                holds_components=True,
+                holds_standard_parts=kind == LocationKind.SERVICEABLE,
+                holds_materials=kind == LocationKind.SERVICEABLE,
+                secure=True,
+                storage_conditions=conditions,
+            )
+            count += 1
+        return count
+
+
 RECEIVED = DAY - timedelta(days=1)
 KEEPER = "lucy.grant@your-organisation.example"
 AUTHORITY = "Fictitious sample exposition, Stores procedure 2.4, demonstration revision"
-
-# Name, kind, components, standard parts, materials, conditions.
-LOCATIONS = (
-    (
-        "Bay B, Standard Parts Drawers",
-        LocationKind.SERVICEABLE,
-        False,
-        True,
-        False,
-        "Dry, labelled drawers",
-    ),
-    (
-        "Bay C, Oils and Materials",
-        LocationKind.SERVICEABLE,
-        False,
-        False,
-        True,
-        "Bunded shelving, 5 to 30 °C",
-    ),
-    (
-        "Hangar Oil Store",
-        LocationKind.SERVICEABLE,
-        False,
-        False,
-        True,
-        "Bunded cabinet, 5 to 30 °C",
-    ),
-    (
-        "Quarantine Store, Locked",
-        LocationKind.QUARANTINE,
-        True,
-        True,
-        True,
-        "Locked cage, key held by Stores",
-    ),
-)
+OIL_STORE = "Hangar Oil Store"
 
 
 def submission(key: str) -> UUID:
@@ -130,13 +130,11 @@ def _accepted(
     return arrival
 
 
-def add(organisation: Organisation, administrator: User) -> int:
-    """Add the missing fictitious Stores records without changing existing ones."""
+def add_postings(organisation: Organisation, administrator: User) -> int:
+    """Add the fictitious appointments, an oil store and the RX-006 and RX-007 postings once."""
     with working_for(organisation.pk, administrator.pk), transaction.atomic():
         organisation = Organisation.objects.select_for_update(no_key=True).get(pk=organisation.pk)
-        if organisation.approval_reference != "UK.CAO.[Number]":
-            return 0
-        if StoreLocation.objects.filter(name__iexact=LOCATIONS[0][0]).exists():
+        if organisation.approval_reference != APPROVAL_REFERENCE:
             return 0
         if Receipt.objects.filter(delivery_reference__in=["RX-006", "RX-007"]).exists():
             return 0
@@ -151,7 +149,7 @@ def add(organisation: Organisation, administrator: User) -> int:
         approval = next(
             (
                 one
-                for one in maintenance_approvals(organisation, DAY)
+                for one in services.maintenance_approvals(organisation, DAY)
                 if one.approval == ApprovalType.PART_CAO
             ),
             None,
@@ -185,19 +183,20 @@ def add(organisation: Organisation, administrator: User) -> int:
                 ends_on=date(2099, 12, 31),
                 evidence="Fictitious example of a signed Stores appointment",
             )
-        places = {
-            name: stores.add_location(
-                organisation,
-                name=name,
-                kind=kind,
-                holds_components=components,
-                holds_standard_parts=standard,
-                holds_materials=materials,
-                secure=kind == LocationKind.QUARANTINE,
-                storage_conditions=conditions,
-            )
-            for name, kind, components, standard, materials, conditions in LOCATIONS
-        }
+        bay = StoreLocation.objects.filter(name__iexact=LOCATIONS[0][0]).first()
+        if bay is None:
+            return 0
+        oil_store = stores.add_location(
+            organisation,
+            name=OIL_STORE,
+            kind=LocationKind.SERVICEABLE,
+            holds_components=False,
+            holds_standard_parts=False,
+            holds_materials=True,
+            secure=False,
+            storage_conditions="Bunded cabinet, 5 to 30 °C",
+        )
+        assert oil_store.pk  # noqa: S101  created for the move between oil stores
         oil = _accepted(
             organisation,
             inspectors[0],
@@ -231,7 +230,7 @@ def add(organisation: Organisation, administrator: User) -> int:
                     "shelf_life_basis": ShelfLifeBasis.DATED,
                     "shelf_life_to": date(2029, 8, 31),
                     "shelf_life_rule": ShelfLifeRule.THROUGH,
-                    "location": places["Bay C, Oils and Materials"],
+                    "location": bay,
                 },
             ),
             (
@@ -241,7 +240,7 @@ def add(organisation: Organisation, administrator: User) -> int:
                     "specification": "[Bolt Standard]",
                     "batch_number": "[Bolt Batch Number]",
                     "shelf_life_basis": ShelfLifeBasis.NOT_APPLICABLE,
-                    "location": places["Bay B, Standard Parts Drawers"],
+                    "location": bay,
                 },
             ),
         ):
@@ -258,7 +257,7 @@ def add(organisation: Organisation, administrator: User) -> int:
             stores.post(decision, actor=keeper, authority=AUTHORITY, posted_on=DAY)
         stores.count(
             bolts.disposition.stock_posting,
-            location=places["Bay B, Standard Parts Drawers"],
+            location=bay,
             counted_quantity="46",
             counted_on=DAY,
             counter=keeper,
