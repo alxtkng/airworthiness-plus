@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Affected-Work Review, {{ case.order.reference }}{% endblock %}
+{% block content %}
+<h1>Affected-Work Review, {{ case.order.reference }}</h1>
+<p><a href="{% url 'tool_record' case.order.tool_id %}">{{ case.order.tool }}</a> · <a href="{% url 'calibration_order' case.order_id %}">Calibration Order</a> · {% if closed %}Closed{% else %}Open{% endif %}</p>
+<p>Opened {{ case.opened_on|long_date }}{% if case.provisional %} · Provisional Original Finding{% endif %} · <a href="{% url 'calibration_certificate' case.order_id case.trigger.certificate_id %}">Original Calibration Finding</a></p>
+{% if new_sources %}<p>New source evidence is within the signed search window. Reopen the review to account for it.</p>{% endif %}
+{% if may_record %}
+<ul>
+{% if closed %}
+<li><a href="{% url 'reopen_tool_impact' case.id %}">Reopen Affected-Work Review</a></li>
+{% else %}
+<li><a href="{% url 'tool_impact_search' case.id %}">Record Inclusive Search</a></li>
+{% if case.searches.first %}
+<li><a href="{% url 'record_tool_impact_candidate' case.id %}">Record External Evidence or Gap</a></li>
+<li><a href="{% url 'close_tool_impact' case.id %}">Close Affected-Work Review</a></li>
+{% endif %}
+{% endif %}
+</ul>
+{% endif %}
+<h2>Search History</h2>
+{% for search in case.searches.all %}
+<details{% if forloop.first %} open{% endif %}>
+<summary>{{ search.starts_on|long_date }} Through {{ search.ends_on|long_date }}, {{ search.delegation.person }}, {{ search.signed_on|long_date }}</summary>
+<dl>
+<dt>Known Good</dt><dd>{{ search.known_good }}</dd>
+<dt>Removal and Conflicts</dt><dd>{{ search.removed }}</dd>
+<dt>Sources and Coverage</dt><dd>{{ search.sources }}</dd>
+<dt>Rationale</dt><dd>{{ search.rationale }}</dd>
+</dl>
+</details>
+{% empty %}<p>Record the search bounds and evidence to find linked work.</p>{% endfor %}
+<h2>Affected-Work Candidates and Coverage</h2>
+{% for candidate, work, package, dispositions in candidates %}
+<section id="candidate-{{ candidate.id }}">
+<h3>{{ candidate.subject }}, {{ candidate.get_kind_display }}</h3>
+<p>{{ candidate.occurred_on|long_date }}{% if candidate.period_end %} through {{ candidate.period_end|long_date }}{% endif %} · {{ candidate.source }}</p>
+{% if candidate.claim %}<p>{{ candidate.claim.claim }} · {{ candidate.claim.attributed_to }}</p><p>Account for the source gap separately from the assessed physical condition.</p>{% endif %}
+{% if candidate.use %}<p>{{ candidate.use.card }} · Revision {{ candidate.use.revision }} · {{ candidate.use.configuration }}{% if candidate.use.setting %} · {{ candidate.use.setting }}{% endif %}</p>{% endif %}
+<p>{{ candidate.evidence }}</p>
+{% if package %}<p><a href="{% url 'work_package' package.id %}">{{ package }}</a>{% if package.release_id %} · <a href="{% url 'release_certificate' package.release_id %}">Original Package Release</a>{% endif %}</p>{% endif %}
+{% if work %}<p>{{ work }}{% if work.certificate %} · <a href="{% url 'release_certificate' work.certificate.pk %}">Original Release</a>{% elif work.release_reference %} · {{ work.release_reference }}{% endif %}</p>{% endif %}
+{% if may_record and not closed %}<p><a href="{% url 'tool_impact_disposition' case.id candidate.id %}">Record a Technical Disposition</a> · <a href="{% url 'tool_impact_follow_up' case.id candidate.id %}">Require a Follow-Up</a></p>{% endif %}
+{% for disposition in dispositions %}
+<details{% if forloop.first %} open{% endif %}>
+<summary>{{ disposition.get_outcome_display }}, {{ disposition.delegation.person }}, {{ disposition.signed_on|long_date }}</summary>
+<p>{{ disposition.evidence }}</p>
+{% if disposition.reference_tool %}
+<p>{{ disposition.instruction }} · {{ disposition.method }} · {{ disposition.configuration }} at {{ disposition.setting|floatformat:"-6" }} {{ disposition.unit }} · {{ disposition.rule }} · {{ disposition.measured_on|long_date }}</p>
+<p>{{ disposition.measured|floatformat:"-6" }} ± {{ disposition.uncertainty|floatformat:"-6" }} {{ disposition.unit }} · Limits {{ disposition.minimum|floatformat:"-6" }}–{{ disposition.maximum|floatformat:"-6" }} {{ disposition.unit }} · <a href="{% url 'calibration_certificate' disposition.reference_tool.decision.certificate.order_id disposition.reference_tool.decision.certificate_id %}">Independent Calibration</a></p>
+{% endif %}
+{% if disposition.corrective_work %}<p>Corrective Work · {{ disposition.corrective_work }}</p>{% endif %}
+</details>
+{% empty %}<p>Awaiting Technical Disposition</p>{% endfor %}
+{% for follow_up in candidate.follow_ups.all %}
+<p>{{ follow_up.get_kind_display }} · {{ follow_up.requirement }}</p>
+{% if follow_up.verification %}
+<p>Verified · {{ follow_up.verification.evidence }} · {{ follow_up.verification.delegation.person }} · {{ follow_up.verification.signed_on|long_date }}{% if follow_up.verification.release_id %} · <a href="{% url 'release_certificate' follow_up.verification.release_id %}">Subsequent Release</a>{% endif %}</p>
+{% elif may_record and not closed %}
+<p><a href="{% url 'verify_tool_impact_follow_up' case.id candidate.id follow_up.id %}">Verify the Follow-Up</a></p>
+{% else %}<p>Awaiting Verification</p>{% endif %}
+{% endfor %}
+</section>
+{% empty %}<p>No candidates recorded.</p>{% endfor %}
+<h2>Closure and Reopening History</h2>
+{% for transition in case.transitions.all %}
+<p>{{ transition.get_kind_display }} · {{ transition.signed_on|long_date }} · {{ transition.delegation.person }} · {{ transition.delegation.procedure }} · {{ transition.evidence }}</p>
+{% empty %}<p>Awaiting Signed Closure</p>{% endfor %}
+{% endblock %}

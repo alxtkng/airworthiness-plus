@@ -35,6 +35,7 @@ from airworthiness_plus.sample import (
     calibration,
     counterfoil,
     goods_in,
+    impact,
     planning,
     second,
     staffing,
@@ -228,6 +229,18 @@ def bring_stores_postings(administrator: User) -> str:
     return ""
 
 
+def bring_tool_impact(administrator: User) -> str:
+    """Add the reported investigation evidence to the marked sample site."""
+    try:
+        with working_for(administrator.organisation_id, administrator.id):
+            organisation = Organisation.objects.get(pk=administrator.organisation_id)
+            if count := impact.add(organisation, administrator):
+                return f"Affected-Work Claims of the Sample Added, {count} Claims"
+    except Exception as error:
+        return f"Sample Affected-Work Claims Not Added: {type(error).__name__}"
+    return ""
+
+
 def bring_staffing(username: str, approval_reference: str) -> str:
     """Give an earlier test site the staffing sample for its own approval."""
     try:
@@ -357,6 +370,8 @@ class Command(BaseCommand):
                 self.stdout.write(calibration_result)
             if postings_result := bring_stores_postings(first):
                 self.stdout.write(postings_result)
+            if impact_result := bring_tool_impact(first):
+                self.stdout.write(impact_result)
             work_packages = bring_work_packages(first)
             if work_packages:
                 self.stdout.write(work_packages)

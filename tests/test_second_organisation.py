@@ -334,6 +334,7 @@ def test_a_test_site_seeded_before_the_canvas_build_is_given_what_is_missing(
             "Stores Locations of the Sample Added, 2 Locations",
             "Tools of the Sample Added, 5 Tools",
             "Calibration Orders of the Sample Added, 2 Orders",
+            "Affected-Work Claims of the Sample Added, 3 Claims",
             "Second Sample Organisation Set Up",
             f"Administrator {second.ADMINISTRATOR}",
         ]

@@ -27,7 +27,7 @@ from airworthiness_plus.programme import due
 from airworthiness_plus.programme import services as programme_services
 from airworthiness_plus.programme.models import WorkDone
 from airworthiness_plus.releases.models import HistoricalReleaseEvidence, IssuedBy, Release
-from airworthiness_plus.tooling import custody, release_evidence
+from airworthiness_plus.tooling import custody, impact, release_evidence
 from airworthiness_rules.dates import days_between
 from airworthiness_rules.programme import Flag, pilot_owner_notification_deadline
 
@@ -130,7 +130,7 @@ def record_certificate(
         licence.strip(),
         limitations.strip(),
     )
-    if kind == IssuedBy.ORGANISATION:
+    if kind == IssuedBy.ORGANISATION or not legacy_evidence:
         Organisation.objects.select_for_update(no_key=True).only("id").get(pk=work.organisation_id)
     work = WorkDone.objects.select_for_update().get(pk=work.pk)
     if (
@@ -209,6 +209,11 @@ def record_certificate(
         raise RefusedError(
             f"Open Defect That Is Not Deferrable on the Day of Issue, ML.A.801(g): {stops.title}"
         )
+    if not legacy_evidence:
+        try:
+            impact.check_release(work, work_package)
+        except custody.RefusedError as error:
+            raise RefusedError(str(error)) from error
     verification = None
     if kind == IssuedBy.ORGANISATION and not legacy_evidence:
         try:
