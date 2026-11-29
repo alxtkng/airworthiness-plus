@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Permits to Fly{% endblock %}
+{% block content %}
+<h1>Permits to Fly</h1>
+{% if refusal %}<p>{{ refusal }}</p>{% endif %}
+{% if may_record and not refusal %}<p><a class="button" href="{% url 'add_flight_conditions' %}">Record Flight Conditions</a></p>{% endif %}
+<h2>Permits Issued</h2>
+{% if issued %}
+<table data-search="always">
+<thead><tr><th scope="col">Permit Reference</th><th scope="col">Aircraft Registration</th><th scope="col">Purpose</th><th scope="col">Issued On</th><th scope="col">Valid To</th><th scope="col">Copy to the Civil Aviation Authority</th><th scope="col">Status</th><th scope="col" data-detail>Issued By</th><th scope="col" data-detail>Flight Conditions</th></tr></thead>
+<tbody>
+{% for permit, state, copy in issued %}
+<tr><td><a href="{% url 'permit' permit.id %}">{{ permit.reference }}</a></td><td>{{ permit.registration }}</td><td>{{ permit.purpose }}</td><td>{{ permit.issued_on|long_date }}</td><td>{{ permit.valid_to|long_date }}</td><td>{% if copy.sent_on %}Sent {{ copy.sent_on|long_date }}{% else %}By {{ copy.due_on|long_date }} {% if copy.flag %}{{ copy.flag|status }}{% endif %}{% endif %}</td><td>{{ state }}</td><td>{{ permit.issued_by_name }}</td><td>{{ permit.conditions_reference }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>No Permits Issued</p>{% endif %}
+<h2>Flight Conditions</h2>
+{% if conditions %}
+<table data-search="always">
+<thead><tr><th scope="col">Approval Reference</th><th scope="col">Aircraft Registration</th><th scope="col">Purpose</th><th scope="col">Approved By</th><th scope="col">Approved On</th><th scope="col">Valid To</th><th scope="col" data-detail>Conditions and Restrictions</th></tr></thead>
+<tbody>
+{% for one in conditions %}
+<tr><td><a href="{% url 'flight_conditions' one.id %}">{{ one.approval_reference }}</a></td><td>{{ one.aircraft.registration }}</td><td>{{ one.purpose }}</td><td>{{ one.approved_by }}</td><td>{{ one.approved_on|long_date }}</td><td>{{ one.valid_to|long_date|default:"Not Stated" }}</td><td>{{ one.restrictions }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>No Flight Conditions Recorded</p>{% endif %}
+{% endblock %}

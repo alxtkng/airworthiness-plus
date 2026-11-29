@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Flight Conditions {{ conditions.approval_reference }}{% endblock %}
+{% block content %}
+<h1>Flight Conditions {{ conditions.approval_reference }}</h1>
+<p>{{ conditions.aircraft.registration }}</p>
+<dl>
+<dt>Purpose</dt><dd>{{ conditions.purpose }}, {{ conditions.point }}</dd>
+<dt>Approved By</dt><dd>{{ conditions.approved_by }}{% if conditions.design_organisation %}, {{ conditions.design_organisation }}{% endif %}</dd>
+<dt>Related to the Safety of the Design</dt><dd>{{ conditions.design_related|yesno:"Yes,No" }}</dd>
+<dt>Approved On</dt><dd>{{ conditions.approved_on|long_date }}</dd>
+<dt>Valid To</dt><dd>{{ conditions.valid_to|long_date|default:"Not Stated" }}</dd>
+<dt>Configuration</dt><dd>{{ conditions.configuration }}</dd>
+<dt>Conditions and Restrictions</dt><dd>{{ conditions.restrictions }}</dd>
+<dt>Maintenance Before Flight</dt><dd>{{ conditions.maintenance_before_flight|default:"None" }}</dd>
+<dt>Substantiation of Safe Flight</dt><dd>{{ conditions.substantiation }}</dd>
+<dt>Control of the Configuration</dt><dd>{{ conditions.configuration_control }}</dd>
+</dl>
+{% if may_attest and not refusal %}<p><a class="button" href="{% url 'attest_conformity' conditions.id %}">Attest Conformity</a></p>{% endif %}
+<h2>Attestations of Conformity</h2>
+{% if attestations %}
+<table>
+<thead><tr><th scope="col">Attested On</th><th scope="col">Attested By</th><th scope="col">Permit</th><th scope="col" data-detail>Inspection of the Aircraft</th><th scope="col" data-detail>How Compliance Was Verified</th><th scope="col" data-detail>Certificate of Release to Service</th><th scope="col" data-detail>Pilot-in-Command Briefed</th></tr></thead>
+<tbody>
+{% for one in attestations %}
+<tr><td>{{ one.attested_on|long_date }}</td><td>{{ one.attested_by_name }}</td><td>{% if one.permit %}<a href="{% url 'permit' one.permit.id %}">{{ one.permit.reference }}</a>{% elif may_issue and not refusal %}<a href="{% url 'issue_permit' one.id %}">Issue the Permit</a>{% else %}Not Issued{% endif %}</td><td>{{ one.inspection }}</td><td>{{ one.compliance }}</td><td>{{ one.release.reference|default:"None" }}</td><td>{{ one.briefing }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>No Attestation Recorded</p>{% endif %}
+{% endblock %}

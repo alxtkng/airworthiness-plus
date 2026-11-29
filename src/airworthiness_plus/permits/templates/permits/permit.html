@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}{{ permit.reference }}{% endblock %}
+{% block content %}
+<h1>{{ permit.reference }}</h1>
+<p>Permit to Fly, CAA Form 20b</p>
+<dl>
+<dt>Aircraft Registration</dt><dd>{{ permit.registration }}</dd>
+<dt>Type Rating</dt><dd>{{ permit.type_rating }}</dd>
+<dt>Serial Number</dt><dd>{{ permit.serial_number|default:"Not Recorded" }}</dd>
+<dt>Purpose</dt><dd>{{ permit.purpose }}, {{ conditions.point }}</dd>
+<dt>Conditions and Restrictions</dt><dd>{{ conditions.restrictions }}</dd>
+<dt>Flight Conditions</dt><dd><a href="{% url 'flight_conditions' conditions.id %}">{{ permit.conditions_reference }}</a></dd>
+<dt>Issued On</dt><dd>{{ permit.issued_on|long_date }}</dd>
+<dt>Valid To</dt><dd>{{ permit.valid_to|long_date }}</dd>
+<dt>Issued By</dt><dd>{{ permit.issued_by_name }}</dd>
+<dt>Organisation</dt><dd>{{ permit.organisation_name }}, {{ permit.approval_reference }}</dd>
+<dt>Status</dt><dd>{{ status }}</dd>
+<dt>Copy to the Civil Aviation Authority</dt><dd>{% if copy.sent_on %}Sent {{ copy.sent_on|long_date }}{% else %}By {{ copy.due_on|long_date }}, {{ copy.days|days }} {% if copy.flag %}{{ copy.flag|status }}{% endif %}{% endif %}</dd>
+</dl>
+<p>A copy of the permit and its flight conditions goes to the Civil Aviation Authority at the earliest opportunity and not later than 3 days (21.A.711(f)). A permit lasts at most 12 months (21.A.723(a)) and is revoked, and the authority told, when its conditions are no longer met (21.A.711(g)).</p>
+{% if may_record %}<p><a class="button" href="{% url 'permit_notice' permit.id %}">Record What Followed</a></p>{% endif %}
+<h2>What Followed</h2>
+{% if notices %}
+<table>
+<thead><tr><th scope="col">On</th><th scope="col">What Happened</th><th scope="col">Reason or Evidence</th></tr></thead>
+<tbody>
+{% for one in notices %}
+<tr><td>{{ one.on|long_date }}</td><td>{{ one.kind }}</td><td>{{ one.detail }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>Nothing Recorded</p>{% endif %}
+{% endblock %}
