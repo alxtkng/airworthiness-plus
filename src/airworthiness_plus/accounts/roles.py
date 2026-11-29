@@ -63,6 +63,9 @@ class Action(Enum):
     MOVE_STOCK = "Move Stock"
     COUNT_STOCK = "Count Stock"
     ADJUST_STOCK = "Adjust Stock From a Count"
+    RECORD_QUARANTINE = "Record Quarantine and Scrap"
+    NAME_QUARANTINE_RESPONSIBILITIES = "Name Quarantine Responsibilities"
+    RECORD_TOOLING_ASSESSMENT = "Record Tooling Assessments"
     PLAN_WORK_PACKAGE = "Plan Work Package"
     RECORD_WORK_CARD = "Record Work Card Evidence"
     RECORD_WORK_ORDER = "Record Work Order"
@@ -122,6 +125,9 @@ MATRIX: dict[Action, frozenset[Role]] = {
     Action.MOVE_STOCK: frozenset({_MANAGER, _RECORDS}),
     Action.COUNT_STOCK: frozenset({_MANAGER, _RECORDS}),
     Action.ADJUST_STOCK: frozenset({_MANAGER}),
+    Action.RECORD_QUARANTINE: frozenset({_MANAGER, _RECORDS}),
+    Action.NAME_QUARANTINE_RESPONSIBILITIES: frozenset({_MANAGER}),
+    Action.RECORD_TOOLING_ASSESSMENT: frozenset({_MANAGER, _RECORDS}),
     Action.PLAN_WORK_PACKAGE: frozenset({_MANAGER, _RECORDS}),
     Action.RECORD_WORK_CARD: frozenset({_MANAGER, _RECORDS}),
     Action.RECORD_WORK_ORDER: frozenset({_MANAGER, _RECORDS}),

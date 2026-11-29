@@ -1,0 +1,26 @@
+# ADR-0016: Phase 4.5, Quarantine Decisions, Alternative Tooling and the Remaining Part-CAO Procedures
+
+Status: **Proposed 29 November 2026**, accepted by merging its pull requests.
+
+Date: 29 November 2026
+
+## Context
+
+`CONTRIBUTING.md` and REQ-176 ask that a change extending the system into a new function regulated by the Civil Aviation Authority be recorded before it is released, so that an organisation can tell the authority that the system its exposition describes has changed. Phase 4.5 adds such functions. `design-system/Procedures.md` listed six Part-CAO exposition chapters as Not Yet in Airworthiness+.
+
+## Decision
+
+Each function below is added on the data layer of ADR-0002: a record table under row-level security with its parents held to the organisation, the hashed history, no delete, and no update by the application. The rules the service refuses are refused by the database as well. The role matrix in `accounts/roles.py` and `design-system/Decisions.md` says who records each.
+
+| Function | Regulation | Requirements | Exposition |
+|---|---|---|---|
+| Quarantine and Scrap: the decision on unserviceable and unsalvageable components, by the person named for it, and what was done | ML.A.504; M.A.504; 145.A.42(a), (c); CAO.A.030(b); AMC1 CAO.A.030(k), (m), (n) | REQ-460 to REQ-463 | C.3 |
+| Alternative Tooling and Tooling Need Evaluations | CAO.A.050(a), (b); AMC1 CAO.A.050(a); CAO.A.105(b); 145.A.40(a); AMC 145.A.40(a) | REQ-464 to REQ-467 | C.3 |
+
+Later pull requests of the phase add their functions to this table.
+
+## Consequences
+
+- An organisation that uses these modules describes them in its exposition as the way it carries out the chapter named.
+- The system records decisions made by named people of the organisation; it makes none. Who decides is the exposition's; the system checks only that the person was named for it on the day.
+- Nothing here sends anything to the Civil Aviation Authority. Where a rule gives a period for telling it, the page shows the day.

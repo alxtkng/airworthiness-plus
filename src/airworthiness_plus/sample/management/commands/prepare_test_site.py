@@ -36,6 +36,7 @@ from airworthiness_plus.sample import (
     counterfoil,
     goods_in,
     impact,
+    logistics_close_out,
     planning,
     second,
     staffing,
@@ -241,6 +242,23 @@ def bring_tool_impact(administrator: User) -> str:
     return ""
 
 
+def bring_logistics_close_out(administrator: User) -> list[str]:
+    """Add the Quarantine and Scrap and tooling samples to an earlier marked test site."""
+    lines = []
+    for name, add in (
+        ("Quarantine and Scrap", logistics_close_out.add_quarantine),
+        ("Alternative Tooling and Tooling Needs", logistics_close_out.add_tooling),
+    ):
+        try:
+            with working_for(administrator.organisation_id, administrator.id):
+                organisation = Organisation.objects.get(pk=administrator.organisation_id)
+                if count := add(organisation, administrator):
+                    lines.append(f"{name} of the Sample Added, {count} Records")
+        except Exception as error:
+            lines.append(f"Sample {name} Not Added: {type(error).__name__}")
+    return lines
+
+
 def bring_staffing(username: str, approval_reference: str) -> str:
     """Give an earlier test site the staffing sample for its own approval."""
     try:
@@ -372,6 +390,8 @@ class Command(BaseCommand):
                 self.stdout.write(postings_result)
             if impact_result := bring_tool_impact(first):
                 self.stdout.write(impact_result)
+            for line in bring_logistics_close_out(first):
+                self.stdout.write(line)
             work_packages = bring_work_packages(first)
             if work_packages:
                 self.stdout.write(work_packages)

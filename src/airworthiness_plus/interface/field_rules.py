@@ -27,6 +27,7 @@ from airworthiness_plus.defects import forms as defects
 from airworthiness_plus.directives import forms as directives
 from airworthiness_plus.imports import forms as imports
 from airworthiness_plus.logistics import forms as logistics
+from airworthiness_plus.logistics import quarantine_forms as quarantine
 from airworthiness_plus.maintenance_data import forms as maintenance_data
 from airworthiness_plus.modifications import forms as modifications
 from airworthiness_plus.organisations import forms as organisations
@@ -38,6 +39,7 @@ from airworthiness_plus.reviews import forms as reviews
 from airworthiness_plus.staffing import dispatch_forms as dispatch
 from airworthiness_plus.staffing import forms as staffing
 from airworthiness_plus.staffing import roster_forms as roster
+from airworthiness_plus.tooling import assessment_forms as assessments
 from airworthiness_plus.tooling import calibration_forms as calibration
 from airworthiness_plus.tooling import custody_forms as custody
 from airworthiness_plus.tooling import forms as tooling
@@ -69,6 +71,11 @@ WRITES: dict[str, Sets] = {
     "decide_calibration_certificate": (calibration.DecisionForm,),
     "reinstate_calibrated_tool": (calibration.ReinstateForm,),
     "add_tool": (tooling.RegistrationForm,),
+    "start_alternative": (assessments.AssessmentForm,),
+    "alternative_step": (assessments.StepForm,),
+    "alternative_decision": (assessments.DecisionForm,),
+    "start_evaluation": (assessments.EvaluationForm,),
+    "add_tooling_need": (assessments.NeedForm,),
     "add_tool_control": (tooling.ControlForm,),
     "add_tool_event": (tooling.EventForm,),
     "add_tool_delegation": (tooling.DelegationForm,),
@@ -93,6 +100,11 @@ WRITES: dict[str, Sets] = {
     "add_custody_appointment": (logistics.StockAppointmentForm,),
     "withdraw_custody_appointment": (logistics.StockAppointmentWithdrawalForm,),
     "count_stock": (logistics.StockCountForm,),
+    "quarantine_add": (quarantine.QuarantineItemForm,),
+    "quarantine_decide": (quarantine.QuarantineDecisionForm,),
+    "quarantine_complete": (quarantine.QuarantineCompletionForm,),
+    "quarantine_name": (quarantine.QuarantineResponsibilityForm,),
+    "quarantine_end": (quarantine.QuarantineResponsibilityEndForm,),
     "adjust_stock": (logistics.StockAdjustmentForm,),
     "add_roster_shift": (roster.ShiftForm,),
     "dispatch_assign": (dispatch.AssignmentForm,),
@@ -266,11 +278,17 @@ READS = frozenset(
         "goods_in",
         "goods_receipt",
         "stores_stock",
+        "quarantine_register",
+        "quarantine_item",
         "stock_entry",
         "store_locations",
         "custody_appointments",
         "stores_disposition",
         "tool_register",
+        "alternative_tooling",
+        "alternative_tool",
+        "tooling_needs",
+        "tooling_evaluation",
         "tool_providers",
         "tool_provider",
         "calibration_order",

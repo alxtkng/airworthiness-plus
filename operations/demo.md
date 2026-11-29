@@ -229,6 +229,12 @@ On 0142, inspect the three attributed canvas claims and their evidence gaps. The
 
 On a fictitious calibration order that requires measurement uncertainty, enter an as-found conformity claim without uncertainty. Attempt acceptance and check that the form asks for uncertainty and coverage. Retain the original source and submit the supported evidence as a corrected certificate version.
 
+### Quarantine and Scrap, Alternative Tooling and Tooling Needs (Phase 4.5)
+
+Open **Logistics → Stores → Quarantine and Scrap** as Read Only. The alternator is Held in Secure Area for the Civil Aviation Authority, the magneto is Awaiting Despatch, and the G-DGHI trim cable is held for the occurrence follow-up. The spinner and tyre are Mutilated, with what was done in the row's detail. Returned to Supplier lists what Goods In returned. Responsibilities names Chris Moore for the decision on unserviceable components and for unsalvageable disposal, and Chris Moore and Sam Patel for access. As Planning and Records, choose **Quarantine an Item**, record a fictitious item with a certified life limit reached, and see it is Unsalvageable. On it, try **Record a Decision** with Sam Patel and read the refusal; Chris Moore may decide. Try Maintain without an extended life limit or approved repair. As the Continuing Airworthiness Manager, **Name a Responsibility** or end one.
+
+Open **Tools and Equipment → Alternative Tooling**. 2026-A01 was Rejected at Validation, 2026-A02 Released with the Civil Aviation Authority told by 3 December 2026, and 2026-A03 is In Progress, Validation. **Start an Assessment** and record its steps in order: acceptance asks for the tool in the register, and release is refused until every step is satisfactory. Open **Tooling Need Evaluations**: Piper PA-28 Series (Lycoming) shows a Gap for the segregated jack and the magneto indicator not yet validated; every other type rating of the fleet is Not Evaluated. Add a task with the Access Procedure and see it refused unless the tool is used only occasionally.
+
 ## What Cannot Be Shown Yet
 
 Choosing the type from the SRG1782 list (REQ-021) and the remaining boards in Phases 4 to 9 of `prompts/canvas-build.md` remain outside this demo. These include further Stores and tooling controls, hazards, audits, training, documents, quotes, invoices and the Marketplace.
