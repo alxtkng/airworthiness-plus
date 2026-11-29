@@ -349,6 +349,16 @@ Recorded 27 November 2026 as ours. The plan gives each phase the next block of 2
 - Due Soon defaults, decided 18 November 2026 and adjustable for each organisation: 30 days, 10.0 hours or 10 cycles remaining, whichever limit governs. An airworthiness review certificate is Due Soon at 30 days; the 90-day early review window is shown in words, not colour. A regulatory deadline of 30 days or fewer (release to service in the records, copy of the review certificate to the Civil Aviation Authority) is Due Soon from the day it starts. These numbers are ours, not the regulation's.
 - The Fleet lists aircraft under management. An aircraft being transferred in appears on the Transfers tab until its records are complete.
 
+## Navigation, Sidebar
+
+Decided 28 November 2026 by Alex King (REQ-420, REQ-421).
+
+- **Every page of the board is in the sidebar, with its icon.** The application now shows the whole system, not only what is built, so the shape of the product is visible from the first page. The icons are the Sidebar board's, drawn inline as SVG inside each link: the content security policy allows no inline styles and no `data:` images, so neither CSS masks nor image icons are used. An item of ours takes the nearest icon of the board (Records the transfer icon, Users the people icon)
+- **An item not yet built** keeps its label, has no link and no hover, and its icon is lighter. A screen reader hears Not Yet Built after its name. Its text stays at the secondary ink, at 4.5:1 or more. This supersedes the built condition of REQ-201: an item was hidden until its page was built
+- **Settings and Help stand at the foot**, in their own navigation named Settings and Help, above the account. In a window wider than 800 pixels and at least 560 pixels tall, the sidebar is sticky: it stays in view as the page scrolls, the sections scroll inside it, and the foot is pinned. In a narrower or shorter window the sidebar is in the flow of the page with the foot last, so nothing is cut off at 200% zoom (WCAG 2.2 SC 1.4.4, 1.4.10)
+- **Not done here:** below 800 pixels the sidebar still stacks above the page, now with every item. A navigation drawer for small screens is a decision still to make
+- The canvas Sidebar board already has these icons and items; it stays as it is
+
 ## Accessibility
 
 Decided 28 November 2026 under the accessibility brief (REQ-383 to REQ-410). The record and the audit are in `Accessibility.md`.
