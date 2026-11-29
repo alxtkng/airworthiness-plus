@@ -57,7 +57,7 @@ from airworthiness_plus.organisations import configuration
 from airworthiness_plus.organisations.models import Organisation
 from airworthiness_plus.sample import build, phase1
 from tests.conftest import as_owner
-from tests.support import TODAY, Sample, dot, make_sample, signed_in
+from tests.support import TODAY, Sample, dot, make_sample, sidebar_of, signed_in
 
 pytestmark = pytest.mark.django_db
 D = Decimal
@@ -805,4 +805,4 @@ def test_the_views_of_aircraft_configuration(sample: Sample, recorded: dict[str,
             "Modifications and Repairs",
             "Weight and Balance",
         ]
-        assert 'aria-current="page">Aircraft Configuration</a>' in body
+        assert 'aria-current="page">Aircraft Configuration</a>' in sidebar_of(body)
