@@ -9,7 +9,7 @@
 <x-dc>
 <helmet>
 <style>
-@font-face{font-family:"Geist Sans Embedded";src:url("/_blob/d039f9457dfa163de154da5ccb5ef1ce") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
+@font-face{font-family:"Open Sans Embedded";src:url("/_blob/0ad3c1ff0d48fc6a052494d8fa3662db") format("woff2");font-weight:300 800;font-style:normal;font-display:block}
 @font-face{font-family:"Geist Mono Embedded";src:url("/_blob/cbad824f95366da895c21559ece6cd03") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
 body{margin:0}
 a{text-decoration:none}
@@ -21,7 +21,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
 @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
 </style>
 </helmet>
-<div style="--focus: {{t.text}}; --skip-ink: {{t.bg}}; font-family: 'Geist Sans Embedded', Geist, sans-serif; color: {{t.text}}; background: {{t.bg}}; color-scheme: {{t.scheme}}; font-feature-settings: 'tnum' 1; display: flex; flex-wrap: wrap; align-items: stretch; min-height: 100vh">
+<div style="--focus: {{t.text}}; --skip-ink: {{t.bg}}; font-family: 'Open Sans Embedded', 'Open Sans', sans-serif; color: {{t.text}}; background: {{t.bg}}; color-scheme: {{t.scheme}}; font-feature-settings: 'tnum' 1; display: flex; flex-wrap: wrap; align-items: stretch; min-height: 100vh">
   <a class="skip" href="#main">Skip to Main Content</a>
   <div style="flex: 1 1 248px; max-width: 100%; display: flex">
     <dc-import name="Sidebar" active="recency" dark="{{dark}}" hint-size="248px,1250px"></dc-import>
@@ -34,7 +34,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
       <div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0"><a href="Logbook.dc.html" style="font-size: 14px; font-weight: 500; height: 40px; line-height: 38px; box-sizing: border-box; padding: 0 16px; border-radius: 6px; border: 1px solid {{t.sBorder}}; background: {{t.bg}}; color: {{t.text}}; display: inline-block">Open Experience Logbooks</a></div>
     </div>
     <section aria-labelledby="cs-h" style="display: flex; flex-direction: column; gap: 16px">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="cs-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Certifying Staff</h2></div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="cs-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Certifying Staff</h2></div>
       <p style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 400; color: {{t.muted}}">6 Months of Experience in Any 2 Years, or 100 Days, on Each Aircraft in the Authorisation or a Similar Aircraft</p>
 <div style="overflow-x: auto; border: 1px solid {{t.border}}; border-radius: 6px">
 <table aria-labelledby="cs-h" style="width: 100%; min-width: 1040px; border-collapse: collapse; font-size: 14px; line-height: 20px">
@@ -48,7 +48,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
 </div>
     </section>
     <section aria-labelledby="ar-h" style="display: flex; flex-direction: column; gap: 16px">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="ar-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Airworthiness Review Staff</h2></div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="ar-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Airworthiness Review Staff</h2></div>
       <p style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 400; color: {{t.muted}}">6 Months of Continuing Airworthiness Work in 2 Years, or 1 Review in 12 Months</p>
 <div style="overflow-x: auto; border: 1px solid {{t.border}}; border-radius: 6px">
 <table aria-labelledby="ar-h" style="width: 100%; min-width: 1000px; border-collapse: collapse; font-size: 14px; line-height: 20px">
@@ -62,7 +62,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
     </section>
     <div style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 6px; background: {{t.note}}; font-size: 14px; line-height: 20px; color: {{t.body}}"><span style="margin-top: 5px; display: inline-flex"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 9999px; background: #FFB224; box-shadow: inset 0 0 0 1px {{t.ea}}; flex: none; display: inline-block"></span></span><span>G-EJKL Airworthiness Review Due by 6 December 2026, a Review Before 2 December Keeps [Name] Current</span></div>
     <section aria-labelledby="rule-h" style="display: flex; flex-direction: column; gap: 16px">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="rule-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">What Counts</h2></div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="rule-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">What Counts</h2></div>
       
 <div style="overflow-x: auto; border: 1px solid {{t.border}}; border-radius: 6px">
 <table aria-labelledby="rule-h" style="width: 100%; min-width: 960px; border-collapse: collapse; font-size: 14px; line-height: 20px">

@@ -93,3 +93,15 @@ def test_the_display_page_is_a_settings_tab_in_both_themes() -> None:
     display = (CANVAS / "Display.dc.html").read_text(encoding="utf-8")
     assert 'id="compact-h"' in display and 'id="comfortable-h"' in display
     assert "width: 44px; height: 44px" in display
+
+
+@pytest.mark.parametrize("path", PAGES, ids=lambda path: path.name)
+def test_every_canvas_page_is_set_in_open_sans(path: Path) -> None:
+    """REQ-411. Open Sans for text and Open Sans Bold for headings; Geist Mono stays for codes."""
+    text = path.read_text(encoding="utf-8")
+    assert "Geist Sans" not in text
+    for heading in re.findall(r"<h[1-3]\b[^>]*>", text):
+        assert "font-weight: 600" not in heading, heading[:80]
+        assert not re.search(r"letter-spacing: ?-", heading), heading[:80]
+    if "font-family:" in text and path.name not in WRAPPERS:
+        assert "Open Sans Embedded" in text

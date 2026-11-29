@@ -9,7 +9,7 @@
 <x-dc>
 <helmet>
 <style>
-@font-face{font-family:"Geist Sans Embedded";src:url("/_blob/d039f9457dfa163de154da5ccb5ef1ce") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
+@font-face{font-family:"Open Sans Embedded";src:url("/_blob/0ad3c1ff0d48fc6a052494d8fa3662db") format("woff2");font-weight:300 800;font-style:normal;font-display:block}
 @font-face{font-family:"Geist Mono Embedded";src:url("/_blob/cbad824f95366da895c21559ece6cd03") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
 body{margin:0}
 a{text-decoration:none}
@@ -21,7 +21,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
 @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
 </style>
 </helmet>
-<div style="--focus: {{t.text}}; --skip-ink: {{t.bg}}; font-family: 'Geist Sans Embedded', Geist, sans-serif; color: {{t.text}}; background: {{t.bg}}; color-scheme: {{t.scheme}}; font-feature-settings: 'tnum' 1; display: flex; flex-wrap: wrap; align-items: stretch; min-height: 100vh">
+<div style="--focus: {{t.text}}; --skip-ink: {{t.bg}}; font-family: 'Open Sans Embedded', 'Open Sans', sans-serif; color: {{t.text}}; background: {{t.bg}}; color-scheme: {{t.scheme}}; font-feature-settings: 'tnum' 1; display: flex; flex-wrap: wrap; align-items: stretch; min-height: 100vh">
   <a class="skip" href="#main">Skip to Main Content</a>
   <div style="flex: 1 1 248px; max-width: 100%; display: flex">
     <dc-import name="Sidebar" active="invoices" dark="{{dark}}" hint-size="248px,1100px"></dc-import>
@@ -32,7 +32,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
     <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: -16px"><button type="button" style="font: inherit; font-size: 14px; font-weight: 500; height: 40px; padding: 0 16px; border-radius: 6px; border: 0; background: {{t.pBg}}; color: {{t.pFg}}; cursor: pointer">Raise an Invoice</button></div>
     <div style="display: flex; flex-wrap: wrap; column-gap: 40px; row-gap: 8px; padding: 14px 16px; border-radius: 6px; border: 1px solid {{t.border}}; font-size: 14px; line-height: 20px; font-weight: 400; color: {{t.muted}}"><span><span style="color: {{t.text}}; font-weight: 500">£2,325.00</span> Unpaid</span><span><span style="color: {{t.text}}; font-weight: 500">£185.00</span> Overdue</span></div>
     <section aria-labelledby="i-h" style="display: flex; flex-direction: column; gap: 16px">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="i-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Invoices</h2></div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="i-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Invoices</h2></div>
       <p style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 400; color: {{t.muted}}">Raised When the Certificate of Release to Service Is Issued</p>
 <div style="overflow-x: auto; border: 1px solid {{t.border}}; border-radius: 6px">
 <table aria-labelledby="i-h" style="width: 100%; min-width: 1040px; border-collapse: collapse; font-size: 14px; line-height: 20px">

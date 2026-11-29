@@ -9,7 +9,7 @@
 <x-dc>
 <helmet>
 <style>
-@font-face{font-family:"Geist Sans Embedded";src:url("/_blob/d039f9457dfa163de154da5ccb5ef1ce") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
+@font-face{font-family:"Open Sans Embedded";src:url("/_blob/0ad3c1ff0d48fc6a052494d8fa3662db") format("woff2");font-weight:300 800;font-style:normal;font-display:block}
 @font-face{font-family:"Geist Mono Embedded";src:url("/_blob/cbad824f95366da895c21559ece6cd03") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
 body{margin:0}
 a{text-decoration:none}
@@ -21,7 +21,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
 @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
 </style>
 </helmet>
-<div style="--focus: {{t.text}}; --skip-ink: {{t.bg}}; font-family: 'Geist Sans Embedded', Geist, sans-serif; color: {{t.text}}; background: {{t.bg}}; color-scheme: {{t.scheme}}; font-feature-settings: 'tnum' 1; display: flex; flex-wrap: wrap; align-items: stretch; min-height: 100vh">
+<div style="--focus: {{t.text}}; --skip-ink: {{t.bg}}; font-family: 'Open Sans Embedded', 'Open Sans', sans-serif; color: {{t.text}}; background: {{t.bg}}; color-scheme: {{t.scheme}}; font-feature-settings: 'tnum' 1; display: flex; flex-wrap: wrap; align-items: stretch; min-height: 100vh">
   <a class="skip" href="#main">Skip to Main Content</a>
   <div style="flex: 1 1 248px; max-width: 100%; display: flex">
     <dc-import name="Sidebar" active="wp" dark="{{dark}}" hint-size="248px,2300px"></dc-import>
@@ -31,7 +31,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
     <h1 style="position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Work Packages</h1>
     <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: -16px"><button type="button" style="font: inherit; font-size: 14px; font-weight: 500; height: 40px; padding: 0 16px; border-radius: 6px; border: 0; background: {{t.pBg}}; color: {{t.pFg}}; cursor: pointer">Build a Work Package</button></div>
     <section aria-labelledby="wp-h" style="display: flex; flex-direction: column; gap: 16px">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="wp-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Work Packages</h2></div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="wp-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Work Packages</h2></div>
       
 <div style="overflow-x: auto; border: 1px solid {{t.border}}; border-radius: 6px">
 <table aria-labelledby="wp-h" style="width: 100%; min-width: 1040px; border-collapse: collapse; font-size: 14px; line-height: 20px">
@@ -46,7 +46,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
 </div>
     </section>
     <section aria-labelledby="task-h" style="display: flex; flex-direction: column; gap: 16px">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="task-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Tasks, WP-2026-046</h2><button type="button" style="font: inherit; font-size: 14px; font-weight: 500; height: 40px; padding: 0 16px; border-radius: 6px; border: 1px solid {{t.sBorder}}; background: {{t.bg}}; color: {{t.text}}; cursor: pointer">Print Work Cards</button></div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="task-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Tasks, WP-2026-046</h2><button type="button" style="font: inherit; font-size: 14px; font-weight: 500; height: 40px; padding: 0 16px; border-radius: 6px; border: 1px solid {{t.sBorder}}; background: {{t.bg}}; color: {{t.text}}; cursor: pointer">Print Work Cards</button></div>
       <p style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 400; color: {{t.muted}}">5 of 7 Closed, 16.0 Hours Plus 1.0 Hour Independent Inspection</p>
 <div style="overflow-x: auto; border: 1px solid {{t.border}}; border-radius: 6px">
 <table aria-labelledby="task-h" style="width: 100%; min-width: 1040px; border-collapse: collapse; font-size: 14px; line-height: 20px">
@@ -64,7 +64,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
 </div>
     </section>
     <section aria-labelledby="ii-h" style="display: flex; flex-direction: column; gap: 16px">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="ii-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Independent Inspection, Stabilator Trim System</h2></div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="ii-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Independent Inspection, Stabilator Trim System</h2></div>
       <p style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 400; color: {{t.muted}}">Critical Task, ML.A.402: Inspected by a Second Qualified Person Not Involved in the Work, 0 of 4 Complete</p>
 <ol style="margin: 0; padding: 0; list-style: none; border-top: 1px solid {{t.border}}">
 <li style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid {{t.border}}; font-size: 14px; line-height: 20px"><span style="margin-top: 5px; display: inline-flex"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 9999px; box-shadow: inset 0 0 0 1.5px {{t.muted}}; flex: none; display: inline-block"></span></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500">Assembly and Locking</span><span style="color: {{t.muted}}; font-size: 14px">Turnbuckles Locked, Pulley Guards and Cable Retainers Fitted</span></span></li>
@@ -74,7 +74,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
 </ol>
     </section>
     <section aria-labelledby="cs-h" style="display: flex; flex-direction: column; gap: 16px">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="cs-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Certifying Staff</h2></div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="cs-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Certifying Staff</h2></div>
       <p style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 400; color: {{t.muted}}">145.A.35: Licence Valid, 6 Months of Experience in 2 Years, Recurrent Training in 2 Years</p>
 <div style="overflow-x: auto; border: 1px solid {{t.border}}; border-radius: 6px">
 <table aria-labelledby="cs-h" style="width: 100%; min-width: 1000px; border-collapse: collapse; font-size: 14px; line-height: 20px">
@@ -89,7 +89,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
 </div>
     </section>
     <section aria-labelledby="crs-h" style="display: flex; flex-direction: column; gap: 16px">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="crs-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Release to Service, WP-2026-046</h2><a href="ReleaseToService.dc.html" style="font-size: 14px; font-weight: 500; height: 40px; line-height: 38px; box-sizing: border-box; padding: 0 16px; border-radius: 6px; border: 1px solid {{t.sBorder}}; background: {{t.bg}}; color: {{t.text}}; display: inline-block">Release to Service</a></div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="crs-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Release to Service, WP-2026-046</h2><a href="ReleaseToService.dc.html" style="font-size: 14px; font-weight: 500; height: 40px; line-height: 38px; box-sizing: border-box; padding: 0 16px; border-radius: 6px; border: 1px solid {{t.sBorder}}; background: {{t.bg}}; color: {{t.text}}; display: inline-block">Release to Service</a></div>
       <p style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 400; color: {{t.muted}}">1 of 5 Complete, Certificate in Records Within 30 Days of Completion</p>
 <ol style="margin: 0; padding: 0; list-style: none; border-top: 1px solid {{t.border}}">
 <li style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid {{t.border}}; font-size: 14px; line-height: 20px"><span style="margin-top: 5px; display: inline-flex"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 9999px; background: #1FCB6E; box-shadow: inset 0 0 0 1px {{t.eg}}; flex: none; display: inline-block"></span></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500">Certifying Staff Authorisation Current</span><span style="color: {{t.muted}}; font-size: 14px">Sam Patel, B1.2</span></span></li>
