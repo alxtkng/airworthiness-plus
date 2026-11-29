@@ -26,6 +26,13 @@ class Role(models.TextChoices):
     AIRWORTHINESS_REVIEW_STAFF = "Airworthiness Review Staff", "Airworthiness Review Staff"
     PLANNING_AND_RECORDS = "Planning and Records", "Planning and Records"
     READ_ONLY = "Read Only", "Read Only"
+    # The roles of the Management System (REQ-500; Decisions.md, Phase 5 Management
+    # System). Safety Manager: the persons designated to handle safety reports
+    # independently (Regulation (EU) No 376/2014 Article 6(1)). Compliance
+    # Monitoring: the Quality Manager of a Part-CAO (CAO.A.100(a)) or the Compliance
+    # Monitoring Manager of a Part-CAMO or Part-145 (CAMO.A.305(a)(4), 145.A.30(b)(2)).
+    SAFETY_MANAGER = "Safety Manager", "Safety Manager"
+    COMPLIANCE_MONITORING = "Compliance Monitoring", "Compliance Monitoring"
 
 
 class Action(Enum):
@@ -81,6 +88,15 @@ class Action(Enum):
     ADD_TO_PROBLEM_LOG = "Add to Problem Log"
     IMPORT_RECORDS = "Import Records"
     CHECK_IMPORTED_RECORDS = "Check Imported Records"
+    RECORD_OCCURRENCE_REPORT = "Record Occurrence Report"
+    REPORT_SAFETY_ISSUE = "Report a Safety Issue"
+    ASSESS_SAFETY_REPORT = "Assess Safety Report"
+    RECORD_HAZARD = "Record Hazard"
+    RECORD_ACTION = "Record Action"
+    VERIFY_ACTION = "Verify Action"
+    RECORD_AUDIT_PROGRAMME = "Record Audit Programme"
+    RAISE_OR_VERIFY_FINDING = "Raise or Verify Finding"
+    RECORD_FINDING_RESPONSE = "Record Finding Response"
 
 
 _ADMINISTRATOR = Role.ADMINISTRATOR
@@ -141,6 +157,31 @@ MATRIX: dict[Action, frozenset[Role]] = {
     Action.IMPORT_RECORDS: frozenset({_MANAGER}),
     Action.CHECK_IMPORTED_RECORDS: frozenset({_MANAGER, _REVIEW, _RECORDS}),
 }
+
+# The Management System (REQ-500). Its two roles are given their own table in
+# Decisions.md, Roles and Permissions, so the lines below add to the matrix and
+# change none of it.
+_SAFETY = Role.SAFETY_MANAGER
+_COMPLIANCE = Role.COMPLIANCE_MONITORING
+MATRIX[Action.VIEW_RECORDS] = MATRIX[Action.VIEW_RECORDS] | {_SAFETY, _COMPLIANCE}
+MATRIX[Action.EXPORT_RECORDS] = MATRIX[Action.EXPORT_RECORDS] | {_SAFETY, _COMPLIANCE}
+MATRIX.update(
+    {
+        Action.RECORD_OCCURRENCE_REPORT: frozenset({_MANAGER, _REVIEW, _RECORDS, _SAFETY}),
+        Action.REPORT_SAFETY_ISSUE: frozenset(
+            {_ADMINISTRATOR, _MANAGER, _REVIEW, _RECORDS, _SAFETY, _COMPLIANCE}
+        ),
+        Action.ASSESS_SAFETY_REPORT: frozenset({_SAFETY}),
+        Action.RECORD_HAZARD: frozenset({_MANAGER, _REVIEW, _RECORDS, _SAFETY}),
+        Action.RECORD_ACTION: frozenset({_MANAGER, _REVIEW, _RECORDS, _SAFETY, _COMPLIANCE}),
+        Action.VERIFY_ACTION: frozenset({_SAFETY, _COMPLIANCE}),
+        Action.RECORD_AUDIT_PROGRAMME: frozenset({_COMPLIANCE}),
+        Action.RAISE_OR_VERIFY_FINDING: frozenset({_COMPLIANCE}),
+        Action.RECORD_FINDING_RESPONSE: frozenset(
+            {_MANAGER, _REVIEW, _RECORDS, _SAFETY, _COMPLIANCE}
+        ),
+    }
+)
 
 
 def permitted(roles: Iterable[str], action: Action) -> bool:

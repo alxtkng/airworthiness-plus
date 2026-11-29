@@ -285,3 +285,35 @@ REQ-409,Accessibility,Must,Test,User.reduce_motion; motion token,test_display: c
 REQ-410,Accessibility,Must,Test,accounts.users.change_display; display_settings view; User.display; migration accounts 0009,"test_display: until_a_person_chooses_the_device_decides, the_choices_are_kept_for_the_person_and_shown_on_every_page, a_choice_that_is_not_offered_is_refused_with_its_reason, the_page_is_linked_beside_the_persons_other_settings; test_canvas_accessibility: the_display_page_is_a_settings_tab_in_both_themes","Decisions.md, Accessibility",Tested
 REQ-420,"Navigation, Sidebar",Must,Test,"airworthiness_plus.interface.icons; navigation.navigation; interface/sidebar_item.html; app.css .sidebar","test_navigation: every_item_of_the_sidebar_has_the_icon_of_the_board, the_sidebar_shows_every_page_and_marks_what_is_not_built, what_is_built_has_an_address_and_what_is_not_has_none; test_interface: the_sidebar_the_breadcrumb_and_the_tabs_say_where_a_page_is",Decisions.md Navigation Sidebar,Tested
 REQ-421,"Navigation, Sidebar",Must,"Test, Browser","base.html .foot; app.css sticky sidebar media query","test_navigation: settings_and_help_stand_at_the_foot_of_the_board, the_sidebar_shows_every_page_and_marks_what_is_not_built; test_settings: settings_stands_outside_the_groups_and_shows_what_is_set; browser check of pinning at sizes still to be run",Decisions.md Navigation Sidebar,Partly Tested
+REQ-500,Management System,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-501,Occurrence Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-502,Occurrence Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-503,Occurrence Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-504,Occurrence Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-505,Occurrence Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-506,Safety Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-507,Safety Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-508,Safety Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-509,Safety Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-510,Safety Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-511,Hazard Log,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-512,Hazard Log,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-513,Hazard Log,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-514,Hazard Log,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-515,Hazard Log,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-516,Hazard Log,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-517,Hazard Log,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-520,Actions,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-521,Actions,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-522,Actions,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-523,Actions,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-524,Compliance Monitoring,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-525,Compliance Monitoring,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-526,Compliance Monitoring,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-527,Compliance Monitoring,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-528,Compliance Monitoring,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-529,Compliance Monitoring,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-530,Compliance Monitoring,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-531,Compliance Monitoring,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-532,Management System,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-533,Management System,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
