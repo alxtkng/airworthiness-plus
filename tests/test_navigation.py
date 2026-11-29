@@ -6,15 +6,16 @@ Canvas Build applied: Hazard Log and Safety Reports also show to Part-CAO.
 The Owner of the board is not an approval and is not built.
 """
 
+import re
 from datetime import date
 
 import pytest
 from django.urls import reverse
 
 from airworthiness_plus.history.session import working_for
-from airworthiness_plus.interface import navigation
+from airworthiness_plus.interface import icons, navigation
 from airworthiness_plus.organisations.models import Approval, ApprovalType
-from tests.support import make_sample, signed_in
+from tests.support import make_sample, sidebar_of, signed_in
 
 CAO, CAMO, P145 = "Part-CAO", "Part-CAMO", "Part-145"
 EVERY = {CAO, CAMO, P145}
@@ -204,8 +205,8 @@ def test_an_item_is_not_shown_to_a_user_whose_roles_do_not_permit_it() -> None:
     assert shown == []
 
 
-def test_only_what_is_built_is_in_the_sidebar() -> None:
-    """REQ-201. An item appears once its page is built, and a tab once its view is."""
+def test_what_is_built_has_an_address_and_what_is_not_has_none() -> None:
+    """REQ-201, REQ-420. An item links once its page is built, and a tab once its view is."""
     built = {item.label for group in navigation.GROUPS for item in group.items}
     every = {item.label for group in navigation.BOARD for item in group.items}
     assert built < every
@@ -223,6 +224,52 @@ def test_only_what_is_built_is_in_the_sidebar() -> None:
         assert all(tab.address is None for tab in item.tabs), item.label
 
 
+def test_every_item_of_the_sidebar_has_the_icon_of_the_board() -> None:
+    """REQ-420. Each item, built or not, has its icon; an icon names a drawn path."""
+    for group in navigation.BOARD:
+        for item in group.items:
+            assert item.label in icons.ITEM, item.label
+            assert icons.icon(item.label).startswith("M"), item.label
+    assert set(icons.ITEM.values()) <= set(icons.PATHS)
+
+
+def test_settings_and_help_stand_at_the_foot_of_the_board() -> None:
+    """REQ-421. The last group of the board, with no name, is Settings then Help."""
+    foot = navigation.BOARD[-1]
+    assert foot.label == ""
+    assert [item.label for item in foot.items] == ["Settings", "Help"]
+
+
+@pytest.mark.django_db
+def test_the_sidebar_shows_every_page_and_marks_what_is_not_built() -> None:
+    """REQ-420, REQ-421. Every item of the board for the approvals held, each with its
+    icon; an item not built has no link and says so to a screen reader; Settings and
+    Help are in their own navigation at the foot."""
+    sample = make_sample()
+    body = signed_in(sample.reader).get("/", secure=True).content.decode()
+    raw = body.split('<nav aria-label="Sections">', 1)[1].split("</nav>", 1)[0]
+    sections = sidebar_of(body)
+    shown_labels = re.findall(r"</svg>([^<]+)(?:</a>|<span)", raw)
+    expected = [
+        item.label
+        for _, items in navigation.shown(
+            navigation.BOARD[:-1], approvals={CAO}, may=sample.reader.may
+        )
+        for item in items
+    ]
+    assert "Records" in expected
+    assert "Users" not in expected
+    assert shown_labels == expected
+    assert raw.count("<svg ") == len(expected)
+    assert '<span class="unbuilt">' in raw
+    assert 'Hazard Log<span class="visually-hidden">, Not Yet Built</span>' in sections
+    assert "<a href" not in sections.split("Hazard Log", 1)[0].rsplit("<li>", 1)[1]
+    foot = sidebar_of(body, "Settings and Help")
+    assert '<a href="/settings/">Settings</a>' in foot
+    assert 'Help<span class="visually-hidden">, Not Yet Built</span>' in foot
+    assert "Settings" not in sections
+
+
 @pytest.mark.django_db
 def test_a_page_shows_the_sections_of_the_approvals_held() -> None:
     """REQ-201. The page reads the approvals held now, not the one set up with."""
@@ -236,6 +283,6 @@ def test_a_page_shows_the_sections_of_the_approvals_held() -> None:
             no_longer_held_on=date(2026, 11, 18)
         )
     body = client.get("/", secure=True).content.decode()
-    sidebar = body.split('<nav aria-label="Sections">', 1)[1].split("</nav>", 1)[0]
+    sidebar = sidebar_of(body)
     assert "<h2>" not in sidebar
     assert "<a " not in sidebar

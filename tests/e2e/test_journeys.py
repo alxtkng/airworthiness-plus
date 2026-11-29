@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 import pytest
 from django.core.management import call_command
-from playwright.sync_api import Browser, Page, expect
+from playwright.sync_api import Browser, Page, ViewportSize, expect
 
 from airworthiness_plus.accounts.roles import Role
 from tests.accessibility_scan import violations
@@ -334,3 +334,31 @@ def test_every_page_passes_the_accessibility_scan(
                 json.dumps({"organisation": organisation, "role": str(role), "found": found}) + "\n"
             )
     assert found == {}
+
+
+def test_settings_and_help_stay_at_the_foot_of_the_sidebar_where_the_window_allows(
+    chromium: Browser, live_site: str, personas: dict[str, tuple[Account, ...]]
+) -> None:
+    """REQ-421. Pinned in a wide, tall window; in the flow of the page otherwise."""
+    with signed_in(chromium, live_site, personas[PRIMARY][0]) as page:
+        page.set_viewport_size({"width": 1280, "height": 800})
+        page.goto(f"{live_site}/dashboard/")
+        foot = page.get_by_role("navigation", name="Settings and Help")
+        sections = page.get_by_role("navigation", name="Sections", exact=True)
+        expect(foot.get_by_role("link", name="Settings")).to_be_visible()
+        expect(foot.get_by_text("Help")).to_be_visible()
+        # Every item of the board is in the sidebar; one not built has no link.
+        expect(sections.get_by_text("Hazard Log", exact=False)).to_be_visible()
+        expect(sections.get_by_role("link", name="Hazard Log")).to_have_count(0)
+        page.mouse.wheel(0, 4000)
+        box = foot.bounding_box()
+        assert box is not None and box["y"] + box["height"] <= 800
+        assert sections.evaluate("(nav) => nav.scrollHeight > nav.clientHeight")
+        sizes: tuple[ViewportSize, ...] = (
+            {"width": 1280, "height": 500},
+            {"width": 390, "height": 800},
+        )
+        for size in sizes:
+            page.set_viewport_size(size)
+            position = page.locator(".sidebar").evaluate("(el) => getComputedStyle(el).position")
+            assert position != "sticky", size
