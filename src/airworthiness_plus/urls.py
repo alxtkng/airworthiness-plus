@@ -15,6 +15,7 @@ from airworthiness_plus.dashboard import views as dashboard
 from airworthiness_plus.defects import aircraft_records, maintenance_history
 from airworthiness_plus.defects import views as defects
 from airworthiness_plus.directives import views as directives
+from airworthiness_plus.equipment_lists import views as equipment_lists
 from airworthiness_plus.exports import views as exports
 from airworthiness_plus.fabrication import views as fabrication
 from airworthiness_plus.imports import views as imports
@@ -579,6 +580,32 @@ urlpatterns: list[URLPattern | URLResolver] = [
     path("defects/", defects.defects_page, name="defects"),
     path("defects/record/", defects.record_defect, name="record_defect"),
     path("defects/repeat/", defects.repeat_defects, name="repeat_defects"),
+    path("defects/equipment-lists/", equipment_lists.equipment_lists, name="equipment_lists"),
+    path(
+        "defects/equipment-lists/add/",
+        equipment_lists.add_equipment_list,
+        name="add_equipment_list",
+    ),
+    path(
+        "defects/equipment-lists/<uuid:list_id>/",
+        equipment_lists.equipment_list,
+        name="equipment_list",
+    ),
+    path(
+        "defects/equipment-lists/<uuid:list_id>/notice/",
+        equipment_lists.notify_equipment_list,
+        name="notify_equipment_list",
+    ),
+    path(
+        "defects/equipment-lists/<uuid:list_id>/items/",
+        equipment_lists.add_equipment_item,
+        name="add_equipment_item",
+    ),
+    path(
+        "defects/equipment-lists/<uuid:list_id>/deferrals/",
+        equipment_lists.link_list_deferral,
+        name="link_list_deferral",
+    ),
     path("defects/repeat/action/", defects.record_repeat_action, name="record_repeat_action"),
     path("defects/<uuid:defect_id>/", defects.defect_page, name="defect"),
     path("defects/<uuid:defect_id>/close/", defects.close_defect, name="close_defect"),

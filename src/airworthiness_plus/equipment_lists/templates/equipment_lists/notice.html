@@ -1,0 +1,1 @@
+{% load writing %}{% if notice.notified_on %}{{ notice.notified_on|long_date }}{% elif notice.due_on %}By {{ notice.due_on|long_date }} {% if notice.flag %}{{ notice.flag|status }}{% endif %}{% else %}{{ notice.flag|status }} Not Yet Notified{% endif %}

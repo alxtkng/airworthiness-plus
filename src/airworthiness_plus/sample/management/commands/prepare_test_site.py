@@ -251,6 +251,7 @@ def bring_logistics_close_out(administrator: User) -> list[str]:
         ("Alternative Tooling and Tooling Needs", logistics_close_out.add_tooling),
         ("Permits to Fly", procedures.add_permits),
         ("Fabricated Parts", procedures.add_fabrication),
+        ("Minimum Equipment Lists", procedures.add_equipment_lists),
     ):
         try:
             with working_for(administrator.organisation_id, administrator.id):

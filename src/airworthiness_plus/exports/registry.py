@@ -29,6 +29,12 @@ from airworthiness_plus.defects.models import (
     RepeatAction,
 )
 from airworthiness_plus.directives.models import Applicability, Compliance, Directive, Source
+from airworthiness_plus.equipment_lists.models import (
+    EquipmentItem,
+    EquipmentList,
+    ListDeferral,
+    ListNotice,
+)
 from airworthiness_plus.fabrication.models import (
     FabricatedPart,
     FabricationInspection,
@@ -275,6 +281,11 @@ REGISTRY: tuple[Exported, ...] = (
     Exported(Extension, _by("certificate__aircraft")),
     Exported(Review, _by("aircraft")),
     Exported(ReviewItem, _by("review__aircraft")),
+    # Minimum equipment lists (REQ-479 to REQ-483): each is an aircraft's.
+    Exported(EquipmentList, _by("aircraft")),
+    Exported(ListNotice, _by("equipment_list__aircraft")),
+    Exported(EquipmentItem, _by("equipment_list__aircraft")),
+    Exported(ListDeferral, _by("defect__aircraft")),
     # Fabricated parts (REQ-475 to REQ-478): those made for a package of the aircraft are its.
     Exported(FabricationScope, None),
     Exported(FabricatedPart, _by("package__aircraft")),

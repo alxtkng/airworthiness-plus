@@ -504,6 +504,26 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
 
     assert procedures.add_permits(sample.ours, sample.administrator) == 1
     assert procedures.add_fabrication(sample.ours, sample.administrator) == 1
+    assert procedures.add_equipment_lists(sample.ours, sample.administrator) == 1
+    from airworthiness_plus.defects import services as defect_services
+    from airworthiness_plus.equipment_lists import services as list_services
+    from airworthiness_plus.equipment_lists.models import EquipmentItem
+
+    with working_for(sample.ours.id, sample.lucy.id):
+        deferred = defect_services.record_defect(
+            fleet["G-BXYZ"],
+            title="[Export Landing Light]",
+            found_on=date(2026, 11, 10),
+            chapter=33,
+            system="Lights",
+            decision="Deferred",
+            decided_on=date(2026, 11, 10),
+            basis="Pilot-in-Command, Minimum Equipment List",
+            data_limit_on=date(2026, 11, 20),
+        )
+        list_services.link_deferral(
+            deferred, item=EquipmentItem.objects.get(chapter=33), evidence="[Technical Log Page]"
+        )
     return fleet
 
 

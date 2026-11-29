@@ -474,6 +474,8 @@ Decided 18 November 2026 (REQ-006, REQ-007). Write access by role is a condition
 | Record Permit to Fly Notices | No | Yes | Yes | No | No |
 | Change Fabrication Scope | No | Yes | No | No | No |
 | Record Fabrication | No | Yes | No | Yes | No |
+| Record Minimum Equipment List | No | Yes | No | No | No |
+| Link a Deferral to the Minimum Equipment List | No | Yes | No | Yes | No |
 | Plan Work Package | No | Yes | No | Yes | No |
 | Record Work Card Evidence | No | Yes | No | Yes | No |
 | Record Work Order | No | Yes | No | Yes | No |
