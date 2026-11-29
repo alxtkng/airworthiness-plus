@@ -7,7 +7,7 @@ Nothing here names the server, its address or any credential. Those are held by 
 | Document | What It Covers | Requirements |
 |---|---|---|
 | `deployment.md` | Building and running the service; settings; the reverse proxy; what is checked on the server | REQ-132 |
-| `test-site.md` | The test site on a free host, holding the sample organisation only: how it is made, started, used and removed. It is not the server | ADR-0003; Issue 96 |
+| `test-site.md` | The test site on Alex King's own computer under Docker (`compose.yaml`, `local-test-site/`), holding the sample organisation only: how it is made, started, shared for a demo, remade and removed, and how the old Render test site is taken down. It is not the server | ADR-0016, replacing ADR-0003 |
 | `demo.md` | How to give a demo of what is built, on the test site: what to show, in what order, signed in as whom | REQ-219 |
 | `backup-and-restore.md` | What is backed up, how, for how long; the recovery point and recovery time objectives; how to restore | REQ-150 to REQ-154 |
 | `restore-tests/` | The record of each restore test | REQ-153 |

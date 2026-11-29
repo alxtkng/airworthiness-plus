@@ -33,3 +33,12 @@ Rules for this phase:
 - Vulnerabilities are reported as set out in `SECURITY.md`.
 - The code is licensed under the GNU Affero General Public License version 3 only (AGPL-3.0-only), copyright Airworthiness Limited. See `LICENSE`. The sample data, design system and research notes are covered by the same licence unless a file says otherwise. The licence for the open data standard is not yet chosen.
 - Public beta does not start until `assurance/readiness-review.md` is signed off by Alex King.
+
+## Trying It
+
+The test site runs on your own computer under Docker, with the sample organisation only (`operations/test-site.md`):
+
+```sh
+python3 scripts/local_test_site_env.py   # once: generates .env, never committed
+docker compose up --build --detach       # then open https://localhost:8443
+```
