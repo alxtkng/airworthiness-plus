@@ -240,6 +240,10 @@ def test_every_table_is_under_the_record_rules() -> None:
         "logistics_stockappointmentwithdrawal": ["INSERT", "SELECT"],
         "logistics_stockallocation": ["INSERT", "SELECT"],
         "logistics_stocksubstitution": ["INSERT", "SELECT"],
+        # Fabricated parts and their inspection are added and never changed (REQ-475 to REQ-478).
+        "fabrication_fabricationscope": ["INSERT", "SELECT"],
+        "fabrication_fabricatedpart": ["INSERT", "SELECT"],
+        "fabrication_fabricationinspection": ["INSERT", "SELECT"],
         # Flight conditions and permits are added and never changed (REQ-468 to REQ-474).
         "permits_flightconditions": ["INSERT", "SELECT"],
         "permits_attestation": ["INSERT", "SELECT"],
@@ -336,6 +340,10 @@ def test_every_table_is_under_the_record_rules() -> None:
         "logistics_stockappointmentwithdrawal": {"history_refuse_update"},
         "logistics_stockallocation": {"history_refuse_update", "stores_allocation_rules"},
         "logistics_stocksubstitution": {"history_refuse_update", "stores_stock_substitution_rules"},
+        **{
+            f"fabrication_{name}": {"history_refuse_update", "fabrication_rules"}
+            for name in ("fabricationscope", "fabricatedpart", "fabricationinspection")
+        },
         **{
             f"permits_{name}": {"history_refuse_update", "permits_rules"}
             for name in ("flightconditions", "attestation", "permit", "permitnotice")

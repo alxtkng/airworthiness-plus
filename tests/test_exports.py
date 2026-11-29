@@ -503,6 +503,7 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
     from airworthiness_plus.sample import procedures
 
     assert procedures.add_permits(sample.ours, sample.administrator) == 1
+    assert procedures.add_fabrication(sample.ours, sample.administrator) == 1
     return fleet
 
 

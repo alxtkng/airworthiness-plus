@@ -16,6 +16,7 @@ from airworthiness_plus.defects import aircraft_records, maintenance_history
 from airworthiness_plus.defects import views as defects
 from airworthiness_plus.directives import views as directives
 from airworthiness_plus.exports import views as exports
+from airworthiness_plus.fabrication import views as fabrication
 from airworthiness_plus.imports import views as imports
 from airworthiness_plus.logistics import allocation_views
 from airworthiness_plus.logistics import quarantine_views as quarantine
@@ -74,6 +75,19 @@ urlpatterns: list[URLPattern | URLResolver] = [
     path("permits/<uuid:permit_id>/", permits.permit, name="permit"),
     path("permits/<uuid:permit_id>/notice/", permits.permit_notice, name="permit_notice"),
     path("stores/", logistics.stores_stock, name="stores_stock"),
+    path("stores/fabricated/", fabrication.fabricated_parts, name="fabricated_parts"),
+    path(
+        "stores/fabricated/scope/",
+        fabrication.list_fabrication_scope,
+        name="list_fabrication_scope",
+    ),
+    path("stores/fabricated/add/", fabrication.record_fabrication, name="record_fabrication"),
+    path("stores/fabricated/<uuid:part_id>/", fabrication.fabricated_part, name="fabricated_part"),
+    path(
+        "stores/fabricated/<uuid:part_id>/inspect/",
+        fabrication.inspect_fabricated_part,
+        name="inspect_fabricated_part",
+    ),
     path("stores/quarantine/", quarantine.quarantine_register, name="quarantine_register"),
     path("stores/quarantine/add/", quarantine.quarantine_add, name="quarantine_add"),
     path("stores/quarantine/<uuid:item_id>/", quarantine.quarantine_item, name="quarantine_item"),

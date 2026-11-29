@@ -472,6 +472,8 @@ Decided 18 November 2026 (REQ-006, REQ-007). Write access by role is a condition
 | Attest Conformity with Flight Conditions | No | No | Yes | No | No |
 | Issue Permit to Fly | No | No | Yes | No | No |
 | Record Permit to Fly Notices | No | Yes | Yes | No | No |
+| Change Fabrication Scope | No | Yes | No | No | No |
+| Record Fabrication | No | Yes | No | Yes | No |
 | Plan Work Package | No | Yes | No | Yes | No |
 | Record Work Card Evidence | No | Yes | No | Yes | No |
 | Record Work Order | No | Yes | No | Yes | No |

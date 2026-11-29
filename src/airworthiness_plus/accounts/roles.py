@@ -70,6 +70,8 @@ class Action(Enum):
     ATTEST_FLIGHT_CONDITIONS = "Attest Conformity with Flight Conditions"
     ISSUE_PERMIT_TO_FLY = "Issue Permit to Fly"
     RECORD_PERMIT_NOTICE = "Record Permit to Fly Notices"
+    CHANGE_FABRICATION_SCOPE = "Change Fabrication Scope"
+    RECORD_FABRICATION = "Record Fabrication"
     PLAN_WORK_PACKAGE = "Plan Work Package"
     RECORD_WORK_CARD = "Record Work Card Evidence"
     RECORD_WORK_ORDER = "Record Work Order"
@@ -136,6 +138,8 @@ MATRIX: dict[Action, frozenset[Role]] = {
     Action.ATTEST_FLIGHT_CONDITIONS: frozenset({_REVIEW}),
     Action.ISSUE_PERMIT_TO_FLY: frozenset({_REVIEW}),
     Action.RECORD_PERMIT_NOTICE: frozenset({_MANAGER, _REVIEW}),
+    Action.CHANGE_FABRICATION_SCOPE: frozenset({_MANAGER}),
+    Action.RECORD_FABRICATION: frozenset({_MANAGER, _RECORDS}),
     Action.PLAN_WORK_PACKAGE: frozenset({_MANAGER, _RECORDS}),
     Action.RECORD_WORK_CARD: frozenset({_MANAGER, _RECORDS}),
     Action.RECORD_WORK_ORDER: frozenset({_MANAGER, _RECORDS}),

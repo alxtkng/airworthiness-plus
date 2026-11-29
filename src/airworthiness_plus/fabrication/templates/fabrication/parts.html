@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Fabricated Parts{% endblock %}
+{% block content %}
+<h1>Fabricated Parts</h1>
+{% if may_record %}<p><a class="button" href="{% url 'record_fabrication' %}">Record a Fabricated Part</a></p>{% endif %}
+<p>Parts fabricated here are for the organisation's own work and are not released on a CAA Form 1 (CAO.A.020(c), CAO.A.070(a), 145.A.42(b)(iii)).</p>
+<h2>Parts</h2>
+{% if lines %}
+<table data-search="always">
+<thead><tr><th scope="col">Part Number</th><th scope="col">Part</th><th scope="col">Quantity</th><th scope="col">Fabricated On</th><th scope="col">Status</th><th scope="col" data-detail>Approved Data and Revision</th><th scope="col" data-detail>Fabricated By</th><th scope="col" data-detail>For Work Package</th></tr></thead>
+<tbody>
+{% for line in lines %}
+<tr><td><a href="{% url 'fabricated_part' line.part.id %}">{{ line.part.part_number }}</a></td><td>{{ line.part.description }}</td><td>{{ line.part.quantity }}</td><td>{{ line.part.fabricated_on|long_date }}</td><td>{{ line.status }}</td><td>{{ line.part.data_reference }}</td><td>{{ line.part.fabricated_by_name }}</td><td>{{ line.part.package.reference|default:"Held for Future Work" }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>No Fabricated Parts Recorded</p>{% endif %}
+<h2>What the Exposition Allows</h2>
+{% if may_list %}<p><a class="button" href="{% url 'list_fabrication_scope' %}">List a Kind of Part</a></p>{% endif %}
+{% if scopes %}
+<table>
+<thead><tr><th scope="col">Parts</th><th scope="col">Exposition Reference</th><th scope="col">Approval</th><th scope="col">Listed On</th></tr></thead>
+<tbody>
+{% for scope in scopes %}
+<tr><td>{{ scope.kind }}</td><td>{{ scope.exposition_reference }}</td><td>{{ scope.approval.approval }}, {{ scope.approval_reference }}</td><td>{{ scope.listed_on|long_date }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>No Kind of Part Listed</p>{% endif %}
+{% endblock %}

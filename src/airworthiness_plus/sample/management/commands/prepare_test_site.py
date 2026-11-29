@@ -250,12 +250,14 @@ def bring_logistics_close_out(administrator: User) -> list[str]:
         ("Quarantine and Scrap", logistics_close_out.add_quarantine),
         ("Alternative Tooling and Tooling Needs", logistics_close_out.add_tooling),
         ("Permits to Fly", procedures.add_permits),
+        ("Fabricated Parts", procedures.add_fabrication),
     ):
         try:
             with working_for(administrator.organisation_id, administrator.id):
                 organisation = Organisation.objects.get(pk=administrator.organisation_id)
                 if count := add(organisation, administrator):
-                    lines.append(f"{name} of the Sample Added, {count} Records")
+                    noun = "Record" if count == 1 else "Records"
+                    lines.append(f"{name} of the Sample Added, {count} {noun}")
         except Exception as error:
             lines.append(f"Sample {name} Not Added: {type(error).__name__}")
     return lines
