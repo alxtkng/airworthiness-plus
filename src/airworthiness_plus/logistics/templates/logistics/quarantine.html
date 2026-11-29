@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Quarantine and Scrap{% endblock %}
+{% block content %}
+<h1>Quarantine and Scrap</h1>
+{% if may_record %}<p><a class="button" href="{% url 'quarantine_add' %}">Quarantine an Item</a></p>{% endif %}
+<h2>Unserviceable</h2>
+{% if unserviceable %}
+<table data-search="always">
+<thead><tr><th scope="col">Item</th><th scope="col">Reason</th><th scope="col">Since</th><th scope="col">Decision</th><th scope="col">Status</th><th scope="col" data-detail>Part Number, Serial or Batch</th><th scope="col" data-detail>Where It Came From</th><th scope="col" data-detail>Decided By</th><th scope="col" data-detail>Location</th></tr></thead>
+<tbody>
+{% for line in unserviceable %}
+<tr><td><a href="{% url 'quarantine_item' line.item.id %}">{{ line.item.item }}</a></td><td>{{ line.item.reason }}</td><td>{{ line.item.quarantined_on|long_date }}</td><td>{{ line.decision.decision|default:"Not Decided" }}</td><td>{{ line.status }}</td><td>{{ line.item.identity }}</td><td>{{ line.item.source }}</td><td>{% if line.decision %}{{ line.decision.decided_by_text }}, {{ line.decision.decided_on|long_date }}{% endif %}</td><td>{{ line.item.location_name }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>No Unserviceable Items Recorded</p>{% endif %}
+<h2>Unsalvageable</h2>
+{% if unsalvageable %}
+<table data-search="always">
+<thead><tr><th scope="col">Item</th><th scope="col">Reason</th><th scope="col">Decision</th><th scope="col">Decided By</th><th scope="col">Status</th><th scope="col" data-detail>Part Number, Serial or Batch</th><th scope="col" data-detail>Where It Came From</th><th scope="col" data-detail>What Was Done</th><th scope="col" data-detail>Location</th></tr></thead>
+<tbody>
+{% for line in unsalvageable %}
+<tr><td><a href="{% url 'quarantine_item' line.item.id %}">{{ line.item.item }}</a></td><td>{{ line.item.reason }}</td><td>{{ line.decision.decision|default:"Not Decided" }}</td><td>{% if line.decision %}{{ line.decision.decided_by_text }}{% endif %}</td><td>{{ line.status }}</td><td>{{ line.item.identity }}</td><td>{{ line.item.source }}</td><td>{% if line.completion %}{{ line.completion.completed_on|long_date }}, {{ line.completion.done }}{% endif %}</td><td>{{ line.item.location_name }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>No Unsalvageable Items Recorded</p>{% endif %}
+<h2>Returned to Supplier</h2>
+{% if returned %}
+<table>
+<thead><tr><th scope="col">Item</th><th scope="col">Supplier</th><th scope="col">Returned</th><th scope="col">Reason</th><th scope="col" data-detail>Part, Serial, Batch or Specification</th></tr></thead>
+<tbody>
+{% for receipt in returned %}
+<tr><td><a href="{% url 'goods_receipt' receipt.id %}">{{ receipt.item }}</a></td><td>{{ receipt.source }}</td><td>{{ receipt.disposition.disposition_on|long_date }}</td><td>{{ receipt.disposition.evidence }}</td><td>{{ receipt.item_reference }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>Nothing Returned to a Supplier</p>{% endif %}
+<h2>Responsibilities</h2>
+{% if may_name %}<p><a class="button" href="{% url 'quarantine_name' %}">Name a Responsibility</a></p>{% endif %}
+{% if named %}
+<table>
+<thead><tr><th scope="col">Responsibility</th><th scope="col">Named Person</th><th scope="col">From</th><th scope="col">Procedure</th><th scope="col">In Force</th><th scope="col" data-detail>Point</th><th scope="col" data-detail>Appointment Evidence</th>{% if may_name %}<th scope="col" data-detail>End</th>{% endif %}</tr></thead>
+<tbody>
+{% for one, current, point in named %}
+<tr><td>{{ one.duty }}</td><td>{{ one.person_name }}{% if one.person.licence %}, {{ one.person.licence }}{% endif %}</td><td>{{ one.starts_on|long_date }}</td><td>{{ one.procedure }}</td><td>{% if current %}Yes{% elif one.end %}Ended {{ one.end.ends_on|long_date }}{% else %}Not Yet{% endif %}</td><td>{{ point }}</td><td>{{ one.evidence }}</td>{% if may_name %}<td>{% if not one.end %}<a href="{% url 'quarantine_end' one.id %}">End This Responsibility</a>{% endif %}</td>{% endif %}</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>No One Is Named</p>{% endif %}
+{% endblock %}

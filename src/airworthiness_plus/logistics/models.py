@@ -714,3 +714,7 @@ class StockAllocation(StoresRecord):
                 name="stores_allocation_has_scope_and_evidence",
             ),
         ]
+
+
+# Django discovers the quarantine records with the logistics app (REQ-460 to REQ-463).
+from airworthiness_plus.logistics import quarantine_models  # noqa: E402, F401
