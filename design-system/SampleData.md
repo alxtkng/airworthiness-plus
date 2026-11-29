@@ -368,3 +368,10 @@ Added on 29 November 2026 (Phase 4.5, exposition B.11 and B.12). No board shows 
 
 - G-DGHI, grounded by its trim cable, is to be flown to [Maintenance Base]. Flight conditions [Form 18b Approval Reference G-DGHI], approved by the Civil Aviation Authority on 16 November 2026 (made up), valid to 30 November 2026, not related to the safety of the design: Stabilator Trim Cable Secured, Trim Fixed Neutral; Day, Visual Conditions, Flight Crew Only, Direct to [Maintenance Base]; Placard and Logbook Entry; substantiation [Substantiation Reference G-DGHI]. Purpose: flying to a location for maintenance, 21.A.701(a)(11).
 - Lucy Grant attests conformity and issues UK.CAO.[Number]-PTF-0001 on 18 November 2026, valid to 30 November 2026. The copy goes to the Civil Aviation Authority by 21 November 2026 (21.A.711(f), 3 days) and is recorded as sent on 18 November 2026.
+
+## Fabricated Parts
+
+Added on 29 November 2026 (Phase 4.5, exposition C.8). No board shows fabrication; this sample is ours, from the example exposition's C.8, to be confirmed by Alex King.
+
+- Listed in Combined Airworthiness Exposition Revision 7, C.8, on 30 October 2026 under Part-CAO: Bushes and Sleeves; Control Cables.
+- [Bush Part Number] Stabilator Pulley Bush, 2 made by Sam Patel on 16 November 2026 to the Structural Repair Manual, Figure [Number], Revision [Revision] (Type Certificate Holder), [Bronze Specification], Batch [Batch Number], machining and dimensional inspection, marked [Bush Part Number] UK.CAO.[Number], record [Fabrication Record 2026-001]. Inspected by Chris Moore on 17 November 2026: conforms. Held for future work.
