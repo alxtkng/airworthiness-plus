@@ -275,7 +275,7 @@ Recorded 27 November 2026 as ours. The plan gives each phase the next block of 2
 
 ## Interface
 
-- Geist, applied by its own rules. Restrained colour. No AI slop.
+- Open Sans for all text, and Open Sans Bold (700) for headings and titles, from 29 November 2026 (REQ-411, Alex King). It replaces Geist. Headings keep their sizes and line heights and set letter spacing to zero, because Geist's negative tracking was drawn for Geist. Geist Mono stays for references and codes, since Open Sans has no monospaced cut. Restrained colour. No AI slop.
 - No visible page title on section pages; record pages show Heading 24 with the type under it.
 - Tables are one line per row and expand on click. See Data Table in Components.
 - Aircraft status is Serviceable or Unserviceable.
@@ -364,7 +364,7 @@ Decided 28 November 2026 under the accessibility brief (REQ-383 to REQ-410). The
 - a table is named by the heading of its section and scrolls in its own box; below 800 pixels a one-line table is at least 640 pixels wide so its columns stay readable. One line per row is kept
 - the search above a table shows the word Search as its label; the placeholder is gone
 - display settings belong to the person, not the organisation: Appearance, Contrast, Text Size, Density and Reduce Motion are kept on the user account, set on the Display page beside Change Password and Passkeys, and written on `<html>` as data attributes. Until a person chooses, the device decides. On the canvas the page is under Settings, as the brief asks; in the application the Settings section is the organisation’s, so the page sits with the person’s other settings
-- no dyslexia font. The evidence does not support one, and Geist with good line spacing and left-aligned text already follows the British Dyslexia Association Style Guide
+- no dyslexia font. The evidence does not support one, and Open Sans with good line spacing and left-aligned text already follows the British Dyslexia Association Style Guide
 - automated checks are axe-core and our own tests (ADR-0015). They are not a claim of conformance: the manual pass in Accessibility.md is still to be done
 
 ## Roles and Permissions

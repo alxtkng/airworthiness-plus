@@ -434,3 +434,9 @@ Every page meets WCAG 2.2 at Level AA (ISO/IEC 40500:2025), in the application a
 | REQ-408 | Density is Compact or Comfortable. Compact is one-line tables and targets of 24 pixels or more; Comfortable gives 44 pixel targets and taller rows, for gloves and tablets | Accessibility.md, Display Settings; WCAG 2.2 SC 2.5.8, 2.5.5 | Must | Test |
 | REQ-409 | Reduce Motion is System, On or Off. System follows `prefers-reduced-motion` | Accessibility.md, Display Settings; WCAG 2.2 SC 2.3.3 | Must | Test |
 | REQ-410 | Display settings belong to the person's account and apply to every page they open. Until a person chooses, the device decides. Choosing changes nothing for anyone else | Accessibility.md, Display Settings; Decisions.md, Accessibility | Must | Test |
+
+### Typeface
+
+| ID | Requirement | Source | Priority | Verification |
+|---|---|---|---|---|
+| REQ-411 | Every page, in the application and on the canvas, is set in Open Sans, with Open Sans Bold (700) for headings and titles. Geist Mono stays for references and codes. The fonts are served by the application itself | Alex King, 29 November 2026; Decisions.md, Visual Language | Must | Test |
