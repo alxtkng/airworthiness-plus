@@ -263,3 +263,7 @@ Open **Tools and Equipment → Alternative Tooling**. 2026-A01 was Rejected at V
 ### Fabricated Parts (Phase 4.5, Exposition C.8)
 
 Open **Logistics → Stores → Fabricated Parts**. The exposition allows bushes and sleeves and control cables. The stabilator pulley bush was made by Sam Patel on 16 November 2026 and inspected by Chris Moore the next day: Fit for Use Within the Organisation, not released on a CAA Form 1. As Planning and Records, **Record a Fabricated Part** with a fictitious part, then try **Inspect the Part** as the person who made it, and read the refusal.
+
+### Minimum Equipment Lists (Phase 4.5, Exposition D.2)
+
+Open **Defects → Minimum Equipment Lists**. G-BXYZ's [MEL Reference G-BXYZ], Revision 2, followed a master list change of 1 September 2026 and was notified on 2 October 2026. Open it for the landing light and radio items. As the Continuing Airworthiness Manager, **Record a Minimum Equipment List** for a fictitious revision after a master list change and see the 90-day notice due. On **Defects → Record a Defect**, defer a fictitious landing light defect by the Pilot-in-Command using the list, then return to the list and **Link a Deferral**: a limit beyond the item's 10 days is refused.
