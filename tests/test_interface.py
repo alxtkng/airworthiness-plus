@@ -223,6 +223,8 @@ def test_the_sidebar_the_breadcrumb_and_the_tabs_say_where_a_page_is(
         "All Aircraft",
         "Airworthiness Reviews",
         "Transfers",
+        # Ours, after the board's (Decisions.md, Phase 4.5).
+        "Permits to Fly",
     ]
     assert '<a href="/reviews/" aria-current="page">Airworthiness Reviews</a>' in tabs
     # A section page keeps its heading for screen readers and does not show it.

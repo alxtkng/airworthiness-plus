@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     "airworthiness_plus.logistics",
     "airworthiness_plus.tooling",
     "airworthiness_plus.releases",
+    "airworthiness_plus.permits",
     "airworthiness_plus.dashboard",
     "airworthiness_plus.sample",
 ]

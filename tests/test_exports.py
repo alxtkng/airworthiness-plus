@@ -499,6 +499,10 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
     with working_for(sample.ours.id, sample.lucy.id):
         access = QuarantineResponsibility.objects.filter(person_name="Sam Patel").get()
         quarantine.end_responsibility(access, ends_on=TODAY, reason="[Handover to Line]")
+    # Phase 4.5 procedures: a permit to fly and what followed it (REQ-468 to REQ-474).
+    from airworthiness_plus.sample import procedures
+
+    assert procedures.add_permits(sample.ours, sample.administrator) == 1
     return fleet
 
 

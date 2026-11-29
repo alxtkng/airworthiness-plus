@@ -230,6 +230,7 @@ On 0142, inspect the three attributed canvas claims and their evidence gaps. The
 On a fictitious calibration order that requires measurement uncertainty, enter an as-found conformity claim without uncertainty. Attempt acceptance and check that the form asks for uncertainty and coverage. Retain the original source and submit the supported evidence as a corrected certificate version.
 
 
+
 ## What Cannot Be Shown Yet
 
 Choosing the type from the SRG1782 list (REQ-021) and the remaining boards in Phases 4 to 9 of `prompts/canvas-build.md` remain outside this demo. These include further Stores and tooling controls, hazards, audits, training, documents, quotes, invoices and the Marketplace.
@@ -248,6 +249,10 @@ The structured work-card signing queue needs the synthetic trial setting enabled
 For a fictitious custody and release journey, issue a test work package and select the governing maintenance approval. Register and issue an adapter with a before-use control. On the issue, record a satisfactory inspection and a signed use for the selected work card and revision. Record the actual return destination and condition. Complete the card, record the certifier’s separate clearance and panel findings, and record the tool-accountability evidence before release.
 
 ## Phase 4.5
+
+### Permits to Fly (Phase 4.5, Exposition B.11 and B.12)
+
+Open **Aircraft → Permits to Fly**. UK.CAO.[Number]-PTF-0001 is G-DGHI's ferry permit, issued by Lucy Grant on 18 November 2026 and valid to 30 November 2026, with its copy sent that day. Open its flight conditions to see what 21.A.708 asks for. As the Continuing Airworthiness Manager, **Record Flight Conditions** for a fictitious ferry flight; try a design organisation for conditions not related to the safety of the design. Sign in as Lucy Grant and **Attest Conformity**, then **Issue the Permit**: a permit valid beyond its conditions, or for more than 12 months, is refused. On the permit, the copy to the Civil Aviation Authority is due 3 days after issue. Use **Record What Followed** to record the copy, a revocation and that the authority was told.
 
 ### Quarantine and Scrap, Alternative Tooling and Tooling Needs (Phase 4.5)
 

@@ -367,6 +367,7 @@ Goods In uses the generated action and field inventory (8.1.2), server-side role
 Stores PR 1 (REQ-358) adds six write routes to the generated action and field inventory (8.1.2), each behind a server-side role check, CSRF protection and the maintenance approval check. Quantities are parsed as exact decimals and refused, never rounded, outside the unit scale and range (2.2.1). PostgreSQL enforces organisation scope and parent links, one posting per disposition, the lot lock and non-negative balances, and keeps every resolution, posting, count and movement append-only in hashed history (8.2.2, 16.2.2 and 16.4.2). Concurrent sessions are tested against committed PostgreSQL transactions (15.4.2).
 
 
+
 ### Tool register and control evidence
 
 REQ-360 to REQ-363 add the register, control and delegation surfaces. The field inventory maps each POST to its allowed values and role (8.1.2). The service checks the linked person, action, approval, dated authority and site. The database checks tenant boundaries and consistency of the tool, basis and delegation (8.2, 8.3). Session-bound CSRF validation applies to every write. Hashed, attributable record history and the existing export verification cover retained decisions and retries (16.2.2 and 16.4.2). The tooling service, database, browser and export tests exercise the new surface.
@@ -378,5 +379,7 @@ Tool custody adds scoped write routes in Fields by Action (8.1.2). PostgreSQL pr
 Affected-work review uses the action and field inventory and CSRF checks (8.1.2). Dated case-site authority controls technical review and separate closure. Database rules prevent cross-tenant and mismatched case or search links and protect audit evidence (8.2.2, 16.2.2, 16.4.2). Affected-work tests exercise retries, closure and evidence retention.
 
 ### Phase 4.5
+
+Permits to Fly (REQ-468 to REQ-474) adds four write routes to the generated inventory (8.1.2), each behind a server-side role check, CSRF protection and the CAO.A.095(d) privilege check, whose refusals are logged (16.3.2). PostgreSQL writes what a permit keeps, refuses a permit without the privilege or past 12 months, and refuses every update; the serial is unique per organisation (8.2.2, 16.2.2, 16.4.2).
 
 Quarantine and Scrap, Alternative Tooling and Tooling Need Evaluations (REQ-460 to REQ-467) add ten write routes to the generated action and field inventory (8.1.2), each behind a server-side role check, CSRF protection and the maintenance approval check. PostgreSQL scopes every reference to the organisation, writes the names that a decision or an assessment keeps, refuses the rules the service refuses and refuses every update, so the records are append-only in hashed history (8.2.2, 16.2.2 and 16.4.2). Concurrent requests on one item are serialised by an advisory lock, as Stores are (15.4.2).

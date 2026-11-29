@@ -66,6 +66,7 @@ from airworthiness_plus.people.models import (
     Person,
     RecurrentTraining,
 )
+from airworthiness_plus.permits.models import Attestation, FlightConditions, Permit, PermitNotice
 from airworthiness_plus.planning.models import (
     WorkCard,
     WorkCardAttestation,
@@ -269,6 +270,11 @@ REGISTRY: tuple[Exported, ...] = (
     Exported(Extension, _by("certificate__aircraft")),
     Exported(Review, _by("aircraft")),
     Exported(ReviewItem, _by("review__aircraft")),
+    # Flight conditions and permits to fly (REQ-468 to REQ-474; CAO.A.090(a)(4)).
+    Exported(FlightConditions, _by("aircraft")),
+    Exported(Attestation, _by("conditions__aircraft")),
+    Exported(Permit, _by("aircraft")),
+    Exported(PermitNotice, _by("permit__aircraft")),
     Exported(Problem, None),
     Exported(ProblemNote, None),
     Exported(Load, None),

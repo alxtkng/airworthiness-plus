@@ -96,9 +96,17 @@ BOARD: tuple[Group, ...] = (
                     Tab("All Aircraft", "home"),
                     Tab("Airworthiness Reviews", "review_schedule"),
                     Tab("Transfers", "transfers"),
+                    # Ours: the Part-CAO exposition's B.11 and B.12 (Procedures.md).
+                    Tab("Permits to Fly", "permits", ours=True),
                 ),
                 inside=frozenset(
                     {
+                        "add_flight_conditions",
+                        "flight_conditions",
+                        "attest_conformity",
+                        "issue_permit",
+                        "permit",
+                        "permit_notice",
                         "add_aircraft",
                         "aircraft",
                         "aircraft_details",

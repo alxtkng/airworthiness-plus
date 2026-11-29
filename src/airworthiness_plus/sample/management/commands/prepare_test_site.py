@@ -38,6 +38,7 @@ from airworthiness_plus.sample import (
     impact,
     logistics_close_out,
     planning,
+    procedures,
     second,
     staffing,
     stores,
@@ -248,6 +249,7 @@ def bring_logistics_close_out(administrator: User) -> list[str]:
     for name, add in (
         ("Quarantine and Scrap", logistics_close_out.add_quarantine),
         ("Alternative Tooling and Tooling Needs", logistics_close_out.add_tooling),
+        ("Permits to Fly", procedures.add_permits),
     ):
         try:
             with working_for(administrator.organisation_id, administrator.id):
