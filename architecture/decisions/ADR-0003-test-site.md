@@ -1,6 +1,6 @@
 # ADR-0003: A Test Site Before the Server
 
-Status: **Proposed, 20 November 2026.** Alex King accepts it by merging the pull request that carries it (Issue 96).
+Status: **Superseded, 29 November 2026, by ADR-0016** (the test site on Alex King's own computer, under Docker). Accepted 20 November 2026 (Issue 96). Kept as the record of why Render was chosen; `render.yaml` is removed.
 
 Date: 20 November 2026
 

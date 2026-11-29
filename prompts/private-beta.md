@@ -153,7 +153,7 @@ Do each step on its own branch, open a pull request, and merge only when its che
 ### Step 4. Architecture and threat model (`architecture/`)
 
 - Propose the technology stack in `architecture/decisions/ADR-0001-stack.md` (Architecture Decision Record format: context, options, decision, consequences). Keep it boring, well-supported and easy for one founder to maintain.
-- Hosting. Corrected 20 November 2026: this line named an existing Coolify server as the target. There is none. Until a server is rented, hosting is the free test site on Render, with sample data only (`architecture/decisions/ADR-0003-test-site.md`, `operations/test-site.md`). There is no budget, so no paid server, Coolify Cloud or backup storage is planned for now. The domain is airworthiness.co. Do not change DNS or email records.
+- Hosting. Corrected 20 November 2026: this line named an existing Coolify server as the target. There is none. Until a server is rented, hosting is the free test site, with sample data only. Corrected 29 November 2026: it runs on Alex King's own computer under Docker, from `compose.yaml`, not on Render (`architecture/decisions/ADR-0016-local-test-site.md`, `operations/test-site.md`). There is no budget, so no paid server, Coolify Cloud or backup storage is planned for now. The domain is airworthiness.co. Do not change DNS or email records.
 - **Get Alex's approval on the stack before writing product code.**
 - Design rules that are not negotiable:
   - an append-only event or audit history for every record (who, what, when, before and after)
