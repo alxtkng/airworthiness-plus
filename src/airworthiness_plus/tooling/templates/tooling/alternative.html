@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}{{ assessment.reference }} {{ assessment.alternative }}{% endblock %}
+{% block content %}
+<h1>{{ assessment.reference }} {{ assessment.alternative }}</h1>
+<p>Alternative Tooling</p>
+<dl>
+<dt>In Place Of</dt><dd>{{ assessment.named_tool }}</dd>
+<dt>Maintenance Data and Revision</dt><dd>{{ assessment.data_reference }}</dd>
+<dt>Approval</dt><dd>{{ assessment.approval.approval }}, {{ assessment.approval_reference }}</dd>
+<dt>Assessed By</dt><dd>{{ assessment.assessor_text }}</dd>
+<dt>Started On</dt><dd>{{ assessment.started_on|long_date }}</dd>
+<dt>Status</dt><dd>{{ status }}</dd>
+{% if notice %}<dt>Civil Aviation Authority Told By</dt><dd>{{ notice.due_on|long_date }}, {{ notice.days|days }} {% if notice.flag %}{{ notice.flag|status }}{% endif %}</dd>{% endif %}
+</dl>
+{% if may_record %}<p>{% if next_step %}<a class="button" href="{% url 'alternative_step' assessment.id %}">Record a Step</a> {% endif %}<a class="button" href="{% url 'alternative_decision' assessment.id %}">Record the Decision</a></p>{% endif %}
+<h2>Steps</h2>
+<table>
+<thead><tr><th scope="col">Step</th><th scope="col">Done On</th><th scope="col">Satisfactory</th><th scope="col">Evidence</th><th scope="col" data-detail>Tool in the Register</th></tr></thead>
+<tbody>
+{% for label, step in steps %}
+<tr><td>{{ label }}</td>{% if step %}<td>{{ step.done_on|long_date }}</td><td>{{ step.satisfactory|yesno:"Yes,No" }}</td><td>{{ step.evidence }}</td><td>{% if step.tool %}<a href="{% url 'tool_record' step.tool.id %}">{{ step.tool }}</a>{% endif %}</td>{% else %}<td>Not Recorded</td><td></td><td></td><td></td>{% endif %}</tr>
+{% endfor %}
+</tbody>
+</table>
+{% if decision %}
+<h2>Decision</h2>
+<dl>
+<dt>Outcome</dt><dd>{{ decision.outcome }}</dd>
+<dt>Decided On</dt><dd>{{ decision.decided_on|long_date }}</dd>
+<dt>Reason</dt><dd>{{ decision.reason }}</dd>
+</dl>
+{% endif %}
+{% endblock %}
