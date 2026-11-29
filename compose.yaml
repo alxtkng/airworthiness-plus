@@ -1,0 +1,98 @@
+# The test site in Docker: the same service, database and start as render.yaml,
+# on any computer or server with Docker. operations/docker.md, ADR-0016.
+#
+# Three containers, as on Render:
+#   proxy  Caddy. Ends HTTPS and sends plain HTTP to the service, setting
+#          X-Forwarded-Proto and X-Forwarded-For (deployment.md). Render's proxy
+#          did this before.
+#   web    The image built from Dockerfile, unchanged. Started by the test site
+#          program, which does the owner's work and then becomes the service
+#          (operations/test-site.md).
+#   db     PostgreSQL 18. No port is published: nothing outside these
+#          containers can reach it, as Render's ipAllowList: [] gave.
+#
+# Every secret comes from .env, which operations/docker/make-env.sh generates.
+# None is in this file, none is typed by anyone. Sample data only.
+
+name: airworthiness-plus
+
+services:
+  proxy:
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+    ports:
+      - "${AIRWORTHINESS_HTTPS_PORT:-443}:443"
+      - "${AIRWORTHINESS_HTTP_PORT:-80}:80"
+    environment:
+      AIRWORTHINESS_HOST: ${AIRWORTHINESS_HOST:-localhost}
+    volumes:
+      - ./operations/docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - proxy-data:/data
+      - proxy-config:/config
+    depends_on:
+      web:
+        condition: service_healthy
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+
+  web:
+    build:
+      context: .
+    image: airworthiness-plus:test-site
+    restart: unless-stopped
+    # The same as render.yaml's dockerCommand: the owner's work, then the
+    # Dockerfile's own command. tests/test_test_site.py holds the three equal.
+    command: ["python", "-m", "airworthiness_plus.sample.test_site", "gunicorn", "airworthiness_plus.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "2", "--timeout", "60", "--limit-request-line", "4094", "--limit-request-fields", "50", "--access-logfile", "-", "--error-logfile", "-"]
+    environment:
+      AIRWORTHINESS_ALLOWED_HOSTS: ${AIRWORTHINESS_HOST:-localhost}
+      AIRWORTHINESS_SECRET_KEY: ${AIRWORTHINESS_SECRET_KEY:?Run operations/docker/make-env.sh first}
+      AIRWORTHINESS_DATABASE_NAME: airworthiness
+      AIRWORTHINESS_DATABASE_HOST: db
+      AIRWORTHINESS_DATABASE_PORT: "5432"
+      AIRWORTHINESS_DATABASE_USER: airworthiness_service
+      AIRWORTHINESS_DATABASE_PASSWORD: ${AIRWORTHINESS_DATABASE_PASSWORD:?Run operations/docker/make-env.sh first}
+      AIRWORTHINESS_TEST_SITE_OWNER_USER: airworthiness_owner
+      AIRWORTHINESS_TEST_SITE_OWNER_PASSWORD: ${AIRWORTHINESS_OWNER_PASSWORD:?Run operations/docker/make-env.sh first}
+      AIRWORTHINESS_TEST_SITE_ADMINISTRATOR_PASSWORD: ${AIRWORTHINESS_TEST_SITE_ADMINISTRATOR_PASSWORD:?Run operations/docker/make-env.sh first}
+      AIRWORTHINESS_TEST_SITE_SECOND_ADMINISTRATOR_PASSWORD: ${AIRWORTHINESS_TEST_SITE_SECOND_ADMINISTRATOR_PASSWORD:?Run operations/docker/make-env.sh first}
+    depends_on:
+      db:
+        condition: service_healthy
+    # The image's own HEALTHCHECK asks the service whether it reaches its database.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  db:
+    image: postgres:18.7-bookworm@sha256:e742a2668255221388004f3a42b6150a2103f5054ab3a4a93ae9e4f01e551c35
+    restart: unless-stopped
+    # The image's superuser only makes the database. operations/docker/initdb
+    # then makes airworthiness_owner, not a superuser, as Render's owner is.
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${AIRWORTHINESS_DATABASE_SUPERUSER_PASSWORD:?Run operations/docker/make-env.sh first}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+      AIRWORTHINESS_OWNER_PASSWORD: ${AIRWORTHINESS_OWNER_PASSWORD:?Run operations/docker/make-env.sh first}
+    volumes:
+      - database:/var/lib/postgresql
+      - ./operations/docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "--host=127.0.0.1", "--username=airworthiness_owner", "--dbname=airworthiness"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 20s
+    shm_size: 128m
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  database:
+  proxy-data:
+  proxy-config:

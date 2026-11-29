@@ -434,3 +434,14 @@ Every page meets WCAG 2.2 at Level AA (ISO/IEC 40500:2025), in the application a
 | REQ-408 | Density is Compact or Comfortable. Compact is one-line tables and targets of 24 pixels or more; Comfortable gives 44 pixel targets and taller rows, for gloves and tablets | Accessibility.md, Display Settings; WCAG 2.2 SC 2.5.8, 2.5.5 | Must | Test |
 | REQ-409 | Reduce Motion is System, On or Off. System follows `prefers-reduced-motion` | Accessibility.md, Display Settings; WCAG 2.2 SC 2.3.3 | Must | Test |
 | REQ-410 | Display settings belong to the person's account and apply to every page they open. Until a person chooses, the device decides. Choosing changes nothing for anyone else | Accessibility.md, Display Settings; Decisions.md, Accessibility | Must | Test |
+
+## Test Site in Docker
+
+Added 29 November 2026, at Alex King's request to build the whole test site in Docker and port everything from Render. ADR-0016; `operations/docker.md`.
+
+| ID | Requirement | Source | Priority | Verification |
+|---|---|---|---|---|
+| REQ-440 | The test site runs with Docker from `compose.yaml`: the image built from `Dockerfile`, unchanged, started by the same command as on Render, behind a proxy that ends HTTPS and sets `X-Forwarded-Proto` and `X-Forwarded-For`. The start command cannot differ between `compose.yaml`, `render.yaml` and `Dockerfile` | Alex King, 29 November 2026; ADR-0003; ADR-0016 | Must | Test, Demonstration |
+| REQ-441 | No password or key is written in `compose.yaml`. Each is read from `.env`, which a script generates on the computer that runs the stack, 32 bytes each, readable by its owner only, never printed and never committed. The script never replaces an `.env` that exists. Each Administrator's first password is its own value. The service is given every value Render gives it | `operations/keys-and-secrets.md`, rules 1 and 2; threat TH-063; REQ-218 | Must | Test |
+| REQ-442 | Only the proxy is reached from outside. The database and the service publish no port | ADR-0003, Decision: the database closed to every address outside the host | Must | Test, Demonstration |
+| REQ-443 | The owner of the tables is not a superuser and does not bypass row-level security, as on Render. The database's own superuser is used only to make the owner and the database | `operations/test-site.md`, Rehearsal of 20 November 2026; ADR-0002 | Must | Test, Demonstration |

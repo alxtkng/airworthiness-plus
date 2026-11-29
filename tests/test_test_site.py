@@ -487,3 +487,86 @@ def test_the_set_up_file_gives_every_value_the_start_needs_and_holds_no_secret()
     assert "AIRWORTHINESS_DEBUG" not in text
     assert "AIRWORTHINESS_DATABASE_OWNER_WORK" not in values
     assert text.count("plan: free") == 2
+
+
+# The same test site in Docker (operations/docker.md, ADR-0016)
+
+
+def compose() -> dict[str, Any]:
+    import yaml
+
+    loaded = yaml.safe_load((ROOT / "compose.yaml").read_text(encoding="utf-8"))
+    assert isinstance(loaded, dict)
+    return loaded
+
+
+def test_docker_starts_the_service_exactly_as_render_and_the_image_do() -> None:
+    """REQ-440: one start, written three times, never drifting apart."""
+    started = re.search(r"^ +dockerCommand: (.+)$", blueprint(), flags=re.M)
+    assert started is not None
+    assert compose()["services"]["web"]["command"] == started.group(1).split()
+
+
+def test_docker_gives_the_start_every_value_render_does_and_holds_no_secret() -> None:
+    """REQ-441, threat TH-063: every secret is read from .env, which is never committed."""
+    web = compose()["services"]["web"]["environment"]
+    rendered = set(re.findall(r"^ +- key: (\S+)$", blueprint(), flags=re.M)) - {"PORT"}
+    assert rendered <= set(web), rendered - set(web)
+    assert web["AIRWORTHINESS_DATABASE_USER"] == "airworthiness_service"
+    assert web[test_site.OWNER_USER] == "airworthiness_owner"
+    assert web[test_site.OWNER_USER] != web["AIRWORTHINESS_DATABASE_USER"]
+    for service in compose()["services"].values():
+        for name, value in (service.get("environment") or {}).items():
+            if "PASSWORD" in name or "SECRET" in name:
+                assert re.fullmatch(r"\$\{[A-Z_]+:\?[^}]+\}", str(value)), name
+    assert "AIRWORTHINESS_DEBUG" not in web
+    assert "AIRWORTHINESS_DATABASE_OWNER_WORK" not in web
+    ignored = (ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()
+    assert ".env" in ignored
+
+
+def test_docker_publishes_no_port_of_the_database_or_the_service() -> None:
+    """REQ-442: only the proxy is reached from outside, as on Render."""
+    services = compose()["services"]
+    assert "ports" not in services["db"]
+    assert "ports" not in services["web"]
+    assert [str(port).split(":")[-1] for port in services["proxy"]["ports"]] == ["443", "80"]
+
+
+def test_dockers_owner_of_the_tables_is_not_a_superuser() -> None:
+    """REQ-443: the owner is made as a hosted database's owner is (test-site.md, Rehearsal)."""
+    db = compose()["services"]["db"]
+    assert db["environment"]["POSTGRES_USER"] != "airworthiness_owner"
+    made = (ROOT / "operations/docker/initdb/10-owner.sh").read_text(encoding="utf-8")
+    assert "CREATE ROLE airworthiness_owner LOGIN CREATEROLE NOSUPERUSER" in made
+    assert "NOBYPASSRLS" in made
+    assert "CREATE DATABASE airworthiness OWNER airworthiness_owner" in made
+
+
+def test_the_docker_secrets_are_generated_and_never_replaced(tmp_path: Path) -> None:
+    """REQ-441, keys-and-secrets.md rule 1: made on the machine that uses them, 32 bytes each."""
+    copy = tmp_path / "operations" / "docker"
+    copy.mkdir(parents=True)
+    script = copy / "make-env.sh"
+    script.write_text((ROOT / "operations/docker/make-env.sh").read_text(encoding="utf-8"))
+    shell = "/bin/sh"
+    made = subprocess.run(  # noqa: S603  the repository's own script, copied
+        [shell, str(script)], capture_output=True, text=True, check=True
+    )
+    file = tmp_path / ".env"
+    lines = [line for line in file.read_text().splitlines() if line and line[0] != "#"]
+    values = dict(line.split("=", 1) for line in lines)
+    assert file.stat().st_mode & 0o777 == 0o600
+    secrets_made = [v for k, v in values.items() if "PASSWORD" in k or "SECRET" in k]
+    assert len(secrets_made) == 6 and len(set(secrets_made)) == 6
+    assert all(re.fullmatch(r"[0-9a-f]{64,}", value) for value in secrets_made)
+    for value in secrets_made:
+        assert value not in made.stdout + made.stderr
+    used = set(re.findall(r"\$\{([A-Z_]+):\?", (ROOT / "compose.yaml").read_text(encoding="utf-8")))
+    assert used <= set(values), used - set(values)
+    before = file.read_text()
+    again = subprocess.run(  # noqa: S603  the repository's own script, copied
+        [shell, str(script)], capture_output=True, text=True
+    )
+    assert again.returncode == 1
+    assert file.read_text() == before

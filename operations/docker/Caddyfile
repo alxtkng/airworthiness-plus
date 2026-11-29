@@ -1,0 +1,20 @@
+# The proxy in front of the service. operations/docker.md.
+#
+# For localhost, Caddy makes its own certificate authority and signs a
+# certificate for it; operations/docker.md says how to trust it. For a real
+# name whose address points at this computer, Caddy gets a certificate from
+# Let's Encrypt itself. Plain HTTP is sent on to HTTPS.
+#
+# Caddy sets X-Forwarded-Proto and X-Forwarded-For on every request and does not
+# pass on any the browser sent, since no proxy in front of it is trusted. The
+# service needs both (deployment.md).
+
+{
+	admin off
+}
+
+{$AIRWORTHINESS_HOST} {
+	encode zstd gzip
+	header -Server
+	reverse_proxy web:8000
+}

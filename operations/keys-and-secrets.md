@@ -36,6 +36,16 @@ The test site (`test-site.md`, ADR-0003) holds the sample organisation and no re
 
 The Render account is protected as the GitHub account is: by Alex King, with two-factor sign-in. To be confirmed by him when the account is made.
 
+### The Test Site in Docker
+
+The same test site run with Docker (`docker.md`, ADR-0016). Its secrets are its own, shared with neither Render nor the server.
+
+| Secret or Key | Where It Lives | Who Can Read It | How It Differs From Render |
+|---|---|---|---|
+| The signing key, the service login's password, the owner's password, both Administrators' first passwords | `.env` on the computer that runs the stack, readable by its owner only, and the containers' settings | Whoever can sign in to that computer as that user, or run Docker on it | Made on the machine that uses them by `operations/docker/make-env.sh`, 32 bytes each from the operating system's random source (rule 1). Never committed |
+| The database superuser's password | As above | As above | Render has none to hold. Used once, when the database is made, to make the owner of the tables |
+| The proxy's certificate authority for `localhost` | The `proxy-data` volume | As above | Render's certificate was Render's. Made for this stack only and trusted only where Alex King chooses to trust it |
+
 ## Rules
 
 1. A secret is made on the machine that will use it, from the operating system's random source, at least 32 bytes.

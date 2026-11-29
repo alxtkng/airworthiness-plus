@@ -12,6 +12,8 @@ The service as the image builds it, on Render's free plan, with the sample organ
 
 It is not the server. `deployment.md` describes the server and is unchanged.
 
+From 29 November 2026 the same test site can also be run with Docker on any computer or server, from `compose.yaml` (`docker.md`, ADR-0016). Everything below is about Render, which is unchanged.
+
 ## What Runs
 
 | Part | What It Is | Notes |
