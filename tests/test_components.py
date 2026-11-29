@@ -46,7 +46,7 @@ from airworthiness_plus.organisations.models import Organisation
 from airworthiness_plus.sample import build, phase1
 from airworthiness_rules.intervals import Reading
 from tests.conftest import as_owner
-from tests.support import TODAY, Sample, dot, get, make_sample, page, post, signed_in
+from tests.support import TODAY, Sample, dot, get, make_sample, page, post, sidebar_of, signed_in
 
 pytestmark = pytest.mark.django_db
 D = Decimal
@@ -918,7 +918,7 @@ def test_aircraft_configuration_is_in_the_sidebar_with_directives_as_its_view(
     client = signed_in(sample.reader)
     for path in ("/components/", "/directives/"):
         body = page(client, path)
-        sidebar = body.split('<nav aria-label="Sections">', 1)[1].split("</nav>", 1)[0]
+        sidebar = sidebar_of(body)
         assert '<a href="/components/" aria-current="page">Aircraft Configuration</a>' in sidebar
         tabs = body.split('<nav class="tabs" aria-label="Views">', 1)[1].split("</nav>", 1)[0]
         assert re.findall(r">([^<]+)</a>", tabs) == [
