@@ -516,3 +516,32 @@ def test_repeated_transition_shows_its_reason(sample: Sample) -> None:
     address = f"/revisions/{revision.id}/review/"
     assert post(client, address).status_code == 302
     assert post(client, address).status_code == 200
+
+
+def test_exposition_links_current_non_cao_approval_procedures_when_available(
+    sample: Sample,
+) -> None:
+    from django.test import override_settings
+    from django.urls import path
+
+    from airworthiness_plus import urls
+    from airworthiness_plus.documentation import views
+    from airworthiness_plus.sample import second
+    from tests.conftest import as_owner
+    from tests.test_second_organisation import PASSWORD, user_named
+
+    with as_owner():
+        second.seed(PASSWORD)
+    reader = signed_in(user_named("reader@second-organisation.example"))
+    target = "/documentation/procedures-by-approval/"
+    assert target not in page(reader, "/documents/exposition/")
+
+    class Integrated:
+        urlpatterns = [
+            *urls.urlpatterns,
+            path(target[1:], views.exposition_page, name="procedures_by_approval"),
+        ]
+
+    with override_settings(ROOT_URLCONF=Integrated):
+        assert f'href="{target}"' in page(reader, "/documents/exposition/")
+        assert target not in page(signed_in(sample.reader), "/documents/exposition/")

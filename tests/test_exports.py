@@ -123,7 +123,9 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
     """The sample fleet with at least one record of every type."""
     from airworthiness_plus.people import services as people_services
     from airworthiness_plus.people.models import StaffGroup
+    from airworthiness_plus.sample import documentation
 
+    documentation.add(sample.ours, sample.administrator)
     with working_for(sample.ours.id, sample.administrator.id):
         engineer = people_services.add_person(
             organisation=sample.ours,
