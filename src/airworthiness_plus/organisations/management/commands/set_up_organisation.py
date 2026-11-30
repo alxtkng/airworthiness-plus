@@ -9,12 +9,12 @@ The password is typed at a prompt and is never an argument, so it is not
 left in the shell history or the process list.
 """
 
-import getpass
 from typing import Any
 
 from django.core.exceptions import ValidationError
 from django.core.management.base import BaseCommand, CommandError
 
+from airworthiness_plus.organisations.management import prompt_administrator_password
 from airworthiness_plus.organisations.models import Privilege
 from airworthiness_plus.organisations.provisioning import provision_organisation
 
@@ -37,9 +37,7 @@ class Command(BaseCommand):
         ]
         full_name = input("Administrator Full Name: ").strip()
         username = input("Administrator User Name: ").strip()
-        password = getpass.getpass("Administrator Password: ")
-        if password != getpass.getpass("Administrator Password Again: "):
-            raise CommandError("The two passwords differ")
+        password = prompt_administrator_password()
         try:
             organisation, user = provision_organisation(
                 name=name,
