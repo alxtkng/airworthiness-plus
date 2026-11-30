@@ -32,6 +32,7 @@ from airworthiness_plus.maintenance_data import forms as maintenance_data
 from airworthiness_plus.modifications import forms as modifications
 from airworthiness_plus.organisations import forms as organisations
 from airworthiness_plus.people import forms as people
+from airworthiness_plus.permits import forms as permits
 from airworthiness_plus.planning import forms as planning
 from airworthiness_plus.programme import forms as programme
 from airworthiness_plus.releases import forms as releases
@@ -71,6 +72,10 @@ WRITES: dict[str, Sets] = {
     "decide_calibration_certificate": (calibration.DecisionForm,),
     "reinstate_calibrated_tool": (calibration.ReinstateForm,),
     "add_tool": (tooling.RegistrationForm,),
+    "add_flight_conditions": (permits.ConditionsForm,),
+    "attest_conformity": (permits.AttestationForm,),
+    "issue_permit": (permits.IssueForm,),
+    "permit_notice": (permits.NoticeForm,),
     "start_alternative": (assessments.AssessmentForm,),
     "alternative_step": (assessments.StepForm,),
     "alternative_decision": (assessments.DecisionForm,),
@@ -285,6 +290,9 @@ READS = frozenset(
         "custody_appointments",
         "stores_disposition",
         "tool_register",
+        "permits",
+        "flight_conditions",
+        "permit",
         "alternative_tooling",
         "alternative_tool",
         "tooling_needs",

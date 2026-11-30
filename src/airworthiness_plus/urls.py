@@ -26,6 +26,7 @@ from airworthiness_plus.maintenance_data import views as data
 from airworthiness_plus.modifications import views as modifications
 from airworthiness_plus.organisations import views as settings
 from airworthiness_plus.people import views as people
+from airworthiness_plus.permits import views as permits
 from airworthiness_plus.planning import views as planning
 from airworthiness_plus.programme import views as programme
 from airworthiness_plus.releases import views as releases
@@ -53,6 +54,25 @@ urlpatterns: list[URLPattern | URLResolver] = [
         logistics.record_receiving_disposition,
         name="record_receiving_disposition",
     ),
+    path("permits/", permits.permits, name="permits"),
+    path("permits/conditions/add/", permits.add_flight_conditions, name="add_flight_conditions"),
+    path(
+        "permits/conditions/<uuid:conditions_id>/",
+        permits.flight_conditions,
+        name="flight_conditions",
+    ),
+    path(
+        "permits/conditions/<uuid:conditions_id>/attest/",
+        permits.attest_conformity,
+        name="attest_conformity",
+    ),
+    path(
+        "permits/attestations/<uuid:attestation_id>/issue/",
+        permits.issue_permit,
+        name="issue_permit",
+    ),
+    path("permits/<uuid:permit_id>/", permits.permit, name="permit"),
+    path("permits/<uuid:permit_id>/notice/", permits.permit_notice, name="permit_notice"),
     path("stores/", logistics.stores_stock, name="stores_stock"),
     path("stores/quarantine/", quarantine.quarantine_register, name="quarantine_register"),
     path("stores/quarantine/add/", quarantine.quarantine_add, name="quarantine_add"),

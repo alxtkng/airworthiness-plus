@@ -16,6 +16,7 @@ Each function below is added on the data layer of ADR-0002: a record table under
 |---|---|---|---|
 | Quarantine and Scrap: the decision on unserviceable and unsalvageable components, by the person named for it, and what was done | ML.A.504; M.A.504; 145.A.42(a), (c); CAO.A.030(b); AMC1 CAO.A.030(k), (m), (n) | REQ-460 to REQ-463 | C.3 |
 | Alternative Tooling and Tooling Need Evaluations | CAO.A.050(a), (b); AMC1 CAO.A.050(a); CAO.A.105(b); 145.A.40(a); AMC 145.A.40(a) | REQ-464 to REQ-467 | C.3 |
+| Permits to Fly: flight conditions approved under 21.A.710, the attestation of conformity, the permit (CAA Form 20b), its copy, revocation and return | CAO.A.095(d); CAO.A.090(a)(4); 21.A.701(a)(11), (16); 21.A.708; 21.A.710; 21.A.711(d) to (g); 21.A.723 | REQ-468 to REQ-474 | B.11, B.12 |
 
 Later pull requests of the phase add their functions to this table.
 

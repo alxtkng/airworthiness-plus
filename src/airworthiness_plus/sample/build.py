@@ -40,6 +40,7 @@ from airworthiness_plus.sample import (
     logistics_close_out,
     phase1,
     planning,
+    procedures,
     stores,
     suppliers,
     tools,
@@ -658,4 +659,5 @@ def build(ours: Organisation, administrator: User) -> Staff:
     impact.add(ours, administrator)
     logistics_close_out.add_quarantine(ours, administrator)
     logistics_close_out.add_tooling(ours, administrator)
+    procedures.add_permits(ours, administrator)
     return people

@@ -66,6 +66,10 @@ class Action(Enum):
     RECORD_QUARANTINE = "Record Quarantine and Scrap"
     NAME_QUARANTINE_RESPONSIBILITIES = "Name Quarantine Responsibilities"
     RECORD_TOOLING_ASSESSMENT = "Record Tooling Assessments"
+    RECORD_FLIGHT_CONDITIONS = "Record Flight Conditions"
+    ATTEST_FLIGHT_CONDITIONS = "Attest Conformity with Flight Conditions"
+    ISSUE_PERMIT_TO_FLY = "Issue Permit to Fly"
+    RECORD_PERMIT_NOTICE = "Record Permit to Fly Notices"
     PLAN_WORK_PACKAGE = "Plan Work Package"
     RECORD_WORK_CARD = "Record Work Card Evidence"
     RECORD_WORK_ORDER = "Record Work Order"
@@ -128,6 +132,10 @@ MATRIX: dict[Action, frozenset[Role]] = {
     Action.RECORD_QUARANTINE: frozenset({_MANAGER, _RECORDS}),
     Action.NAME_QUARANTINE_RESPONSIBILITIES: frozenset({_MANAGER}),
     Action.RECORD_TOOLING_ASSESSMENT: frozenset({_MANAGER, _RECORDS}),
+    Action.RECORD_FLIGHT_CONDITIONS: frozenset({_MANAGER, _REVIEW}),
+    Action.ATTEST_FLIGHT_CONDITIONS: frozenset({_REVIEW}),
+    Action.ISSUE_PERMIT_TO_FLY: frozenset({_REVIEW}),
+    Action.RECORD_PERMIT_NOTICE: frozenset({_MANAGER, _REVIEW}),
     Action.PLAN_WORK_PACKAGE: frozenset({_MANAGER, _RECORDS}),
     Action.RECORD_WORK_CARD: frozenset({_MANAGER, _RECORDS}),
     Action.RECORD_WORK_ORDER: frozenset({_MANAGER, _RECORDS}),
