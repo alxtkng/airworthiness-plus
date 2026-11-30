@@ -126,3 +126,38 @@ def test_hazard_assessment_verification_and_review(
             {"text": "Amend Inspection Form", "owner": "Lucy Grant", "due_on": "2026-12-18"},
         )
         expect(page.get_by_role("link", name="Amend Inspection Form")).to_be_visible()
+
+
+def test_external_occurrence_and_its_follow_up(
+    chromium: Browser, live_site: str, personas: dict[str, tuple[Account, ...]]
+) -> None:
+    actor = next(a for a in personas["your-organisation"] if a.role == Role.SAFETY_MANAGER)
+    with signed_in(chromium, live_site, actor) as page:
+        page.goto("/occurrence-reports/")
+        expect(page.get_by_role("link", name="OR-2026-002")).to_be_visible()
+        page.get_by_role("link", name="Record an Occurrence").click()
+        submit_values(
+            page,
+            "Record Occurrence",
+            {
+                "description": "Fuel Sample Discoloured",
+                "identified_at": "2026-11-18T11:00",
+                "identified_by": "Lucy Grant",
+            },
+        )
+        submit_values(
+            page,
+            "Record Sending",
+            {
+                "recipient": "Civil Aviation Authority",
+                "sent_at": "2026-11-18T14:00",
+                "reference": "Sample Receipt",
+            },
+        )
+        submit_values(
+            page,
+            "Record Follow-Up",
+            {"followed_on": "2026-11-20", "preventive_action": "Replaced Fuel Sample Cup"},
+        )
+        expect(page.locator("main")).to_contain_text("Closed")
+        expect(page.locator("main")).to_contain_text("Replaced Fuel Sample Cup")

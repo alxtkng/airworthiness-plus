@@ -15,6 +15,7 @@ from airworthiness_plus.organisations.models import Organisation
 class Part(models.TextChoices):
     """A part of the sample that is added once."""
 
+    OCCURRENCES = "Occurrence Reports", "Occurrence Reports"
     MANAGEMENT = "Management System", "Management System"
     PEOPLE = "People", "People"
     WORK_PACKAGES = "Work Packages", "Work Packages"

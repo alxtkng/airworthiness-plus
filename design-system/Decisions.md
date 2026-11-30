@@ -741,3 +741,9 @@ Read in the CAA's UK Regulation (EU) No. 1321/2014, Fifth edition, amendment 2, 
 | Findings, Part-CAMO and Part-145 | Root cause and contributing factors, a corrective action plan, implementation demonstrated within the agreed period; the analysis asks why, not who | CAMO.A.150, AMC1 and GM1 CAMO.A.150; 145.A.95, AMC1 145.A.95 |
 | Authority findings and periods | Level 1: immediate action to revoke, limit or suspend; Level 2: a corrective action period of no more than 3 months, extendable with a plan | CAO.B.060(a); CAMO.B.350(d); 145.B.350(e) |
 | Authority oversight, Part-CAO | An audit at periods not exceeding 24 months, concentrating on notified changes; a meeting with the accountable manager at least once every 24 months | CAO.B.055(b), (f) |
+
+### External reporting times and recipients
+
+The initial clock counts 72 elapsed hours through both United Kingdom clock changes. The follow-up uses the local calendar day. An owner's receipt remains distinct from the CAA receipt. [ML.A.202](https://regulatorylibrary.caa.co.uk/1321-2014/Content/Document%20Structure/05b%20ML/2%20Regs/03780_ML.A.202.htm)
+
+For Part-145, 145.A.60 remains applicable alongside the additional management system reporting provisions in 145.A.61. The 72-hour deadline in 145.A.60(e) concerns the organisation identifying the condition. [145.A.60](https://regulatorylibrary.caa.co.uk/1321-2014/Content/Document%20Structure/02%20145/2%20Regs/01654%20145.A.60%20Occurrence%20reporting.htm)

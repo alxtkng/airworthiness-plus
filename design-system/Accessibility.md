@@ -497,3 +497,7 @@ The live browser journey opens an audit, records a finding and follows the actio
 ## Hazard Log
 
 The register and detail show the risk class and both scale values in words. The browser journey enters a hazard, records a second assessment, records endorsement, reviews the hazard and assigns an action.
+
+## Occurrence Reports
+
+The register and report pages spell out the sending and follow-up status. The application accepts United Kingdom local time at entry, and the reporting clock uses elapsed hours across clock changes. The browser journey enters and follows up a sample report with a separate sending receipt.
