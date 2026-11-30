@@ -69,13 +69,13 @@ def cells(body: str) -> list[list[str]]:
 
 REGISTER = [
     ["Combined Airworthiness Exposition", "Exposition", "Revision 7", "30 October 2026",
-     "[Compliance Monitoring Manager]", "30 October 2027", "", "Revision 8, Draft"],
-    ["Company Forms", "Forms", "Issue 12", "30 October 2026", "[Compliance Monitoring Manager]",
+     "[Quality Manager]", "30 October 2027", "", "Revision 8, Draft"],
+    ["Company Forms", "Forms", "Issue 12", "30 October 2026", "[Quality Manager]",
      "30 October 2027", "", "Issue 13, In Review"],
     ["Hangar Rules and Fire Precautions", "Local Procedure", "Issue 4", "12 March 2026",
      "[Maintenance Manager]", "12 December 2026, 24 Days", "Due Soon", ""],
     ["Human Factors Training Syllabus", "Training", "Issue 2", "6 January 2026",
-     "[Compliance Monitoring Manager]", "6 January 2027", "", ""],
+     "[Quality Manager]", "6 January 2027", "", ""],
     ["Safety Policy and Objectives", "Safety Policy", "Issue 3", "1 June 2026",
      "[Accountable Manager]", "1 June 2027", "", ""],
 ]  # fmt: skip
@@ -505,10 +505,12 @@ def test_an_organisation_without_part_cao_is_told_the_layout_is_part_caos(sample
     # Its Administrator has a first password still to change: read as its Read Only user.
     reader = user_named("reader@second-organisation.example")
     body = page(signed_in(reader), "/documents/exposition/")
-    assert "The Layouts for a Part-CAMO, CAP 2153, and a Part-145, CAP 2375" in body
+    assert "This Is the Layout of AMC1 CAO.A.025 for a Part-CAO" in body
     assert "The Exposition Is Not in the Register of Controlled Documents" in body
     # The first organisation, a Part-CAO, is not told so.
-    assert "CAP 2153" not in page(signed_in(sample.reader), "/documents/exposition/")
+    assert "This Is the Layout of AMC1 CAO.A.025 for a Part-CAO" not in page(
+        signed_in(sample.reader), "/documents/exposition/"
+    )
 
 
 def test_review_forms_offer_unique_controls_and_the_next_review(sample: Sample) -> None:
@@ -544,11 +546,6 @@ def test_repeated_transition_shows_its_reason(sample: Sample) -> None:
 def test_exposition_links_current_non_cao_approval_procedures_when_available(
     sample: Sample,
 ) -> None:
-    from django.test import override_settings
-    from django.urls import path
-
-    from airworthiness_plus import urls
-    from airworthiness_plus.documentation import views
     from airworthiness_plus.sample import second
     from tests.conftest import as_owner
     from tests.test_second_organisation import PASSWORD, user_named
@@ -557,17 +554,10 @@ def test_exposition_links_current_non_cao_approval_procedures_when_available(
         second.seed(PASSWORD)
     reader = signed_in(user_named("reader@second-organisation.example"))
     target = "/documentation/procedures-by-approval/"
-    assert target not in page(reader, "/documents/exposition/")
-
-    class Integrated:
-        urlpatterns = (
-            *urls.urlpatterns,
-            path(target[1:], views.exposition_page, name="procedures_by_approval"),
-        )
-
-    with override_settings(ROOT_URLCONF=Integrated):
-        assert f'href="{target}"' in page(reader, "/documents/exposition/")
-        assert target not in page(signed_in(sample.reader), "/documents/exposition/")
+    link = f'<a href="{target}">Selected Exposition Chapters for Your Approvals</a>'
+    assert link in page(reader, "/documents/exposition/")
+    assert link not in page(signed_in(sample.reader), "/documents/exposition/")
+    assert "Procedures by Approval" in page(reader, target)
 
 
 def test_exposition_reveals_only_installed_phase_four_procedures(sample: Sample) -> None:

@@ -363,38 +363,6 @@ REQ-685,Organisation Changes,Must,Test,OrganisationChange and changes_page,test_
 REQ-686,Organisation Changes,Must,Test,changes.validate_change,test_organisation_changes: test_prior_change_requires_approval_before_implementation,CAO.B.065(a) and CAMO.A.130(b) and 145.A.85(b),Tested
 REQ-687,Organisation Changes,Must,Golden,changes.notification_deadline and status,test_organisation_changes: test_cao_submission_deadline and test_cao_own_procedure_notification_and_isolation,CAO.A.105(b),Tested
 REQ-688,Organisation Changes,Must,Test,changes.add_evidence and change_views.record_change_evidence,test_organisation_changes: test_cao_submission_deadline and test_cao_own_procedure_notification_and_isolation,CAMO.A.130(c) and 145.A.85(c),Tested
-REQ-500,Management System,Must,Test,accounts.roles and migration 0010,test_roles.py role matrix and database constraints,"Decisions.md, Phase 5 Management System",Tested
-REQ-501,Occurrence Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-502,Occurrence Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-503,Occurrence Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-504,Occurrence Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-505,Occurrence Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-506,Safety Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-507,Safety Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-508,Safety Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-509,Safety Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-510,Safety Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-511,Hazard Log,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-512,Hazard Log,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-513,Hazard Log,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-514,Hazard Log,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-515,Hazard Log,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-516,Hazard Log,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-517,Hazard Log,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-520,Actions,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-521,Actions,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-522,Actions,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-523,Actions,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-524,Compliance Monitoring,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-525,Compliance Monitoring,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-526,Compliance Monitoring,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-527,Compliance Monitoring,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-528,Compliance Monitoring,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-529,Compliance Monitoring,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-530,Compliance Monitoring,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-531,Compliance Monitoring,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-532,Management System,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-533,Management System,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
 REQ-689,Organisation Oversight,Must,Test,AuthorityAudit and Oversight board,test_authority_oversight: test_authority_sample_and_level_one_urgency,Oversight board and Phase 5 Organisation Regulation Facts,Tested
 REQ-690,Organisation Oversight,Must,Test,oversight.services.record_audit,test_authority_oversight: test_authority_audit_and_finding_from_plan_to_closure,Oversight board and Phase 5 Organisation Regulation Facts,Tested
 REQ-691,Organisation Oversight,Must,Golden,oversight.services.initial_period and raise_finding,test_authority_oversight: test_level_two_initial_period_bounds and test_authority_sample_and_level_one_urgency,Oversight board and Phase 5 Organisation Regulation Facts,Tested
@@ -509,7 +477,7 @@ REQ-661,Help,Must,Test,"airworthiness_plus.help.content.ENTRIES; content.unmatch
 REQ-662,Help,Must,Test,"airworthiness_plus.help.content.Correction","test_help: the_board_references_are_corrected_from_the_record, help_gives_all_three_extension_conditions_from_the_extension_form","Decisions.md, Corrections to the Help Board",Tested
 REQ-663,Help,Must,Test,"airworthiness_plus.help.content.TIME_LIMITS; TimeLimit.says","test_help: a_time_limit_is_read_from_the_constant_the_system_uses, the_experience_windows_come_from_the_rules, a_lead_time_is_the_organisations_setting, a_limit_not_yet_in_the_code_is_to_be_confirmed_when_its_phase_lands, help_shows_the_lead_times_of_the_organisation_signed_in","Decisions.md, Phase 9 Help",Tested
 REQ-664,Help,Must,Test,"airworthiness_plus.help.views.status_lines","test_help: the_status_marks_are_read_from_the_words_the_system_marks","Decisions.md, Interface",Tested
-REQ-665,Help,Should,Test,"airworthiness_plus.help.content.COMPETENCY_SCALE, ASSESSMENT_STAGES, BEHAVIOURS","test_help: the_competency_scale_waits_for_phase_7","Decisions.md, Canvas Build, decision 6",Tested
+REQ-665,Help,Should,Test,"airworthiness_plus.help.content.COMPETENCY_SCALE, ASSESSMENT_STAGES, BEHAVIOURS","test_help: the_competency_scale_is_available_with_the_assessment","Decisions.md, Canvas Build, decision 6",Tested
 REQ-666,Help,Must,Test,"help/help.html: On This Page navigation, data-search, item anchors","test_help: the_help_page_shows_every_item_with_a_way_to_find_one, an_item_is_found_by_the_search_above_the_table_in_a_browser; test_accessibility: every_page_has_its_structure","Decisions.md, Phase 9 Help",Tested
 REQ-667,Help,Must,Test,"airworthiness_plus.help.views.help_page; navigation.BOARD Help item","test_help: help_is_built_for_every_role_and_marked_where_it_stands, help_shows_the_lead_times_of_the_organisation_signed_in; test_navigation: the_sidebar_shows_every_page_and_marks_what_is_not_built","Decisions.md, Phase 9 Help",Tested
 REQ-740,Part-CAMO and Part-145 Procedures,Must,Test,airworthiness_plus.approval_procedures.exposition.CHAPTERS,"test_engineering_designs: the_exposition_index_only_shows_the_approvals_held; test_approval_procedures_exposition: each_chapter_done_by_a_module_names_a_page_shown_for_its_approval, the_chapters_are_those_named_beyond_part_cao","Procedures.md, Part-CAMO and Part 145 Procedures",Tested

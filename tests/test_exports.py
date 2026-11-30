@@ -624,11 +624,11 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
         access = QuarantineResponsibility.objects.filter(person_name="Sam Patel").get()
         quarantine.end_responsibility(access, ends_on=TODAY, reason="[Handover to Line]")
     # Phase 4.5 procedures: a permit to fly and what followed it (REQ-468 to REQ-474).
-    from airworthiness_plus.sample import procedures
+    from airworthiness_plus.sample import procedures as sample_procedures
 
-    assert procedures.add_permits(sample.ours, sample.administrator) == 1
-    assert procedures.add_fabrication(sample.ours, sample.administrator) == 1
-    assert procedures.add_equipment_lists(sample.ours, sample.administrator) == 1
+    assert sample_procedures.add_permits(sample.ours, sample.administrator) == 1
+    assert sample_procedures.add_fabrication(sample.ours, sample.administrator) == 1
+    assert sample_procedures.add_equipment_lists(sample.ours, sample.administrator) == 1
     from airworthiness_plus.defects import services as defect_services
     from airworthiness_plus.equipment_lists import services as list_services
     from airworthiness_plus.equipment_lists.models import EquipmentItem
@@ -670,10 +670,10 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
         )
     # The technical log system and the details of a flight (REQ-489 to REQ-494).
     from airworthiness_plus.defects.technical_log import record_current_release
-    from airworthiness_plus.sample import procedures
+    from airworthiness_plus.sample import procedures as sample_procedures
 
     with working_for(sample.ours.id, sample.lucy.id):
-        procedures.add_technical_log(sample.ours, sample.lucy)
+        sample_procedures.add_technical_log(sample.ours, sample.lucy)
         release = Release.objects.filter(work__aircraft=cdef).order_by("issued_on", "pk").first()
         assert release is not None
         record_current_release(
@@ -815,10 +815,6 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
     sample: Sample, fleet: dict[str, Aircraft], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """REQ-135. Every type of record, compared with the database, with its whole history."""
-    from airworthiness_plus.people.models import RecurrentTraining
-    from airworthiness_plus.sample import competency, training
-    from airworthiness_plus.training import services as training_services
-    from airworthiness_plus.training.models import AssessmentStandard, Subject
     from uuid import uuid4
 
     from airworthiness_plus.commercial import marketplace
@@ -826,7 +822,11 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
     from airworthiness_plus.commercial.invoices import raise_invoice, record_payment
     from airworthiness_plus.commercial.models import InvoiceKind, Method, Source
     from airworthiness_plus.commercial.quotes import Line, write_quote
+    from airworthiness_plus.people.models import RecurrentTraining
     from airworthiness_plus.releases.models import Release
+    from airworthiness_plus.sample import competency, training
+    from airworthiness_plus.training import services as training_services
+    from airworthiness_plus.training.models import AssessmentStandard, Subject
     from tests.test_calibration import (
         certificate,
         complete_results,
@@ -2311,6 +2311,11 @@ def test_the_export_pages_follow_the_role_matrix(
     """REQ-006, threat TH-008, planned test T-SEC-011. Refusals are logged."""
     user = sample.by_role()[role]
     client = signed_in(user)
+    records_page = get(client, "/imports/")
+    assert records_page.status_code == 200
+    assert (b'href="/records-export/"' in records_page.content) == permitted(
+        user.roles, Action.EXPORT_RECORDS
+    )
     refusals = 0
     for method, path, action in addresses(fleet):
         status = call(client, method, path).status_code

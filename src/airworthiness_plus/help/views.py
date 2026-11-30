@@ -19,6 +19,7 @@ from airworthiness_plus.help import content
 from airworthiness_plus.interface import formatting, navigation
 from airworthiness_plus.organisations import approvals
 from airworthiness_plus.organisations.models import ApprovalType, Organisation
+from airworthiness_plus.training.competency import minimum_for
 
 APPROVALS = (ApprovalType.PART_CAO, ApprovalType.PART_CAMO, ApprovalType.PART_145)
 # navigation.navigation shows Logistics only to an organisation that holds
@@ -181,11 +182,8 @@ def help_page(request: HttpRequest) -> HttpResponse:
             "settings": limit_lines(organisation, settings=True),
             "limits": limit_lines(organisation, settings=False),
             "scale": content.COMPETENCY_SCALE,
-            "scale_lands_with": content.COMPETENCY_SCALE_LANDS_WITH,
+            "minimum_score": minimum_for(user),
             "stages": content.ASSESSMENT_STAGES,
             "behaviours": content.BEHAVIOURS,
-            "competency_built": not next(
-                entry for entry in content.ENTRIES if entry.item == "Competency Assessments"
-            ).not_yet_built,
         },
     )

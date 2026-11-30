@@ -5,12 +5,14 @@ from typing import Any
 
 from airworthiness_plus.organisations.models import ApprovalType, ChangeCategory, OrganisationChange
 
+CAO_NOTIFICATION_DAYS = 15
+
 
 def notification_deadline(
     approval: str, made_on: date | None, procedure_due_on: date | None
 ) -> date | None:
     if approval == ApprovalType.PART_CAO:
-        return made_on + timedelta(days=15) if made_on else None
+        return made_on + timedelta(days=CAO_NOTIFICATION_DAYS) if made_on else None
     return procedure_due_on
 
 

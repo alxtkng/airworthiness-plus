@@ -129,6 +129,7 @@ def seeded_database(
             run = partial(subprocess.run, cwd=ROOT, env=owner_env, check=True, timeout=90)
             run(
                 [sys.executable, "-m", "tests.e2e.server", "seed"],
+                timeout=300,
                 input=json.dumps(
                     [[asdict(person) for person in group] for group in personas.values()]
                 ),

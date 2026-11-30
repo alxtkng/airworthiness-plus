@@ -28,10 +28,15 @@ from enum import StrEnum
 from airworthiness_plus.aircraft import views as aircraft_views
 from airworthiness_plus.interface import formatting, navigation
 from airworthiness_plus.logistics.models import ItemClass
-from airworthiness_plus.organisations import configuration
+from airworthiness_plus.management_system import occurrences
+from airworthiness_plus.management_system import services as monitoring
+from airworthiness_plus.organisations import changes, configuration
 from airworthiness_plus.organisations.models import Organisation
+from airworthiness_plus.oversight import services as oversight
 from airworthiness_plus.programme import due
 from airworthiness_plus.reviews.forms import ExtensionForm
+from airworthiness_plus.training import services as training
+from airworthiness_plus.training.models import Subject
 from airworthiness_rules import (
     acceptance,
     components,
@@ -46,10 +51,6 @@ from airworthiness_rules import (
 )
 from airworthiness_rules.intervals import Unit
 
-PHASE_5 = "Phase 5, Management System and Organisation"
-PHASE_6 = "Phase 6, Documentation"
-PHASE_7 = "Phase 7, Training"
-PHASE_8 = "Phase 8, Commercial"
 NO_PHASE = "No Phase of the Canvas Build"
 
 REGULATION_FACTS = "Regulation Facts, Decisions.md"
@@ -161,8 +162,6 @@ ENTRIES: tuple[Entry, ...] = (
         "Hazards, Their Assessment Before and After Mitigation, and the Mitigation",
         "CAMO.A.200(a)(3), 145.A.200(a)(3). Part-CAO Has No Such Point: Shown to It by "
         "Decision 5 of the Canvas Build",
-        not_yet_built=True,
-        comes_with=PHASE_5,
         corrections=(
             Correction(
                 "CAMO.A.200, 145.A.200; Shown for Part-CAMO and Part-145",
@@ -177,8 +176,6 @@ ENTRIES: tuple[Entry, ...] = (
         "Feedback to the Reporter",
         "CAMO.A.202, 145.A.202. Part-CAO Has No Such Point: Shown to It by Decision 5 of "
         "the Canvas Build",
-        not_yet_built=True,
-        comes_with=PHASE_5,
         corrections=(
             Correction(
                 "Shown for Part-CAMO and Part-145",
@@ -190,8 +187,6 @@ ENTRIES: tuple[Entry, ...] = (
         "Occurrence Reports",
         "Reports Sent Outside the Organisation, the Reporting Deadline and the Follow-Up Report",
         "ML.A.202, M.A.202; CAMO.A.160 and 145.A.60 for the Organisation",
-        not_yet_built=True,
-        comes_with=PHASE_5,
         corrections=(
             Correction(
                 "ML.A.202, M.A.202",
@@ -204,8 +199,6 @@ ENTRIES: tuple[Entry, ...] = (
         "The Audit Programme and Its Findings, Each With Root Cause, Corrective Action and "
         "Verification, at Level 1 or Level 2",
         "CAO.A.100, CAMO.A.200(a)(6), 145.A.200(a)(6)",
-        not_yet_built=True,
-        comes_with=PHASE_5,
         corrections=(
             Correction(
                 "CAO.A.100, CAMO.A.200",
@@ -218,8 +211,6 @@ ENTRIES: tuple[Entry, ...] = (
         "Actions",
         "One List of Actions From Hazards and From Findings",
         "CAO.A.100, CAO.A.115",
-        not_yet_built=True,
-        comes_with=PHASE_5,
         corrections=(
             Correction(
                 "CAO.A.100",
@@ -332,8 +323,6 @@ ENTRIES: tuple[Entry, ...] = (
         "Training Repeated on a Cycle for Each Person: Human Factors, Electrical Wiring "
         "Interconnection System, Fuel Tank Safety and Continuation Training, With Due Dates",
         "145.A.30(e), 145.A.35(d)",
-        not_yet_built=True,
-        comes_with=PHASE_7,
         corrections=(
             Correction(
                 "145.A.30(e)",
@@ -346,8 +335,6 @@ ENTRIES: tuple[Entry, ...] = (
         "Aircraft Maintenance Licence",
         "Basic Examinations, the Experience Logbook, Type Training and On the Job Training",
         "66.A.25, 66.A.30, 66.A.45, Appendices II and III to Part-66",
-        not_yet_built=True,
-        comes_with=PHASE_7,
         corrections=(
             Correction(
                 "Part-66",
@@ -360,8 +347,6 @@ ENTRIES: tuple[Entry, ...] = (
         "Assessments of Knowledge, Performance, Ability and Behaviours, Their Effect on "
         "Authorisation, Support Measures and Triggers, and the Assessment Form",
         "145.A.30(e), CAO.A.035(e)",
-        not_yet_built=True,
-        comes_with=PHASE_7,
         corrections=(
             Correction(
                 "145.A.30(e)",
@@ -375,8 +360,6 @@ ENTRIES: tuple[Entry, ...] = (
         "The Register of Controlled Documents, With Revision, Owner and Next Review, "
         "Including the Combined Airworthiness Exposition",
         "CAO.A.025, AMC1 CAO.A.025",
-        not_yet_built=True,
-        comes_with=PHASE_6,
         corrections=(
             Correction("CAO.A.025", "AMC1 CAO.A.025 Added for the Layout of the Exposition"),
         ),
@@ -384,23 +367,19 @@ ENTRIES: tuple[Entry, ...] = (
     Entry(
         "Maintenance Data",
         "The Maintenance Data Held, Its Revisions and Amendment Checks, and the Status of "
-        "Customer-Supplied Data",
+        "Customer-Supplied Data and Data Queries With Their Correspondence",
         "ML.A.401, 145.A.45, CAO.A.055",
     ),
     Entry(
         "Revisions",
         "Revisions in Progress and Issued, and What Changed",
         "CAO.A.025",
-        not_yet_built=True,
-        comes_with=PHASE_6,
     ),
     Entry(
         "Required Reading",
         "Documents and Notices Assigned to Staff, and Who Has Acknowledged Them",
         "AMC2 CAO.A.025 Point (a), Familiarity With Relevant Exposition Sections. "
         "GM1 145.A.200(a)(4), Safety Promotion",
-        not_yet_built=True,
-        comes_with=PHASE_6,
         corrections=(
             Correction(
                 "GM1 145.A.200(a)(4)",
@@ -413,8 +392,6 @@ ENTRIES: tuple[Entry, ...] = (
         "Notices",
         "Safety and Quality Notices to Staff",
         "GM1 145.A.200(a)(4), Safety Promotion",
-        not_yet_built=True,
-        comes_with=PHASE_6,
         corrections=(
             Correction(
                 "GM1 145.A.200(a)(4)",
@@ -439,8 +416,6 @@ ENTRIES: tuple[Entry, ...] = (
         "Changes",
         "Changes to the Approval, and Whether the Civil Aviation Authority Was Told in Time",
         "CAO.A.105, CAMO.A.130, 145.A.85",
-        not_yet_built=True,
-        comes_with=PHASE_5,
         corrections=(
             Correction(
                 "CAO.A.105",
@@ -452,8 +427,6 @@ ENTRIES: tuple[Entry, ...] = (
         "Oversight",
         "The Civil Aviation Authority's Audits of the Organisation and Their Findings",
         "CAO.B.055, CAO.B.060, CAMO.B.305, CAMO.B.350, 145.B.305, 145.B.350",
-        not_yet_built=True,
-        comes_with=PHASE_5,
         corrections=(
             Correction(
                 "CAO.B.055",
@@ -478,8 +451,6 @@ ENTRIES: tuple[Entry, ...] = (
         "Approved Organisations From the Civil Aviation Authority Lists, by Legal Entity, to "
         "Send an Enquiry or Add as a Supplier",
         "None: Ours, Decision 8 of the Canvas Build",
-        not_yet_built=True,
-        comes_with=PHASE_8,
         corrections=(Correction("No Point Given", "Ours, Decision 8 of the Canvas Build"),),
     ),
     Entry(
@@ -487,8 +458,6 @@ ENTRIES: tuple[Entry, ...] = (
         "Requests for Work With a Reply Deadline, Priced Quotes, and an Accepted Quote as "
         "the Written Work Order",
         "CAO.A.055(b)",
-        not_yet_built=True,
-        comes_with=PHASE_8,
     ),
     Entry(
         "Customers",
@@ -499,14 +468,40 @@ ENTRIES: tuple[Entry, ...] = (
         "Invoices",
         "Invoices for Released Work and Contract Fees, and What Is Unpaid",
         "None: Ours, Decision 7 of the Canvas Build",
-        not_yet_built=True,
-        comes_with=PHASE_8,
     ),
     Entry(
         "Settings",
         "The Organisation's Details, Approvals Held, Deferral Limits, Alert Lead Times and "
         "Reweigh Threshold, and the Rules of Planning",
         "None: Each Is the Organisation's Own, Shown Beside the Point It Serves",
+    ),
+    Entry(
+        "Modification and Repair Designs",
+        "Design Revisions, Applicability, Internal Acceptance and "
+        "Evidence of Submission to the Authority",
+        "CAMO.A.315(b)(3), ML.A.304; CAP 2153 1.9",
+    ),
+    Entry(
+        "Concessions",
+        "Concession Requests, Validation, Authority Decisions, Granted "
+        "Conditions and Compliance Follow-Up",
+        "AMC1 145.A.70(a); CAP 2375 3.16",
+    ),
+    Entry(
+        "External Working Teams",
+        "Agreements With External Teams, Oversight, Concurrent Work and Responsibility for Release",
+        "145.A.47(d), GM1 145.A.47(d), GM2 145.A.205; CAP 2375 3.18",
+    ),
+    Entry(
+        "Procedures by Approval",
+        "Exposition Chapters for Each Approval, With Supporting Pages and Procedures "
+        "Covered by Exposition Text",
+        "AMC1 CAMO.A.300, AMC1 145.A.70(a); CAP 2153, CAP 2375",
+    ),
+    Entry(
+        "Data Inaccuracy Reports",
+        "Maintenance Data Problems, Notification to the Author and Clarification Received",
+        "145.A.45(c), AMC1 145.A.45(c); CAP 2375 2.27",
     ),
     Entry(
         "Help",
@@ -522,6 +517,7 @@ class Source(StrEnum):
 
     REGULATION = "The Regulation's, Held in Airworthiness+"
     SETTING = "The Organisation's Setting, Changed in Settings"
+    TRAINING = "The Organisation's Setting, Changed in Recurrent Training"
     OURS = "Ours, Not the Regulation's, Held in Airworthiness+"
     TO_BE_CONFIRMED = "Not Yet in Airworthiness+"
 
@@ -828,8 +824,8 @@ TIME_LIMITS: tuple[TimeLimit, ...] = (
     TimeLimit(
         "Recurrent Training of Certifying Staff",
         "145.A.35(d)",
-        Source.TO_BE_CONFIRMED,
-        lands_with=PHASE_7,
+        Source.TRAINING,
+        lambda org: training.settings_of(org)[Subject.CONTINUATION].then_text,
     ),
     TimeLimit(
         "Minimum Inspection Programme",
@@ -919,20 +915,26 @@ TIME_LIMITS: tuple[TimeLimit, ...] = (
     TimeLimit(
         "Occurrence Report",
         "ML.A.202, M.A.202; CAMO.A.160, 145.A.60",
-        Source.TO_BE_CONFIRMED,
-        lands_with=PHASE_5,
+        Source.REGULATION,
+        lambda _: (
+            f"Within {occurrences.REPORTING_HOURS} Hours of Identification; "
+            f"Follow-Up Within {_days(occurrences.FOLLOW_UP_DAYS)} of Notification"
+        ),
     ),
     TimeLimit(
         "Changes to the Organisation, Told to the Civil Aviation Authority",
         "CAO.A.105",
-        Source.TO_BE_CONFIRMED,
-        lands_with=PHASE_5,
+        Source.REGULATION,
+        lambda _: (
+            f"Part-CAO: Within {_days(changes.CAO_NOTIFICATION_DAYS)} of the Change; "
+            "Other Approvals: By the Date Under the Approved Procedure"
+        ),
     ),
     TimeLimit(
         "Level 2 Finding",
         "CAO.B.060, CAMO.B.350, 145.B.350",
-        Source.TO_BE_CONFIRMED,
-        lands_with=PHASE_5,
+        Source.REGULATION,
+        lambda _: f"Initial Authority Deadline Within {_months(oversight.INITIAL_FINDING_MONTHS)}",
         corrections=(
             Correction(
                 "CAO.B.050, CAMO.B.350",
@@ -945,8 +947,8 @@ TIME_LIMITS: tuple[TimeLimit, ...] = (
     TimeLimit(
         "Authority Oversight Cycle",
         "CAO.B.055, CAMO.B.305, 145.B.305",
-        Source.TO_BE_CONFIRMED,
-        lands_with=PHASE_5,
+        Source.OURS,
+        lambda _: "Planned Month Recorded for Each Authority Audit",
         corrections=(
             Correction(
                 "CAMO.B.305, 145.B.305",
@@ -957,20 +959,20 @@ TIME_LIMITS: tuple[TimeLimit, ...] = (
     TimeLimit(
         "Internal Audit",
         "CAO.A.100, CAMO.A.200(a)(6), 145.A.200(a)(6)",
-        Source.TO_BE_CONFIRMED,
-        lands_with=PHASE_5,
+        Source.REGULATION,
+        lambda _: f"Audit Cycle of at Most {_months(monitoring.AUDIT_CYCLE_MONTHS)}",
     ),
     TimeLimit(
         "Human Factors Training",
         "145.A.30(e)",
-        Source.TO_BE_CONFIRMED,
-        lands_with=PHASE_7,
+        Source.TRAINING,
+        lambda org: training.settings_of(org)[Subject.HUMAN_FACTORS].then_text,
     ),
     TimeLimit(
         "Fuel Tank Safety Training",
         "AMC 145.A.30(e)",
-        Source.TO_BE_CONFIRMED,
-        lands_with=PHASE_7,
+        Source.TRAINING,
+        lambda org: training.settings_of(org)[Subject.FUEL_TANK_SAFETY].then_text,
     ),
     TimeLimit("Fleet Filter", "None", Source.OURS, _fleet_window),
     TimeLimit("Components and Life Limits Filter", "None", Source.OURS, _components_window),
@@ -992,11 +994,6 @@ class Score:
     meaning: str
     then: str
 
-
-# Decision 6 of the canvas build: the scale and its minimum are the
-# organisation's settings, with the canvas's 5 on a scale of 1 to 10 as the
-# default. No phase on main holds them yet, so no number is written here.
-COMPETENCY_SCALE_LANDS_WITH = PHASE_7
 
 COMPETENCY_SCALE: tuple[Score, ...] = (
     Score(

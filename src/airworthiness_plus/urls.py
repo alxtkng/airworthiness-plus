@@ -1,5 +1,3 @@
-"""Addresses of the application."""
-
 from django.urls import URLPattern, URLResolver, path
 
 from airworthiness_plus.acceptance import views as acceptance
@@ -7,10 +5,10 @@ from airworthiness_plus.accounts import passkey_views
 from airworthiness_plus.accounts import user_views as users
 from airworthiness_plus.accounts import views as accounts
 from airworthiness_plus.aircraft import views as aircraft
+from airworthiness_plus.approval_procedures.urls import urlpatterns as approval_procedures
 from airworthiness_plus.check_flights import views as check_flights
 from airworthiness_plus.commercial import invoice_views, marketplace_views
 from airworthiness_plus.commercial import views as commercial
-from airworthiness_plus.approval_procedures.urls import urlpatterns as approval_procedures
 from airworthiness_plus.components import views as components
 from airworthiness_plus.configuration import views as configuration
 from airworthiness_plus.contracts import views as contracts
@@ -19,8 +17,8 @@ from airworthiness_plus.dashboard import views as dashboard
 from airworthiness_plus.defects import aircraft_records, maintenance_history
 from airworthiness_plus.defects import views as defects
 from airworthiness_plus.directives import views as directives
-from airworthiness_plus.equipment_lists import views as equipment_lists
 from airworthiness_plus.documentation import views as documentation
+from airworthiness_plus.equipment_lists import views as equipment_lists
 from airworthiness_plus.exports import views as exports
 from airworthiness_plus.fabrication import views as fabrication
 from airworthiness_plus.help import views as help_views
@@ -56,95 +54,6 @@ from airworthiness_plus.training import competency_views
 from airworthiness_plus.training import views as training
 
 urlpatterns: list[URLPattern | URLResolver] = [
-    path("safety-reports/", safety_views.register, name="safety_reports"),
-    path("safety-reports/report/", safety_views.report_issue, name="report_safety_issue"),
-    path("safety-reports/<uuid:report_id>/", safety_views.detail, name="safety_report"),
-    path(
-        "safety-reports/<uuid:report_id>/assess/", safety_views.assess, name="assess_safety_report"
-    ),
-    path(
-        "safety-reports/<uuid:report_id>/feedback/",
-        safety_views.give_feedback,
-        name="safety_feedback",
-    ),
-    path("occurrence-reports/", occurrence_views.register, name="occurrences"),
-    path("occurrence-reports/add/", occurrence_views.add, name="add_occurrence"),
-    path("occurrence-reports/<uuid:report_id>/", occurrence_views.detail, name="occurrence"),
-    path(
-        "occurrence-reports/<uuid:report_id>/sendings/add/",
-        occurrence_views.add_sending,
-        name="add_occurrence_sending",
-    ),
-    path(
-        "occurrence-reports/<uuid:report_id>/follow-up/",
-        occurrence_views.follow_up,
-        name="occurrence_follow_up",
-    ),
-    # The Management System (REQ-511 to REQ-533).
-    path("hazard-log/", management.hazard_log, name="hazard_log"),
-    path("hazard-log/add/", management.add_hazard, name="add_hazard"),
-    path("hazard-log/<uuid:hazard_id>/", management.hazard_page, name="hazard"),
-    path(
-        "hazard-log/<uuid:hazard_id>/second-assessment/",
-        management.second_assessment,
-        name="hazard_second_assessment",
-    ),
-    path("hazard-log/<uuid:hazard_id>/endorse/", management.endorse_hazard, name="endorse_hazard"),
-    path("hazard-log/<uuid:hazard_id>/review/", management.review_hazard, name="review_hazard"),
-    path(
-        "hazard-log/<uuid:hazard_id>/actions/add/",
-        management.add_hazard_action,
-        name="add_hazard_action",
-    ),
-    path("actions/", management.actions_page, name="actions"),
-    path("actions/<uuid:action_id>/", management.action_page, name="action"),
-    path("actions/<uuid:action_id>/done/", management.action_done, name="action_done"),
-    path("actions/<uuid:action_id>/verify/", management.verify_action, name="verify_action"),
-    path("compliance-monitoring/", management.compliance_monitoring, name="compliance_monitoring"),
-    path("compliance-monitoring/cycles/add/", management.add_audit_cycle, name="add_audit_cycle"),
-    path(
-        "compliance-monitoring/cycles/<uuid:cycle_id>/audits/add/",
-        management.plan_audit,
-        name="plan_audit",
-    ),
-    path("compliance-monitoring/audits/<uuid:audit_id>/", management.audit_page, name="audit"),
-    path(
-        "compliance-monitoring/audits/<uuid:audit_id>/complete/",
-        management.complete_audit,
-        name="complete_audit",
-    ),
-    path(
-        "compliance-monitoring/audits/<uuid:audit_id>/findings/add/",
-        management.raise_finding,
-        name="raise_finding",
-    ),
-    path(
-        "compliance-monitoring/findings/<uuid:finding_id>/",
-        management.finding_page,
-        name="finding",
-    ),
-    path(
-        "compliance-monitoring/findings/<uuid:finding_id>/response/",
-        management.finding_response,
-        name="finding_response",
-    ),
-    path(
-        "compliance-monitoring/findings/<uuid:finding_id>/accept/",
-        management.accept_finding_plan,
-        name="accept_finding_plan",
-    ),
-    path(
-        "compliance-monitoring/findings/<uuid:finding_id>/verify/",
-        management.verify_finding,
-        name="verify_finding",
-    ),
-    path(
-        "compliance-monitoring/findings/<uuid:finding_id>/actions/add/",
-        management.add_finding_action,
-        name="add_finding_action",
-    ),
-    # Phase 10, the Part-CAMO and Part-145 procedures (REQ-740 to REQ-779).
-    *approval_procedures,
     path("goods-in/", logistics.goods_in, name="goods_in"),
     path("goods-in/receive/", logistics.receive, name="receive_item"),
     path("goods-in/<uuid:receipt_id>/", logistics.receipt, name="goods_receipt"),
@@ -158,70 +67,7 @@ urlpatterns: list[URLPattern | URLResolver] = [
         logistics.record_receiving_disposition,
         name="record_receiving_disposition",
     ),
-    path("check-flights/", check_flights.check_flights, name="check_flights"),
-    path("check-flights/plan/", check_flights.plan_check_flight, name="plan_check_flight"),
-    path("check-flights/<uuid:flight_id>/", check_flights.check_flight, name="check_flight"),
-    path(
-        "check-flights/<uuid:flight_id>/result/",
-        check_flights.record_check_flight_result,
-        name="record_check_flight_result",
-    ),
-    path("permits/", permits.permits, name="permits"),
-    path("permits/conditions/add/", permits.add_flight_conditions, name="add_flight_conditions"),
-    path(
-        "permits/conditions/<uuid:conditions_id>/",
-        permits.flight_conditions,
-        name="flight_conditions",
-    ),
-    path(
-        "permits/conditions/<uuid:conditions_id>/attest/",
-        permits.attest_conformity,
-        name="attest_conformity",
-    ),
-    path(
-        "permits/attestations/<uuid:attestation_id>/issue/",
-        permits.issue_permit,
-        name="issue_permit",
-    ),
-    path("permits/<uuid:permit_id>/", permits.permit, name="permit"),
-    path("permits/<uuid:permit_id>/notice/", permits.permit_notice, name="permit_notice"),
     path("stores/", logistics.stores_stock, name="stores_stock"),
-    path("stores/fabricated/", fabrication.fabricated_parts, name="fabricated_parts"),
-    path(
-        "stores/fabricated/scope/",
-        fabrication.list_fabrication_scope,
-        name="list_fabrication_scope",
-    ),
-    path("stores/fabricated/add/", fabrication.record_fabrication, name="record_fabrication"),
-    path("stores/fabricated/<uuid:part_id>/", fabrication.fabricated_part, name="fabricated_part"),
-    path(
-        "stores/fabricated/<uuid:part_id>/inspect/",
-        fabrication.inspect_fabricated_part,
-        name="inspect_fabricated_part",
-    ),
-    path("stores/quarantine/", quarantine.quarantine_register, name="quarantine_register"),
-    path("stores/quarantine/add/", quarantine.quarantine_add, name="quarantine_add"),
-    path("stores/quarantine/<uuid:item_id>/", quarantine.quarantine_item, name="quarantine_item"),
-    path(
-        "stores/quarantine/<uuid:item_id>/decide/",
-        quarantine.quarantine_decide,
-        name="quarantine_decide",
-    ),
-    path(
-        "stores/quarantine/<uuid:item_id>/complete/",
-        quarantine.quarantine_complete,
-        name="quarantine_complete",
-    ),
-    path(
-        "stores/quarantine/responsibilities/add/",
-        quarantine.quarantine_name,
-        name="quarantine_name",
-    ),
-    path(
-        "stores/quarantine/responsibilities/<uuid:responsibility_id>/end/",
-        quarantine.quarantine_end,
-        name="quarantine_end",
-    ),
     path("stores/<uuid:stock_id>/", logistics.stock_entry, name="stock_entry"),
     path(
         "stores/lookup-exercise/", logistics.stores_lookup_exercise, name="stores_lookup_exercise"
@@ -374,35 +220,6 @@ urlpatterns: list[URLPattern | URLResolver] = [
     path("stores/lots/<uuid:lot_id>/count/", stores.count_stock, name="count_stock"),
     path("stores/counts/<uuid:count_id>/adjust/", stores.adjust_stock, name="adjust_stock"),
     path("tools/", tooling.tool_register, name="tool_register"),
-    path("tools/alternatives/", assessments.alternative_tooling, name="alternative_tooling"),
-    path("tools/alternatives/start/", assessments.start_alternative, name="start_alternative"),
-    path(
-        "tools/alternatives/<uuid:assessment_id>/",
-        assessments.alternative_tool,
-        name="alternative_tool",
-    ),
-    path(
-        "tools/alternatives/<uuid:assessment_id>/step/",
-        assessments.alternative_step,
-        name="alternative_step",
-    ),
-    path(
-        "tools/alternatives/<uuid:assessment_id>/decision/",
-        assessments.alternative_decision,
-        name="alternative_decision",
-    ),
-    path("tools/needs/", assessments.tooling_needs, name="tooling_needs"),
-    path("tools/needs/start/", assessments.start_evaluation, name="start_evaluation"),
-    path(
-        "tools/needs/<uuid:evaluation_id>/",
-        assessments.tooling_evaluation,
-        name="tooling_evaluation",
-    ),
-    path(
-        "tools/needs/<uuid:evaluation_id>/add/",
-        assessments.add_tooling_need,
-        name="add_tooling_need",
-    ),
     path("tools/add/", tooling.add_tool, name="add_tool"),
     path("tools/delegations/", tooling.tool_delegations, name="tool_delegations"),
     path("tools/delegations/add/", tooling.add_tool_delegation, name="add_tool_delegation"),
@@ -567,52 +384,6 @@ urlpatterns: list[URLPattern | URLResolver] = [
         configuration.baseline_page,
         name="baseline",
     ),
-    # Commercial (Phase 8 of the canvas build).
-    path("marketplace/", marketplace_views.marketplace_page, name="marketplace"),
-    path("marketplace/<uuid:entity_id>/", marketplace_views.listing, name="marketplace_listing"),
-    path(
-        "marketplace/<uuid:entity_id>/enquire/",
-        marketplace_views.prepare_enquiry,
-        name="prepare_outgoing_enquiry",
-    ),
-    path(
-        "marketplace/outgoing/<uuid:enquiry_id>/",
-        marketplace_views.outgoing_enquiry,
-        name="outgoing_enquiry",
-    ),
-    path(
-        "marketplace/outgoing/<uuid:enquiry_id>/sent/",
-        marketplace_views.mark_enquiry_sent,
-        name="mark_enquiry_sent",
-    ),
-    path("invoices/", invoice_views.invoice_register, name="invoices"),
-    path("invoices/raise/", invoice_views.raise_invoice, name="raise_invoice"),
-    path("invoices/<uuid:invoice_id>/", invoice_views.invoice_page, name="invoice"),
-    path(
-        "invoices/<uuid:invoice_id>/payment/", invoice_views.record_payment, name="record_payment"
-    ),
-    path("invoices/<uuid:invoice_id>/void/", invoice_views.void_invoice, name="void_invoice"),
-    path(
-        "invoices/<uuid:invoice_id>/payment/<uuid:payment_id>/withdraw/",
-        invoice_views.withdraw_payment,
-        name="withdraw_payment",
-    ),
-    path("enquiries/", commercial.enquiries_page, name="enquiries"),
-    path("enquiries/record/", commercial.record_enquiry, name="record_enquiry"),
-    path("enquiries/<uuid:enquiry_id>/", commercial.enquiry_page, name="enquiry"),
-    path("enquiries/<uuid:enquiry_id>/reply/", commercial.reply_enquiry, name="reply_enquiry"),
-    path("enquiries/<uuid:enquiry_id>/close/", commercial.close_enquiry, name="close_enquiry"),
-    path("quotes/", commercial.quotes_page, name="quotes"),
-    path("quotes/write/", commercial.write_quote, name="write_quote"),
-    path("quotes/<uuid:quote_id>/", commercial.quote_page, name="quote"),
-    path("quotes/<uuid:quote_id>/accept/", commercial.accept_quote, name="accept_quote"),
-    path("quotes/<uuid:quote_id>/decline/", commercial.decline_quote, name="decline_quote"),
-    path("settings/commercial/", commercial.commercial_settings, name="commercial_settings"),
-    path(
-        "settings/commercial/change/",
-        commercial.change_commercial_settings,
-        name="change_commercial_settings",
-    ),
     path("contracts/", contracts.contracts_page, name="contracts"),
     path("contracts/draw-up/", contracts.draw_up_contract, name="draw_up_contract"),
     path("contracts/work-orders/add/", contracts.add_work_order, name="add_work_order"),
@@ -736,32 +507,6 @@ urlpatterns: list[URLPattern | URLResolver] = [
     path("defects/", defects.defects_page, name="defects"),
     path("defects/record/", defects.record_defect, name="record_defect"),
     path("defects/repeat/", defects.repeat_defects, name="repeat_defects"),
-    path("defects/equipment-lists/", equipment_lists.equipment_lists, name="equipment_lists"),
-    path(
-        "defects/equipment-lists/add/",
-        equipment_lists.add_equipment_list,
-        name="add_equipment_list",
-    ),
-    path(
-        "defects/equipment-lists/<uuid:list_id>/",
-        equipment_lists.equipment_list,
-        name="equipment_list",
-    ),
-    path(
-        "defects/equipment-lists/<uuid:list_id>/notice/",
-        equipment_lists.notify_equipment_list,
-        name="notify_equipment_list",
-    ),
-    path(
-        "defects/equipment-lists/<uuid:list_id>/items/",
-        equipment_lists.add_equipment_item,
-        name="add_equipment_item",
-    ),
-    path(
-        "defects/equipment-lists/<uuid:list_id>/deferrals/",
-        equipment_lists.link_list_deferral,
-        name="link_list_deferral",
-    ),
     path("defects/repeat/action/", defects.record_repeat_action, name="record_repeat_action"),
     path("defects/<uuid:defect_id>/", defects.defect_page, name="defect"),
     path("defects/<uuid:defect_id>/close/", defects.close_defect, name="close_defect"),
@@ -830,21 +575,6 @@ urlpatterns: list[URLPattern | URLResolver] = [
         aircraft_records.link_report_release,
         name="link_technical_log_release",
     ),
-    path(
-        "aircraft/<uuid:aircraft_id>/technical-log/system/",
-        aircraft_records.record_technical_log_system,
-        name="record_technical_log_system",
-    ),
-    path(
-        "aircraft/<uuid:aircraft_id>/technical-log/current-release/",
-        aircraft_records.record_current_release,
-        name="record_technical_log_current_release",
-    ),
-    path(
-        "aircraft/<uuid:aircraft_id>/technical-log/flights/<uuid:flight_id>/details/",
-        aircraft_records.record_flight_detail,
-        name="record_technical_log_flight_detail",
-    ),
     path("aircraft/add/", aircraft.add_aircraft, name="add_aircraft"),
     path("aircraft/<uuid:aircraft_id>/", aircraft.aircraft_page, name="aircraft"),
     path("aircraft/<uuid:aircraft_id>/details/", aircraft.record_details, name="aircraft_details"),
@@ -908,22 +638,6 @@ urlpatterns: list[URLPattern | URLResolver] = [
         name="terminate_directive",
     ),
     path("maintenance-data/", data.data_page, name="maintenance_data"),
-    path(
-        "maintenance-data/<uuid:data_set_id>/holding-basis/",
-        data.holding_basis,
-        name="holding_basis",
-    ),
-    path(
-        "maintenance-data/<uuid:data_set_id>/queries/add/",
-        data.add_data_query,
-        name="add_data_query",
-    ),
-    path("maintenance-data/queries/<uuid:query_id>/", data.data_query, name="data_query"),
-    path(
-        "maintenance-data/queries/<uuid:query_id>/follow-up/",
-        data.follow_up_query,
-        name="follow_up_query",
-    ),
     path("maintenance-data/add/", data.add_data, name="add_data"),
     path("maintenance-data/<uuid:data_set_id>/", data.data_set_page, name="data_set"),
     path("maintenance-data/<uuid:data_set_id>/revisions/", data.add_revision, name="add_revision"),
@@ -1042,49 +756,10 @@ urlpatterns: list[URLPattern | URLResolver] = [
     path("problem-log/", acceptance.problem_log, name="problem_log"),
     path("problem-log/add/", acceptance.add_problem, name="add_problem"),
     path("problem-log/<uuid:problem_id>/notes/", acceptance.add_note, name="add_problem_note"),
-    path("organisation/oversight/", oversight.oversight, name="authority_oversight"),
-    path(
-        "organisation/oversight/audits/", oversight.add_authority_audit, name="add_authority_audit"
-    ),
-    path(
-        "organisation/oversight/audits/<uuid:audit_id>/record/",
-        oversight.record_audit_evidence,
-        name="record_audit_evidence",
-    ),
-    path(
-        "organisation/oversight/audits/<uuid:audit_id>/findings/",
-        oversight.raise_authority_finding,
-        name="raise_authority_finding",
-    ),
-    path(
-        "organisation/oversight/findings/<uuid:finding_id>/response/",
-        oversight.record_authority_response,
-        name="record_authority_response",
-    ),
-    path("organisation/changes/", change_views.changes_page, name="organisation_changes"),
-    path("organisation/changes/add/", change_views.add_change, name="add_organisation_change"),
-    path(
-        "organisation/changes/<uuid:change_id>/evidence/",
-        change_views.record_change_evidence,
-        name="record_change_evidence",
-    ),
     path("organisation/", acceptance.organisation_page, name="organisation"),
-    # Approval and Scope (REQ-680 to REQ-684).
-    path(
-        "organisation/approvals/<uuid:approval_id>/privileges/",
-        scope_views.set_privileges,
-        name="set_approval_privileges",
-    ),
-    path("organisation/scope/add/", scope_views.add_line, name="add_scope_line"),
-    path(
-        "organisation/scope/<uuid:line_id>/remove/",
-        scope_views.remove_line,
-        name="remove_scope_line",
-    ),
     path("organisation/approval/", acceptance.record_approval, name="record_records_approval"),
     path("organisation/parallel-run/", acceptance.record_parallel_run, name="record_parallel_run"),
     path("settings/", settings.settings_page, name="settings"),
-    path("help/", help_views.help_page, name="help"),
     path("settings/details/", settings.change_details, name="change_organisation_details"),
     path("settings/approvals/", settings.record_approval_held, name="record_approval_held"),
     path(
@@ -1128,8 +803,278 @@ urlpatterns: list[URLPattern | URLResolver] = [
     path("sign-in/code/", accounts.code_page, name="code"),
     path("sign-in/set-up/", accounts.set_up_page, name="set_up"),
     path("sign-out/", accounts.sign_out, name="sign_out"),
-    # Documentation (Phase 6 of the canvas build): controlled documents, revisions
-    # and the exposition (REQ-540 to REQ-565).
+    path("check-flights/", check_flights.check_flights, name="check_flights"),
+    path("check-flights/plan/", check_flights.plan_check_flight, name="plan_check_flight"),
+    path("check-flights/<uuid:flight_id>/", check_flights.check_flight, name="check_flight"),
+    path(
+        "check-flights/<uuid:flight_id>/result/",
+        check_flights.record_check_flight_result,
+        name="record_check_flight_result",
+    ),
+    path("permits/", permits.permits, name="permits"),
+    path("permits/conditions/add/", permits.add_flight_conditions, name="add_flight_conditions"),
+    path(
+        "permits/conditions/<uuid:conditions_id>/",
+        permits.flight_conditions,
+        name="flight_conditions",
+    ),
+    path(
+        "permits/conditions/<uuid:conditions_id>/attest/",
+        permits.attest_conformity,
+        name="attest_conformity",
+    ),
+    path(
+        "permits/attestations/<uuid:attestation_id>/issue/",
+        permits.issue_permit,
+        name="issue_permit",
+    ),
+    path("permits/<uuid:permit_id>/", permits.permit, name="permit"),
+    path("permits/<uuid:permit_id>/notice/", permits.permit_notice, name="permit_notice"),
+    path("stores/fabricated/", fabrication.fabricated_parts, name="fabricated_parts"),
+    path(
+        "stores/fabricated/scope/",
+        fabrication.list_fabrication_scope,
+        name="list_fabrication_scope",
+    ),
+    path("stores/fabricated/add/", fabrication.record_fabrication, name="record_fabrication"),
+    path("stores/fabricated/<uuid:part_id>/", fabrication.fabricated_part, name="fabricated_part"),
+    path(
+        "stores/fabricated/<uuid:part_id>/inspect/",
+        fabrication.inspect_fabricated_part,
+        name="inspect_fabricated_part",
+    ),
+    path("stores/quarantine/", quarantine.quarantine_register, name="quarantine_register"),
+    path("stores/quarantine/add/", quarantine.quarantine_add, name="quarantine_add"),
+    path("stores/quarantine/<uuid:item_id>/", quarantine.quarantine_item, name="quarantine_item"),
+    path(
+        "stores/quarantine/<uuid:item_id>/decide/",
+        quarantine.quarantine_decide,
+        name="quarantine_decide",
+    ),
+    path(
+        "stores/quarantine/<uuid:item_id>/complete/",
+        quarantine.quarantine_complete,
+        name="quarantine_complete",
+    ),
+    path(
+        "stores/quarantine/responsibilities/add/",
+        quarantine.quarantine_name,
+        name="quarantine_name",
+    ),
+    path(
+        "stores/quarantine/responsibilities/<uuid:responsibility_id>/end/",
+        quarantine.quarantine_end,
+        name="quarantine_end",
+    ),
+    path("tools/alternatives/", assessments.alternative_tooling, name="alternative_tooling"),
+    path("tools/alternatives/start/", assessments.start_alternative, name="start_alternative"),
+    path(
+        "tools/alternatives/<uuid:assessment_id>/",
+        assessments.alternative_tool,
+        name="alternative_tool",
+    ),
+    path(
+        "tools/alternatives/<uuid:assessment_id>/step/",
+        assessments.alternative_step,
+        name="alternative_step",
+    ),
+    path(
+        "tools/alternatives/<uuid:assessment_id>/decision/",
+        assessments.alternative_decision,
+        name="alternative_decision",
+    ),
+    path("tools/needs/", assessments.tooling_needs, name="tooling_needs"),
+    path("tools/needs/start/", assessments.start_evaluation, name="start_evaluation"),
+    path(
+        "tools/needs/<uuid:evaluation_id>/",
+        assessments.tooling_evaluation,
+        name="tooling_evaluation",
+    ),
+    path(
+        "tools/needs/<uuid:evaluation_id>/add/",
+        assessments.add_tooling_need,
+        name="add_tooling_need",
+    ),
+    path("defects/equipment-lists/", equipment_lists.equipment_lists, name="equipment_lists"),
+    path(
+        "defects/equipment-lists/add/",
+        equipment_lists.add_equipment_list,
+        name="add_equipment_list",
+    ),
+    path(
+        "defects/equipment-lists/<uuid:list_id>/",
+        equipment_lists.equipment_list,
+        name="equipment_list",
+    ),
+    path(
+        "defects/equipment-lists/<uuid:list_id>/notice/",
+        equipment_lists.notify_equipment_list,
+        name="notify_equipment_list",
+    ),
+    path(
+        "defects/equipment-lists/<uuid:list_id>/items/",
+        equipment_lists.add_equipment_item,
+        name="add_equipment_item",
+    ),
+    path(
+        "defects/equipment-lists/<uuid:list_id>/deferrals/",
+        equipment_lists.link_list_deferral,
+        name="link_list_deferral",
+    ),
+    path(
+        "aircraft/<uuid:aircraft_id>/technical-log/system/",
+        aircraft_records.record_technical_log_system,
+        name="record_technical_log_system",
+    ),
+    path(
+        "aircraft/<uuid:aircraft_id>/technical-log/current-release/",
+        aircraft_records.record_current_release,
+        name="record_technical_log_current_release",
+    ),
+    path(
+        "aircraft/<uuid:aircraft_id>/technical-log/flights/<uuid:flight_id>/details/",
+        aircraft_records.record_flight_detail,
+        name="record_technical_log_flight_detail",
+    ),
+    path("safety-reports/", safety_views.register, name="safety_reports"),
+    path("safety-reports/report/", safety_views.report_issue, name="report_safety_issue"),
+    path("safety-reports/<uuid:report_id>/", safety_views.detail, name="safety_report"),
+    path(
+        "safety-reports/<uuid:report_id>/assess/", safety_views.assess, name="assess_safety_report"
+    ),
+    path(
+        "safety-reports/<uuid:report_id>/feedback/",
+        safety_views.give_feedback,
+        name="safety_feedback",
+    ),
+    path("occurrence-reports/", occurrence_views.register, name="occurrences"),
+    path("occurrence-reports/add/", occurrence_views.add, name="add_occurrence"),
+    path("occurrence-reports/<uuid:report_id>/", occurrence_views.detail, name="occurrence"),
+    path(
+        "occurrence-reports/<uuid:report_id>/sendings/add/",
+        occurrence_views.add_sending,
+        name="add_occurrence_sending",
+    ),
+    path(
+        "occurrence-reports/<uuid:report_id>/follow-up/",
+        occurrence_views.follow_up,
+        name="occurrence_follow_up",
+    ),
+    path("hazard-log/", management.hazard_log, name="hazard_log"),
+    path("hazard-log/add/", management.add_hazard, name="add_hazard"),
+    path("hazard-log/<uuid:hazard_id>/", management.hazard_page, name="hazard"),
+    path(
+        "hazard-log/<uuid:hazard_id>/second-assessment/",
+        management.second_assessment,
+        name="hazard_second_assessment",
+    ),
+    path("hazard-log/<uuid:hazard_id>/endorse/", management.endorse_hazard, name="endorse_hazard"),
+    path("hazard-log/<uuid:hazard_id>/review/", management.review_hazard, name="review_hazard"),
+    path(
+        "hazard-log/<uuid:hazard_id>/actions/add/",
+        management.add_hazard_action,
+        name="add_hazard_action",
+    ),
+    path("actions/", management.actions_page, name="actions"),
+    path("actions/<uuid:action_id>/", management.action_page, name="action"),
+    path("actions/<uuid:action_id>/done/", management.action_done, name="action_done"),
+    path("actions/<uuid:action_id>/verify/", management.verify_action, name="verify_action"),
+    path("compliance-monitoring/", management.compliance_monitoring, name="compliance_monitoring"),
+    path("compliance-monitoring/cycles/add/", management.add_audit_cycle, name="add_audit_cycle"),
+    path(
+        "compliance-monitoring/cycles/<uuid:cycle_id>/audits/add/",
+        management.plan_audit,
+        name="plan_audit",
+    ),
+    path("compliance-monitoring/audits/<uuid:audit_id>/", management.audit_page, name="audit"),
+    path(
+        "compliance-monitoring/audits/<uuid:audit_id>/complete/",
+        management.complete_audit,
+        name="complete_audit",
+    ),
+    path(
+        "compliance-monitoring/audits/<uuid:audit_id>/findings/add/",
+        management.raise_finding,
+        name="raise_finding",
+    ),
+    path(
+        "compliance-monitoring/findings/<uuid:finding_id>/",
+        management.finding_page,
+        name="finding",
+    ),
+    path(
+        "compliance-monitoring/findings/<uuid:finding_id>/response/",
+        management.finding_response,
+        name="finding_response",
+    ),
+    path(
+        "compliance-monitoring/findings/<uuid:finding_id>/accept/",
+        management.accept_finding_plan,
+        name="accept_finding_plan",
+    ),
+    path(
+        "compliance-monitoring/findings/<uuid:finding_id>/verify/",
+        management.verify_finding,
+        name="verify_finding",
+    ),
+    path(
+        "compliance-monitoring/findings/<uuid:finding_id>/actions/add/",
+        management.add_finding_action,
+        name="add_finding_action",
+    ),
+    path("organisation/oversight/", oversight.oversight, name="authority_oversight"),
+    path(
+        "organisation/oversight/audits/", oversight.add_authority_audit, name="add_authority_audit"
+    ),
+    path(
+        "organisation/oversight/audits/<uuid:audit_id>/record/",
+        oversight.record_audit_evidence,
+        name="record_audit_evidence",
+    ),
+    path(
+        "organisation/oversight/audits/<uuid:audit_id>/findings/",
+        oversight.raise_authority_finding,
+        name="raise_authority_finding",
+    ),
+    path(
+        "organisation/oversight/findings/<uuid:finding_id>/response/",
+        oversight.record_authority_response,
+        name="record_authority_response",
+    ),
+    path("organisation/changes/", change_views.changes_page, name="organisation_changes"),
+    path("organisation/changes/add/", change_views.add_change, name="add_organisation_change"),
+    path(
+        "organisation/changes/<uuid:change_id>/evidence/",
+        change_views.record_change_evidence,
+        name="record_change_evidence",
+    ),
+    path(
+        "organisation/approvals/<uuid:approval_id>/privileges/",
+        scope_views.set_privileges,
+        name="set_approval_privileges",
+    ),
+    path("organisation/scope/add/", scope_views.add_line, name="add_scope_line"),
+    path(
+        "organisation/scope/<uuid:line_id>/remove/",
+        scope_views.remove_line,
+        name="remove_scope_line",
+    ),
+    path(
+        "maintenance-data/<uuid:data_set_id>/holding-basis/",
+        data.holding_basis,
+        name="holding_basis",
+    ),
+    path(
+        "maintenance-data/<uuid:data_set_id>/queries/add/",
+        data.add_data_query,
+        name="add_data_query",
+    ),
+    path("maintenance-data/queries/<uuid:query_id>/", data.data_query, name="data_query"),
+    path(
+        "maintenance-data/queries/<uuid:query_id>/follow-up/",
+        data.follow_up_query,
+        name="follow_up_query",
+    ),
     path("notices/", documentation.notices_page, name="notices"),
     path("notices/issue/", documentation.issue_notice, name="issue_notice"),
     path("notices/<uuid:notice_id>/", documentation.notice_page, name="notice"),
@@ -1184,6 +1129,7 @@ urlpatterns: list[URLPattern | URLResolver] = [
         "revisions/<uuid:revision_id>/sent/",
         documentation.record_revision_sent,
         name="record_revision_sent",
+    ),
     path("training/competency/", competency_views.register, name="competency_assessments"),
     path("training/competency/start/", competency_views.start, name="start_assessment"),
     path("training/competency/standard/", competency_views.standard, name="assessment_standard"),
@@ -1244,7 +1190,52 @@ urlpatterns: list[URLPattern | URLResolver] = [
         training.change_training_cycle,
         name="change_training_cycle",
     ),
+    path("marketplace/", marketplace_views.marketplace_page, name="marketplace"),
+    path("marketplace/<uuid:entity_id>/", marketplace_views.listing, name="marketplace_listing"),
+    path(
+        "marketplace/<uuid:entity_id>/enquire/",
+        marketplace_views.prepare_enquiry,
+        name="prepare_outgoing_enquiry",
+    ),
+    path(
+        "marketplace/outgoing/<uuid:enquiry_id>/",
+        marketplace_views.outgoing_enquiry,
+        name="outgoing_enquiry",
+    ),
+    path(
+        "marketplace/outgoing/<uuid:enquiry_id>/sent/",
+        marketplace_views.mark_enquiry_sent,
+        name="mark_enquiry_sent",
+    ),
+    path("invoices/", invoice_views.invoice_register, name="invoices"),
+    path("invoices/raise/", invoice_views.raise_invoice, name="raise_invoice"),
+    path("invoices/<uuid:invoice_id>/", invoice_views.invoice_page, name="invoice"),
+    path(
+        "invoices/<uuid:invoice_id>/payment/", invoice_views.record_payment, name="record_payment"
+    ),
+    path("invoices/<uuid:invoice_id>/void/", invoice_views.void_invoice, name="void_invoice"),
+    path(
+        "invoices/<uuid:invoice_id>/payment/<uuid:payment_id>/withdraw/",
+        invoice_views.withdraw_payment,
+        name="withdraw_payment",
+    ),
+    path("enquiries/", commercial.enquiries_page, name="enquiries"),
+    path("enquiries/record/", commercial.record_enquiry, name="record_enquiry"),
+    path("enquiries/<uuid:enquiry_id>/", commercial.enquiry_page, name="enquiry"),
+    path("enquiries/<uuid:enquiry_id>/reply/", commercial.reply_enquiry, name="reply_enquiry"),
+    path("enquiries/<uuid:enquiry_id>/close/", commercial.close_enquiry, name="close_enquiry"),
+    path("quotes/", commercial.quotes_page, name="quotes"),
+    path("quotes/write/", commercial.write_quote, name="write_quote"),
+    path("quotes/<uuid:quote_id>/", commercial.quote_page, name="quote"),
+    path("quotes/<uuid:quote_id>/accept/", commercial.accept_quote, name="accept_quote"),
+    path("quotes/<uuid:quote_id>/decline/", commercial.decline_quote, name="decline_quote"),
+    path("settings/commercial/", commercial.commercial_settings, name="commercial_settings"),
+    path(
+        "settings/commercial/change/",
+        commercial.change_commercial_settings,
+        name="change_commercial_settings",
+    ),
+    path("help/", help_views.help_page, name="help"),
+    *approval_procedures,
 ]
-
-# The Part-66 licence route (REQ-713 onward).
 urlpatterns += licensing_urls

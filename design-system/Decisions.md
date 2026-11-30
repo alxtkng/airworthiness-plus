@@ -516,8 +516,19 @@ Decided 18 November 2026 (REQ-006, REQ-007). Write access by role is a condition
 | Record Audit Programme | No | No | No | No | No |
 | Raise or Verify Finding | No | No | No | No | No |
 | Record Finding Response | No | Yes | Yes | Yes | No |
+| Record Training | Yes | No | No | No | No |
+| Book Training | Yes | Yes | No | Yes | No |
+| Manage Competency Assessments | No | Yes | No | No | No |
+| Conduct Assigned Assessment | No | Yes | Yes | No | No |
+| Set Training Cycles | Yes | No | No | No | No |
+| Record Licence Training Evidence | Yes | No | No | Yes | No |
+| Designate Mentors and Assessors | Yes | No | No | No | No |
+| Record Enquiry | No | Yes | No | Yes | No |
+| Record Quote | No | Yes | No | Yes | No |
+| Record Invoice | No | Yes | No | Yes | No |
 
 ### Roles of the Management System
+
 
 Added 29 November 2026 (REQ-500; Decisions.md, Phase 5 Management System). The two roles of the Management System are given their own table, so that a row added to the table above by another piece of work needs no cell for them. A role of this table is No for every action this table does not list; `tests/test_roles.py` reads both tables and checks every cell of both roles against `accounts/roles.py`.
 
@@ -534,16 +545,6 @@ Added 29 November 2026 (REQ-500; Decisions.md, Phase 5 Management System). The t
 | Record Audit Programme | No | Yes |
 | Raise or Verify Finding | No | Yes |
 | Record Finding Response | Yes | Yes |
-| Record Training | Yes | No | No | No | No |
-| Book Training | Yes | Yes | No | Yes | No |
-| Manage Competency Assessments | No | Yes | No | No | No |
-| Conduct Assigned Assessment | No | Yes | Yes | No | No |
-| Set Training Cycles | Yes | No | No | No | No |
-| Record Licence Training Evidence | Yes | No | No | Yes | No |
-| Designate Mentors and Assessors | Yes | No | No | No | No |
-| Record Enquiry | No | Yes | No | Yes | No |
-| Record Quote | No | Yes | No | Yes | No |
-| Record Invoice | No | Yes | No | Yes | No |
 
 ## Writing
 

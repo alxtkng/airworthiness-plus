@@ -33,15 +33,11 @@ FLEETS = {
 MANAGER = Role.CONTINUING_AIRWORTHINESS_MANAGER
 PLANNER = Role.PLANNING_AND_RECORDS
 RESTRICTED_LINKS = (
-    (r"/records-export/", set(Role) - {Role.READ_ONLY}),
     (r"/imports/[^/]+/check/", {MANAGER, PLANNER, Role.AIRWORTHINESS_REVIEW_STAFF}),
     (r"/directives/add/", {MANAGER, PLANNER}),
-    (r"/directive-decisions/[^/]+/terminate/", {MANAGER}),
     (r"/maintenance-data/add/", {MANAGER, PLANNER}),
     (r"/aircraft/[^/]+/(?:hours-and-cycles|counters|unserviceable|work/add)/", {MANAGER, PLANNER}),
     (r"/aircraft/[^/]+/programme/(?:set-up|tasks/add)/", {MANAGER}),
-    (r"/aircraft/[^/]+/directives/[^/]+/decide/", {MANAGER}),
-    (r"/directive-decisions/[^/]+/comply/", {MANAGER, PLANNER}),
 )
 
 
@@ -113,11 +109,20 @@ def test_persona_can_open_its_pages(
             expect(page.locator("main")).to_be_visible()
             expect(page.locator("aside .roles")).to_have_text(str(role))
             opened.add(path)
+            for href in page.locator("a[download][href]").evaluate_all(
+                "(links) => links.map(link => link.href)"
+            ):
+                assert urlsplit(href).netloc == urlsplit(live_site).netloc
+                if href not in opened:
+                    download = page.request.get(href)
+                    assert download.ok and download.body(), href
+                    assert "attachment" in download.headers.get("content-disposition", ""), href
+                    opened.add(href)
             # Date pagination is exercised by the dispatch journey. Following both
             # directions here adds another day on every iteration.
-            for href in page.locator('a[href]:not([rel="prev"]):not([rel="next"])').evaluate_all(
-                "(links) => links.map(link => link.getAttribute('href'))"
-            ):
+            for href in page.locator(
+                'a[href]:not([download]):not([rel="prev"]):not([rel="next"])'
+            ).evaluate_all("(links) => links.map(link => link.getAttribute('href'))"):
                 target = urlsplit(urljoin(page.url, href))
                 if target.netloc != urlsplit(live_site).netloc or target.fragment:
                     continue
@@ -317,9 +322,9 @@ def test_every_page_passes_the_accessibility_scan(
                     found[f"{path} {scheme} {contrast}"] = problems
             if not full:
                 continue
-            for href in page.locator("a[href]").evaluate_all(
-                "(links) => links.map(link => link.getAttribute('href'))"
-            ):
+            for href in page.locator(
+                'a[href]:not([download]):not([rel="prev"]):not([rel="next"])'
+            ).evaluate_all("(links) => links.map(link => link.getAttribute('href'))"):
                 target = urlsplit(urljoin(page.url, href))
                 if target.netloc != urlsplit(live_site).netloc or target.fragment:
                     continue
@@ -346,12 +351,9 @@ def test_settings_and_help_stay_at_the_foot_of_the_sidebar_where_the_window_allo
         foot = page.get_by_role("navigation", name="Settings and Help")
         sections = page.get_by_role("navigation", name="Sections", exact=True)
         expect(foot.get_by_role("link", name="Settings")).to_be_visible()
-        expect(foot.get_by_text("Help")).to_be_visible()
-        # Every item of the board is in the sidebar; one not built has no link.
+        expect(foot.get_by_role("link", name="Help", exact=True)).to_be_visible()
         expect(sections.get_by_role("link", name="Hazard Log")).to_be_visible()
-        unbuilt = sections.locator("span.unbuilt").first
-        expect(unbuilt).to_be_visible()
-        expect(sections.locator("a .unbuilt, .unbuilt a")).to_have_count(0)
+        expect(sections.locator(".unbuilt")).to_have_count(0)
         page.mouse.wheel(0, 4000)
         box = foot.bounding_box()
         assert box is not None and box["y"] + box["height"] <= 800

@@ -43,6 +43,7 @@ class Tab:
     label: str
     address: str | None = None
     ours: bool = False
+    action: Action = Action.VIEW_RECORDS
 
 
 @dataclass(frozen=True)
@@ -648,12 +649,12 @@ BOARD: tuple[Group, ...] = (
                     }
                 ),
             ),
+            Item(
                 "Procedures by Approval",
                 "procedures_by_approval",
                 shown_for=frozenset({str(CAMO), str(P145)}),
                 ours=True,
             ),
-            Item("Manuals and Procedures"),
             Item(
                 "Maintenance Data",
                 "maintenance_data",
@@ -702,9 +703,6 @@ BOARD: tuple[Group, ...] = (
                 ),
                 ours=True,
             ),
-            Item("Revisions"),
-            Item("Required Reading"),
-            Item("Notices"),
         ),
     ),
     Group(
@@ -747,7 +745,9 @@ BOARD: tuple[Group, ...] = (
                 "imports",
                 tabs=(
                     Tab("Import", "imports", ours=True),
-                    Tab("Records Export", "records_export", ours=True),
+                    Tab(
+                        "Records Export", "records_export", ours=True, action=Action.EXPORT_RECORDS
+                    ),
                     Tab("Problem Log", "problem_log", ours=True),
                 ),
                 inside=frozenset(
@@ -973,8 +973,9 @@ def navigation(request: HttpRequest) -> dict[str, object]:
     ]
     tabs: list[tuple[Tab, bool]] = []
     # One tab is no choice of views, so it is not shown.
-    if found and len(found[1].tabs) > 1 and address in {tab.address for tab in found[1].tabs}:
-        tabs = [(tab, tab.address == address) for tab in found[1].tabs]
+    available_tabs = [tab for tab in found[1].tabs if user.may(tab.action)] if found else []
+    if len(available_tabs) > 1 and address in {tab.address for tab in available_tabs}:
+        tabs = [(tab, tab.address == address) for tab in available_tabs]
     # The title of a page that names none of its own: its view, or its section
     # (WCAG 2.2 SC 2.4.2, REQ-393). A page with its own title block overrides it.
     current = [tab.label for tab, chosen in tabs if chosen]

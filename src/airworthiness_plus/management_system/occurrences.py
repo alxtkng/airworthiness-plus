@@ -10,16 +10,19 @@ from airworthiness_plus.management_system.models import Occurrence, OccurrenceSe
 from airworthiness_plus.management_system.services import next_reference
 from airworthiness_plus.organisations.models import Organisation
 
+REPORTING_HOURS = 72
+FOLLOW_UP_DAYS = 30
+
 UK = ZoneInfo("Europe/London")
 
 
 def deadline(identified_at: datetime) -> datetime:
     """ML.A.202(d). The 72 hours continue through either clock change."""
-    return identified_at.astimezone(UTC) + timedelta(hours=72)
+    return identified_at.astimezone(UTC) + timedelta(hours=REPORTING_HOURS)
 
 
 def follow_up_due(notified_at: datetime) -> date:
-    return notified_at.astimezone(UK).date() + timedelta(days=30)
+    return notified_at.astimezone(UK).date() + timedelta(days=FOLLOW_UP_DAYS)
 
 
 def first_authority_sending(report: Occurrence) -> OccurrenceSending | None:

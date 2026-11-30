@@ -1,10 +1,3 @@
-"""Every type of record, and how each belongs to an aircraft (REQ-134 to REQ-136).
-
-A type of record that is not listed here fails the build
-(``tests/test_exports.py``), so that a new type cannot be added without
-being exported (hazard H-012).
-"""
-
 from collections.abc import Callable
 from dataclasses import dataclass
 
@@ -15,6 +8,15 @@ from airworthiness_plus.acceptance.models import Problem, ProblemNote
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.aircraft import services as aircraft_services
 from airworthiness_plus.aircraft.models import Aircraft, Counter, UtilisationEntry
+from airworthiness_plus.approval_procedures.models import (
+    Concession,
+    ConcessionStep,
+    DataInaccuracy,
+    DataInaccuracyFollowUp,
+    EngineeringDesign,
+    EngineeringDesignStep,
+    ExternalTeam,
+)
 from airworthiness_plus.check_flights.models import CheckFlight, CheckFlightResult
 from airworthiness_plus.commercial.models import (
     DirectoryEnquiry,
@@ -27,15 +29,6 @@ from airworthiness_plus.commercial.models import (
     QuoteLine,
 )
 from airworthiness_plus.commercial.models import Settings as CommercialSettings
-from airworthiness_plus.approval_procedures.models import (
-    Concession,
-    ConcessionStep,
-    DataInaccuracy,
-    DataInaccuracyFollowUp,
-    EngineeringDesign,
-    EngineeringDesignStep,
-    ExternalTeam,
-)
 from airworthiness_plus.components.models import Component, Installation
 from airworthiness_plus.configuration.models import Baseline, Position, Transfer, TransferItem
 from airworthiness_plus.contracts.models import Contract, WorkOrder
@@ -53,6 +46,13 @@ from airworthiness_plus.defects.models import (
     TechnicalLogSystem,
 )
 from airworthiness_plus.directives.models import Applicability, Compliance, Directive, Source
+from airworthiness_plus.documentation.models import (
+    ControlledDocument,
+    DocumentRevision,
+    Notice,
+    Reading,
+    ReadingRecipient,
+)
 from airworthiness_plus.equipment_lists.models import (
     EquipmentItem,
     EquipmentList,
@@ -63,12 +63,6 @@ from airworthiness_plus.fabrication.models import (
     FabricatedPart,
     FabricationInspection,
     FabricationScope,
-from airworthiness_plus.documentation.models import (
-    ControlledDocument,
-    DocumentRevision,
-    Notice,
-    Reading,
-    ReadingRecipient,
 )
 from airworthiness_plus.imports.models import Load, LoadedValue, ValueCheck
 from airworthiness_plus.licensing.models import (
@@ -110,7 +104,14 @@ from airworthiness_plus.logistics.quarantine_models import (
     QuarantineResponsibility,
     QuarantineResponsibilityEnd,
 )
-from airworthiness_plus.maintenance_data.models import AmendmentCheck, DataSet, Revision
+from airworthiness_plus.maintenance_data.models import (
+    AmendmentCheck,
+    DataQuery,
+    DataSet,
+    MaintenanceBoardSample,
+    QueryCorrespondence,
+    Revision,
+)
 from airworthiness_plus.management_system.models import (
     Action,
     Audit,
@@ -121,13 +122,6 @@ from airworthiness_plus.management_system.models import (
     OccurrenceSending,
     SafetyReport,
     SafetySubmission,
-from airworthiness_plus.maintenance_data.models import (
-    AmendmentCheck,
-    DataQuery,
-    DataSet,
-    MaintenanceBoardSample,
-    QueryCorrespondence,
-    Revision,
 )
 from airworthiness_plus.modifications.models import Bulletin, Change, Weighing, WeightSchedule
 from airworthiness_plus.organisations.models import (
@@ -265,13 +259,7 @@ def _every(aircraft: Aircraft) -> Q:
 def _maintenance_data(prefix: str = "") -> Callable[[Aircraft], Q]:
     # Maintenance data applies to an aircraft through its type rating.
     return lambda aircraft: (
-        Q(**{f"{prefix}customer_aircraft": aircraft})
-        | Q(
-            **{
-                f"{prefix}customer_aircraft__isnull": True,
-                f"{prefix}applies_to__contains": [aircraft.type_rating],
-            }
-        )
+        Q(**{f"{prefix}applies_to__contains": [aircraft.type_rating]})
         | Q(
             **{
                 f"{prefix}pk__in": WorkCard.objects.filter(package__aircraft=aircraft).values(
@@ -300,10 +288,6 @@ def _impact_candidate(prefix: str = "") -> Callable[[Aircraft], Q]:
 REGISTRY: tuple[Exported, ...] = (
     Exported(Organisation, None),
     Exported(Approval, None),
-    Exported(ScopeLine, None),
-    Exported(OrganisationChange, None),
-    Exported(AuthorityAudit, None),
-    Exported(AuthorityFinding, None),
     Exported(User, None),
     Exported(Person, None),
     Exported(MaintenanceAuthorisation, None),
@@ -311,30 +295,6 @@ REGISTRY: tuple[Exported, ...] = (
     Exported(ExperienceEvidence, None),
     Exported(ExperienceWithdrawal, None),
     Exported(RecurrentTraining, None),
-    Exported(TrainingCycle, None),
-    Exported(TrainingRecord, None),
-    Exported(TrainingExemption, None),
-    Exported(TrainingBooking, None),
-    Exported(AssessmentStandard, None),
-    Exported(Assessment, None),
-    Exported(SupportMeasure, None),
-    Exported(AbilityChange, None),
-    # The Part-66 licence route belongs to the person, not to an aircraft (REQ-719).
-    Exported(LicenceAim, None),
-    Exported(CategoryHeld, None),
-    Exported(ExaminationAttempt, None),
-    Exported(EmploymentPeriod, None),
-    Exported(ExperienceEntry, None),
-    Exported(TypeCourse, None),
-    Exported(TypeExamination, None),
-    Exported(TrainingDesignation, None),
-    Exported(TaskProgramme, None),
-    Exported(TaskRecord, None),
-    Exported(FinalAssessment, None),
-    Exported(TrainingRules, None),
-    # The owner is part of the aircraft's record (REQ-208): every customer that
-    # has ever owned it, so that the names in its history can be read
-    # (independent review of 24 November 2026, finding 12).
     Exported(Customer, lambda aircraft: Q(pk__in=aircraft_services.every_owner(aircraft))),
     Exported(Aircraft, lambda aircraft: Q(pk=aircraft.pk)),
     Exported(Counter, _by("aircraft")),
@@ -359,12 +319,7 @@ REGISTRY: tuple[Exported, ...] = (
     Exported(FlightEvent, _by("aircraft")),
     Exported(FlightReport, _by("flight__aircraft")),
     Exported(FlightReportRelease, _by("report__flight__aircraft")),
-    Exported(TechnicalLogSystem, _by("aircraft")),
-    Exported(TechnicalLogRelease, _by("release__work__aircraft")),
-    Exported(FlightDetail, _by("flight__aircraft")),
-    # What was done about the same defect on the aircraft's type.
     Exported(RepeatAction, lambda aircraft: Q(type_rating=aircraft.type_rating)),
-    # Components fitted to the aircraft or named in a flight report, with fitting history.
     Exported(
         Component,
         lambda aircraft: (
@@ -381,72 +336,26 @@ REGISTRY: tuple[Exported, ...] = (
     Exported(Position, _by("aircraft")),
     Exported(Baseline, _by("aircraft")),
     Exported(Directive, _every),
-    # The sources checked for directives are checked for every aircraft.
     Exported(Source, _every),
     Exported(Applicability, _by("aircraft")),
     Exported(Compliance, _by("applicability__aircraft")),
-    Exported(MaintenanceBoardSample, None),
     Exported(DataSet, _maintenance_data()),
     Exported(Revision, _maintenance_data("data_set__")),
     Exported(AmendmentCheck, _maintenance_data("data_set__")),
-    Exported(DataQuery, _maintenance_data("data_set__")),
-    Exported(QueryCorrespondence, _maintenance_data("query__data_set__")),
-    # Documentation (Phase 6): the organisation's record, not an aircraft's.
-    Exported(ControlledDocument, None),
-    Exported(DocumentRevision, None),
-    Exported(Notice, None),
-    Exported(Reading, None),
-    Exported(ReadingRecipient, None),
-    # Data inaccuracy reports (REQ-741, REQ-742), with the data they are about.
-    Exported(Concession, None),
-    Exported(ConcessionStep, None),
-    Exported(EngineeringDesign, _by("aircraft")),
-    Exported(EngineeringDesignStep, _by("case__aircraft")),
-    Exported(ExternalTeam, None),
-    Exported(DataInaccuracy, _maintenance_data("data_set__")),
-    Exported(DataInaccuracyFollowUp, _maintenance_data("report__data_set__")),
     Exported(ReviewStaff, None),
     Exported(Certificate, _by("aircraft")),
     Exported(Extension, _by("certificate__aircraft")),
     Exported(Review, _by("aircraft")),
     Exported(ReviewItem, _by("review__aircraft")),
-    # Maintenance check flights (REQ-484 to REQ-488): each is an aircraft's.
-    Exported(CheckFlight, _by("aircraft")),
-    Exported(CheckFlightResult, _by("flight__aircraft")),
-    # Minimum equipment lists (REQ-479 to REQ-483): each is an aircraft's.
-    Exported(EquipmentList, _by("aircraft")),
-    Exported(ListNotice, _by("equipment_list__aircraft")),
-    Exported(EquipmentItem, _by("equipment_list__aircraft")),
-    Exported(ListDeferral, _by("defect__aircraft")),
-    # Fabricated parts (REQ-475 to REQ-478): those made for a package of the aircraft are its.
-    Exported(FabricationScope, None),
-    Exported(FabricatedPart, _by("package__aircraft")),
-    Exported(FabricationInspection, _by("part__package__aircraft")),
-    # Flight conditions and permits to fly (REQ-468 to REQ-474; CAO.A.090(a)(4)).
-    Exported(FlightConditions, _by("aircraft")),
-    Exported(Attestation, _by("conditions__aircraft")),
-    Exported(Permit, _by("aircraft")),
-    Exported(PermitNotice, _by("permit__aircraft")),
     Exported(Problem, None),
     Exported(ProblemNote, None),
     Exported(Load, None),
     Exported(LoadedValue, None),
     Exported(ValueCheck, None),
-    # That a part of the sample was added. Only a sample organisation has any.
     Exported(Added, None),
     Exported(Demand, None),
     Exported(StaffingReview, None),
     Exported(Supplier, None),
-    # Commercial (Phase 8): the organisation's, not an aircraft's.
-    Exported(CommercialSettings, None),
-    Exported(Enquiry, None),
-    Exported(DirectoryEnquiry, None),
-    Exported(Quote, None),
-    Exported(QuoteLine, None),
-    Exported(Invoice, None),
-    Exported(InvoiceLine, None),
-    Exported(InvoicedRelease, None),
-    Exported(Payment, None),
     Exported(SupplierEvaluation, None),
     Exported(Receipt, None),
     Exported(ReceivingCheck, None),
@@ -462,12 +371,6 @@ REGISTRY: tuple[Exported, ...] = (
     Exported(StockAllocation, None),
     Exported(StockSubstitution, None),
     Exported(SubcontractorAssessment, None),
-    # Quarantine and Scrap (REQ-460 to REQ-463): an item removed from an aircraft is its record.
-    Exported(QuarantineItem, _by("aircraft")),
-    Exported(QuarantineDecision, _by("item__aircraft")),
-    Exported(QuarantineCompletion, _by("item__aircraft")),
-    Exported(QuarantineResponsibility, None),
-    Exported(QuarantineResponsibilityEnd, None),
     Exported(
         Tool,
         lambda aircraft: (
@@ -511,12 +414,6 @@ REGISTRY: tuple[Exported, ...] = (
     Exported(ToolControlEvent, None),
     Exported(ToolDelegation, None),
     Exported(ToolDelegationWithdrawal, None),
-    # Alternative tooling and tooling need evaluations (REQ-464 to REQ-467).
-    Exported(AlternativeToolAssessment, None),
-    Exported(AlternativeToolStep, None),
-    Exported(AlternativeToolDecision, None),
-    Exported(ToolingEvaluation, None),
-    Exported(ToolingNeed, None),
     Exported(Report, None),
     Exported(Absence, None),
     Exported(BankHoliday, None),
@@ -529,15 +426,87 @@ REGISTRY: tuple[Exported, ...] = (
     Exported(PublishedRoster, None),
     Exported(Settings, None),
     Exported(Shift, None),
-    # The Management System (REQ-532): records of the organisation, not of one aircraft.
+    Exported(TechnicalLogSystem, _by("aircraft")),
+    Exported(TechnicalLogRelease, _by("release__work__aircraft")),
+    Exported(FlightDetail, _by("flight__aircraft")),
+    Exported(CheckFlight, _by("aircraft")),
+    Exported(CheckFlightResult, _by("flight__aircraft")),
+    Exported(EquipmentList, _by("aircraft")),
+    Exported(ListNotice, _by("equipment_list__aircraft")),
+    Exported(EquipmentItem, _by("equipment_list__aircraft")),
+    Exported(ListDeferral, _by("defect__aircraft")),
+    Exported(FabricationScope, None),
+    Exported(FabricatedPart, _by("package__aircraft")),
+    Exported(FabricationInspection, _by("part__package__aircraft")),
+    Exported(FlightConditions, _by("aircraft")),
+    Exported(Attestation, _by("conditions__aircraft")),
+    Exported(Permit, _by("aircraft")),
+    Exported(PermitNotice, _by("permit__aircraft")),
+    Exported(QuarantineItem, _by("aircraft")),
+    Exported(QuarantineDecision, _by("item__aircraft")),
+    Exported(QuarantineCompletion, _by("item__aircraft")),
+    Exported(QuarantineResponsibility, None),
+    Exported(QuarantineResponsibilityEnd, None),
+    Exported(AlternativeToolAssessment, None),
+    Exported(AlternativeToolStep, None),
+    Exported(AlternativeToolDecision, None),
+    Exported(ToolingEvaluation, None),
+    Exported(ToolingNeed, None),
     Exported(AuditCycle, None),
     Exported(Audit, None),
     Exported(Finding, None),
     Exported(Hazard, None),
     Exported(SafetyReport, None),
-    # The private table exports its value-free history. See migration 0005.
     Exported(SafetySubmission, None),
     Exported(Occurrence, _by("aircraft")),
     Exported(OccurrenceSending, _by("occurrence__aircraft")),
     Exported(Action, None),
+    Exported(ScopeLine, None),
+    Exported(OrganisationChange, None),
+    Exported(AuthorityAudit, None),
+    Exported(AuthorityFinding, None),
+    Exported(MaintenanceBoardSample, None),
+    Exported(DataQuery, _maintenance_data("data_set__")),
+    Exported(QueryCorrespondence, _maintenance_data("query__data_set__")),
+    Exported(ControlledDocument, None),
+    Exported(DocumentRevision, None),
+    Exported(Notice, None),
+    Exported(Reading, None),
+    Exported(ReadingRecipient, None),
+    Exported(TrainingCycle, None),
+    Exported(TrainingRecord, None),
+    Exported(TrainingExemption, None),
+    Exported(TrainingBooking, None),
+    Exported(AssessmentStandard, None),
+    Exported(Assessment, None),
+    Exported(SupportMeasure, None),
+    Exported(AbilityChange, None),
+    Exported(LicenceAim, None),
+    Exported(CategoryHeld, None),
+    Exported(ExaminationAttempt, None),
+    Exported(EmploymentPeriod, None),
+    Exported(ExperienceEntry, None),
+    Exported(TypeCourse, None),
+    Exported(TypeExamination, None),
+    Exported(TrainingDesignation, None),
+    Exported(TaskProgramme, None),
+    Exported(TaskRecord, None),
+    Exported(FinalAssessment, None),
+    Exported(TrainingRules, None),
+    Exported(CommercialSettings, None),
+    Exported(Enquiry, None),
+    Exported(DirectoryEnquiry, None),
+    Exported(Quote, None),
+    Exported(QuoteLine, None),
+    Exported(Invoice, None),
+    Exported(InvoiceLine, None),
+    Exported(InvoicedRelease, None),
+    Exported(Payment, None),
+    Exported(Concession, None),
+    Exported(ConcessionStep, None),
+    Exported(EngineeringDesign, _by("aircraft")),
+    Exported(EngineeringDesignStep, _by("case__aircraft")),
+    Exported(ExternalTeam, None),
+    Exported(DataInaccuracy, _maintenance_data("data_set__")),
+    Exported(DataInaccuracyFollowUp, _maintenance_data("report__data_set__")),
 )

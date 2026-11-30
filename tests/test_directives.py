@@ -588,6 +588,16 @@ def test_every_directive_page_follows_the_role_matrix(
     user = sample.by_role()[role]
     client = signed_in(user)
     made = decision_of(sample, directives[1], fleet["G-ABCD"])
+    status_page = page(client, f"/aircraft/{fleet['G-ABCD'].id}/directives/")
+    for link, action in (
+        (
+            f"/aircraft/{fleet['G-ABCD'].id}/directives/{directives[1].id}/decide/",
+            Action.DECIDE_DIRECTIVE_APPLICABILITY,
+        ),
+        (f"/directive-decisions/{made.id}/comply/", Action.RECORD_DIRECTIVE_COMPLIANCE),
+        (f"/directive-decisions/{made.id}/terminate/", Action.DECIDE_DIRECTIVE_APPLICABILITY),
+    ):
+        assert (f'href="{link}"' in status_page) == permitted(user.roles, action)
     refusals = 0
     for method, path, action in [*addresses(fleet["G-ABCD"], directives[1], made), *GENERAL]:
         status = call(client, method, path).status_code

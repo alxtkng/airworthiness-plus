@@ -7,9 +7,11 @@ from airworthiness_plus.management_system.findings import Level, check_verificat
 from airworthiness_plus.oversight.models import AuthorityAudit, AuthorityFinding
 from airworthiness_rules.dates import add_months
 
+INITIAL_FINDING_MONTHS = 3
+
 
 def initial_period(raised: date, due: date) -> bool:
-    return raised <= due <= add_months(raised, 3)
+    return raised <= due <= add_months(raised, INITIAL_FINDING_MONTHS)
 
 
 def record_audit(audit: AuthorityAudit, today: date) -> None:

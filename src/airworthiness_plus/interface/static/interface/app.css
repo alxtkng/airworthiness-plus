@@ -639,6 +639,16 @@ td {
   vertical-align: top;
 }
 
+/* Each record link on a separate line has its own tap target. */
+td:has(> br + a) > a {
+  display: inline-block;
+  min-height: var(--target-minimum);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
 .js table.compact td.disclosure {
   padding-right: 0;
 }
@@ -888,6 +898,7 @@ label {
 }
 
 .table-scroll {
+  position: relative;
   max-width: 100%;
   overflow-x: auto;
 }

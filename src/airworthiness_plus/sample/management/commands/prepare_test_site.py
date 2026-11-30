@@ -34,15 +34,15 @@ from airworthiness_plus.sample import (
     approval_procedures,
     build,
     calibration,
-    competency,
     commercial,
+    competency,
     counterfoil,
     documentation,
     goods_in,
     impact,
+    licensing,
     logistics_close_out,
     maintenance_board,
-    licensing,
     planning,
     procedures,
     second,
@@ -198,8 +198,6 @@ def bring_suppliers(administrator: User) -> str:
 
 def bring_documentation(administrator: User) -> str:
     """Add the Documentation sample (Phase 6) to an earlier primary test-site sample, once."""
-def bring_commercial(administrator: User) -> str:
-    """Add the Commercial boards' sample to an earlier primary test-site sample (Phase 8)."""
     try:
         with working_for(administrator.organisation_id, administrator.id):
             organisation = Organisation.objects.get(pk=administrator.organisation_id)
@@ -215,6 +213,15 @@ def bring_commercial(administrator: User) -> str:
                     return f"Documentation of the Sample Added, {count} Controlled Documents"
     except Exception as error:
         return f"Sample Documentation Not Added: {type(error).__name__}"
+    return ""
+
+
+def bring_commercial(administrator: User) -> str:
+    """Add the Commercial boards' sample to an earlier primary test-site sample (Phase 8)."""
+    try:
+        with working_for(administrator.organisation_id, administrator.id):
+            organisation = Organisation.objects.get(pk=administrator.organisation_id)
+            if organisation.approval_reference == build.APPROVAL_REFERENCE:
                 count = commercial.add(organisation, administrator)
                 if count:
                     return f"Commercial Records of the Sample Added, {count} Records"
@@ -317,6 +324,8 @@ def bring_logistics_close_out(administrator: User) -> list[str]:
         except Exception as error:
             lines.append(f"Sample {name} Not Added: {type(error).__name__}")
     return lines
+
+
 def bring_licensing(administrator: User) -> str:
     """Add the licence training of the sample to an earlier test site (REQ-730)."""
     try:

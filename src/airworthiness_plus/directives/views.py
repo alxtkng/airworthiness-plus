@@ -94,7 +94,17 @@ def status_page(request: HttpRequest, aircraft_id: uuid.UUID) -> HttpResponse:
     """The directive status of one aircraft (REQ-067)."""
     aircraft = get_object_or_404(Aircraft, pk=aircraft_id)
     lines = services.status(aircraft, aircraft_services.today())
-    return render(request, "directives/status.html", {"aircraft": aircraft, "lines": lines})
+    user = _user(request)
+    return render(
+        request,
+        "directives/status.html",
+        {
+            "aircraft": aircraft,
+            "lines": lines,
+            "may_decide": user.may(Action.DECIDE_DIRECTIVE_APPLICABILITY),
+            "may_comply": user.may(Action.RECORD_DIRECTIVE_COMPLIANCE),
+        },
+    )
 
 
 @never_cache

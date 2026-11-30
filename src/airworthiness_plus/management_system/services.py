@@ -396,13 +396,14 @@ def action_counts(lines: list[ActionLine]) -> ActionCounts:
 
 
 # Compliance monitoring (REQ-524 to REQ-531)
+AUDIT_CYCLE_MONTHS = 12
 
 
 def add_cycle(*, organisation: Organisation, starts_on: date, ends_on: date) -> AuditCycle:
     """Record an audit cycle of at most 12 months (REQ-524; AMC1 CAO.A.100(b)(e))."""
     if ends_on <= starts_on:
         raise RefusedError("A Cycle Ends After It Starts")
-    if ends_on >= add_months(starts_on, 12):
+    if ends_on >= add_months(starts_on, AUDIT_CYCLE_MONTHS):
         raise RefusedError("A Cycle Is at Most 12 Months")
     return AuditCycle.objects.create(
         organisation=organisation, starts_on=starts_on, ends_on=ends_on
@@ -459,7 +460,9 @@ def audit_line(audit: Audit, on: date, lead_days: int) -> AuditLine:
     """Return Completed with the next due day, or how the planned day stands (REQ-526)."""
     count = len(audit.findings.all())
     if audit.completed_on is not None:
-        return AuditLine(audit, "Completed", add_months(audit.completed_on, 12), count)
+        return AuditLine(
+            audit, "Completed", add_months(audit.completed_on, AUDIT_CYCLE_MONTHS), count
+        )
     return AuditLine(audit, _due(audit.planned_on, on, lead_days) or "Planned", None, count)
 
 

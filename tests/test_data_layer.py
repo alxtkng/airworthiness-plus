@@ -416,6 +416,7 @@ def test_every_table_is_under_the_record_rules() -> None:
         **{
             f"logistics_quarantine{name}": {"history_refuse_update", "quarantine_rules"}
             for name in ("item", "responsibility", "responsibilityend", "decision", "completion")
+        },
         **{
             f"approval_procedures_{name}": {"history_refuse_update", "approval_procedures_rules"}
             for name in ("datainaccuracy", "datainaccuracyfollowup")

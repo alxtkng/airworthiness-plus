@@ -35,14 +35,14 @@ from airworthiness_plus.reviews import services as review_services
 from airworthiness_plus.reviews.models import Certificate, ReviewStaff
 from airworthiness_plus.sample import (
     calibration,
-    documentation,
-    competency,
     commercial,
+    competency,
+    documentation,
     goods_in,
     impact,
+    licensing,
     logistics_close_out,
     maintenance_board,
-    licensing,
     phase1,
     planning,
     procedures,

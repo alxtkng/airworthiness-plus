@@ -19,7 +19,7 @@ from airworthiness_plus.history.session import working_for
 from airworthiness_plus.organisations.models import Organisation
 from airworthiness_plus.people.models import Person, StaffGroup
 
-COMPLIANCE = "Compliance Monitoring Manager"
+QUALITY = "Quality Manager"
 ACCOUNTABLE = "Accountable Manager"
 MAINTENANCE = "Maintenance Manager"
 
@@ -27,9 +27,9 @@ MAINTENANCE = "Maintenance Manager"
 DOCUMENTS = (
     ("Safety Policy and Objectives", Kind.SAFETY_POLICY, ACCOUNTABLE, "Issue 3",
      date(2026, 6, 1), date(2027, 6, 1), Route.INTERNAL, ""),
-    ("Company Forms", Kind.FORMS, COMPLIANCE, "Issue 12",
+    ("Company Forms", Kind.FORMS, QUALITY, "Issue 12",
      date(2026, 10, 30), date(2027, 10, 30), Route.INTERNAL, "Work Package Cover Sheet"),
-    ("Human Factors Training Syllabus", Kind.TRAINING, COMPLIANCE, "Issue 2",
+    ("Human Factors Training Syllabus", Kind.TRAINING, QUALITY, "Issue 2",
      date(2026, 1, 6), date(2027, 1, 6), Route.INTERNAL, ""),
     ("Hangar Rules and Fire Precautions", Kind.LOCAL_PROCEDURE, MAINTENANCE, "Issue 4",
      date(2026, 3, 12), date(2026, 12, 12), Route.INTERNAL, "Fire Extinguisher Locations"),
@@ -62,7 +62,7 @@ def add(organisation: Organisation, administrator: User) -> int:
             organisation,
             title=EXPOSITION,
             kind=Kind.EXPOSITION,
-            owner=_owner(COMPLIANCE, administrator),
+            owner=_owner(QUALITY, administrator),
             revision="Revision 6",
             effective_on=date(2026, 3, 12),
             next_review_on=date(2027, 3, 12),

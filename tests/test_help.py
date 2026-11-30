@@ -23,6 +23,7 @@ from airworthiness_plus.history.session import working_for
 from airworthiness_plus.interface import formatting, navigation
 from airworthiness_plus.organisations import configuration
 from airworthiness_plus.organisations.models import Organisation
+from airworthiness_plus.training.models import AssessmentStandard, Subject, TrainingCycle
 from airworthiness_rules import contracts, maintenance_experience, records, review
 from tests.accessibility_scan import violations
 from tests.support import Sample, page, sidebar_of, signed_in
@@ -44,6 +45,8 @@ def limit(rule: str) -> content.TimeLimit:
 def test_every_item_of_the_board_has_one_entry_and_every_entry_an_item() -> None:
     """REQ-661. One entry for each item of ``BOARD``, tied by the item's label."""
     labels = [one.item for one in content.ENTRIES]
+    board_labels = [item.label for group in navigation.BOARD for item in group.items]
+    assert len(board_labels) == len(set(board_labels)), "a sidebar item appears twice"
     assert len(labels) == len(set(labels)), "an item has two entries"
     missing = set(board_items()) - set(labels)
     assert not missing, f"no Help entry in help/content.py for {sorted(missing)}"
@@ -69,8 +72,8 @@ def test_an_entry_is_not_yet_built_exactly_while_its_item_has_no_page() -> None:
             "entry in help/content.py from the code and set not_yet_built and comes_with"
         )
         assert bool(one.comes_with) is one.not_yet_built, one.item
-    assert entry("Hazard Log").not_yet_built
-    assert entry("Hazard Log").comes_with == content.PHASE_5
+    assert not entry("Hazard Log").not_yet_built
+    assert not entry("Hazard Log").comes_with
     assert not entry("Help").not_yet_built
 
 
@@ -94,7 +97,7 @@ def test_who_an_item_shows_for_is_read_from_the_board_and_the_role_matrix() -> N
     assert lines["Dashboard"].section == "Head of the Sidebar"
     assert lines["Help"].section == "Foot of the Sidebar"
     assert lines["Defects"].section == "Continuing Airworthiness"
-    assert lines["Stores"].views == "Stock; Quarantine and Scrap, Not Yet Built"
+    assert lines["Stores"].views == "Stock; Quarantine and Scrap; Fabricated Parts"
     assert [line.item for line in views.item_lines()] == list(board_items())
 
 
@@ -122,7 +125,7 @@ def test_the_board_references_are_corrected_from_the_record() -> None:
         assert "Safety Promotion" in entry(label).point
     for label in ("Release to Service", "Manuals and Procedures", "Marketplace"):
         assert entry(label).corrections, label
-    assert "Data Queries" not in entry("Maintenance Data").holds
+    assert "Data Queries" in entry("Maintenance Data").holds
 
 
 def test_help_gives_all_three_extension_conditions_from_the_extension_form() -> None:
@@ -163,7 +166,11 @@ def test_a_lead_time_is_the_organisations_setting() -> None:
         review_alert_days=60,
         deferral_days_certifying_staff=21,
     )
-    said = {one.rule: one.says(organisation) for one in content.TIME_LIMITS}
+    said = {
+        one.rule: one.says(organisation)
+        for one in content.TIME_LIMITS
+        if one.source is content.Source.SETTING
+    }
     assert said["Due Soon, Calendar Limits"] == "45 Days"
     assert said["Due Soon, Hours"] == "12.5 Hours"
     assert said["Due Soon, Cycles"] == "7 Cycles"
@@ -189,11 +196,10 @@ def test_a_limit_not_yet_in_the_code_is_to_be_confirmed_when_its_phase_lands() -
     """REQ-663. No number is written down for a limit the system does not yet hold."""
     organisation = Organisation(name="Sample")
     occurrence = limit("Occurrence Report")
-    assert occurrence.limit is None
-    assert "72" not in entry("Occurrence Reports").holds
-    assert occurrence.says(organisation) == (
-        "To Be Confirmed When Phase 5, Management System and Organisation, Lands"
-    )
+    assert "Within 72 Hours of Identification" in occurrence.says(organisation)
+    retention = limit("Maintenance Records Retention")
+    assert retention.limit is None
+    assert "To Be Confirmed" in retention.says(organisation)
     for one in content.TIME_LIMITS:
         assert (one.limit is None) is (one.source is content.Source.TO_BE_CONFIRMED), one.rule
         assert bool(one.lands_with) is (one.limit is None), one.rule
@@ -209,10 +215,9 @@ def test_the_status_marks_are_read_from_the_words_the_system_marks() -> None:
     assert "Overdue" in marks[0].words
 
 
-def test_the_competency_scale_waits_for_phase_7() -> None:
+def test_the_competency_scale_is_available_with_the_assessment() -> None:
     """REQ-665. The scale and its minimum are the organisation's settings (decision 6)."""
-    assert entry("Competency Assessments").not_yet_built
-    assert content.COMPETENCY_SCALE_LANDS_WITH == content.PHASE_7
+    assert not entry("Competency Assessments").not_yet_built
     assert [row.meaning for row in content.COMPETENCY_SCALE] == [
         "No Understanding of the Subject",
         "Minimum Level of Competence",
@@ -247,12 +252,12 @@ def test_the_help_page_shows_every_item_with_a_way_to_find_one(sample: Sample) -
     assert '<table data-search="always">' in main
     for label in board_items():
         assert f'id="item-{views.slug(label)}"' in main, label
-    assert "Hazard Log</td>" in main
-    assert "Not Yet Built" in main.split('id="item-hazard-log"', 1)[1].split("</tr>", 1)[0]
+    hazard_row = main.split('id="item-hazard-log"', 1)[1].split("</tr>", 1)[0]
+    assert "Hazard Log" in hazard_row and "<td>Built</td>" in hazard_row
     assert '<a href="/">Aircraft</a>' in main
     assert "ML.A.903(f)" in main
     assert "Within 10 Days of Issue or Extension" in main
-    assert "To Be Confirmed When Phase 7, Training, Lands" in main
+    assert "Minimum Score Set by Your Organisation Is 5" in main
 
 
 @pytest.mark.django_db
@@ -272,6 +277,10 @@ def test_help_is_built_for_every_role_and_marked_where_it_stands(sample: Sample)
 def test_help_shows_the_lead_times_of_the_organisation_signed_in(sample: Sample) -> None:
     """REQ-663, REQ-667. Help reads the organisation's own settings, and no other's."""
     with working_for(sample.ours.id, sample.administrator.id):
+        AssessmentStandard.objects.create(organisation=sample.ours, minimum=7)
+        TrainingCycle.objects.create(
+            organisation=sample.ours, subject=Subject.HUMAN_FACTORS, interval_months=18
+        )
         configuration.set_lead_times(
             Organisation.objects.get(pk=sample.ours.id),
             due_soon_days=44,
@@ -283,6 +292,10 @@ def test_help_shows_the_lead_times_of_the_organisation_signed_in(sample: Sample)
     theirs = page(signed_in(sample.stranger), "/help/")
     assert "<td>Due Soon, Calendar Limits</td><td>44 Days</td>" in ours
     assert "<td>Due Soon, Calendar Limits</td><td>30 Days</td>" in theirs
+    assert "Minimum Score Set by Your Organisation Is 7" in ours
+    assert "Minimum Score Set by Your Organisation Is 5" in theirs
+    assert "<td>Human Factors Training</td><td>Every 18 Months</td>" in ours
+    assert "<td>Human Factors Training</td><td>Every 2 Years</td>" in theirs
 
 
 @pytest.mark.django_db

@@ -18,9 +18,9 @@ from airworthiness_plus.acceptance import forms as acceptance
 from airworthiness_plus.accounts import user_forms as accounts
 from airworthiness_plus.accounts.roles import MATRIX, Action, Role
 from airworthiness_plus.aircraft import forms as aircraft
+from airworthiness_plus.approval_procedures import forms as approval_procedures
 from airworthiness_plus.check_flights import forms as check_flights
 from airworthiness_plus.commercial import forms as commercial
-from airworthiness_plus.approval_procedures import forms as approval_procedures
 from airworthiness_plus.components import forms as components
 from airworthiness_plus.configuration import forms as configuration
 from airworthiness_plus.contracts import forms as contracts
@@ -28,9 +28,9 @@ from airworthiness_plus.customers import forms as customers
 from airworthiness_plus.defects import aircraft_records_forms, technical_log_forms
 from airworthiness_plus.defects import forms as defects
 from airworthiness_plus.directives import forms as directives
+from airworthiness_plus.documentation import forms as documentation
 from airworthiness_plus.equipment_lists import forms as equipment_lists
 from airworthiness_plus.fabrication import forms as fabrication
-from airworthiness_plus.documentation import forms as documentation
 from airworthiness_plus.imports import forms as imports
 from airworthiness_plus.licensing import forms as licensing
 from airworthiness_plus.logistics import forms as logistics
