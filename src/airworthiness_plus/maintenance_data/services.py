@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from datetime import date
 
 from django.db import transaction
+from django.db.models import Q
 
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.aircraft import services as aircraft_services
@@ -14,6 +15,7 @@ from airworthiness_plus.maintenance_data.models import (
     DataSet,
     Evidence,
     Holding,
+    HoldingBasis,
     Kind,
     Revision,
 )
@@ -234,5 +236,21 @@ class AircraftData:
 def data_for(aircraft: Aircraft, today: date) -> AircraftData:
     """Return the data that applies to the aircraft's type rating, and where it stands."""
     thresholds = due.thresholds_of(aircraft.organisation)
-    sets = DataSet.objects.filter(applies_to__contains=[aircraft.type_rating])
+    sets = DataSet.objects.filter(
+        Q(customer_aircraft=aircraft)
+        | Q(customer_aircraft__isnull=True, applies_to__contains=[aircraft.type_rating])
+    )
     return AircraftData(sorted((_line(s, today, thresholds) for s in sets), key=_order))
+
+
+@transaction.atomic
+def record_holding_basis(data: DataSet, *, aircraft: Aircraft, held_until: str) -> None:
+    """Keep the aircraft and term for the organisation's customer-provided maintenance data."""
+    data = DataSet.objects.select_for_update().get(pk=data.pk)
+    if not data.customer_provided or aircraft.organisation_id != data.organisation_id:
+        raise RefusedError("Choose Customer Data and an Aircraft of This Organisation")
+    if held_until not in HoldingBasis.values:
+        raise RefusedError("Choose When This Customer Data Is Held Until")
+    data.customer_aircraft = aircraft
+    data.held_until = held_until
+    data.save(update_fields=["customer_aircraft", "held_until"])

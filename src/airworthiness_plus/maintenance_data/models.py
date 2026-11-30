@@ -55,6 +55,11 @@ class Evidence(models.TextChoices):
     AMENDMENT_LIST = "Customer's Amendment List", "Customer's Amendment List"
 
 
+class HoldingBasis(models.TextChoices):
+    WORK = "End of Work", "End of Work"
+    CONTRACT = "End of Contract", "End of Contract"
+
+
 class DataSet(Record):
     """One set of maintenance data (REQ-080 to REQ-084, REQ-086 to REQ-088)."""
 
@@ -81,6 +86,12 @@ class DataSet(Record):
         "Amendment Status Shown By", max_length=40, choices=Evidence.choices, blank=True
     )
     evidence_dated = models.DateField("Shown On", null=True, blank=True)
+    customer_aircraft = models.ForeignKey(
+        "aircraft.Aircraft", on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    held_until = models.CharField(
+        "Held Until", max_length=20, choices=HoldingBasis.choices, blank=True
+    )
 
     class Meta:
         ordering = ["title"]
@@ -93,6 +104,15 @@ class DataSet(Record):
                 condition=Q(holding=Holding.NO_LONGER_HELD, no_longer_held_on__isnull=False)
                 | (~Q(holding=Holding.NO_LONGER_HELD) & Q(no_longer_held_on__isnull=True)),
                 name="dataset_no_longer_held_has_its_date",
+            ),
+            models.CheckConstraint(
+                condition=Q(customer_aircraft__isnull=True, held_until="")
+                | Q(
+                    customer_provided=True,
+                    customer_aircraft__isnull=False,
+                    held_until__in=HoldingBasis.values,
+                ),
+                name="customer_data_aircraft_and_holding_basis_together",
             ),
             # Customer-provided data says who provided it and how its
             # amendment status is shown, with the date (REQ-086).
@@ -171,3 +191,49 @@ class AmendmentCheck(Record):
         if not self._state.adding:
             raise RecordsAreNeverDeletedError("A check is never changed")
         super().save(*args, **kwargs)
+
+
+class DataQuery(Record):
+    """A query about a set of data identified in the organisation's safety reporting scheme."""
+
+    organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
+    data_set = models.ForeignKey(DataSet, on_delete=models.PROTECT, related_name="queries")
+    safety_reference = models.CharField("Safety Report Reference", max_length=60)
+    subject = models.CharField("Query", max_length=400)
+    raised_on = models.DateField("Raised")
+
+    class Meta:
+        ordering = ["-raised_on", "safety_reference"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["data_set", "safety_reference"],
+                name="one_data_query_per_set_and_safety_report",
+            ),
+            models.CheckConstraint(
+                condition=~Q(safety_reference="") & ~Q(subject=""),
+                name="data_query_has_report_and_subject",
+            ),
+        ]
+
+
+class QueryStep(models.TextChoices):
+    NOTIFIED = "Author Notified", "Author Notified"
+    CLARIFIED = "Clarified by Author", "Clarified by Author"
+
+
+class QueryCorrespondence(Record):
+    organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
+    query = models.ForeignKey(DataQuery, on_delete=models.PROTECT, related_name="correspondence")
+    kind = models.CharField("Action", max_length=30, choices=QueryStep.choices)
+    dated = models.DateField("On")
+    evidence = models.CharField("Correspondence Reference or Details", max_length=400)
+
+    class Meta:
+        ordering = ["dated", "kind"]
+        constraints = [
+            models.UniqueConstraint(fields=["query", "kind"], name="query_step_once"),
+            models.CheckConstraint(
+                condition=Q(kind__in=QueryStep.values) & ~Q(evidence=""),
+                name="query_step_keeps_its_evidence",
+            ),
+        ]

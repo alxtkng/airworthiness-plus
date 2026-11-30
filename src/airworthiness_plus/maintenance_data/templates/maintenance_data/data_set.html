@@ -57,4 +57,9 @@
 <p><button type="submit">Record as No Longer Held</button></p>
 </form>
 {% endif %}
+{% if may_record and not part_145 %}<p><a href="{% url 'add_data_query' data_set.pk %}">Record a Data Query</a></p>{% endif %}
+{% if may_record and data_set.customer_provided %}<h2>Customer Data Holding</h2>
+<form method="post" action="{% url 'holding_basis' data_set.pk %}">{% csrf_token %}
+{% include "maintenance_data/form_fields.html" with form=basis_form only %}
+<p><button type="submit">Record Holding Basis</button></p></form>{% endif %}
 {% endblock %}

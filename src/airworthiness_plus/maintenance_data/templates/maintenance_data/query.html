@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load writing %}
+{% block title %}{{ query.safety_reference }} Maintenance Data Query{% endblock %}
+{% block content %}
+<h1>{{ query.safety_reference }} Maintenance Data Query</h1>
+<p><a href="{% url 'data_set' query.data_set_id %}">{{ query.data_set.title }}</a></p>
+<dl>
+<dt>Query</dt><dd>{{ query.subject }}</dd>
+<dt>Raised</dt><dd>{{ query.raised_on|long_date }}</dd>
+<dt>Status</dt><dd>{{ status }}</dd>
+</dl>
+<h2>Correspondence With the Author</h2>
+{% if steps %}
+<ul>{% for step in steps %}<li>{{ step.kind }}, {{ step.dated|long_date }}, {{ step.evidence }}</li>{% endfor %}</ul>
+{% else %}<p>No Correspondence Recorded</p>{% endif %}
+{% if may_record %}<form method="post" action="{% url 'follow_up_query' query.pk %}">
+{% csrf_token %}{% include "maintenance_data/form_fields.html" with form=form only %}
+<p><button type="submit">Record Correspondence</button></p></form>{% endif %}
+{% endblock %}

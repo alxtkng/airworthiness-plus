@@ -81,3 +81,52 @@ def test_notice_assignment_and_personal_acknowledgement(
         page.reload()
         expect(row).to_contain_text("1 of ")
         expect(reveal(row).get_by_role("button", name="Acknowledge")).to_have_count(0)
+
+
+def test_customer_holding_and_query_correspondence(
+    chromium: Browser, live_site: str, personas: dict[str, tuple[Account, ...]]
+) -> None:
+    with signed_in(chromium, live_site, personas["your-organisation"][1]) as page:
+        page.goto("/maintenance-data/")
+        page.get_by_role(
+            "link", name="[Supplementary Type Certificate Instructions]", exact=True
+        ).first.click()
+        control = page.get_by_role("button", name="Record Holding Basis")
+        form = control.locator("xpath=ancestor::form")
+        fill(form, {"aircraft": "G-BXYZ", "held_until": "End of Work"})
+        submit(page, control)
+        page.goto("/maintenance-data/")
+        expect(page.locator("main")).to_contain_text("End of Work")
+        page.get_by_role("link", name="Grob G 115 Maintenance Manual", exact=True).first.click()
+        page.get_by_role("link", name="Record a Data Query").click()
+        save(
+            page,
+            "Record Query",
+            {
+                "safety_reference": "SR-2026-042",
+                "subject": "Sample query about an instruction",
+                "raised_on": "2026-11-17",
+            },
+            "To Assess",
+        )
+        save(
+            page,
+            "Record Correspondence",
+            {
+                "kind": "Author Notified",
+                "dated": "2026-11-18",
+                "evidence": "Sample letter to author",
+            },
+            "Sample letter to author",
+        )
+        save(
+            page,
+            "Record Correspondence",
+            {
+                "kind": "Clarified by Author",
+                "dated": "2026-11-18",
+                "evidence": "Sample written reply",
+            },
+            "Sample written reply",
+        )
+        expect(page.get_by_role("button", name="Record Correspondence")).to_have_count(0)

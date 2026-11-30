@@ -37,6 +37,7 @@ from airworthiness_plus.sample import (
     documentation,
     goods_in,
     impact,
+    maintenance_board,
     planning,
     second,
     staffing,
@@ -179,6 +180,9 @@ def bring_documentation(administrator: User) -> str:
             if organisation.approval_reference == build.APPROVAL_REFERENCE:
                 count = documentation.add(organisation, administrator)
                 notices = sample_reading.add(organisation, administrator)
+                added_data = maintenance_board.add(organisation, administrator)
+                if added_data and not notices and not count:
+                    return f"Sample Maintenance Data Added, {added_data} Sets"
                 if notices and not count:
                     return f"Sample Notices Added, {notices}"
                 if count:
