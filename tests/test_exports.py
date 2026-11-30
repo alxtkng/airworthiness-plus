@@ -542,6 +542,8 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
     sample: Sample, fleet: dict[str, Aircraft], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """REQ-135. Every type of record, compared with the database, with its whole history."""
+    from airworthiness_plus.commercial import services as commercial_services
+    from airworthiness_plus.commercial.models import Source
     from tests.test_calibration import (
         certificate,
         complete_results,
@@ -552,6 +554,23 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
     )
     from tests.test_tool_custody import exercise_custody, exercise_release, grant, make_job
     from tests.test_tool_impact import search_fields
+
+    with working_for(sample.ours.id, sample.lucy.id):
+        commercial_services.change_settings(
+            sample.ours,
+            reply_working_days=3,
+            quote_valid_days=30,
+            payment_terms_days=30,
+            value_added_tax_rate=2000,
+            invoice_on_release=True,
+        )
+        commercial_services.record_enquiry(
+            sample.ours,
+            asked_for="Sample inspection",
+            name="[Prospective Customer]",
+            source=Source.REFERRAL,
+            received_on=date(2026, 11, 17),
+        )
 
     card, user = make_job(sample, monkeypatch, fleet["G-EJKL"])
     exercise_custody(sample, card, user)
