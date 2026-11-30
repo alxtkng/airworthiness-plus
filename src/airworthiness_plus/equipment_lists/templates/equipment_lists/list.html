@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}{{ list.reference }}, Revision {{ list.revision }}{% endblock %}
+{% block content %}
+<h1>{{ list.reference }}, Revision {{ list.revision }}</h1>
+<p>{{ list.aircraft.registration }}, Minimum Equipment List</p>
+<dl>
+<dt>Master List and Revision</dt><dd>{{ list.master_list }}</dd>
+<dt>Effective From</dt><dd>{{ list.effective_on|long_date }}</dd>
+{% if list.master_change_on %}<dt>Master List Change Effective On</dt><dd>{{ list.master_change_on|long_date }}</dd>{% endif %}
+<dt>In Force</dt><dd>{{ in_force|yesno:"Yes,No" }}</dd>
+<dt>Notified to the Civil Aviation Authority</dt><dd>{% include "equipment_lists/notice.html" %}</dd>
+</dl>
+{% if may_record %}<p><a class="button" href="{% url 'add_equipment_item' list.id %}">Add an Item</a>{% if not notice.notified_on %} <a class="button" href="{% url 'notify_equipment_list' list.id %}">Record the Notice</a>{% endif %}</p>{% endif %}
+<h2>Items</h2>
+{% if items %}
+<table data-search="always">
+<thead><tr><th scope="col">Item Number</th><th scope="col">Item</th><th scope="col">Installed</th><th scope="col">Required</th><th scope="col">Rectification Interval</th><th scope="col" data-detail>ATA Chapter</th><th scope="col" data-detail>Maintenance Procedure</th><th scope="col" data-detail>Operational Procedure</th></tr></thead>
+<tbody>
+{% for item in items %}
+<tr><td>{{ item.chapter|stringformat:"02d" }}-{{ item.number }}</td><td>{{ item.title }}</td><td>{{ item.installed|default_if_none:"Not Stated" }}</td><td>{{ item.required }}</td><td>{{ item.interval }}{% if item.interval_days %}, {{ item.interval_days|days }}{% endif %}</td><td>{{ item.chapter }}</td><td>{{ item.maintenance_procedure|default:"None" }}</td><td>{{ item.operational_procedure|default:"None" }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>No Items Recorded</p>{% endif %}
+<h2>Deferrals Under This List</h2>
+{% if may_link and items %}<p><a class="button" href="{% url 'link_list_deferral' list.id %}">Link a Deferral</a></p>{% endif %}
+{% if deferrals %}
+<table>
+<thead><tr><th scope="col">Defect</th><th scope="col">Item</th><th scope="col">Found</th><th scope="col">Limit</th><th scope="col" data-detail>Maintenance Procedure Done On</th><th scope="col" data-detail>Evidence</th></tr></thead>
+<tbody>
+{% for one in deferrals %}
+<tr><td><a href="{% url 'defect' one.defect.id %}">{{ one.defect.title }}</a></td><td>{{ one.item.chapter|stringformat:"02d" }}-{{ one.item.number }} {{ one.item.title }}</td><td>{{ one.defect.found_on|long_date }}</td><td>{{ one.defect.limit_on|long_date }}</td><td>{{ one.procedure_done_on|long_date|default:"No Procedure" }}</td><td>{{ one.evidence }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>No Deferral Linked</p>{% endif %}
+{% endblock %}

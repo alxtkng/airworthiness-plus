@@ -11,6 +11,8 @@ from django.db import transaction
 
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.aircraft.models import Aircraft
+from airworthiness_plus.equipment_lists import services as list_services
+from airworthiness_plus.equipment_lists.models import EquipmentList
 from airworthiness_plus.fabrication import services as fabrication_services
 from airworthiness_plus.fabrication.models import DataSource, FabricationScope, InspectionOutcome
 from airworthiness_plus.history.session import working_for
@@ -127,5 +129,51 @@ def add_fabrication(organisation: Organisation, actor: User) -> int:
             inspector=chris,
             outcome=InspectionOutcome.CONFORMS,
             statement="Dimensions and Material Checked Against Figure [Number]",
+        )
+        return 1
+
+
+def add_equipment_lists(organisation: Organisation, actor: User) -> int:
+    """G-BXYZ's minimum equipment list, notified, with two items. Return lists added."""
+    with working_for(organisation.id, actor.id), transaction.atomic():
+        organisation = Organisation.objects.select_for_update(no_key=True).get(pk=organisation.pk)
+        if not _primary(organisation) or EquipmentList.objects.exists():
+            return 0
+        aircraft = Aircraft.objects.filter(registration="G-BXYZ").first()
+        if aircraft is None:
+            return 0
+        found = list_services.record_list(
+            organisation,
+            aircraft=aircraft,
+            reference="[MEL Reference G-BXYZ]",
+            revision="2",
+            master_list="[Master List Reference], Revision [Revision]",
+            effective_on=date(2026, 10, 1),
+            master_change_on=date(2026, 9, 1),
+        )
+        list_services.record_notice(
+            found, notified_on=date(2026, 10, 2), evidence="[Email to the Civil Aviation Authority]"
+        )
+        list_services.add_item(
+            found,
+            chapter=33,
+            number="1",
+            title="Landing Light",
+            installed=2,
+            required=1,
+            interval="Category C",
+            interval_days=10,
+            operational_procedure="Day Only",
+        )
+        list_services.add_item(
+            found,
+            chapter=23,
+            number="2",
+            title="Very High Frequency Radio",
+            installed=2,
+            required=1,
+            interval="Category C",
+            interval_days=10,
+            maintenance_procedure="Radio Isolated and Placarded",
         )
         return 1

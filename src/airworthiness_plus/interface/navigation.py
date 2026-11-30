@@ -180,9 +180,18 @@ BOARD: tuple[Group, ...] = (
                 tabs=(
                     Tab("Open and Deferred", "defects"),
                     Tab("Repeat Defects", "repeat_defects"),
+                    # Ours: the Part-CAO exposition's D.2 (Procedures.md).
+                    Tab("Minimum Equipment Lists", "equipment_lists", ours=True),
                 ),
                 inside=frozenset(
                     {"record_defect", "defect", "close_defect", "record_repeat_action"}
+                    | {
+                        "add_equipment_list",
+                        "equipment_list",
+                        "notify_equipment_list",
+                        "add_equipment_item",
+                        "link_list_deferral",
+                    }
                 ),
             ),
             Item("Maintenance Programmes", "programmes"),

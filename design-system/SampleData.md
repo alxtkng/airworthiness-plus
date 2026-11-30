@@ -375,3 +375,11 @@ Added on 29 November 2026 (Phase 4.5, exposition C.8). No board shows fabricatio
 
 - Listed in Combined Airworthiness Exposition Revision 7, C.8, on 30 October 2026 under Part-CAO: Bushes and Sleeves; Control Cables.
 - [Bush Part Number] Stabilator Pulley Bush, 2 made by Sam Patel on 16 November 2026 to the Structural Repair Manual, Figure [Number], Revision [Revision] (Type Certificate Holder), [Bronze Specification], Batch [Batch Number], machining and dimensional inspection, marked [Bush Part Number] UK.CAO.[Number], record [Fabrication Record 2026-001]. Inspected by Chris Moore on 17 November 2026: conforms. Held for future work.
+
+## Minimum Equipment Lists
+
+Added on 29 November 2026 (Phase 4.5, exposition D.2). No board shows a minimum equipment list; this sample is ours, to be confirmed by Alex King.
+
+- G-BXYZ, [MEL Reference G-BXYZ], Revision 2, based on [Master List Reference], Revision [Revision], effective 1 October 2026 after a master list change effective 1 September 2026, notified to the Civil Aviation Authority on 2 October 2026, within the 90 days to 30 November 2026.
+- Items: 33-1 Landing Light, 2 installed, 1 required, Category C, 10 days, operational procedure Day Only; 23-2 Very High Frequency Radio, 2 installed, 1 required, Category C, 10 days, maintenance procedure Radio Isolated and Placarded.
+- No defect of the sample is deferred under the list: G-BXYZ's cabin entry step was deferred by certifying staff.
