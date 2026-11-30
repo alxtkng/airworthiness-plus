@@ -83,6 +83,142 @@ def working(sample: Sample) -> Iterator[None]:
         yield
 
 
+# Hazard Log (REQ-511 to REQ-517)
+
+# The Hazard Log board, newest raised first: reference, risk now, risk after, owner,
+# mitigation due, next review, status. 2026-0007's review on 18 December 2026
+# is 30 days away, so it is Due Soon; the others are 43 days away.
+HAZARD_LOG = [
+    ["2026-0004", "6 Review", "2 Acceptable", "Lucy Grant", "30 November 2026",
+     "31 December 2026", "Open"],
+    ["2026-0007", "12 Unacceptable", "6 Review", "[Continuing Airworthiness Manager]",
+     "31 December 2026", "18 December 2026", "Due Soon"],
+    ["2026-0006", "8 Review", "4 Acceptable", "[Quality Manager]", "23 December 2026",
+     "31 December 2026", "Open"],
+    ["2026-0005", "9 Review", "3 Acceptable", "Lucy Grant", "30 November 2026",
+     "31 December 2026", "Open"],
+    ["2026-0003", "8 Review", "4 Acceptable", "[Continuing Airworthiness Manager]",
+     "15 January 2027", "31 December 2026", "Open"],
+    ["2026-0002", "6 Review", "3 Acceptable", "[Safety Manager]", "31 December 2026",
+     "31 December 2026", "Open"],
+    ["2026-0001", "4 Acceptable", "2 Acceptable", "[Quality Manager]", "28 February 2027",
+     "31 December 2026", "Open"],
+]  # fmt: skip
+
+
+def test_the_hazard_log_shows_the_seven_hazards_of_the_board(
+    sample: Sample, system: ManagementSystem
+) -> None:
+    """REQ-511, REQ-512, REQ-515, REQ-516. Golden, from the Hazard Log board and CAP 795."""
+    body = page(signed_in(sample.reader), "/hazard-log/")
+    found = rows(body, "Hazards Assessed Before and After Mitigation")
+    assert [[row[0], *row[2:8]] for row in found] == HAZARD_LOG
+    assert '<span class="status status-due">Due Soon</span>' in body
+    assert "Record a Hazard" not in body
+
+
+def test_a_hazard_shows_its_assessment_verification_and_endorsement(
+    sample: Sample, system: ManagementSystem
+) -> None:
+    """REQ-512 to REQ-514. 2026-0007 is not yet verified; its Review risk needs endorsement."""
+    hazard = system.hazards["2026-0007"]
+    body = page(signed_in(sample.reader), f"/hazard-log/{hazard.id}/")
+    assert "<dt>Risk Now</dt><dd>12 Unacceptable, Major 3, Occasional 4</dd>" in body
+    assert "<dt>Risk After Mitigation</dt><dd>6 Review, Major 3, Improbable 2</dd>" in body
+    assert "<dt>Second Assessment</dt><dd>Not Yet Verified</dd>" in body
+    assert "<dt>Endorsement</dt><dd>Endorsement Needed</dd>" in body
+    other = page(signed_in(sample.reader), f"/hazard-log/{system.hazards['2026-0002'].id}/")
+    assert "<dt>Second Assessment</dt><dd>[Accountable Manager], 30 September 2026</dd>" in other
+
+
+def test_the_assessor_cannot_verify_their_own_assessment(
+    sample: Sample, system: ManagementSystem
+) -> None:
+    """REQ-513. CAP 795: verified by at least one other person. Service and database."""
+    hazard = system.hazards["2026-0007"]
+    assessor = person(sample, "[Continuing Airworthiness Manager]")
+    with working_for(sample.ours.id, sample.lucy.id):
+        with pytest.raises(services.RefusedError, match="Someone Other Than Its Assessor"):
+            services.record_second_assessment(hazard, by=assessor, on=TODAY)
+        with (
+            pytest.raises(IntegrityError, match="hazard_second_assessment_is_by_another"),
+            transaction.atomic(),
+        ):
+            Hazard.objects.filter(pk=hazard.pk).update(
+                second_assessor=assessor, second_assessed_on=TODAY
+            )
+        services.record_second_assessment(hazard, by=person(sample, "[Safety Manager]"), on=TODAY)
+    body = page(signed_in(sample.reader), f"/hazard-log/{hazard.id}/")
+    assert "<dt>Second Assessment</dt><dd>[Safety Manager], 18 November 2026</dd>" in body
+
+
+def test_only_a_review_risk_is_endorsed_and_an_unacceptable_one_never(
+    sample: Sample, system: ManagementSystem, working: None
+) -> None:
+    """REQ-514. CAP 795, Risk Classification."""
+    accountable = person(sample, "[Accountable Manager]")
+    with pytest.raises(services.RefusedError, match="Only a Risk in Review"):
+        services.endorse(system.hazards["2026-0004"], by=accountable, on=TODAY)
+    unacceptable = services.add_hazard(
+        organisation=sample.ours,
+        title="Torque Values Transcribed by Hand",
+        source="Safety Report SR-2026-015",
+        raised_on=TODAY,
+        existing_controls="None in Place",
+        severity_now=4,
+        likelihood_now=4,
+        further_mitigation="None Yet",
+        severity_after=4,
+        likelihood_after=3,
+        owner=accountable,
+        due_on=date(2026, 12, 18),
+        assessed_by=accountable,
+        next_review_on=date(2026, 12, 18),
+    )
+    assert unacceptable.reference == "2026-0008"
+    with pytest.raises(services.RefusedError, match="Unacceptable Risk Cannot Be Accepted"):
+        services.endorse(unacceptable, by=accountable, on=TODAY)
+    services.endorse(system.hazards["2026-0007"], by=accountable, on=TODAY)
+    line = services.hazard_line(Hazard.objects.get(reference="2026-0007"), TODAY, 30)
+    assert line.endorsement == "[Accountable Manager], 18 November 2026"
+
+
+def test_a_risk_off_the_scales_is_refused_by_the_database(
+    sample: Sample, system: ManagementSystem, working: None
+) -> None:
+    """REQ-512. Severity and likelihood from 1 to 5 (CAP 795)."""
+    with (
+        pytest.raises(IntegrityError, match="hazard_risk_is_on_the_scales_of_cap_795"),
+        transaction.atomic(),
+    ):
+        Hazard.objects.filter(reference="2026-0001").update(likelihood_after=6)
+
+
+def test_a_review_moves_the_next_review(sample: Sample, system: ManagementSystem) -> None:
+    """REQ-515. 2026-0007 reviewed today; next review 31 December 2026, no longer Due Soon."""
+    hazard = system.hazards["2026-0007"]
+    client = signed_in(sample.lucy)
+    response = post(
+        client,
+        f"/hazard-log/{hazard.id}/review/",
+        reviewed_on="2026-11-18",
+        next_review_on="2026-12-31",
+    )
+    assert response.status_code == 302
+    with working_for(sample.ours.id, sample.reader.id):
+        hazard.refresh_from_db()
+        assert (hazard.last_review_on, hazard.next_review_on) == (TODAY, date(2026, 12, 31))
+        assert services.hazard_line(hazard, TODAY, 30).status == "Open"
+    refused = post(
+        client,
+        f"/hazard-log/{hazard.id}/review/",
+        reviewed_on="2026-11-18",
+        next_review_on="2026-11-18",
+    )
+    assert refused.status_code == 400
+    assert "The Next Review Is After This One" in refused.content.decode()
+
+
 # Actions (REQ-520 to REQ-523)
 
 ACTIONS = [
@@ -392,11 +528,12 @@ def test_another_organisations_records_are_not_found(
     """REQ-532, REQ-003. The other organisation sees none of ours, on any page."""
     stranger = signed_in(sample.stranger)
     for path in (
+        f"/hazard-log/{system.hazards['2026-0007'].id}/",
         f"/compliance-monitoring/findings/{system.findings['2026-F05'].id}/",
         f"/compliance-monitoring/audits/{system.audits['Safety Risk Management'].id}/",
     ):
         assert get(stranger, path).status_code == 404
-    assert "2026-F05" not in page(stranger, "/compliance-monitoring/")
+    assert "2026-0007" not in page(stranger, "/hazard-log/")
     with working_for(sample.other.id, sample.stranger.id):
         assert not Hazard.objects.exists() and not Action.objects.exists()
 
@@ -404,13 +541,15 @@ def test_another_organisations_records_are_not_found(
 def test_read_only_changes_nothing(sample: Sample, system: ManagementSystem) -> None:
     """REQ-532, REQ-007. Every change is refused to Read Only, and its forms are not shown."""
     reader = signed_in(sample.reader)
-    finding = system.findings["2026-F05"]
+    hazard = system.hazards["2026-0007"]
     for path in (
-        f"/compliance-monitoring/findings/{finding.id}/verify/",
+        f"/hazard-log/{hazard.id}/review/",
+        f"/hazard-log/{hazard.id}/second-assessment/",
+        "/hazard-log/add/",
         "/compliance-monitoring/cycles/add/",
     ):
         assert post(reader, path).status_code == 403, path
-    body = page(reader, f"/compliance-monitoring/findings/{finding.id}/")
+    body = page(reader, f"/hazard-log/{hazard.id}/")
     assert "<form" not in body.split("<main", 1)[1].split("</main>", 1)[0]
 
 
@@ -418,8 +557,9 @@ def test_the_pages_are_in_the_sidebar_for_every_approval(
     sample: Sample, system: ManagementSystem
 ) -> None:
     """REQ-533. Decision 5: shown to Part-CAO as to Part-CAMO and Part-145."""
-    nav = sidebar_of(page(signed_in(sample.reader), "/actions/"))
+    nav = sidebar_of(page(signed_in(sample.reader), "/hazard-log/"))
     for label, address in (
+        ("Hazard Log", "/hazard-log/"),
         ("Compliance Monitoring", "/compliance-monitoring/"),
         ("Actions", "/actions/"),
     ):
@@ -455,6 +595,13 @@ def test_only_a_findings_owner_can_change_the_response(
         corrective_action_plan=finding.corrective_action_plan,
     )
     assert result.status_code == 403
+
+
+def test_review_risk_requires_the_accountable_person(
+    sample: Sample, system: ManagementSystem, working: None
+) -> None:
+    with pytest.raises(services.RefusedError, match="Accountable Manager"):
+        services.endorse(system.hazards["2026-0007"], by=person(sample, "Lucy Grant"), on=TODAY)
 
 
 def test_a_stale_completion_cannot_replace_the_recorded_evidence(

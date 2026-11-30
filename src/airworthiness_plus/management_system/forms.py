@@ -8,6 +8,7 @@ from airworthiness_plus.interface.forms import Form
 from airworthiness_plus.management_system.findings import Level
 from airworthiness_plus.management_system.models import AuditKind
 from airworthiness_plus.people.models import Person
+from airworthiness_rules import risk
 
 
 class PersonChoice(forms.ModelChoiceField):  # type: ignore[type-arg]
@@ -20,6 +21,50 @@ class PersonChoice(forms.ModelChoiceField):  # type: ignore[type-arg]
 
     def label_from_instance(self, obj: Person) -> str:
         return obj.full_name
+
+
+def _scale(words: dict[int, str]) -> list[tuple[int, str]]:
+    return [(value, f"{words[value]} {value}") for value in sorted(words, reverse=True)]
+
+
+class HazardForm(Form):
+    """Record a hazard with its risk now and after mitigation (REQ-511, REQ-512)."""
+
+    title = forms.CharField(label="Hazard", max_length=300)
+    source = forms.CharField(label="Source", max_length=200)
+    raised_on = forms.DateField(label="Raised")
+    existing_controls = forms.CharField(label="Controls in Place", widget=forms.Textarea)
+    severity_now = forms.TypedChoiceField(
+        label="Severity Now", choices=_scale(risk.SEVERITY), coerce=int
+    )
+    likelihood_now = forms.TypedChoiceField(
+        label="Likelihood Now", choices=_scale(risk.LIKELIHOOD), coerce=int
+    )
+    further_mitigation = forms.CharField(label="Further Mitigation", widget=forms.Textarea)
+    severity_after = forms.TypedChoiceField(
+        label="Severity After Mitigation", choices=_scale(risk.SEVERITY), coerce=int
+    )
+    likelihood_after = forms.TypedChoiceField(
+        label="Likelihood After Mitigation", choices=_scale(risk.LIKELIHOOD), coerce=int
+    )
+    owner = PersonChoice("Owner")
+    due_on = forms.DateField(label="Mitigation Due")
+    assessed_by = PersonChoice("Assessed By")
+    next_review_on = forms.DateField(label="Next Review")
+
+
+class PersonDayForm(Form):
+    """Name a person and a day: a second assessment or an endorsement (REQ-513, REQ-514)."""
+
+    by = PersonChoice("Name")
+    on = forms.DateField(label="Day")
+
+
+class ReviewForm(Form):
+    """Record a review of a hazard (REQ-515)."""
+
+    reviewed_on = forms.DateField(label="Reviewed")
+    next_review_on = forms.DateField(label="Next Review")
 
 
 class ActionForm(Form):

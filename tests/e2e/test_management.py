@@ -83,3 +83,46 @@ def test_audit_cycle_finding_and_corrective_action(
         quality.goto(finding)
         submit_values(quality, "Verify Finding", {"on": "2026-11-20"})
         expect(quality.locator("main")).to_contain_text("Closed")
+
+
+def test_hazard_assessment_verification_and_review(
+    chromium: Browser, live_site: str, personas: dict[str, tuple[Account, ...]]
+) -> None:
+    account = next(a for a in personas["your-organisation"] if a.role == Role.SAFETY_MANAGER)
+    with signed_in(chromium, live_site, account) as page:
+        page.goto("/hazard-log/add/")
+        submit_values(
+            page,
+            "Record Hazard",
+            {
+                "title": "Mismatch in Inspection Record",
+                "source": "Internal Report",
+                "raised_on": "2026-11-18",
+                "existing_controls": "Independent check",
+                "severity_now": "Major 3",
+                "likelihood_now": "Occasional 4",
+                "further_mitigation": "Add a second check",
+                "severity_after": "Major 3",
+                "likelihood_after": "Improbable 2",
+                "owner": "Lucy Grant",
+                "due_on": "2026-12-18",
+                "assessed_by": "Lucy Grant",
+                "next_review_on": "2026-12-18",
+            },
+        )
+        expect(page.locator("main")).to_contain_text("12 Unacceptable")
+        submit_values(
+            page, "Record Second Assessment", {"by": "[Safety Manager]", "on": "2026-11-19"}
+        )
+        submit_values(
+            page, "Record Endorsement", {"by": "[Accountable Manager]", "on": "2026-11-20"}
+        )
+        submit_values(
+            page, "Record Review", {"reviewed_on": "2026-11-21", "next_review_on": "2026-12-21"}
+        )
+        submit_values(
+            page,
+            "Add Action",
+            {"text": "Amend Inspection Form", "owner": "Lucy Grant", "due_on": "2026-12-18"},
+        )
+        expect(page.get_by_role("link", name="Amend Inspection Form")).to_be_visible()

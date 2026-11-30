@@ -493,3 +493,7 @@ A pull request that adds or changes a page passes the accessibility checks and u
 ## Management System, Compliance Monitoring and Actions
 
 The live browser journey opens an audit, records a finding and follows the action from completion to independent verification. Each field has a visible label, refusals keep the entered values, and states are given in words. Unit tests also exercise the read-only pages and the server checks on who may act.
+
+## Hazard Log
+
+The register and detail show the risk class and both scale values in words. The browser journey enters a hazard, records a second assessment, records endorsement, reviews the hazard and assigns an action.

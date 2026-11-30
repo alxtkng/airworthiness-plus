@@ -15,13 +15,13 @@ from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.cache import never_cache
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_http_methods, require_POST
 
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.accounts.permissions import ActionRefusedError, requires
 from airworthiness_plus.accounts.roles import Action as Act
 from airworthiness_plus.management_system import findings, forms, services
-from airworthiness_plus.management_system.models import Action, Audit, AuditCycle, Finding
+from airworthiness_plus.management_system.models import Action, Audit, AuditCycle, Finding, Hazard
 
 
 def _user(request: HttpRequest) -> User:
@@ -65,6 +65,139 @@ def _message(bound: dict[str, django_forms.Form]) -> str:
         if form.non_field_errors():
             return ", ".join(str(error) for error in form.non_field_errors())
     return ""
+
+
+# Hazard Log (REQ-511 to REQ-517)
+
+
+@never_cache
+@requires(Act.VIEW_RECORDS)
+def hazard_log(request: HttpRequest) -> HttpResponse:
+    """Every hazard, with its risk before and after mitigation (REQ-516)."""
+    lines = services.hazard_lines(_user(request).organisation)
+    return render(
+        request,
+        "management_system/hazard_log.html",
+        {"lines": lines, **_may(request, Act.RECORD_HAZARD)},
+    )
+
+
+@never_cache
+@requires(Act.RECORD_HAZARD)
+@require_http_methods(["GET", "POST"])
+def add_hazard(request: HttpRequest) -> HttpResponse:
+    """Record a hazard and its risk (REQ-511)."""
+    form = forms.HazardForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        try:
+            hazard = services.add_hazard(
+                organisation=_user(request).organisation, **form.cleaned_data
+            )
+        except (services.RefusedError, ValueError) as error:
+            form.add_error(None, str(error))
+        else:
+            return redirect("hazard", hazard_id=hazard.id)
+    return render(request, "management_system/add_hazard.html", {"form": form})
+
+
+def _hazard_page(
+    request: HttpRequest, hazard: Hazard, bound: dict[str, django_forms.Form]
+) -> HttpResponse:
+    organisation = _user(request).organisation
+    line = services.hazard_line(hazard, services.today(), organisation.due_soon_days)
+    context: dict[str, Any] = {
+        "line": line,
+        "hazard": hazard,
+        "actions": [(action, services.action_status(action)) for action in line.actions],
+        "second_form": bound.get("second_form") or forms.PersonDayForm(),
+        "endorse_form": bound.get("endorse_form") or forms.PersonDayForm(),
+        "review_form": bound.get("review_form") or forms.ReviewForm(),
+        "action_form": bound.get("action_form") or forms.ActionForm(),
+        **_may(request, Act.RECORD_HAZARD, Act.RECORD_ACTION),
+        "message": _message(bound),
+    }
+    status = 400 if bound else 200
+    return render(request, "management_system/hazard.html", context, status=status)
+
+
+@never_cache
+@requires(Act.VIEW_RECORDS)
+def hazard_page(request: HttpRequest, hazard_id: uuid.UUID) -> HttpResponse:
+    """One hazard: its assessment, verification, endorsement, reviews and actions."""
+    return _hazard_page(request, get_object_or_404(Hazard, pk=hazard_id), {})
+
+
+def _hazard_post(
+    request: HttpRequest,
+    hazard_id: uuid.UUID,
+    form_class: type[django_forms.Form],
+    name: str,
+    handle: Callable[[Hazard, dict[str, Any]], object],
+) -> HttpResponse:
+    hazard = get_object_or_404(Hazard, pk=hazard_id)
+    return _send(
+        request,
+        form_class,
+        lambda data: handle(hazard, data),
+        done=reverse("hazard", args=[hazard.id]),
+        page=lambda req, bound: _hazard_page(req, hazard, bound),
+        name=name,
+    )
+
+
+@requires(Act.RECORD_HAZARD)
+@require_POST
+def second_assessment(request: HttpRequest, hazard_id: uuid.UUID) -> HttpResponse:
+    """Record the second assessment of a hazard (REQ-513)."""
+    return _hazard_post(
+        request,
+        hazard_id,
+        forms.PersonDayForm,
+        "second_form",
+        lambda hazard, data: services.record_second_assessment(
+            hazard, by=data["by"], on=data["on"]
+        ),
+    )
+
+
+@requires(Act.RECORD_HAZARD)
+@require_POST
+def endorse_hazard(request: HttpRequest, hazard_id: uuid.UUID) -> HttpResponse:
+    """Record the endorsement of a risk left in Review (REQ-514)."""
+    return _hazard_post(
+        request,
+        hazard_id,
+        forms.PersonDayForm,
+        "endorse_form",
+        lambda hazard, data: services.endorse(hazard, by=data["by"], on=data["on"]),
+    )
+
+
+@requires(Act.RECORD_HAZARD)
+@require_POST
+def review_hazard(request: HttpRequest, hazard_id: uuid.UUID) -> HttpResponse:
+    """Record a review of a hazard and the day of the next (REQ-515)."""
+    return _hazard_post(
+        request,
+        hazard_id,
+        forms.ReviewForm,
+        "review_form",
+        lambda hazard, data: services.record_review(hazard, **data),
+    )
+
+
+@requires(Act.RECORD_ACTION)
+@require_POST
+def add_hazard_action(request: HttpRequest, hazard_id: uuid.UUID) -> HttpResponse:
+    """Add an action to a hazard (REQ-520)."""
+    organisation = _user(request).organisation
+    return _hazard_post(
+        request,
+        hazard_id,
+        forms.ActionForm,
+        "action_form",
+        lambda hazard, data: services.add_action(organisation=organisation, hazard=hazard, **data),
+    )
 
 
 # Actions (REQ-520 to REQ-523)
