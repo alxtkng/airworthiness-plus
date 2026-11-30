@@ -602,6 +602,9 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
         evidence="Acknowledged in writing",
     )
     submitted(writer, case + "close/", evidence="Reviewed the source and signed follow-up")
+    from airworthiness_plus.sample import management_system
+
+    management_system.top_up(sample.ours, sample.administrator)
     with working_for(sample.ours.id, sample.lucy.id):
         export = build(sample.ours, by=sample.lucy)
     files = opened(export.content)
