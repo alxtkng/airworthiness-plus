@@ -52,5 +52,11 @@ class FollowUpForm(Form):
         label="Preventive Action", widget=forms.Textarea, required=False
     )
     no_follow_up_reason = forms.CharField(
-        label="Why No Follow-Up Is Needed", widget=forms.Textarea, required=False
+        label="Why No Follow-Up Is Needed",
+        widget=forms.Textarea,
+        required=False,
+        help_text=(
+            "Record why the initial report was closed on issue. If the decision was made "
+            "after submission, send the updated status to the Civil Aviation Authority."
+        ),
     )
