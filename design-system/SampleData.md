@@ -364,3 +364,7 @@ Added on 29 November 2026 for the Commercial boards (Phase 8 of the canvas build
 | Q-2026-019 | G-CDEF | None | 100-Hour Check and Propeller Spinner | 20 October 2026 | 19 November 2026 | 21 October 2026 | Made by the acceptance, completed 4 November 2026 with the 100-hour check | 100-Hour Check 20 Hours £1,600.00; Spinner 2 Hours £160.00; Parts and Materials £380.00 |
 
 - The lines other than Q-2026-023's, the days Q-2026-019 was sent and accepted, and its work order are made up to the board's totals.
+
+### Phase 8 Sample Invoices
+
+The Invoices board excludes tax from its figures. The sample uses its 20% rate and 30-day terms. INV-2026-0137 records G-FMNO's receiving inspection on 5 October for £185 net, £222 outstanding. INV-2026-0139 and 0140 record the 1 October £360 net quarterly fees for G-DGHI and G-BXYZ. Bank receipts of £432 settled them on 30 and 28 October. INV-2026-0141 records the accepted £2,140 net G-CDEF quote on 5 November, with its 4 November release and a gross balance of £2,568. On 18 November £2,790 is outstanding, including £222 overdue. Payment methods and the issue dates derived from the board’s due dates are ours.

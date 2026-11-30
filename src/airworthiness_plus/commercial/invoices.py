@@ -3,11 +3,13 @@
 from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import date
+from uuid import UUID
 
-from django.db import transaction
+from django.db import connection, transaction
 from django.db.models import Q, QuerySet
 
 from airworthiness_plus.aircraft import services as aircraft_services
+from airworthiness_plus.aircraft.models import Aircraft
 from airworthiness_plus.commercial.models import (
     Invoice,
     InvoicedRelease,
@@ -21,6 +23,8 @@ from airworthiness_plus.commercial.quotes import MOST_LINES, Line
 from airworthiness_plus.commercial.services import RefusedError, numbered, settings_for
 from airworthiness_plus.contracts.models import Contract
 from airworthiness_plus.customers.models import Customer
+from airworthiness_plus.history.session import working_for
+from airworthiness_plus.history.sql import USER_SETTING
 from airworthiness_plus.organisations.models import Organisation
 from airworthiness_plus.releases.models import Release
 from airworthiness_rules import commercial as rules
@@ -90,11 +94,44 @@ def raise_invoice(
     contract: Contract | None = None,
     release: Release | None = None,
     customer: Customer | None = None,
+    other_aircraft: Aircraft | None = None,
     quote: Quote | None = None,
+    additional_releases: tuple[Release, ...] = (),
+    submission: UUID | None = None,
     number: int | None = None,
 ) -> Invoice:
     """Take the next number once, snapshot the terms and seal the invoice with all its lines."""
     Organisation.objects.select_for_update().only("id").get(pk=organisation.pk)
+    if submission is not None:
+        previous = Invoice.objects.filter(organisation=organisation, submission=submission).first()
+        if previous is not None:
+            previous_lines = [
+                Line(row.description, row.amount, row.basis, row.quantity)
+                for row in previous.lines.all()
+            ]
+            requested_lines = [
+                Line(row.description.strip(), row.amount, row.basis, row.quantity) for row in lines
+            ]
+            same_source = (
+                previous.contract == contract
+                and previous.quote == quote
+                and {r.release_id for r in previous.releases.all()}
+                == {r.pk for r in (release, *additional_releases) if r is not None}
+            )
+            if kind == InvoiceKind.OTHER_WORK:
+                same_source = (
+                    same_source
+                    and previous.customer == customer
+                    and previous.aircraft == other_aircraft
+                )
+            if not same_source or (
+                previous.kind,
+                previous.work,
+                previous.raised_on,
+                previous_lines,
+            ) != (kind, work.strip(), raised_on, requested_lines):
+                raise RefusedError("This Submission Reference Was Used for Another Invoice")
+            return previous
     if not work.strip() or raised_on > aircraft_services.today():
         raise RefusedError("Give the Work and an Invoice Date on or Before Today")
     if not 1 <= len(lines) <= MOST_LINES or any(
@@ -134,14 +171,36 @@ def raise_invoice(
         customer = quote.customer if quote is not None else aircraft.customer
     elif kind != InvoiceKind.OTHER_WORK or contract is not None or release is not None:
         raise RefusedError("Choose the Source for This Kind of Invoice")
+    if other_aircraft is not None:
+        if (
+            kind != InvoiceKind.OTHER_WORK
+            or customer is None
+            or other_aircraft.customer_id != customer.pk
+            or other_aircraft.organisation_id != organisation.pk
+        ):
+            raise RefusedError("Choose an Aircraft of the Customer for Other Work")
+        aircraft = other_aircraft
     if customer is None or customer.organisation_id != organisation.pk:
         raise RefusedError("Choose a Customer of This Organisation")
+    if additional_releases and (
+        release is None
+        or any(
+            other.organisation_id != organisation.pk
+            or other.work.aircraft != aircraft
+            or other.issued_on > raised_on
+            for other in additional_releases
+        )
+    ):
+        raise RefusedError("Choose Certificates for the Same Aircraft by the Invoice Date")
     if quote is not None and (
         release is None
         or quote.customer_id != customer.pk
         or quote.aircraft != aircraft
         or quote.accepted_on is None
         or quote.accepted_on > raised_on
+        or not Quote.objects.filter(pk=quote.pk)
+        .filter(Q(work_order__work_done=release.work) | Q(work_order__packages__release=release))
+        .exists()
         or quote.invoices.filter(voided_on__isnull=True).exists()
     ):
         raise RefusedError("Choose an Accepted Quote for This Released Work")
@@ -150,6 +209,7 @@ def raise_invoice(
     if next_number > 9999:
         raise RefusedError("The Invoice Numbers for This Year Have Been Used")
     invoice = Invoice.objects.create(
+        submission=submission,
         organisation=organisation,
         year=raised_on.year,
         number=next_number,
@@ -174,18 +234,100 @@ def raise_invoice(
             quantity=line.quantity,
         )
     if release is not None:
-        InvoicedRelease.objects.create(organisation=organisation, invoice=invoice, release=release)
+        for certificate in (release, *additional_releases):
+            InvoicedRelease.objects.create(
+                organisation=organisation, invoice=invoice, release=certificate
+            )
     invoice.sealed = True
     invoice.save(update_fields=["sealed"])
     invoice.refresh_from_db()
     return invoice
 
 
+def after_release(release: Release) -> None:
+    """Price work after the technical transaction commits, retaining its actor and scope."""
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT current_setting(%s, true)", [USER_SETTING])
+        actor = cursor.fetchone()[0]
+    if not actor:
+        return
+    organisation_id = release.organisation_id
+    release_id = release.pk
+
+    def invoice_committed_work() -> None:
+        with working_for(organisation_id, UUID(actor)):
+            bill_released_work(Release.objects.get(pk=release_id))
+
+    transaction.on_commit(invoice_committed_work, robust=True)
+
+
+@transaction.atomic
+def bill_released_work(release: Release) -> Invoice | None:
+    """Raise the accepted price once all packages of the named order have releases."""
+    organisation = Organisation.objects.select_for_update().get(pk=release.organisation_id)
+    if release.incomplete or not settings_for(organisation).invoice_on_release:
+        return None
+    matches = list(
+        Quote.objects.filter(
+            Q(work_order__work_done=release.work) | Q(work_order__packages__release=release),
+            accepted_on__isnull=False,
+        ).distinct()[:2]
+    )
+    if len(matches) != 1:
+        return None
+    quote = matches[0]
+    if not quote.work_order or not quote.customer_id or quote.invoices.exists():
+        return None
+    packages = quote.work_order.packages.select_related("release").all()
+    certificates = {release.pk: release}
+    for package in packages:
+        if package.release is None or package.release.incomplete:
+            return None
+        certificates[package.release.pk] = package.release
+    if InvoicedRelease.objects.filter(
+        release_id__in=certificates, invoice__voided_on__isnull=True
+    ).exists():
+        return None
+    raised = max(item.issued_on for item in certificates.values())
+    if quote.accepted_on is None or raised < quote.accepted_on:
+        return None
+    return raise_invoice(
+        organisation,
+        kind=InvoiceKind.RELEASED_WORK,
+        work=quote.work,
+        raised_on=raised,
+        release=release,
+        additional_releases=tuple(r for r in certificates.values() if r.pk != release.pk),
+        quote=quote,
+        lines=[
+            Line(line.description, line.amount, line.basis, line.quantity)
+            for line in quote.lines.all()
+        ],
+    )
+
+
 @transaction.atomic
 def record_payment(
-    invoice: Invoice, *, received_on: date, amount: int, method: str, reference: str = ""
+    invoice: Invoice,
+    *,
+    received_on: date,
+    amount: int,
+    method: str,
+    reference: str = "",
+    submission: UUID | None = None,
 ) -> Payment:
     invoice = Invoice.objects.select_for_update().get(pk=invoice.pk)
+    if submission is not None:
+        previous = Payment.objects.filter(invoice=invoice, submission=submission).first()
+        if previous is not None:
+            if (previous.received_on, previous.amount, previous.method, previous.reference) != (
+                received_on,
+                amount,
+                method,
+                reference.strip(),
+            ):
+                raise RefusedError("This Submission Reference Was Used for Another Payment")
+            return previous
     if (
         invoice.voided_on
         or not invoice.sealed
@@ -199,6 +341,7 @@ def record_payment(
     ):
         raise RefusedError("Give a Payment Method and an Amount Within the Balance")
     return Payment.objects.create(
+        submission=submission,
         organisation_id=invoice.organisation_id,
         invoice=invoice,
         received_on=received_on,

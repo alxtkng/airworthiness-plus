@@ -1,6 +1,8 @@
 """Commercial decision 7. Net £300, tax £60 and two receipts of £180 settle a fee."""
 
 from datetime import date
+from typing import Any
+from uuid import uuid4
 
 import pytest
 from hypothesis import given
@@ -120,6 +122,7 @@ def test_invoice_permissions_and_pages(sample: Sample) -> None:
     result = post(
         planner,
         "/invoices/raise/",
+        submission=str(uuid4()),
         kind=InvoiceKind.CONTRACT_FEE,
         contract=str(contract.id),
         work="Quarterly Management Fee",
@@ -135,6 +138,7 @@ def test_invoice_permissions_and_pages(sample: Sample) -> None:
         post(
             planner,
             path + "payment/",
+            submission=str(uuid4()),
             received_on=DAY.isoformat(),
             amount="180.00",
             method=Method.BANK_TRANSFER,
@@ -150,3 +154,110 @@ def test_register_balances_include_overdue_once(entries: list[tuple[int, bool]])
     outstanding, overdue = invoices.outstanding(entries)
     assert outstanding == sum(balance for balance, _ in entries)
     assert overdue == sum(balance for balance, late in entries if late)
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("enabled", [True, False])
+def test_a_released_accepted_order_is_invoiced_once(
+    sample: Sample, django_capture_on_commit_callbacks: Any, enabled: bool
+) -> None:
+    from airworthiness_plus.commercial import quotes
+    from airworthiness_plus.contracts.models import Outcome
+    from airworthiness_plus.contracts.services import close_work_order
+
+    with working_for(sample.ours.id, sample.planner.id):
+        release = Release.objects.get(work__description="100-Hour Check")
+        from airworthiness_plus.commercial.services import change_settings
+
+        change_settings(
+            sample.ours,
+            reply_working_days=2,
+            quote_valid_days=30,
+            payment_terms_days=30,
+            value_added_tax_rate=2000,
+            invoice_on_release=enabled,
+        )
+        quote = quotes.write_quote(
+            release.work.aircraft,
+            work="100-Hour Check",
+            sent_on=date(2026, 10, 20),
+            lines=[Line("Labour", 214000)],
+        )
+        quote = quotes.accept_quote(quote, accepted_on=date(2026, 10, 21))
+        assert quote.work_order
+        with django_capture_on_commit_callbacks(execute=True):
+            close_work_order(
+                quote.work_order,
+                closed_on=release.issued_on,
+                outcome=Outcome.COMPLETED,
+                work_done=release.work,
+            )
+        if not enabled:
+            assert not Invoice.objects.filter(quote=quote).exists()
+            return
+        invoice = Invoice.objects.get(quote=quote)
+        assert invoice.raised_on == release.issued_on
+        assert invoices.summary(invoice, DAY).amounts.gross == 256800
+        assert invoice.releases.get().release_id == release.pk
+        with django_capture_on_commit_callbacks(execute=True):
+            invoices.after_release(release)
+        assert Invoice.objects.filter(quote=quote).count() == 1
+
+
+@pytest.mark.django_db
+def test_sample_invoice_register_and_repeat_seed(sample: Sample) -> None:
+    from airworthiness_plus.sample import commercial
+
+    commercial.add_enquiries(sample.ours, sample.planner)
+    commercial.add_quotes(sample.ours, sample.planner)
+    assert commercial.add_invoices(sample.ours, sample.planner) == 4
+    assert commercial.add_invoices(sample.ours, sample.planner) == 0
+    with working_for(sample.ours.pk, sample.planner.pk):
+        assert [
+            (i.number, i.registration, invoices.summary(i, DAY).amounts.balance)
+            for i in invoices.register()
+        ] == [
+            (141, "G-CDEF", 256800),
+            (140, "G-BXYZ", 0),
+            (139, "G-DGHI", 0),
+            (137, "G-FMNO", 22200),
+        ]
+
+
+@pytest.mark.django_db
+def test_retried_fee_and_partial_receipt_have_one_reference(sample: Sample) -> None:
+    with working_for(sample.ours.id, sample.planner.id):
+        contract = Contract.objects.get(registration="G-BXYZ")
+        fee_key, payment_key = uuid4(), uuid4()
+
+        def issue() -> Invoice:
+            return invoices.raise_invoice(
+                sample.ours,
+                kind=InvoiceKind.CONTRACT_FEE,
+                contract=contract,
+                work="Quarterly Fee",
+                raised_on=DAY,
+                lines=[Line("Quarterly Fee", 30000)],
+                submission=fee_key,
+            )
+
+        invoice = issue()
+        assert issue().pk == invoice.pk
+        for _ in range(2):
+            invoices.record_payment(
+                invoice,
+                received_on=DAY,
+                method=Method.BANK_TRANSFER,
+                amount=1000,
+                submission=payment_key,
+            )
+        with pytest.raises(RefusedError, match="Submission Reference"):
+            invoices.record_payment(
+                invoice,
+                received_on=DAY,
+                method=Method.BANK_TRANSFER,
+                amount=1100,
+                submission=payment_key,
+            )
+        assert invoice.payments.count() == 1
+        assert invoices.summary(invoice, DAY).amounts.balance == 35000

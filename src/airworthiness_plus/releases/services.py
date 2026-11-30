@@ -243,6 +243,9 @@ def record_certificate(
     if verification is not None:
         verification.retain(release)
     release.refresh_from_db()
+    from airworthiness_plus.commercial.invoices import after_release
+
+    after_release(release)
     return release
 
 

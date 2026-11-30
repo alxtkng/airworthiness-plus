@@ -263,6 +263,7 @@ class Invoice(Record):
     not given again.
     """
 
+    submission = models.UUIDField(null=True, editable=False)
     organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
     year = models.PositiveSmallIntegerField()
     number = models.PositiveIntegerField()
@@ -291,6 +292,9 @@ class Invoice(Record):
     class Meta:
         ordering = ["-year", "-number"]
         constraints = [
+            models.UniqueConstraint(
+                fields=["organisation", "submission"], name="invoice_one_submission"
+            ),
             models.UniqueConstraint(
                 fields=["organisation", "year", "number"], name="invoice_number_once_a_year"
             ),
@@ -373,6 +377,7 @@ class Payment(Record):
     withdrawn once, with the reason, and no longer counts.
     """
 
+    submission = models.UUIDField(null=True, editable=False)
     organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
     invoice = models.ForeignKey(Invoice, on_delete=models.PROTECT, related_name="payments")
     received_on = models.DateField("Received")
@@ -385,6 +390,9 @@ class Payment(Record):
     class Meta:
         ordering = ["received_on", "id"]
         constraints = [
+            models.UniqueConstraint(
+                fields=["invoice", "submission"], name="payment_one_submission"
+            ),
             models.CheckConstraint(
                 condition=Q(amount__gt=0, amount__lte=MOST_PENCE) & Q(method__in=Method.values),
                 name="payment_has_an_amount_and_a_method",

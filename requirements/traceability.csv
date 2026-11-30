@@ -304,3 +304,5 @@ REQ-633,"Canvas Build, Commercial",Must,Test,commercial.invoices.raise_invoice a
 REQ-634,"Canvas Build, Commercial",Must,Test,commercial.invoices.record_payment and commercial_payment_guard,test_invoices.test_contract_fee_receipts_and_void and test_invoice_permissions_and_pages,,Tested
 REQ-635,"Canvas Build, Commercial",Must,Golden,commercial.invoices.summary and commercial.invoice_views.invoice_register,test_invoices.test_invoice_preserves_every_penny and test_invoice_permissions_and_pages; test_golden_commercial,Independent recompute pending,Tested
 REQ-636,"Canvas Build, Commercial",Must,Test,commercial.invoices.withdraw_payment and void_invoice,test_invoices.test_contract_fee_receipts_and_void,,Tested
+REQ-637,"Canvas Build, Commercial",Must,Test,commercial.invoices.after_release and bill_released_work,test_invoices.test_a_released_accepted_order_is_invoiced_once,,Tested
+REQ-638,"Canvas Build, Commercial",Must,Test,commercial.invoices.raise_invoice and record_payment,test_invoices.test_retried_fee_and_partial_receipt_have_one_reference,,Tested

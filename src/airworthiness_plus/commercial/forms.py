@@ -1,6 +1,7 @@
 """Forms for the commercial records. Labels follow design-system/Writing.md."""
 
 from typing import Any
+from uuid import uuid4
 
 from django import forms
 
@@ -245,6 +246,9 @@ class DeclineQuoteForm(Form):
 
 
 class InvoiceForm(Form):
+    submission = forms.UUIDField(
+        label="Submission Reference", widget=forms.HiddenInput, initial=uuid4
+    )
     kind = forms.ChoiceField(label="For", choices=InvoiceKind.choices)
     release = forms.ModelChoiceField(
         label="Certificate for Released Work", queryset=Release.objects.all(), required=False
@@ -255,6 +259,9 @@ class InvoiceForm(Form):
     customer = forms.ModelChoiceField(
         label="Customer for Other Work", queryset=Customer.objects.all(), required=False
     )
+    other_aircraft = forms.ModelChoiceField(
+        label="Aircraft for Other Work", queryset=Aircraft.objects.all(), required=False
+    )
     work = forms.CharField(label="Work", max_length=200)
     raised_on = forms.DateField(label="Raised")
 
@@ -264,7 +271,17 @@ class InvoiceForm(Form):
     def values(self) -> dict[str, Any]:
         return {
             key: self.cleaned_data[key]
-            for key in ("kind", "release", "contract", "customer", "work", "raised_on", "lines")
+            for key in (
+                "submission",
+                "kind",
+                "release",
+                "contract",
+                "customer",
+                "other_aircraft",
+                "work",
+                "raised_on",
+                "lines",
+            )
         }
 
 
@@ -274,6 +291,9 @@ InvoiceForm.base_fields.update(
 
 
 class ReceiptForm(Form):
+    submission = forms.UUIDField(
+        label="Submission Reference", widget=forms.HiddenInput, initial=uuid4
+    )
     received_on = forms.DateField(label="Received")
     amount = AmountField(label="Amount in Pounds")
     method = forms.ChoiceField(label="Payment Method", choices=Method.choices)

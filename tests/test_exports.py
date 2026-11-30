@@ -543,8 +543,10 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
 ) -> None:
     """REQ-135. Every type of record, compared with the database, with its whole history."""
     from airworthiness_plus.commercial import services as commercial_services
-    from airworthiness_plus.commercial.models import Source
+    from airworthiness_plus.commercial.invoices import raise_invoice, record_payment
+    from airworthiness_plus.commercial.models import InvoiceKind, Method, Source
     from airworthiness_plus.commercial.quotes import Line, write_quote
+    from airworthiness_plus.releases.models import Release
     from tests.test_calibration import (
         certificate,
         complete_results,
@@ -578,6 +580,20 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
             work="Sample inspection",
             sent_on=date(2026, 11, 17),
             lines=[Line("Labour", 12_500)],
+        )
+
+        release = Release.objects.filter(work__aircraft__customer__isnull=False).first()
+        assert release is not None
+        invoice = raise_invoice(
+            sample.ours,
+            kind=InvoiceKind.RELEASED_WORK,
+            release=release,
+            work=release.maintenance,
+            raised_on=release.issued_on,
+            lines=[Line("Sample labour", 12500)],
+        )
+        record_payment(
+            invoice, received_on=invoice.raised_on, amount=15000, method=Method.BANK_TRANSFER
         )
 
     card, user = make_job(sample, monkeypatch, fleet["G-EJKL"])
