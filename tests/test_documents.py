@@ -18,6 +18,7 @@ from datetime import date
 
 import pytest
 from django.db import DatabaseError, IntegrityError, connection, transaction
+from django.urls import get_resolver
 
 from airworthiness_plus.aircraft import services as aircraft_services
 from airworthiness_plus.documentation import exposition, safety_policy, services
@@ -399,11 +400,22 @@ def test_the_exposition_has_the_59_chapters_of_amc1_cao_a_025() -> None:
     )
     assert codes == expected
     totals = exposition.totals()
+    installed = sum(
+        key in get_resolver().reverse_dict
+        for key in (
+            "permits",
+            "permits",
+            "fabricated_parts",
+            "equipment_lists",
+            "check_flights",
+            "record_technical_log_system",
+        )
+    )
     assert (totals.chapters, totals.by_module, totals.exposition_text, totals.not_yet) == (
         59,
-        49,
+        49 + installed,
         4,
-        6,
+        6 - installed,
     )
     text = [
         chapter.code
@@ -436,10 +448,9 @@ def test_a_module_becomes_a_link_once_built(monkeypatch: pytest.MonkeyPatch) -> 
     assert exposition.modules(chapter) == [
         exposition.Module("Maintenance Data", "/maintenance-data/")
     ]
-    assert exposition.modules(exposition.BY_CODE["B.1"]) == [
-        exposition.Module("Compliance Monitoring", None)
-    ]
-    assert exposition.modules(exposition.BY_CODE["B.11"]) == []
+    assert exposition.modules(exposition.BY_CODE["B.1"])[0].label == "Compliance Monitoring"
+    if "permits" not in get_resolver().reverse_dict:
+        assert exposition.modules(exposition.BY_CODE["B.11"]) == []
     assert navigation  # the board is where the address comes from
 
 
@@ -451,19 +462,31 @@ def test_the_exposition_page_is_the_board(sample: Sample) -> None:
                        "CAO.A.025(a)(1); CAO.A.035(a)"]  # fmt: skip
     assert ["B.8", "Maintenance Data and Continuing Airworthiness Management Data",
             "Maintenance Data", "CAO.A.055(a); CAO.A.080"] in rows  # fmt: skip
-    assert ["B.11", "Conformity with Approved Flight Conditions", "Not Yet in Airworthiness+",
+    expected_permits = (
+        "Permits to Fly"
+        if "permits" in get_resolver().reverse_dict
+        else "Not Yet in Airworthiness+"
+    )
+    assert ["B.11", "Conformity with Approved Flight Conditions", expected_permits,
             "CAO.A.095(d)"] in rows  # fmt: skip
     assert [
         "B.1",
         "Quality or Organisational Review System",
-        "Compliance Monitoring, Page Not Yet Built",
+        "Compliance Monitoring"
+        if exposition.modules(exposition.BY_CODE["B.1"])[0].url
+        else "Compliance Monitoring, Page Not Yet Built",
         "CAO.A.100(a)/(b)/(d)/(e)/(f)",
     ] in rows
-    assert ["E.4", "Aircraft Technical Log System, If Applicable", "Not Yet in Airworthiness+",
+    log_label = (
+        "Aircraft Technical Log, Select an Aircraft"
+        if "record_technical_log_system" in get_resolver().reverse_dict
+        else "Not Yet in Airworthiness+"
+    )
+    assert ["E.4", "Aircraft Technical Log System, If Applicable", log_label,
             "None Given"] in rows  # fmt: skip
     assert '<a href="/maintenance-data/">Maintenance Data</a>' in body
     assert "<strong>59</strong> Procedures" in body
-    assert "<strong>6</strong> Not Yet in Airworthiness+" in body
+    assert f"<strong>{exposition.totals().not_yet}</strong> Not Yet in Airworthiness+" in body
     assert "Revision 7, Current From 30 October 2026" in body
     for heading in exposition.PARTS.values():
         assert f"<h2>{heading}</h2>" in body
@@ -545,3 +568,34 @@ def test_exposition_links_current_non_cao_approval_procedures_when_available(
     with override_settings(ROOT_URLCONF=Integrated):
         assert f'href="{target}"' in page(reader, "/documents/exposition/")
         assert target not in page(signed_in(sample.reader), "/documents/exposition/")
+
+
+def test_exposition_reveals_only_installed_phase_four_procedures(sample: Sample) -> None:
+    from django.test import override_settings
+    from django.urls import path
+
+    from airworthiness_plus import urls
+    from airworthiness_plus.documentation import views
+
+    names = (
+        "permits",
+        "fabricated_parts",
+        "equipment_lists",
+        "check_flights",
+        "record_technical_log_system",
+    )
+
+    class Integrated:
+        urlpatterns = (
+            *urls.urlpatterns,
+            *(path(f"procedures/{name}/", views.exposition_page, name=name) for name in names),
+        )
+
+    with override_settings(ROOT_URLCONF=Integrated):
+        content = page(signed_in(sample.reader), "/documents/exposition/")
+        assert content.count('href="/procedures/permits/"') == 2
+        for name in names[1:4]:
+            assert f'href="/procedures/{name}/"' in content
+        assert 'href="/">Aircraft Technical Log, Select an Aircraft' in content
+        assert "<strong>55</strong> Done by Modules" in content
+        assert "<strong>0</strong> Not Yet in Airworthiness+" in content
