@@ -63,7 +63,7 @@ class FollowUpForm(Form):
 
 
 class SafetyIssueForm(Form):
-    event_at = UnitedKingdomTime(label="Event At (United Kingdom Time)")
+    event_at = UnitedKingdomTime(label="When It Happened (United Kingdom Time)")
     aircraft = forms.ModelChoiceField(
         label="Aircraft", queryset=Aircraft.objects.all(), required=False
     )
@@ -86,10 +86,10 @@ class SafetyIssueForm(Form):
 
 class SafetyAssessmentForm(Form):
     assessed_on = forms.DateField(label="Day Assessed")
-    title = forms.CharField(label="Title With Names Removed", max_length=300)
-    summary = forms.CharField(label="Summary With Names Removed", widget=forms.Textarea)
+    title = forms.CharField(label="Title with Names Removed", max_length=300)
+    summary = forms.CharField(label="Summary with Names Removed", widget=forms.Textarea)
     assessment = forms.CharField(
-        label="Assessment and Outcome With Names Removed", widget=forms.Textarea
+        label="Assessment and Outcome with Names Removed", widget=forms.Textarea
     )
     hazard = forms.ModelChoiceField(
         label="Related Hazard", queryset=Hazard.objects.all(), required=False
