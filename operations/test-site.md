@@ -80,6 +80,8 @@ The site sends HSTS, as the server will. A browser may then insist on HTTPS for 
 
 Stopping, a restart of the computer or quitting Docker Desktop keeps the database. Nothing restarts by itself.
 
+The service and the proxy are locked down: neither can write to its own image, neither holds a Linux capability except the one Caddy needs to start, and neither can gain a privilege. The service is limited to 512 megabytes, as on Render's free plan. The proxy starts only once the service answers its health check (REQ-440, REQ-441).
+
 ## Signing In
 
 1. Open `.env` in a text editor and read `AIRWORTHINESS_TEST_SITE_ADMINISTRATOR_PASSWORD`. Close it without saving.
@@ -156,6 +158,12 @@ The Suppliers board adds its five example suppliers to the marked primary sample
 ## Rehearsal
 
 29 November 2026, in the build environment, from `compose.yaml` as committed: ADR-0016, Rehearsal. The rehearsal of 20 November 2026 for Render is in ADR-0003 and the history of this file.
+
+### Locked Down and the Forwarded Address, 29 November 2026
+
+Run in the build environment from `compose.yaml` with the lock-down added. All three started; both sample organisations were set up; the first Administrator signed in and reached the authenticator set-up page. Inside the service, writing to `/app` was refused (read-only file system), its process held no capability and could gain none. Memory: service about 146 megabytes of 512, database 60, proxy 14.
+
+A failed sign-in sent with a forged `X-Forwarded-For: 203.0.113.9` was recorded against 172.18.0.1, the address the proxy saw, and not the forged one nor the proxy's own (172.18.0.4). This closes the point ADR-0003 left open. On a Mac every visitor arrives from Docker's own gateway, so that is the address recorded; a visitor's own address would be seen only on a Linux server.
 
 ## Not Yet Shown
 
