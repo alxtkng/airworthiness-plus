@@ -240,7 +240,7 @@ def test_import_is_checked_against_source_by_a_second_person(
     personas: dict[str, tuple[Account, ...]],
     organisation: str,
 ) -> None:
-    _, manager, _, planner, _ = personas[organisation]
+    _, manager, _, planner, _ = personas[organisation][:5]
     content = (
         "Aircraft Registration,Type Rating,Aircraft Serial Number,Aircraft Manufacturer,"
         "Manufacturer's Designation,Owned By,Totals Dated,Airframe Hours,Airframe Cycles\n"
