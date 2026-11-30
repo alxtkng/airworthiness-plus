@@ -415,8 +415,8 @@ TYPE_RULES = (
     ),
     (
         "First Type Rating",
-        "On the Job Training Too, in Each Category",
-        "66.A.45(c)",
+        "Check the Endorsement Route. The CAA Requires Approved On the Job Training for the First Group 1 Rating",
+        "66.A.45(c); CAA, Add a Type Rating",
     ),
     (
         "Group 2 and 3, Type Examination",
