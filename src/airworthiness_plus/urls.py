@@ -23,7 +23,7 @@ from airworthiness_plus.logistics import views as logistics
 from airworthiness_plus.logistics.models import AllocationKind
 from airworthiness_plus.maintenance_data import views as data
 from airworthiness_plus.modifications import views as modifications
-from airworthiness_plus.organisations import scope_views
+from airworthiness_plus.organisations import change_views, scope_views
 from airworthiness_plus.organisations import views as settings
 from airworthiness_plus.people import views as people
 from airworthiness_plus.planning import views as planning
@@ -741,6 +741,13 @@ urlpatterns: list[URLPattern | URLResolver] = [
     path("problem-log/", acceptance.problem_log, name="problem_log"),
     path("problem-log/add/", acceptance.add_problem, name="add_problem"),
     path("problem-log/<uuid:problem_id>/notes/", acceptance.add_note, name="add_problem_note"),
+    path("organisation/changes/", change_views.changes_page, name="organisation_changes"),
+    path("organisation/changes/add/", change_views.add_change, name="add_organisation_change"),
+    path(
+        "organisation/changes/<uuid:change_id>/evidence/",
+        change_views.record_change_evidence,
+        name="record_change_evidence",
+    ),
     path("organisation/", acceptance.organisation_page, name="organisation"),
     # Approval and Scope (REQ-680 to REQ-684).
     path(

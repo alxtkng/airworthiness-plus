@@ -492,3 +492,7 @@ One row for each canvas page and shared part, with the same columns.
 ## Keeping It Current
 
 A pull request that adds or changes a page passes the accessibility checks and updates this audit (`CONTRIBUTING.md`). A new page or component passes the checklist in `Components.md` before it is merged or published.
+
+### Organisation Changes
+
+The Changes board uses labelled native controls, a captioned table with row and column headings, and the table’s Show Details button for evidence on each change. The dated status is given in words. Rejected evidence opens its disclosure and keeps the submitted values. Covered by the application's rendered-page checks; a keyboard and screen-reader pass with a person remains outstanding.

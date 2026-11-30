@@ -316,3 +316,81 @@ class ScopeLine(Record):
 
     def __str__(self) -> str:
         return f"{self.scope_class}, {self.rating}"
+
+
+class ChangeCategory(models.TextChoices):
+    CERTIFICATE = "certificate", "Certificate or Terms of Approval"
+    NOMINATED = "nominated", "Accountable Manager or Nominated Person Requiring Prior Approval"
+    CONTROL = "control", "Procedure for Changes Without Prior Approval"
+    AIRCRAFT = "aircraft", "Aircraft Type Within CAO.A.105(a)(3)"
+    TURBINE = "turbine", "Complete Turbine Engine Scope"
+    REPORTING = "reporting", "Reporting Lines to the Accountable Manager"
+    LOCATION = "location", "Additional Location Within 145.A.85(a)(5)"
+    OTHER_PRIOR = "other_prior", "Other Change Requiring Prior Approval"
+    OWN = "own", "Change Covered by the Approved Exposition Procedure"
+
+
+class OrganisationChange(Record):
+    """A proposal and dated evidence, scoped to the approval it affects."""
+
+    organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
+    approval = models.ForeignKey(Approval, on_delete=models.PROTECT, related_name="+")
+    title = models.CharField(max_length=200)
+    category = models.CharField(max_length=20, choices=ChangeCategory.choices)
+    basis = models.CharField(max_length=250)
+    applied_on = models.DateField(blank=True, null=True)
+    approved_on = models.DateField(blank=True, null=True)
+    approval_reference = models.CharField(max_length=200, blank=True)
+    made_on = models.DateField(blank=True, null=True)
+    procedure_due_on = models.DateField(blank=True, null=True)
+    notified_on = models.DateField(blank=True, null=True)
+    notification_reference = models.CharField(max_length=250, blank=True)
+
+    class Meta:
+        ordering = ["title", "id"]
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(category__in=ChangeCategory.values) & ~Q(title="") & ~Q(basis=""),
+                name="organisation_change_has_basis_and_category",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    Q(
+                        category=ChangeCategory.OWN,
+                        applied_on=None,
+                        approved_on=None,
+                        approval_reference="",
+                    )
+                    | (
+                        ~Q(category=ChangeCategory.OWN)
+                        & Q(procedure_due_on=None, notified_on=None, notification_reference="")
+                    )
+                ),
+                name="organisation_change_evidence_matches_route",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    (
+                        Q(approved_on=None, approval_reference="")
+                        | (
+                            Q(
+                                approved_on__isnull=False,
+                                applied_on__isnull=False,
+                                approved_on__gte=F("applied_on"),
+                            )
+                            & ~Q(approval_reference="")
+                        )
+                    )
+                    & (
+                        Q(category=ChangeCategory.OWN)
+                        | Q(made_on=None)
+                        | Q(approved_on__isnull=False, made_on__gte=F("approved_on"))
+                    )
+                    & (
+                        Q(notified_on=None, notification_reference="")
+                        | (Q(notified_on__isnull=False) & ~Q(notification_reference=""))
+                    )
+                ),
+                name="organisation_change_chronological_evidence",
+            ),
+        ]

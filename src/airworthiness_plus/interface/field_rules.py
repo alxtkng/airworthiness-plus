@@ -225,6 +225,8 @@ WRITES: dict[str, Sets] = {
     "record_approval_held": (organisations.ApprovalHeldForm,),
     "end_approval_held": (organisations.EndApprovalForm,),
     # Approval and Scope (REQ-682 to REQ-684).
+    "add_organisation_change": (organisations.OrganisationChangeForm,),
+    "record_change_evidence": (organisations.ChangeEvidenceForm,),
     "set_approval_privileges": (organisations.PrivilegesForm,),
     "add_scope_line": (organisations.ScopeLineForm,),
     "remove_scope_line": (organisations.RemoveScopeLineForm,),
@@ -338,6 +340,7 @@ READS = frozenset(
         "import_report",
         "problem_log",
         "organisation",
+        "organisation_changes",
         "settings",
         "users",
         "access_log",
