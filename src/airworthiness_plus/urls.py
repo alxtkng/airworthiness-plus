@@ -22,6 +22,7 @@ from airworthiness_plus.logistics import stores_views as stores
 from airworthiness_plus.logistics import views as logistics
 from airworthiness_plus.logistics.models import AllocationKind
 from airworthiness_plus.maintenance_data import views as data
+from airworthiness_plus.management_system import occurrence_views
 from airworthiness_plus.management_system import views as management
 from airworthiness_plus.modifications import views as modifications
 from airworthiness_plus.organisations import views as settings
@@ -39,6 +40,19 @@ from airworthiness_plus.tooling import impact_views as impact
 from airworthiness_plus.tooling import views as tooling
 
 urlpatterns: list[URLPattern | URLResolver] = [
+    path("occurrence-reports/", occurrence_views.register, name="occurrences"),
+    path("occurrence-reports/add/", occurrence_views.add, name="add_occurrence"),
+    path("occurrence-reports/<uuid:report_id>/", occurrence_views.detail, name="occurrence"),
+    path(
+        "occurrence-reports/<uuid:report_id>/sendings/add/",
+        occurrence_views.add_sending,
+        name="add_occurrence_sending",
+    ),
+    path(
+        "occurrence-reports/<uuid:report_id>/follow-up/",
+        occurrence_views.follow_up,
+        name="occurrence_follow_up",
+    ),
     # The Management System (REQ-511 to REQ-533).
     path("hazard-log/", management.hazard_log, name="hazard_log"),
     path("hazard-log/add/", management.add_hazard, name="add_hazard"),

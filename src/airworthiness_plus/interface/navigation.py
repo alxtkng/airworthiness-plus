@@ -256,7 +256,18 @@ BOARD: tuple[Group, ...] = (
                 ),
             ),
             Item("Safety Reports"),
-            Item("Occurrence Reports"),
+            Item(
+                "Occurrence Reports",
+                "occurrences",
+                inside=frozenset(
+                    {
+                        "occurrence",
+                        "add_occurrence",
+                        "add_occurrence_sending",
+                        "occurrence_follow_up",
+                    }
+                ),
+            ),
             Item(
                 "Compliance Monitoring",
                 "compliance_monitoring",

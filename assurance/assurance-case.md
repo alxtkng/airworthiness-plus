@@ -163,4 +163,6 @@ Hazards answered: H-005.
 
 REQ-520 to REQ-531 are exercised with the sample cycle, findings and actions in `tests/test_management_system.py`. The browser journey in `tests/e2e/test_management.py` performs the response and verification under separate sign-ins.
 
+The occurrence clock tests reproduce the independent numerical reference in `assurance/independent-verification/management-system-2026-11-30.md` for all three sample occurrences. They also check exact-deadline inclusivity and a separate reporter notification timestamp.
+
 The independent Management System numerical reference of 30 November 2026 reproduces the 25-cell risk matrix, the seven sample hazards, eight completed audits out of ten and nine distinct actions. The implementation and golden tests agree on those values. The occurrence clock comparison is recorded with the reporting board.

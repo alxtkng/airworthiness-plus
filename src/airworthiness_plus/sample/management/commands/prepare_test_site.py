@@ -354,10 +354,11 @@ class Command(BaseCommand):
             added = complete_the_people(first)
             if added:
                 self.stdout.write(f"People of the Sample Brought Up to Date, {added} Added")
-            from airworthiness_plus.sample import management_system
+            from airworthiness_plus.sample import management_system, occurrences
 
             with working_for(first.organisation_id, first.id):
                 management_system.top_up(first.organisation, first)
+                occurrences.top_up(first.organisation, first)
             for line in bring_phase_1(first):
                 self.stdout.write(line)
             supplier_result = bring_suppliers(first)

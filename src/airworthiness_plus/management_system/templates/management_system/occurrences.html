@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% load writing %}
+{% block title %}Occurrence Reports{% endblock %}
+{% block content %}<h1>Occurrence Reports</h1>
+{% if may_record %}<p><a class="button" href="{% url 'add_occurrence' %}">Record an Occurrence</a></p>{% endif %}
+<dl class="figures"><dt>Follow-Up Due</dt><dd>{{ due }}</dd><dt>Past 72 Hours</dt><dd>{{ past }}</dd><dt>Sent This Year</dt><dd>{{ sent }}</dd></dl>
+{% if rows %}<table><caption>Occurrence Register</caption><thead><tr><th scope="col">Reference</th><th scope="col">Aircraft</th><th scope="col">What Was Found</th><th scope="col">Identified</th><th scope="col">Sending</th><th scope="col">Follow-Up</th></tr></thead><tbody>{% for report, sending, follow, sent in rows %}<tr><td><a href="{% url 'occurrence' report.pk %}">{{ report.reference }}</a></td><td>{{ report.aircraft.registration|default:"None" }}</td><td>{{ report.description }}</td><td>{{ report.identified_at|moment }}</td><td>{{ sending }}</td><td>{{ follow }}</td></tr>{% endfor %}</tbody></table>{% else %}<p>No Occurrences Recorded</p>{% endif %}{% endblock %}

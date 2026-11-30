@@ -23,6 +23,7 @@ from airworthiness_plus.management_system.models import (
     AuditKind,
     Finding,
     Hazard,
+    Occurrence,
 )
 from airworthiness_plus.organisations import approvals
 from airworthiness_plus.organisations.models import ApprovalType, Organisation
@@ -80,8 +81,11 @@ def person_of(user: User) -> Person:
 # Hazards (REQ-511 to REQ-517)
 
 
-def _next_reference(
-    model: type[Hazard] | type[Finding], organisation: Organisation, prefix: str, width: int
+def next_reference(
+    model: type[Hazard] | type[Finding] | type[Occurrence],
+    organisation: Organisation,
+    prefix: str,
+    width: int,
 ) -> str:
     found = model.objects.filter(
         organisation=organisation, reference__startswith=prefix
@@ -120,7 +124,7 @@ def add_hazard(
     _lock(organisation)
     return Hazard.objects.create(
         organisation=organisation,
-        reference=_next_reference(Hazard, organisation, f"{raised_on.year}-", 4),
+        reference=next_reference(Hazard, organisation, f"{raised_on.year}-", 4),
         title=title.strip(),
         source=source.strip(),
         raised_on=raised_on,
@@ -491,7 +495,7 @@ def raise_finding(
     return Finding.objects.create(
         organisation=organisation,
         audit=audit,
-        reference=_next_reference(Finding, organisation, f"{raised_on.year}-F", 2),
+        reference=next_reference(Finding, organisation, f"{raised_on.year}-F", 2),
         title=title.strip(),
         level=level,
         raised_on=raised_on,
