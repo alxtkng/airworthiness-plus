@@ -328,3 +328,9 @@ REQ-530,Compliance Monitoring,Must,Test,Not Yet Built,No Test,"Decisions.md, Pha
 REQ-531,Compliance Monitoring,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
 REQ-532,Management System,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
 REQ-533,Management System,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-689,Organisation Oversight,Must,Test,AuthorityAudit and Oversight board,test_authority_oversight: test_authority_sample_and_level_one_urgency,Oversight board and Phase 5 Organisation Regulation Facts,Tested
+REQ-690,Organisation Oversight,Must,Test,oversight.services.record_audit,test_authority_oversight: test_authority_audit_and_finding_from_plan_to_closure,Oversight board and Phase 5 Organisation Regulation Facts,Tested
+REQ-691,Organisation Oversight,Must,Golden,oversight.services.initial_period and raise_finding,test_authority_oversight: test_level_two_initial_period_bounds and test_authority_sample_and_level_one_urgency,Oversight board and Phase 5 Organisation Regulation Facts,Tested
+REQ-692,Organisation Oversight,Must,Test,AuthorityFinding and respond,test_authority_oversight: test_authority_audit_and_finding_from_plan_to_closure,Oversight board and Phase 5 Organisation Regulation Facts,Tested
+REQ-693,Organisation Oversight,Must,Test,AuthorityFinding extension and respond,test_authority_oversight: test_authority_audit_and_finding_from_plan_to_closure,Oversight board and Phase 5 Organisation Regulation Facts,Tested
+REQ-694,Organisation Oversight,Must,Test,AuthorityFinding verification and export registry,test_authority_oversight: test_authority_audit_and_finding_from_plan_to_closure and test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it,Oversight board and Phase 5 Organisation Regulation Facts,Tested

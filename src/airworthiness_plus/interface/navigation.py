@@ -494,7 +494,18 @@ BOARD: tuple[Group, ...] = (
                 "organisation_changes",
                 inside=frozenset({"add_organisation_change", "record_change_evidence"}),
             ),
-            Item("Oversight"),
+            Item(
+                "Oversight",
+                "authority_oversight",
+                inside=frozenset(
+                    {
+                        "add_authority_audit",
+                        "record_audit_evidence",
+                        "raise_authority_finding",
+                        "record_authority_response",
+                    }
+                ),
+            ),
             # Records and Users are ours: the acceptance records of CAP 562 C-90
             # and the accounts of REQ-005 (Decisions.md, Interface).
             Item(

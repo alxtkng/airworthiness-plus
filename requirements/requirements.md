@@ -511,3 +511,14 @@ The Occurrence Reports, Compliance Monitoring, Actions, Hazard Log, Safety Repor
 | REQ-531 | The Compliance Monitoring page shows the cycle, audits complete of the total, findings open, Level 1 findings, the findings filtered All, Open, Awaiting Verification and Closed, the audit programme and the finding levels | Compliance Monitoring board | Must | Test |
 | REQ-532 | Every Management System record is under the record rules: row-level security, the hashed history, no delete, references only within the organisation, the export, the role matrix and `architecture/fields-by-action.md` | ADR-0002; REQ-002, REQ-130, REQ-134; CAP 562 C-90 | Must | Test |
 | REQ-533 | The five Management System pages appear in the sidebar as built, for Part-CAO, Part-CAMO and Part-145 alike | Decisions.md, Canvas Build, decision 5; Sidebar board | Must | Test |
+
+### Organisation Oversight
+
+| ID | Requirement | Source | Priority | Verification |
+|---|---|---|---|---|
+| REQ-689 | Record planned and actual authority audits against the affected approval. Show the recorded next audit month, oversight cycle guidance and count of open authority findings. | Oversight board, CAO.B.055, CAMO.B.305, 145.B.305 | Must | Test |
+| REQ-690 | Record actual audit and report evidence. Close an audit only after all its authority findings have closed. Retain the dated audit history. | CAO.B.055, CAMO.B.305, 145.B.305; Organisation Oversight decision | Must | Test |
+| REQ-691 | Record the written authority finding, level, owner and initial deadline. Level 1 shows immediate authority action. An initial Level 2 deadline is the authority's date and is no more than three calendar months from written communication. | CAO.A.115, CAO.B.060, CAMO.B.350, 145.B.350 | Must | Golden |
+| REQ-692 | Record the root cause, correction, corrective action plan and evidence submission in the finding shape shared with Compliance Monitoring. | CAO.A.115(c), CAMO.A.150, 145.A.95 | Must | Test |
+| REQ-693 | For Level 2, retain the initial deadline when the authority extends its agreed correction period, record the extension reference, and flag a missed current deadline. | CAO.B.060(a)(2), CAMO.B.350(d)(2), 145.B.350(e)(2) | Must | Test |
+| REQ-694 | Record the authority closure reference, date and verification. Preserve scoped history and include audits and findings in organisation exports. | Organisation Oversight decision, ADR-0002, CAO.B.055(e), CAMO.B.350, 145.B.350 | Must | Test |

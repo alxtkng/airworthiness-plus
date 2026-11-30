@@ -496,3 +496,7 @@ A pull request that adds or changes a page passes the accessibility checks and u
 ### Organisation Changes
 
 The Changes board uses labelled native controls, a captioned table with row and column headings, and the table’s Show Details button for evidence on each change. The dated status is given in words. Rejected evidence opens its disclosure and keeps the submitted values. Covered by the application's rendered-page checks; a keyboard and screen-reader pass with a person remains outstanding.
+
+### Authority Oversight
+
+The register has a table caption and labelled columns. Each audit title links to its own heading. Each disclosure identifies its audit or finding and contains native form controls. Errors open the affected disclosure and retain submitted values. Deadlines and overdue findings are given in text. The personal keyboard and screen reader checks remain outstanding.

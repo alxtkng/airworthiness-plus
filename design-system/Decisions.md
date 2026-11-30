@@ -798,3 +798,11 @@ Read in the CAA's UK Regulation (EU) No. 1321/2014, Fifth edition, amendment 2, 
 | Findings, Part-CAMO and Part-145 | Root cause and contributing factors, a corrective action plan, implementation demonstrated within the agreed period; the analysis asks why, not who | CAMO.A.150, AMC1 and GM1 CAMO.A.150; 145.A.95, AMC1 145.A.95 |
 | Authority findings and periods | Level 1: immediate action to revoke, limit or suspend; Level 2: a corrective action period of no more than 3 months, extendable with a plan | CAO.B.060(a); CAMO.B.350(d); 145.B.350(e) |
 | Authority oversight, Part-CAO | An audit at periods not exceeding 24 months, concentrating on notified changes; a meeting with the accountable manager at least once every 24 months | CAO.B.055(b), (f) |
+
+### Authority Oversight, REQ-689 to REQ-694
+
+Authority audits belong to one approval. A planned audit can be recorded at month precision. An actual audit records its report reference. The next audit comes from the recorded plan. Readers see the board; the existing Change Organisation Record action governs the Administrator's writes. These are our decisions.
+
+Organisation Oversight uses the same abstract `management_system.findings.FindingRecord` as Compliance Monitoring. The concrete authority record adds the audit, agreed extension and the authority's closure reference. Its initial due date is optional at Level 1. The field names for shared reporting are `title` (finding), `level`, `root_cause`, `correction`, `corrective_action_plan`, `raised_on`, `due_on`, `verified_by` and `verified_on` (closure). Once both areas are merged, Actions can use this shared shape.
+
+The date of written communication starts the initial Level 2 period. The system records the authority's actual deadline and agreed extension, retains the original deadline and preserves the history of any later agreement. Level 1 displays the immediate authority response, with any separately communicated correction date recorded explicitly. A missed date is shown as overdue. The authority determines enforcement and actual closure. We require an authority closure reference and recorded verification by a person other than the owner. See the Phase 5 Organisation Regulation Facts, including CAO.B.055 and CAO.B.060, CAMO.B.305 and CAMO.B.350, and 145.B.305 and 145.B.350.
