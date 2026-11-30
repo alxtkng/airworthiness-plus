@@ -213,6 +213,15 @@ Each line is an address that changes something: the action it needs, the roles t
 | None | Anyone, to Sign In or Out | `/sign-in/code/` | Second step: the code from the authenticator application | Code From the Authenticator Application |
 | None | Anyone, to Sign In or Out | `/sign-in/set-up/` | First sign-in: add the account to an authenticator application and confirm a code | Code From the Authenticator Application |
 | None | Anyone, to Sign In or Out | `/sign-out/` | End the session on the server | None |
+| Record Licence Training Evidence | Administrator, Planning and Records | `/training/licence/aims/add/` | Record that a person works toward a licence category (REQ-710) | Person; Category; Basic Experience Route |
+| Record Licence Training Evidence | Administrator, Planning and Records | `/training/licence/categories-held/add/` | Record a category of a Part-66 licence a person holds (REQ-711) | Person; Category; Licence Number; Held Since |
+| Record Licence Training Evidence | Administrator, Planning and Records | `/training/licence/examinations/add/` | Record an attempt at a module, or book one (REQ-712) | Person; Category; Module; Date; Examined By; Part-147 Organisation and Approval; After Part-147 Retraining in the Failed Subjects; Multi-Choice Mark; Essay Mark; Certificate of Recognition |
+| Record Licence Training Evidence | Administrator, Planning and Records | `/training/licence/examinations/<uuid:attempt_id>/result/` | Record the result of a booked attempt (REQ-712) | Multi-Choice Mark; Essay Mark; Certificate of Recognition |
+| Record Licence Training Evidence | Administrator, Planning and Records | `/training/licence/logbook/employment/add/` | Record one employer of the CAP 741 Employment Record (REQ-714) | Person; Employer; Position in Company; Nature of Duties; Types of Aircraft; From; To; Practical Maintenance Experience on Operating Aircraft; On Aircraft of the Categories; Confirmed By; Their Position; Confirmed On |
+| Record Licence Training Evidence | Administrator, Planning and Records | `/training/licence/logbook/employment/<uuid:period_id>/confirm/` | Record the employer's confirmation of a period (REQ-714) | Confirmed By; Their Position; Confirmed On |
+| Record Licence Training Evidence | Administrator, Planning and Records | `/training/licence/logbook/employment/<uuid:period_id>/end/` | Give the last day of a continuing period (REQ-714) | Last Day |
+| Record Licence Training Evidence | Administrator, Planning and Records | `/training/licence/logbook/entries/add/` | Record one task of the CAP 741 Maintenance Experience (REQ-715) | Person; Date; Aircraft Registration; Aircraft Type; ATA Chapter; Job Number; Task Detail; Activity Type; Task Supervisor |
+| Record Licence Training Evidence | Administrator, Planning and Records | `/training/licence/logbook/entries/<uuid:entry_id>/countersign/` | Record the supervisor's countersignature of an entry (REQ-716) | Countersigned On; The Supervisor Personally Supervised the Task and Signed for It |
 
 <!-- End of the table written by the command. -->
 

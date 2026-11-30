@@ -30,6 +30,20 @@ from airworthiness_plus.defects.models import (
 )
 from airworthiness_plus.directives.models import Applicability, Compliance, Directive, Source
 from airworthiness_plus.imports.models import Load, LoadedValue, ValueCheck
+from airworthiness_plus.licensing.models import (
+    CategoryHeld,
+    EmploymentPeriod,
+    ExaminationAttempt,
+    ExperienceEntry,
+    FinalAssessment,
+    LicenceAim,
+    TaskProgramme,
+    TaskRecord,
+    TrainingDesignation,
+    TrainingRules,
+    TypeCourse,
+    TypeExamination,
+)
 from airworthiness_plus.logistics.models import (
     Receipt,
     ReceivingCheck,
@@ -197,6 +211,19 @@ REGISTRY: tuple[Exported, ...] = (
     Exported(ExperienceEvidence, None),
     Exported(ExperienceWithdrawal, None),
     Exported(RecurrentTraining, None),
+    # The Part-66 licence route belongs to the person, not to an aircraft (REQ-719).
+    Exported(LicenceAim, None),
+    Exported(CategoryHeld, None),
+    Exported(ExaminationAttempt, None),
+    Exported(EmploymentPeriod, None),
+    Exported(ExperienceEntry, None),
+    Exported(TypeCourse, None),
+    Exported(TypeExamination, None),
+    Exported(TrainingDesignation, None),
+    Exported(TaskProgramme, None),
+    Exported(TaskRecord, None),
+    Exported(FinalAssessment, None),
+    Exported(TrainingRules, None),
     # The owner is part of the aircraft's record (REQ-208): every customer that
     # has ever owned it, so that the names in its history can be read
     # (independent review of 24 November 2026, finding 12).

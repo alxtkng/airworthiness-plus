@@ -81,6 +81,8 @@ class Action(Enum):
     ADD_TO_PROBLEM_LOG = "Add to Problem Log"
     IMPORT_RECORDS = "Import Records"
     CHECK_IMPORTED_RECORDS = "Check Imported Records"
+    RECORD_LICENCE_TRAINING = "Record Licence Training Evidence"
+    DESIGNATE_TRAINING_STAFF = "Designate Mentors and Assessors"
 
 
 _ADMINISTRATOR = Role.ADMINISTRATOR
@@ -140,6 +142,8 @@ MATRIX: dict[Action, frozenset[Role]] = {
     Action.ADD_TO_PROBLEM_LOG: frozenset({_ADMINISTRATOR, _MANAGER, _REVIEW, _RECORDS}),
     Action.IMPORT_RECORDS: frozenset({_MANAGER}),
     Action.CHECK_IMPORTED_RECORDS: frozenset({_MANAGER, _REVIEW, _RECORDS}),
+    Action.RECORD_LICENCE_TRAINING: frozenset({_ADMINISTRATOR, _RECORDS}),
+    Action.DESIGNATE_TRAINING_STAFF: frozenset({_ADMINISTRATOR}),
 }
 
 

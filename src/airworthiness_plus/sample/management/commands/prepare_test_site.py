@@ -36,6 +36,7 @@ from airworthiness_plus.sample import (
     counterfoil,
     goods_in,
     impact,
+    licensing,
     planning,
     second,
     staffing,
@@ -241,6 +242,16 @@ def bring_tool_impact(administrator: User) -> str:
     return ""
 
 
+def bring_licensing(administrator: User) -> str:
+    """Add the licence training of the sample to an earlier test site (REQ-730)."""
+    try:
+        if count := licensing.add(administrator.organisation, administrator):
+            return f"Licence Training of the Sample Added, {count} Records"
+    except Exception as error:
+        return f"Sample Licence Training Not Added: {type(error).__name__}"
+    return ""
+
+
 def bring_staffing(username: str, approval_reference: str) -> str:
     """Give an earlier test site the staffing sample for its own approval."""
     try:
@@ -372,6 +383,8 @@ class Command(BaseCommand):
                 self.stdout.write(postings_result)
             if impact_result := bring_tool_impact(first):
                 self.stdout.write(impact_result)
+            if licensing_result := bring_licensing(first):
+                self.stdout.write(licensing_result)
             work_packages = bring_work_packages(first)
             if work_packages:
                 self.stdout.write(work_packages)

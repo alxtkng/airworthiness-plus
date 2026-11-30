@@ -17,6 +17,7 @@ from airworthiness_plus.defects import views as defects
 from airworthiness_plus.directives import views as directives
 from airworthiness_plus.exports import views as exports
 from airworthiness_plus.imports import views as imports
+from airworthiness_plus.licensing.urls import urlpatterns as licensing_urls
 from airworthiness_plus.logistics import allocation_views
 from airworthiness_plus.logistics import stores_views as stores
 from airworthiness_plus.logistics import views as logistics
@@ -788,3 +789,6 @@ urlpatterns: list[URLPattern | URLResolver] = [
     path("sign-in/set-up/", accounts.set_up_page, name="set_up"),
     path("sign-out/", accounts.sign_out, name="sign_out"),
 ]
+
+# The Part-66 licence route (REQ-713 onward).
+urlpatterns += licensing_urls
