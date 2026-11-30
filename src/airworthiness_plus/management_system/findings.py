@@ -86,11 +86,8 @@ class FindingRecord(Record):
                 fields=["organisation", "reference"], name="%(class)s_reference_once"
             ),
             models.CheckConstraint(
-                condition=Q(level__in=Level.values)
-                & ~Q(reference="")
-                & ~Q(title="")
-                & Q(due_on__gt=F("raised_on")),
-                name="%(class)s_level_reference_and_due_after_raised",
+                condition=Q(level__in=Level.values) & ~Q(reference="") & ~Q(title=""),
+                name="%(class)s_level_and_reference",
             ),
             # Verification is by someone other than the owner, on a day with a name.
             models.CheckConstraint(
