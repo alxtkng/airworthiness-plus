@@ -17,7 +17,7 @@ HEAD = '''<!doctype html>
 <x-dc>
 <helmet>
 <style>
-@font-face{font-family:"Geist Sans Embedded";src:url("/_blob/d039f9457dfa163de154da5ccb5ef1ce") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
+@font-face{font-family:"Open Sans Embedded";src:url("/_blob/0ad3c1ff0d48fc6a052494d8fa3662db") format("woff2");font-weight:300 800;font-style:normal;font-display:block}
 @font-face{font-family:"Geist Mono Embedded";src:url("/_blob/cbad824f95366da895c21559ece6cd03") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
 body{margin:0}
 a{text-decoration:none}
@@ -29,7 +29,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
 @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
 </style>
 </helmet>
-<div style="--focus: {{t.text}}; --skip-ink: {{t.bg}}; font-family: 'Geist Sans Embedded', Geist, sans-serif; color: {{t.text}}; background: {{t.bg}}; color-scheme: {{t.scheme}}; font-feature-settings: 'tnum' 1; display: flex; flex-wrap: wrap; align-items: stretch; min-height: 100vh">
+<div style="--focus: {{t.text}}; --skip-ink: {{t.bg}}; font-family: 'Open Sans Embedded', 'Open Sans', sans-serif; color: {{t.text}}; background: {{t.bg}}; color-scheme: {{t.scheme}}; font-feature-settings: 'tnum' 1; display: flex; flex-wrap: wrap; align-items: stretch; min-height: 100vh">
   <a class="skip" href="#main">Skip to Main Content</a>
   <div style="flex: 1 1 248px; max-width: 100%%; display: flex">
     <dc-import name="Sidebar" active="%s" dark="{{dark}}" hint-size="248px,%dpx"></dc-import>
@@ -252,7 +252,7 @@ def accessible(s):
     if '.skip{' not in s and '</style>\n</helmet>' in s:
         s = s.replace('</style>\n</helmet>', FOCUS_CSS + '</style>\n</helmet>', 1)
     if 'class="skip"' not in s:
-        s, n = _re.subn(r'<div style="(font-family: \'Geist Sans Embedded\'[^"]*min-height: 100vh[^"]*)">\n',
+        s, n = _re.subn(r'<div style="(font-family: \'(?:Geist|Open) Sans Embedded\'[^"]*min-height: 100vh[^"]*)">\n',
                         lambda m: '<div style="--focus: {{t.text}}; --skip-ink: {{t.bg}}; ' + m.group(1) + '">\n  <a class="skip" href="#main">Skip to Main Content</a>\n', s, count=1)
     s = _re.sub(r'<main(?![^>]*\bid=) style=', '<main id="main" style=', s, count=1)
     s = s.replace("sBorder: '#2E2E2E'", "sBorder: '#7C7C7C'").replace("sBorder: '#EBEBEB'", "sBorder: '#7D7D7D'")
@@ -262,7 +262,28 @@ def accessible(s):
     if 'dotEdge' in s:
         s = _re.sub(r'(width: 10px; height: 10px; border-radius: 9999px; background: [^;"]+;)(?! box-shadow)',
                     r'\1 box-shadow: inset 0 0 0 1px {{t.dotEdge}};', s)
-    return named_tables(s)
+    return open_sans(named_tables(s))
+
+
+GEIST_FACE = '@font-face{font-family:"Geist Sans Embedded";src:url("/_blob/d039f9457dfa163de154da5ccb5ef1ce") format("woff2");font-weight:100 900;font-style:normal;font-display:block}'
+OPEN_SANS_FACE = '@font-face{font-family:"Open Sans Embedded";src:url("/_blob/0ad3c1ff0d48fc6a052494d8fa3662db") format("woff2");font-weight:300 800;font-style:normal;font-display:block}'
+
+
+def open_sans(s):
+    """Set a finished page in Open Sans, with Open Sans Bold for headings and titles (REQ-411).
+
+    The font is the canvas upload of the application's own OpenSans-Variable.woff2.
+    Headings h1 to h3 go from 600 to 700 and lose Geist's negative letter spacing.
+    Geist Mono stays for references and codes. Applying it twice changes nothing.
+    """
+    import re as _re
+    s = s.replace(GEIST_FACE, OPEN_SANS_FACE).replace(GEIST_FACE.replace('{', '{{').replace('}', '}}'), OPEN_SANS_FACE)
+    s = s.replace("'Geist Sans Embedded', Geist, sans-serif", "'Open Sans Embedded', 'Open Sans', sans-serif")
+
+    def heading(m):
+        tag = m.group(0).replace('font-weight: 600', 'font-weight: 700')
+        return _re.sub(r'letter-spacing: ?-[0-9.]+px', 'letter-spacing: 0px', tag)
+    return _re.sub(r'<h[1-3]\b[^>]*>', heading, s)
 
 
 def named_tables(s):
@@ -292,7 +313,7 @@ def named_tables(s):
 def page(name, title, active, height, parts):
     import json as _j
     s = HEAD % (E(title), active, height) + ''.join(parts) + (TAIL % height).replace('__IDS__', _j.dumps(ROWS))
-    s = named_tables(s)
+    s = open_sans(named_tables(s))
     del ROWS[:]
     import os
     only = os.environ.get('ONLY')

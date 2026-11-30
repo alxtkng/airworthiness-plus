@@ -9,7 +9,7 @@
 <x-dc>
 <helmet>
 <style>
-@font-face{font-family:"Geist Sans Embedded";src:url("/_blob/d039f9457dfa163de154da5ccb5ef1ce") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
+@font-face{font-family:"Open Sans Embedded";src:url("/_blob/0ad3c1ff0d48fc6a052494d8fa3662db") format("woff2");font-weight:300 800;font-style:normal;font-display:block}
 @font-face{font-family:"Geist Mono Embedded";src:url("/_blob/cbad824f95366da895c21559ece6cd03") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
 body{margin:0}
 a{text-decoration:none}
@@ -21,7 +21,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
 @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
 </style>
 </helmet>
-<div style="--focus: {{t.text}}; --skip-ink: {{t.bg}}; font-family: 'Geist Sans Embedded', Geist, sans-serif; color: {{t.text}}; background: {{t.bg}}; color-scheme: {{t.scheme}}; font-feature-settings: 'tnum' 1; display: flex; flex-wrap: wrap; align-items: stretch; min-height: 100vh">
+<div style="--focus: {{t.text}}; --skip-ink: {{t.bg}}; font-family: 'Open Sans Embedded', 'Open Sans', sans-serif; color: {{t.text}}; background: {{t.bg}}; color-scheme: {{t.scheme}}; font-feature-settings: 'tnum' 1; display: flex; flex-wrap: wrap; align-items: stretch; min-height: 100vh">
   <a class="skip" href="#main">Skip to Main Content</a>
   <div style="flex: 1 1 248px; max-width: 100%; display: flex">
     <dc-import name="Sidebar" active="quarantine" dark="{{dark}}" hint-size="248px,1260px"></dc-import>
@@ -34,7 +34,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
       <div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0"><button type="button" style="font: inherit; font-size: 14px; font-weight: 500; height: 40px; padding: 0 16px; border-radius: 6px; border: 0; background: {{t.pBg}}; color: {{t.pFg}}; cursor: pointer">Quarantine an Item</button></div>
     </div>
     <section aria-labelledby="us-h" style="display: flex; flex-direction: column; gap: 16px">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="us-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Unserviceable</h2></div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="us-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Unserviceable</h2></div>
       <p style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 400; color: {{t.muted}}">Locked Quarantine Store, Kept Apart From Serviceable Stock</p>
 <div style="overflow-x: auto; border: 1px solid {{t.border}}; border-radius: 6px">
 <table aria-labelledby="us-h" style="width: 100%; min-width: 1100px; border-collapse: collapse; font-size: 14px; line-height: 20px">
@@ -47,7 +47,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
 </div>
     </section>
     <section aria-labelledby="un-h" style="display: flex; flex-direction: column; gap: 16px">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="un-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Unsalvageable</h2></div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="un-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Unsalvageable</h2></div>
       <p style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 400; color: {{t.muted}}">Never Back Into Stock Unless the Life Limit Is Extended or a Repair Is Approved</p>
 <div style="overflow-x: auto; border: 1px solid {{t.border}}; border-radius: 6px">
 <table aria-labelledby="un-h" style="width: 100%; min-width: 1100px; border-collapse: collapse; font-size: 14px; line-height: 20px">
@@ -61,7 +61,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
 </div>
     </section>
     <section aria-labelledby="rt-h" style="display: flex; flex-direction: column; gap: 16px">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="rt-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Returned to Supplier</h2></div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="rt-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Returned to Supplier</h2></div>
       
 <div style="overflow-x: auto; border: 1px solid {{t.border}}; border-radius: 6px">
 <table aria-labelledby="rt-h" style="width: 100%; min-width: 1100px; border-collapse: collapse; font-size: 14px; line-height: 20px">
@@ -74,7 +74,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
 </div>
     </section>
     <section aria-labelledby="rs-h" style="display: flex; flex-direction: column; gap: 16px">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="rs-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Responsibilities</h2></div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="rs-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Responsibilities</h2></div>
       
 <div style="overflow-x: auto; border: 1px solid {{t.border}}; border-radius: 6px">
 <table aria-labelledby="rs-h" style="width: 100%; min-width: 900px; border-collapse: collapse; font-size: 14px; line-height: 20px">

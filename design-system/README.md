@@ -6,14 +6,14 @@ Continuing airworthiness software for light aircraft, small Part-CAO organisatio
 
 1. **Information first.** Every element carries a fact someone needs. No decorative cards, gradients, illustrations or emoji.
 2. **One source.** Every page uses these tokens and the components in the Components section. A page never invents its own size, colour, spacing or line.
-3. **Crisp, not faint.** Geist looks right at full contrast and weight 500 for anything short. Grey is for metadata only.
+3. **Crisp, not faint.** Open Sans looks right at full contrast and weight 500 for anything short; headings and titles are Open Sans Bold. Grey is for metadata only.
 4. **One line between things.** Content is separated by a single hairline or by space. Two lines are never stacked.
 5. **Status is a square and a word.** A 10px coloured square always sits beside a word that says the same thing, so colour is never the only signal.
 6. **Regulatory words.** Section and page names use the terms in Part-M, Part-ML, Part-CAO and the CAA's guidance, such as continuing airworthiness, airworthiness review and certificate of release to service.
 
 ## Typography
 
-Follows Geist's published roles (vercel.com/geist/typography). Geist for everything, Geist Mono only for references such as WP-2026-047.
+Open Sans for everything, Open Sans Bold (700) for headings and titles, Geist Mono only for references such as WP-2026-047. Sizes and line heights keep the roles first set from Geist's published scale (vercel.com/geist/typography); heading letter spacing is zero.
 
 - **Label 14 is the default.** Table values, menus, tabs and sidebar items are 14px at weight 400 in `gray-1000`. Strong (500) is for the first column of a table, list row titles and fact values.
 - **Secondary text goes under, not beside.** A title is followed on the next line by Label 13 or Label 14 in `gray-900`, like "Import Project" over its description on the Vercel dashboard. Grey text never sits on the same line as a heading.

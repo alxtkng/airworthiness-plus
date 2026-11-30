@@ -79,7 +79,7 @@ The device decides first. A person can then choose on the Display page, beside C
 | Density | Compact, Comfortable | Compact is today’s one-line tables with targets of 24 pixels or more. Comfortable gives 44 pixel targets, 44 pixel controls and 16 pixel cell padding | REQ-408 |
 | Reduce Motion | System, On, Off | System follows `prefers-reduced-motion`. The one transition, the turn of a disclosure chevron, becomes 0 milliseconds | REQ-409 |
 
-No dyslexia font is offered. The evidence does not support one, and Geist with good line spacing and left-aligned text already follows the British Dyslexia Association Style Guide.
+No dyslexia font is offered. The evidence does not support one, and Open Sans with good line spacing and left-aligned text already follows the British Dyslexia Association Style Guide.
 
 ## Contrast Results
 

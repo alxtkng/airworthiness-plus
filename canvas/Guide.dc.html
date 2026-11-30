@@ -9,7 +9,7 @@
 <x-dc>
 <helmet>
 <style>
-@font-face{font-family:"Geist Sans Embedded";src:url("/_blob/d039f9457dfa163de154da5ccb5ef1ce") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
+@font-face{font-family:"Open Sans Embedded";src:url("/_blob/0ad3c1ff0d48fc6a052494d8fa3662db") format("woff2");font-weight:300 800;font-style:normal;font-display:block}
 @font-face{font-family:"Geist Mono Embedded";src:url("/_blob/cbad824f95366da895c21559ece6cd03") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
 body{margin:0}
 a{text-decoration:none}
@@ -21,7 +21,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
 @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
 </style>
 </helmet>
-<div style="--focus: {{t.text}}; --skip-ink: {{t.bg}}; font-family: 'Geist Sans Embedded', Geist, sans-serif; color: {{t.text}}; background: {{t.bg}}; color-scheme: {{t.scheme}}; font-feature-settings: 'tnum' 1; display: flex; flex-wrap: wrap; align-items: stretch; min-height: 100vh">
+<div style="--focus: {{t.text}}; --skip-ink: {{t.bg}}; font-family: 'Open Sans Embedded', 'Open Sans', sans-serif; color: {{t.text}}; background: {{t.bg}}; color-scheme: {{t.scheme}}; font-feature-settings: 'tnum' 1; display: flex; flex-wrap: wrap; align-items: stretch; min-height: 100vh">
   <a class="skip" href="#main">Skip to Main Content</a>
   <div style="flex: 1 1 248px; max-width: 100%; display: flex">
     <dc-import name="Sidebar" active="guide" dark="{{dark}}" hint-size="248px,4500px"></dc-import>
@@ -30,7 +30,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
     <dc-import name="TopBar" trail="Help" line="true" dark="{{dark}}" hint-size="1100px,56px"></dc-import>
     <h1 style="position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Help</h1>
     <section aria-labelledby="sec-h" style="display: flex; flex-direction: column; gap: 16px">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="sec-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Sidebar Items</h2><a href="Settings.dc.html" style="font-size: 14px; color: {{t.text}}; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: {{t.sBorder}}">Approvals Held in Settings</a></div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="sec-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Sidebar Items</h2><a href="Settings.dc.html" style="font-size: 14px; color: {{t.text}}; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: {{t.sBorder}}">Approvals Held in Settings</a></div>
       
 <div style="overflow-x: auto; border: 1px solid {{t.border}}; border-radius: 6px">
 <table aria-labelledby="sec-h" style="width: 100%; min-width: 1100px; border-collapse: collapse; font-size: 14px; line-height: 20px">
@@ -75,7 +75,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
 </div>
     </section>
     <section aria-labelledby="mark-h" style="display: flex; flex-direction: column; gap: 16px">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="mark-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Status Marks</h2></div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="mark-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Status Marks</h2></div>
       
 <div style="overflow-x: auto; border: 1px solid {{t.border}}; border-radius: 6px">
 <table aria-labelledby="mark-h" style="width: 100%; min-width: 900px; border-collapse: collapse; font-size: 14px; line-height: 20px">
@@ -90,7 +90,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
 </div>
     </section>
     <section aria-labelledby="lim-h" style="display: flex; flex-direction: column; gap: 16px">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="lim-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Time Limits Used in Alerts</h2><a href="Settings.dc.html" style="font-size: 14px; color: {{t.text}}; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: {{t.sBorder}}">Alert Lead Times in Settings</a></div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="lim-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Time Limits Used in Alerts</h2><a href="Settings.dc.html" style="font-size: 14px; color: {{t.text}}; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: {{t.sBorder}}">Alert Lead Times in Settings</a></div>
       
 <div style="overflow-x: auto; border: 1px solid {{t.border}}; border-radius: 6px">
 <table aria-labelledby="lim-h" style="width: 100%; min-width: 1000px; border-collapse: collapse; font-size: 14px; line-height: 20px">
@@ -124,7 +124,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
 </div>
     </section>
     <section aria-labelledby="scale-h" style="display: flex; flex-direction: column; gap: 16px">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="scale-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Competency Assessment Scale</h2><a href="Competence.dc.html" style="font-size: 14px; color: {{t.text}}; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: {{t.sBorder}}">Competency Assessments</a></div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="scale-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Competency Assessment Scale</h2><a href="Competence.dc.html" style="font-size: 14px; color: {{t.text}}; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: {{t.sBorder}}">Competency Assessments</a></div>
       
 <div style="overflow-x: auto; border: 1px solid {{t.border}}; border-radius: 6px">
 <table aria-labelledby="scale-h" style="width: 100%; min-width: 900px; border-collapse: collapse; font-size: 14px; line-height: 20px">
@@ -138,7 +138,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
 </div>
     </section>
     <section aria-labelledby="ass-h" style="display: flex; flex-direction: column; gap: 16px">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="ass-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Assessment Stages</h2></div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="ass-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Assessment Stages</h2></div>
       
 <div style="overflow-x: auto; border: 1px solid {{t.border}}; border-radius: 6px">
 <table aria-labelledby="ass-h" style="width: 100%; min-width: 900px; border-collapse: collapse; font-size: 14px; line-height: 20px">
@@ -155,7 +155,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
 </div>
     </section>
     <section aria-labelledby="beh-h" style="display: flex; flex-direction: column; gap: 16px">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="beh-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Behaviours and Attitudes</h2></div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="beh-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Behaviours and Attitudes</h2></div>
       
 <div style="overflow-x: auto; border: 1px solid {{t.border}}; border-radius: 6px">
 <table aria-labelledby="beh-h" style="width: 100%; min-width: 900px; border-collapse: collapse; font-size: 14px; line-height: 20px">

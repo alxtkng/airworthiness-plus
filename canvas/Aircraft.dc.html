@@ -9,7 +9,7 @@
 <x-dc>
 <helmet>
 <style>
-@font-face{font-family:"Geist Sans Embedded";src:url("/_blob/d039f9457dfa163de154da5ccb5ef1ce") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
+@font-face{font-family:"Open Sans Embedded";src:url("/_blob/0ad3c1ff0d48fc6a052494d8fa3662db") format("woff2");font-weight:300 800;font-style:normal;font-display:block}
 @font-face{font-family:"Geist Mono Embedded";src:url("/_blob/cbad824f95366da895c21559ece6cd03") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
 body{margin:0}
 a{text-decoration:none}
@@ -21,7 +21,7 @@ ol > li:last-child, dl > div:last-child{border-bottom-color:transparent !importa
 @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
 </style>
 </helmet>
-<div style="--focus: {{t.text}}; --skip-ink: {{t.bg}}; font-family: 'Geist Sans Embedded', Geist, sans-serif; color: {{t.text}}; background: {{t.bg}}; color-scheme: {{t.scheme}}; font-feature-settings: 'tnum' 1; display: flex; flex-wrap: wrap; align-items: stretch; min-height: 100vh">
+<div style="--focus: {{t.text}}; --skip-ink: {{t.bg}}; font-family: 'Open Sans Embedded', 'Open Sans', sans-serif; color: {{t.text}}; background: {{t.bg}}; color-scheme: {{t.scheme}}; font-feature-settings: 'tnum' 1; display: flex; flex-wrap: wrap; align-items: stretch; min-height: 100vh">
   <a class="skip" href="#main">Skip to Main Content</a>
   <div style="flex: 1 1 248px; max-width: 100%; display: flex">
     <dc-import name="Sidebar" active="aircraft" dark="{{dark}}" hint-size="248px,1900px"></dc-import>
@@ -31,7 +31,7 @@ ol > li:last-child, dl > div:last-child{border-bottom-color:transparent !importa
     <dc-import name="TopBar" trail="Continuing Airworthiness=Fleet.dc.html|Aircraft=Fleet.dc.html" dark="{{dark}}" hint-size="1100px,56px"></dc-import>
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
       <div style="display: flex; flex-direction: column; gap: 4px">
-        <h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.96px">G-ABCD</h1>
+        <h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: 0px">G-ABCD</h1>
         <span style="font-size: 14px; line-height: 20px; color: {{t.muted}}">Piper PA-28 Series (Lycoming)</span>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 8px">
@@ -58,7 +58,7 @@ ol > li:last-child, dl > div:last-child{border-bottom-color:transparent !importa
     <sc-if value="{{show.overview}}" hint-placeholder-val="{{true}}">
       <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
         <section aria-labelledby="due-heading" style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-          <h2 id="due-heading" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Next 120 Days</h2>
+          <h2 id="due-heading" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Next 120 Days</h2>
           <ol style="margin: 0; padding: 0; list-style: none; border-top: 1px solid {{t.border}}">
             <sc-for list="{{soon}}" as="s" hint-placeholder-count="6">
               <li style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid {{t.border}}; font-size: 14px; line-height: 20px">
@@ -72,7 +72,7 @@ ol > li:last-child, dl > div:last-child{border-bottom-color:transparent !importa
           </ol>
         </section>
         <section aria-labelledby="counter-heading" style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px">
-          <h2 id="counter-heading" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Counters</h2>
+          <h2 id="counter-heading" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Counters</h2>
           <dl style="margin: 0; border-top: 1px solid {{t.border}}">
             <sc-for list="{{counters}}" as="k" hint-placeholder-count="5">
               <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid {{t.border}}; font-size: 14px; line-height: 20px">
@@ -88,7 +88,7 @@ ol > li:last-child, dl > div:last-child{border-bottom-color:transparent !importa
     <sc-if value="{{show.log}}" hint-placeholder-val="{{false}}">
       <div style="display: flex; flex-direction: column; gap: 28px">
         <section aria-labelledby="defect-heading" style="display: flex; flex-direction: column; gap: 12px">
-          <h2 id="defect-heading" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Defects</h2>
+          <h2 id="defect-heading" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Defects</h2>
           <div style="border-top: 1px solid {{t.border}}">
             <sc-for list="{{defects}}" as="d" hint-placeholder-count="2">
               <div style="display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 24px; row-gap: 8px; padding: 18px 0; border-bottom: 1px solid {{t.border}}">
@@ -105,7 +105,7 @@ ol > li:last-child, dl > div:last-child{border-bottom-color:transparent !importa
           </div>
         </section>
         <section aria-labelledby="log-heading" style="display: flex; flex-direction: column; gap: 12px">
-          <h2 id="log-heading" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Technical Log</h2>
+          <h2 id="log-heading" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Technical Log</h2>
           <div style="overflow-x: auto; border: 1px solid {{t.border}}; border-radius: 6px">
             <table aria-labelledby="log-heading" style="width: 100%; min-width: 0; border-collapse: collapse; font-size: 14px; line-height: 20px">
               <thead><tr style="background: {{t.sidebar}}; text-align: left; color: {{t.muted}}; font-size: 13px; white-space: nowrap"><th scope="col" style="width: 40px; padding: 12px 0 12px 12px; border-bottom: 1px solid {{t.border}}"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Details</span></th>
@@ -131,7 +131,7 @@ ol > li:last-child, dl > div:last-child{border-bottom-color:transparent !importa
     <sc-if value="{{show.forecast}}" hint-placeholder-val="{{false}}">
       <div style="display: flex; flex-direction: column; gap: 12px">
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px">
-          <h2 style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px" id="table-heading-1">Maintenance Programme, Owner Declared, Issue 3</h2>
+          <h2 style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px" id="table-heading-1">Maintenance Programme, Owner Declared, Issue 3</h2>
           <a href="WorkPackages.dc.html" style="font-size: 14px; font-weight: 500; color: {{t.text}}; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: {{t.sBorder}}">Build a Work Package</a>
         </div>
         <div style="overflow-x: auto; border: 1px solid {{t.border}}; border-radius: 6px">
@@ -157,7 +157,7 @@ ol > li:last-child, dl > div:last-child{border-bottom-color:transparent !importa
     <sc-if value="{{show.directives}}" hint-placeholder-val="{{false}}">
       <div style="display: flex; flex-direction: column; gap: 28px">
         <section aria-labelledby="ad-heading" style="display: flex; flex-direction: column; gap: 12px">
-          <h2 id="ad-heading" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Airworthiness Directives and Service Bulletins</h2>
+          <h2 id="ad-heading" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Airworthiness Directives and Service Bulletins</h2>
           <div style="overflow-x: auto; border: 1px solid {{t.border}}; border-radius: 6px">
             <table aria-labelledby="ad-heading" style="width: 100%; min-width: 0; border-collapse: collapse; font-size: 14px; line-height: 20px">
               <thead><tr style="background: {{t.sidebar}}; text-align: left; color: {{t.muted}}; font-size: 13px; white-space: nowrap"><th scope="col" style="width: 40px; padding: 12px 0 12px 12px; border-bottom: 1px solid {{t.border}}"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Details</span></th>
@@ -177,7 +177,7 @@ ol > li:last-child, dl > div:last-child{border-bottom-color:transparent !importa
           </div>
         </section>
         <section aria-labelledby="mod-heading" style="display: flex; flex-direction: column; gap: 12px">
-          <h2 id="mod-heading" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Modifications and Repairs</h2>
+          <h2 id="mod-heading" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Modifications and Repairs</h2>
           <div style="border-top: 1px solid {{t.border}}">
             <sc-for list="{{mods}}" as="m" hint-placeholder-count="3">
               <div style="display: grid; grid-template-columns: 140px minmax(0, 1fr) 260px; gap: 16px; padding: 14px 0; border-bottom: 1px solid {{t.border}}; font-size: 14px; line-height: 20px">
@@ -195,7 +195,7 @@ ol > li:last-child, dl > div:last-child{border-bottom-color:transparent !importa
       <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
         <section aria-labelledby="tree-h" style="flex: 1 1 400px; max-width: 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
           <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
-            <h2 id="tree-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Product Structure</h2>
+            <h2 id="tree-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Product Structure</h2>
             <span style="font-size: 13px; line-height: 18px; color: {{t.muted}}">{{cfgCount}}</span>
           </div>
           <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 16px; color: {{t.muted}}"><span>Search</span><input type="search" value="{{cfgQ}}" onChange="{{onCfgQ}}" placeholder="Position, Part or Serial Number" style="font: inherit; font-size: 14px; height: 36px; box-sizing: border-box; padding: 0 12px; border-radius: 6px; border: 1px solid {{t.sBorder}}; background: {{t.bg}}; color: {{t.text}}"></label>
@@ -229,7 +229,7 @@ ol > li:last-child, dl > div:last-child{border-bottom-color:transparent !importa
         <section aria-labelledby="pos-h" style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px">
             <div style="display: flex; flex-direction: column; gap: 4px">
-              <h2 id="pos-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">{{pos.name}}</h2>
+              <h2 id="pos-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">{{pos.name}}</h2>
               <span style="font-size: 14px; line-height: 20px; color: {{t.muted}}">{{pos.path}}</span>
             </div>
             <div style="display: flex; flex-wrap: wrap; gap: 8px">
@@ -247,21 +247,21 @@ ol > li:last-child, dl > div:last-child{border-bottom-color:transparent !importa
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 32px">
             <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px">
-              <h3 style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -0.28px">Allowed Configuration</h3>
+              <h3 style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: 0px">Allowed Configuration</h3>
               <sc-for list="{{pos.allowed}}" as="a" hint-placeholder-count="2"><span style="font-size: 14px; line-height: 20px">{{a.text}}</span></sc-for>
               <span style="font-size: 13px; line-height: 18px; color: {{t.muted}}">{{pos.req}}</span>
             </div>
             <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px">
-              <h3 style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -0.28px">Rules</h3>
+              <h3 style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: 0px">Rules</h3>
               <sc-for list="{{pos.rules}}" as="r" hint-placeholder-count="2"><span style="font-size: 14px; line-height: 20px">{{r.text}}</span></sc-for>
             </div>
           </div>
           <div style="display: flex; flex-direction: column; gap: 8px">
-            <h3 style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -0.28px">Linked Records</h3>
+            <h3 style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: 0px">Linked Records</h3>
             <sc-for list="{{pos.links}}" as="l" hint-placeholder-count="2"><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 9999px; background: {{l.colour}}; box-shadow: inset 0 0 0 1px {{t.dotEdge}}; display: {{l.mark}}; flex: none"></span>{{l.text}}</span></sc-for>
           </div>
           <div style="display: flex; flex-direction: column; gap: 8px">
-            <h3 style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -0.28px">Installation History</h3>
+            <h3 style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: 0px">Installation History</h3>
             <div style="overflow-x: auto; border: 1px solid {{t.border}}; border-radius: 6px">
               <table aria-labelledby="pos-h" style="width: 100%; min-width: 0; border-collapse: collapse; font-size: 14px; line-height: 20px">
                 <thead><tr style="background: {{t.sidebar}}; text-align: left; color: {{t.muted}}; font-size: 13px; white-space: nowrap"><th scope="col" style="padding: 10px 14px; font-weight: 500; border-bottom: 1px solid {{t.border}}">Date</th><th scope="col" style="padding: 10px 14px; font-weight: 500; border-bottom: 1px solid {{t.border}}">Event</th><th scope="col" style="padding: 10px 14px; font-weight: 500; border-bottom: 1px solid {{t.border}}">Reference</th></tr></thead>
@@ -276,7 +276,7 @@ ol > li:last-child, dl > div:last-child{border-bottom-color:transparent !importa
     <sc-if value="{{show.review}}" hint-placeholder-val="{{false}}">
       <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
         <section aria-labelledby="arc-heading" style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-          <h2 id="arc-heading" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Next Airworthiness Review</h2>
+          <h2 id="arc-heading" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Next Airworthiness Review</h2>
           <ol style="margin: 0; padding: 0; list-style: none; border-top: 1px solid {{t.border}}">
             <sc-for list="{{arcSteps}}" as="a" hint-placeholder-count="4">
               <li style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid {{t.border}}; font-size: 14px; line-height: 20px">
@@ -288,7 +288,7 @@ ol > li:last-child, dl > div:last-child{border-bottom-color:transparent !importa
           <a href="Reviews.dc.html" style="align-self: flex-start; font-size: 14px; font-weight: 500; height: 40px; line-height: 40px; padding: 0 16px; border-radius: 6px; background: {{t.pBg}}; color: {{t.pFg}}">Plan the Review</a>
         </section>
         <section aria-labelledby="past-heading" style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px">
-          <h2 id="past-heading" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Previous Reviews</h2>
+          <h2 id="past-heading" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Previous Reviews</h2>
           <div style="border-top: 1px solid {{t.border}}">
             <sc-for list="{{pastReviews}}" as="p" hint-placeholder-count="3">
               <div style="display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-bottom: 1px solid {{t.border}}; font-size: 14px; line-height: 20px">

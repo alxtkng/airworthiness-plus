@@ -157,9 +157,9 @@
   "type": {
     "fonts": [
       {
-        "family": "Geist",
-        "file": "fonts/Geist-Variable.woff2",
-        "weight": "100 900"
+        "family": "Open Sans",
+        "file": "fonts/OpenSans-Variable.woff2",
+        "weight": "300 800"
       },
       {
         "family": "Geist Mono",
@@ -168,7 +168,7 @@
       }
     ],
     "families": {
-      "sans": "Geist, system-ui, sans-serif",
+      "sans": "\"Open Sans\", system-ui, sans-serif",
       "mono": "\"Geist Mono\", ui-monospace, monospace"
     },
     "groups": [
@@ -180,8 +180,8 @@
             "name": "heading-24",
             "fontSize": "24px",
             "lineHeight": "32px",
-            "fontWeight": 600,
-            "letterSpacing": "-0.96px",
+            "fontWeight": 700,
+            "letterSpacing": "0px",
             "sample": "G-ABCD",
             "usage": "The one page title. Never larger inside the app."
           },
@@ -189,8 +189,8 @@
             "name": "heading-16",
             "fontSize": "16px",
             "lineHeight": "24px",
-            "fontWeight": 600,
-            "letterSpacing": "-0.32px",
+            "fontWeight": 700,
+            "letterSpacing": "0px",
             "sample": "Open Defects",
             "usage": "Section headings, like Usage and Projects on the Vercel dashboard."
           },
@@ -198,8 +198,8 @@
             "name": "heading-14",
             "fontSize": "14px",
             "lineHeight": "20px",
-            "fontWeight": 600,
-            "letterSpacing": "-0.28px",
+            "fontWeight": 700,
+            "letterSpacing": "0px",
             "sample": "Departures",
             "usage": "A heading inside a section, sparingly."
           }

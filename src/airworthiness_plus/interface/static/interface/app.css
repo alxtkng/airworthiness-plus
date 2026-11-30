@@ -5,9 +5,9 @@
    value below differs from the token. Components follow design-system/Components.md. */
 
 @font-face {
-  font-family: "Geist";
-  src: url("fonts/Geist-Variable.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Open Sans";
+  src: url("fonts/OpenSans-Variable.woff2") format("woff2");
+  font-weight: 300 800;
   font-display: swap;
 }
 
@@ -55,7 +55,7 @@
   --control-height: 40px;
   --row-padding: 12px;
   --motion: 120ms;
-  --sans: Geist, system-ui, sans-serif;
+  --sans: "Open Sans", system-ui, sans-serif;
   --mono: "Geist Mono", ui-monospace, monospace;
 }
 
@@ -386,8 +386,8 @@ h1 {
   margin: 0;
   font-size: calc(24px * var(--text-scale));
   line-height: calc(32px * var(--text-scale));
-  font-weight: 600;
-  letter-spacing: -0.96px;
+  font-weight: 700;
+  letter-spacing: 0px;
 }
 
 h1 + p {
@@ -404,16 +404,16 @@ h2 {
   margin: var(--space-10) 0 var(--space-3);
   font-size: calc(16px * var(--text-scale));
   line-height: calc(24px * var(--text-scale));
-  font-weight: 600;
-  letter-spacing: -0.32px;
+  font-weight: 700;
+  letter-spacing: 0px;
 }
 
 h3 {
   margin: var(--space-6) 0 var(--space-3);
   font-size: calc(14px * var(--text-scale));
   line-height: calc(20px * var(--text-scale));
-  font-weight: 600;
-  letter-spacing: -0.28px;
+  font-weight: 700;
+  letter-spacing: 0px;
 }
 
 p {

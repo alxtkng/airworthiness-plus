@@ -9,7 +9,7 @@
 <x-dc>
 <helmet>
 <style>
-@font-face{font-family:"Geist Sans Embedded";src:url("/_blob/d039f9457dfa163de154da5ccb5ef1ce") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
+@font-face{font-family:"Open Sans Embedded";src:url("/_blob/0ad3c1ff0d48fc6a052494d8fa3662db") format("woff2");font-weight:300 800;font-style:normal;font-display:block}
 @font-face{font-family:"Geist Mono Embedded";src:url("/_blob/cbad824f95366da895c21559ece6cd03") format("woff2");font-weight:100 900;font-style:normal;font-display:block}
 body{margin:0}
 a{text-decoration:none}
@@ -21,7 +21,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
 @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
 </style>
 </helmet>
-<div style="--focus: {{t.text}}; --skip-ink: {{t.bg}}; font-family: 'Geist Sans Embedded', Geist, sans-serif; color: {{t.text}}; background: {{t.bg}}; color-scheme: {{t.scheme}}; font-feature-settings: 'tnum' 1; display: flex; flex-wrap: wrap; align-items: stretch; min-height: 100vh">
+<div style="--focus: {{t.text}}; --skip-ink: {{t.bg}}; font-family: 'Open Sans Embedded', 'Open Sans', sans-serif; color: {{t.text}}; background: {{t.bg}}; color-scheme: {{t.scheme}}; font-feature-settings: 'tnum' 1; display: flex; flex-wrap: wrap; align-items: stretch; min-height: 100vh">
   <a class="skip" href="#main">Skip to Main Content</a>
   <div style="flex: 1 1 248px; max-width: 100%; display: flex">
     <dc-import name="Sidebar" active="tools" dark="{{dark}}" hint-size="248px,1950px"></dc-import>
@@ -34,7 +34,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
       <div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0"><a href="Providers.dc.html" style="font-size: 14px; font-weight: 500; height: 40px; line-height: 38px; box-sizing: border-box; padding: 0 16px; border-radius: 6px; border: 1px solid {{t.sBorder}}; background: {{t.bg}}; color: {{t.text}}; display: inline-block">Raise a Calibration Order</a><button type="button" style="font: inherit; font-size: 14px; font-weight: 500; height: 40px; padding: 0 16px; border-radius: 6px; border: 0; background: {{t.pBg}}; color: {{t.pFg}}; cursor: pointer">Receive a Tool</button></div>
     </div>
     <section aria-labelledby="att-h" style="display: flex; flex-direction: column; gap: 16px">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="att-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Needs Attention</h2></div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="att-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Needs Attention</h2></div>
       
 <ol style="margin: 0; padding: 0; list-style: none; border-top: 1px solid {{t.border}}">
 <li style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid {{t.border}}; font-size: 14px; line-height: 20px"><span style="margin-top: 5px; display: inline-flex"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 9999px; background: #FF5A4E; box-shadow: inset 0 0 0 1px {{t.er}}; flex: none; display: inline-block"></span></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500">Digital Multimeter 0160 Quarantined</span><span style="color: {{t.muted}}; font-size: 14px">Calibration Certificate Without Traceability, Corrected Certificate Requested 29 October 2026</span></span></li>
@@ -44,7 +44,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
 </ol>
     </section>
     <section aria-labelledby="reg-h" style="display: flex; flex-direction: column; gap: 16px">
-      <h2 id="reg-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Register</h2>
+      <h2 id="reg-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Register</h2>
       <p style="margin: 0; font-size: 13px; line-height: 18px; color: {{t.muted}}">Calibrated to an Officially Recognised Standard, Label Shows the Next Due Date</p>
     <div role="group" aria-label="Control" style="align-self: flex-start; display: inline-flex; flex-wrap: wrap; padding: 3px; border-radius: 6px; background: {{t.empty}}; gap: 2px">
       <sc-for list="{{segs}}" as="f" hint-placeholder-count="5">
@@ -77,7 +77,7 @@ ol > li:last-child{border-bottom-color:transparent !important}
 </div>
     </section>
     <section aria-labelledby="iss-h" style="display: flex; flex-direction: column; gap: 16px">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="iss-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.32px">Issued Tools</h2></div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px"><h2 id="iss-h" style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0px">Issued Tools</h2></div>
       <p style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 400; color: {{t.muted}}">All Tools Accounted for Before the Certificate of Release to Service</p>
 <div style="overflow-x: auto; border: 1px solid {{t.border}}; border-radius: 6px">
 <table aria-labelledby="iss-h" style="width: 100%; min-width: 1080px; border-collapse: collapse; font-size: 14px; line-height: 20px">

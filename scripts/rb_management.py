@@ -2,7 +2,7 @@
 # Compliance Monitoring (Audit) and Actions. Hand-built interactive DC pages in the shared layout.
 # Run: cd /home/claude/scripts && python3 rb_management.py
 import json
-from gen import OUT, accessible
+from gen import OUT, accessible, open_sans
 
 HEAD = '''<!doctype html>
 <html lang="en-GB">
@@ -259,7 +259,7 @@ page('Main.dc.html', 'Hazard Log', 'hazards', 'Management System=Main.dc.html|Ha
      {'open': {}, 'cls': 'all', 'view': 'now'}, MAIN_BODY)
 
 # Dark: wrapper showing Main in dark mode
-open(OUT + 'Dark.dc.html', 'w').write(f'''<!doctype html>
+open(OUT + 'Dark.dc.html', 'w').write(open_sans(f'''<!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
@@ -288,7 +288,7 @@ class Component extends DCLogic {{
 </script>
 </body>
 </html>
-''')
+'''))
 print('wrote Dark.dc.html')
 
 # ---------------------------------------------------------------- Safety Reports

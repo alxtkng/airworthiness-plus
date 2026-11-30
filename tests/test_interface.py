@@ -111,6 +111,12 @@ def test_the_type_sizes_are_those_of_the_tokens() -> None:
     section = STYLES.split("\nh2 {", 1)[1].split("}", 1)[0]
     for name in ("fontSize", "lineHeight", "letterSpacing"):
         assert styles["heading-16"][name] in section
+    # Headings and titles are Open Sans Bold (REQ-411).
+    for tag, style in (("h1", "heading-24"), ("h2", "heading-16"), ("h3", "heading-14")):
+        rule = STYLES.split(f"\n{tag} {{", 1)[1].split("}", 1)[0]
+        assert styles[style]["fontWeight"] == 700
+        assert "font-weight: 700;" in rule, tag
+    assert STYLES.count('font-family: "Open Sans";') == 1
     html = STYLES.split("\nhtml {", 1)[1].split("}", 1)[0]
     assert styles["label-14"]["fontSize"] in html
     assert styles["label-14"]["lineHeight"] in html
@@ -122,7 +128,8 @@ def test_the_fonts_stylesheet_and_script_are_the_applications_own() -> None:
     for name in (
         "interface/app.css",
         "interface/app.js",
-        "interface/fonts/Geist-Variable.woff2",
+        "interface/fonts/OpenSans-Variable.woff2",
+        "interface/fonts/OpenSans-LICENSE.txt",
         "interface/fonts/GeistMono-Variable.woff2",
         "interface/fonts/LICENSE.txt",
     ):
