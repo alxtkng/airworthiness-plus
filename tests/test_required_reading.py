@@ -100,7 +100,7 @@ def test_retained_sample_reading_keeps_the_board_counts_and_its_earlier_evidence
 
     assert sample_reading.add(sample.ours, sample.administrator) == 4
     assert sample_reading.add(sample.ours, sample.administrator) == 0
-    response = get(signed_in(sample.lucy), "/required-reading/")
+    response = signed_in(sample.lucy).get("/required-reading/", secure=True)
     counts = {}
     for line in response.context["lines"]:
         entry = line["entry"]
