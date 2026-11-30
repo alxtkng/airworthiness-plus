@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<nav aria-label="Assessment Breadcrumb"><a href="{% url 'competency_assessments' %}">Competency Assessments</a>{% if record %} / <a href="{% url 'competency_form' record.pk %}">Assessment Form</a>{% endif %}</nav>
+<h1>{{ title }}</h1>
+{% if record %}<p>{{ record.person.full_name }} · {{ record.scope }}</p>{% endif %}
+<form method="post">
+{% csrf_token %}{% error_summary form %}
+{{ form.as_div }}
+<button type="submit">{{ button }}</button>
+</form>
+{% endblock %}

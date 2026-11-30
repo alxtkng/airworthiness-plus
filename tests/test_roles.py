@@ -118,6 +118,9 @@ def test_the_administrator_does_not_change_airworthiness_records() -> None:
         Action.RECORD_CONTROLLED_DOCUMENT,
         Action.ACKNOWLEDGE_READING,
         Action.MANAGE_READING,
+        Action.RECORD_TRAINING,
+        Action.BOOK_TRAINING,
+        Action.SET_TRAINING_CYCLES,
         Action.ADD_TO_PROBLEM_LOG,
         # Reporting changes no airworthiness record (Decisions.md, Phase 5).
         Action.REPORT_SAFETY_ISSUE,

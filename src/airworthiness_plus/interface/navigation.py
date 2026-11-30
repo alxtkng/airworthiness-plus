@@ -541,7 +541,19 @@ BOARD: tuple[Group, ...] = (
     Group(
         "Training",
         (
-            Item("Recurrent Training"),
+            Item(
+                "Recurrent Training",
+                "recurrent_training",
+                inside=frozenset(
+                    {
+                        "record_training",
+                        "book_training",
+                        "record_not_required",
+                        "end_not_required",
+                        "change_training_cycle",
+                    }
+                ),
+            ),
             Item(
                 "Aircraft Maintenance Licence",
                 tabs=_tabs(
@@ -551,7 +563,25 @@ BOARD: tuple[Group, ...] = (
                     "On the Job Training",
                 ),
             ),
-            Item("Competency Assessments"),
+            Item(
+                "Competency Assessments",
+                "competency_assessments",
+                inside=frozenset(
+                    [
+                        "start_assessment",
+                        "assessment_standard",
+                        "competency_form",
+                        "assessment_checks",
+                        "assessment_question",
+                        "assessment_observation",
+                        "assessment_verdict",
+                        "assessment_candidate",
+                        "assessment_support",
+                        "assessment_progress",
+                        "assessment_ability",
+                    ]
+                ),
+            ),
         ),
     ),
     Group(

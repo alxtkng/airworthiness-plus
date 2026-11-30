@@ -591,6 +591,7 @@ def test_administrator_records_recurrent_training(
             "Save Training",
             {
                 "subject": "Human Factors",
+                "stage": "Recurrent",
                 "evidence_reference": "TEST-TR-65",
                 "completed_on": "2025-11-15",
                 "due_on": "2027-11-15",

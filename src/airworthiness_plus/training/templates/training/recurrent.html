@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Recurrent Training{% endblock %}
+{% block content %}
+<h1>Recurrent Training</h1>
+{% if may_record or may_book %}<p>{% if may_book %}<a class="button" href="{% url 'book_training' %}">Book Training</a> {% endif %}{% if may_record %}<a href="{% url 'record_training' %}">Record Training</a> <a href="{% url 'record_not_required' %}">Record Not Required for Role</a>{% endif %}</p>{% endif %}
+<h2 id="by-person">Recurrent Training by Person</h2>
+<table>
+<thead>
+<tr><th scope="col">Name</th>{% for title in subjects %}<th scope="col">{{ title }}</th>{% endfor %}<th scope="col">Status</th><th scope="col" data-detail>Role</th>{% for title in subjects %}<th scope="col" data-detail>{{ title }}, Recorded</th>{% endfor %}<th scope="col" data-detail>Booked</th></tr>
+</thead>
+<tbody>
+{% for line in lines %}
+<tr>
+<td><a href="{% url 'person' line.person.id %}">{{ line.person.full_name }}</a></td>
+{% for cell in line.cells %}<td>{% if cell.flag.value %}{{ cell.text }} {{ cell.flag.value|status }}{% else %}{{ cell.text }}{% endif %}</td>{% endfor %}
+<td>{% if line.status_mark %}<span class="status status-{{ line.status_mark }}">{{ line.status }}</span>{% else %}{{ line.status }}{% endif %}</td>
+<td>{{ line.person.role }}{% if line.person.licence %}, {{ line.person.licence }}{% endif %}</td>
+{% for cell in line.cells %}<td>{{ cell.sub }}</td>{% endfor %}
+<td>{{ line.status_sub }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+<h2 id="booked">Booked Sessions</h2>
+{% if sessions %}
+<table>
+<thead><tr><th scope="col">Date</th><th scope="col">Training</th><th scope="col">People</th><th scope="col">Delivered By</th></tr></thead>
+<tbody>
+{% for session in sessions %}
+<tr>
+<td>{{ session.booked_for|long_date }}</td>
+<td>{{ session.training }}</td>
+<td>{% for person in session.people %}{{ person.full_name }}{% if person.role %}, {{ person.role }}{% endif %}{% if not forloop.last %}<br>{% endif %}{% endfor %}</td>
+<td>{{ session.delivered_by }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>No Sessions Booked</p>{% endif %}
+<h2 id="not-required">Not Required for Role</h2>
+{% if exemptions %}
+<table>
+<thead><tr><th scope="col">Name</th><th scope="col">Training</th><th scope="col">Reason</th><th scope="col">Recorded</th>{% if may_record %}<th scope="col">Required Again</th>{% endif %}</tr></thead>
+<tbody>
+{% for exemption in exemptions %}
+<tr>
+<td>{{ exemption.person.full_name }}</td>
+<td>{{ exemption.get_subject_display }}</td>
+<td>{{ exemption.reason }}</td>
+<td>{{ exemption.recorded_on|long_date }}</td>
+{% if may_record %}<td><form method="post" action="{% url 'end_not_required' exemption.id %}">{% csrf_token %}<button type="submit">Required From Today</button></form></td>{% endif %}
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>None Recorded</p>{% endif %}
+<h2 id="cycles">Training Cycles</h2>
+<table>
+<thead><tr><th scope="col">Training</th><th scope="col">First Due</th><th scope="col">Then</th><th scope="col">Required For</th><th scope="col">Point</th>{% if may_set %}<th scope="col">Change</th>{% endif %}</tr></thead>
+<tbody>
+{% for setting in settings %}
+<tr>
+<td>{{ setting.cycle.title }}</td>
+<td>{{ setting.first_due_text }}</td>
+<td>{{ setting.then_text }}</td>
+<td>{{ setting.required_text }}</td>
+<td>{{ setting.cycle.reference }}{% if setting.changed %}<br><span class="sub">Set by the Organisation</span>{% endif %}</td>
+{% if may_set %}<td><a href="{% url 'change_training_cycle' setting.subject %}">Change<span class="visually-hidden"> {{ setting.cycle.title }} Cycle</span></a></td>{% endif %}
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

@@ -52,6 +52,8 @@ from airworthiness_plus.tooling import calibration_forms as calibration
 from airworthiness_plus.tooling import custody_forms as custody
 from airworthiness_plus.tooling import forms as tooling
 from airworthiness_plus.tooling import impact_forms as impact
+from airworthiness_plus.training import competency_forms
+from airworthiness_plus.training import forms as training
 
 Sets = tuple[type[forms.Form] | str, ...]
 
@@ -266,7 +268,22 @@ WRITES: dict[str, Sets] = {
     "withdraw_maintenance_authorisation": (people.MaintenanceAuthorisationWithdrawalForm,),
     "record_maintenance_experience": (people.ExperienceEvidenceForm,),
     "withdraw_maintenance_experience": (people.ExperienceWithdrawalForm,),
-    "add_recurrent_training": (people.RecurrentTrainingForm,),
+    "add_recurrent_training": (training.PersonTrainingForm,),
+    "start_assessment": (competency_forms.StartAssessment,),
+    "assessment_standard": (competency_forms.MinimumForm,),
+    "assessment_checks": (competency_forms.ChecksForm,),
+    "assessment_question": (competency_forms.AnswerForm,),
+    "assessment_observation": (competency_forms.ObservationForm,),
+    "assessment_verdict": (competency_forms.VerdictForm,),
+    "assessment_candidate": (competency_forms.CandidateForm,),
+    "assessment_support": (competency_forms.MeasureForm,),
+    "assessment_progress": (competency_forms.ProgressForm,),
+    "assessment_ability": (competency_forms.ChangeForm,),
+    "record_training": (training.TrainingRecordForm,),
+    "book_training": (training.BookingForm,),
+    "record_not_required": (training.NotRequiredForm,),
+    "end_not_required": (),
+    "change_training_cycle": (training.CycleForm,),
     "add_person": (people.PersonForm,),
     "change_person": (people.PersonForm,),
     "add_review_staff": (reviews.ReviewStaffForm,),
@@ -393,6 +410,9 @@ READS = frozenset(
         "work_packages",
         "work_package",
         "dashboard",
+        "competency_assessments",
+        "competency_form",
+        "recurrent_training",
         "transfers",
         "set_up_configuration",
         "aircraft_forecast",
@@ -468,6 +488,7 @@ WITHOUT_AN_ACTION = {
     "passkey_settings": ANY_SIGNED_IN,
     "passkey_sign_in": SIGNING_IN,
     "change_password": ANY_SIGNED_IN,
+    "assessment_candidate": ANY_SIGNED_IN,
     "display_settings": ANY_SIGNED_IN,
     "end_other_sessions": ANY_SIGNED_IN,
     "end_session": ANY_SIGNED_IN,

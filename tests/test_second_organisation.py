@@ -340,6 +340,7 @@ def test_a_test_site_seeded_before_the_canvas_build_is_given_what_is_missing(
             "Alternative Tooling and Tooling Needs of the Sample Added, 4 Records",
             "Fabricated Parts of the Sample Added, 1 Record",
             "Documentation of the Sample Added, 5 Controlled Documents",
+            "Training of the Sample Added, 34 Records",
             "Second Sample Organisation Set Up",
             f"Administrator {second.ADMINISTRATOR}",
         ]

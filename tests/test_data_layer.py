@@ -197,6 +197,7 @@ def test_every_table_is_under_the_record_rules() -> None:
         "maintenance_data_querycorrespondence": ["INSERT", "SELECT"],
         "documentation_notice": ["INSERT", "SELECT"],
         "documentation_reading": ["INSERT", "SELECT"],
+        "training_abilitychange": ["INSERT", "SELECT"],
         # The application cannot create an organisation (REQ-004).
         "organisations_organisation": ["SELECT", "UPDATE"],
         # An entry of hours and cycles is added and never changed (REQ-025).
@@ -228,6 +229,7 @@ def test_every_table_is_under_the_record_rules() -> None:
         "people_maintenanceauthorisationwithdrawal": ["INSERT", "SELECT"],
         "people_experienceevidence": ["INSERT", "SELECT"],
         "people_experiencewithdrawal": ["INSERT", "SELECT"],
+        "training_trainingrecord": ["INSERT", "SELECT"],
         "people_recurrenttraining": ["INSERT", "SELECT"],
         "planning_workcardattestation": ["INSERT", "SELECT"],
         "planning_workcardstepsignoff": ["INSERT", "SELECT"],
@@ -329,6 +331,7 @@ def test_every_table_is_under_the_record_rules() -> None:
     }
     extra_triggers = {
         "organisations_scopeline": {"scope_line_rules"},
+        "training_assessment": {"seal_signed_assessment"},
         "logistics_receipt": {"receipt_rules"},
         "logistics_receivingcheck": {"receiving_check_rules"},
         "logistics_receivingdisposition": {

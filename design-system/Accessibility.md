@@ -560,3 +560,10 @@ The document register, revisions and exposition use named links, table column he
 The Notices and Required Reading registers link to the source document or notice and identify acknowledgement status in text. The Acknowledge button belongs to the signed-in recipient's row. Details of completed acknowledgements can be opened from that row with the keyboard.
 
 The Maintenance Data register includes named sections for queries, missing data and customer holdings. The query detail page gives the report reference, status and dated evidence in text. The live browser journey exercises the holding form, query entry and both author correspondence steps.
+### Recurrent Training
+
+The register uses named headings and column headers. Booking, completion, applicability and cycle forms use labelled controls and report validation errors. The browser journeys exercise the row disclosure for a person's exemption and the record, booking and cycle forms. Manual assistive-technology testing remains open.
+
+### Competency Assessments
+
+The register uses labelled table headers, and each question group on the form opens with a native disclosure. The assessment can be completed with ordinary links, labelled inputs and buttons. Ratings below the organisation's minimum, the stage of the assessment and the effect on authorisation appear in text. The browser scenario covers both the assessor and candidate journeys. Manual assistive-technology testing remains open.

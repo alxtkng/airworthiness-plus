@@ -269,7 +269,7 @@ Added on 29 November 2026 for Phase 5 (Decisions.md, Phase 5 Management System),
 
 | [Name] | Nominated Person, Continuing Airworthiness Manager | | |
 | [Name] | Nominated Person, Maintenance Manager | | |
-| [Name] | Support Staff, Planning and Records | | Joined 1 September 2026; initial safety training due 1 March 2027 |
+| [Name] | Support Staff, Planning and Records | | Joined 1 September 2026; initial Human Factors training due 1 March 2027, booked 14 January 2027; reassessment 18 January 2027 (corrected 29 November 2026, Recurrent Training below) |
 | [Name] | Former Airworthiness Review Staff | | Left 30 June 2025 |
 
 Reporting lines: the three managers report to the Accountable Manager. Continuing Airworthiness Manager: Lucy Grant and the review [Name]. Maintenance Manager: Chris Moore, Sam Patel, the L2 [Name], [Contract Engineer] (contracted B1.2, authorisation not yet issued, cover from December 2026), Ellie Ward and the planning and records [Name]. Compliance Monitoring Manager: [Independent Auditor] (contracted). The three managers are written as role placeholders: [Continuing Airworthiness Manager], [Maintenance Manager], [Compliance Monitoring Manager].
@@ -289,6 +289,26 @@ Recency figures: experience in the last 2 years is Chris Moore 214 days, Sam Pat
 | Ellie Ward | Mechanic, Trainee | Working toward Part-66 B1.2 | Joined 6 January 2025; on the job training for Cessna/Reims-Cessna 172/F172 Series (Lycoming) on G-BXYZ, 31 of 40 tasks; mentor Sam Patel, assessor Chris Moore |
 
 Training: Sam Patel completed Human Factors on 6 December 2024 and renewal is due 6 December 2026, as shown on the Recurrent Training board. The seed uses [Training Certificate] as the evidence reference; the review [Name] has Human Factors overdue. Placeholders: [Part-147 Organisation], [Training Provider], [Previous Employer], [Base], [Job Card].
+
+### Recurrent Training
+
+Added on 29 November 2026 for the Recurrent Training board (Phase 7 of the canvas build). Each completion has the evidence reference [Training Certificate] and was delivered by [Training Provider]. Today is 18 November 2026; the calendar lead time is 30 days.
+
+| Name | Human Factors | Electrical Wiring Interconnection System | Fuel Tank Safety | Continuation Training |
+|---|---|---|---|---|
+| Sam Patel | Last 6 December 2024, due 6 December 2026 | Last 22 May 2025, due 22 May 2027 | Phase 2 last 22 May 2025, due 22 May 2027 | Last 6 December 2024, due 6 December 2026 |
+| [Review Name] | Last 30 October 2024, due 30 October 2026, overdue | Not Required for Role | Not Required for Role | Not Required for Role |
+| Chris Moore | Last 14 August 2025, due 14 August 2027 | Last 14 August 2025, due 14 August 2027 | Phase 2 last 14 August 2025, due 14 August 2027 | Last 14 August 2025, due 14 August 2027 |
+| Ellie Ward | Initial 14 February 2025, due 14 February 2027 | Initial 3 March 2025, due 3 March 2027 | Phase 1 3 March 2025, Phase 2 10 November 2025, due 10 November 2027 | Not Required for Role, not certifying staff |
+| Lucy Grant | Last 9 June 2025, due 9 June 2027 | Not Required for Role | Not Required for Role | Not Required for Role |
+| [Certifying Staff Name] | Last 2 May 2025, due 2 May 2027 | Last 2 May 2025, due 2 May 2027 | Not Required for Role, ELA1 Aeroplanes, Wooden Structure | Last 2 May 2025, due 2 May 2027 |
+| [Planning and Records Name] | None yet; first due 1 March 2027, 6 months after joining on 1 September 2026 | Not Required for Role, Planning and Records | Not Required for Role, Planning and Records | Not Required for Role |
+
+- Booked: 1 December 2026, Continuation Training and Human Factors, Sam Patel; 2 December 2026, Human Factors, [Review Name]; 14 January 2027, Human Factors, [Planning and Records Name]. Each with [Training Provider].
+- Who each subject is required for, by default: Human Factors, everyone; Electrical Wiring Interconnection System and Fuel Tank Safety, Certifying Staff and Other Staff; Continuation Training, Certifying Staff. A person of another group shows Not Required for Role; a person of a required group shows it only where it is recorded, with the reason.
+- The other people of the sample have no training recorded and show Not Recorded, or the date 6 months from joining where a day of joining is recorded.
+- Corrected 29 November 2026, Chris Moore's Fuel Tank Safety: the board gave Phase 2 last 20 March 2025, due 20 March 2027, while his other training and the Authorisations board's recurrent training due date are 14 August 2027. Taken as 14 August 2025, due 14 August 2027, so that the Authorisations board holds.
+- Corrected 29 November 2026, the planner's dates: the People table gave "initial safety training due 1 March 2027"; the Assessment board books the initial Human Factors course for 14 January 2027 and reassesses on 18 January 2027; the Competency Assessments board gives the support measure no date ("Until Reassessed"). Taken: Human Factors first due 1 March 2027 (AMC4 145.A.30(e), 6 months from joining), course booked 14 January 2027, reassessment 18 January 2027, after the course, and the support measure Working Under Supervision runs until that day. The Recurrent Training board does not list the planner; the system lists everyone.
 
 Roles are written in full: Continuing Airworthiness Manager, Compliance Monitoring Manager, Safety Manager, Maintenance Manager.
 
@@ -410,3 +430,6 @@ Added 29 November 2026 for the Organisation half of Phase 5 (Approval and Scope,
 ### Oversight
 
 The first organisation's authority audit on 14 March 2025 has two Level 2 findings, closed on 9 June 2025. The product audit of G-CDEF on 2 October 2025 has no findings. The next organisation audit is planned for March 2027. These dates and counts come from the Oversight board. The example finding text, report references, initial deadlines, plan and submission dates are synthetic. The product audit is entered as closed on the day of the audit for this sample. The example owner is another person in the sample organisation and the sample Administrator records verification.
+### Competency Assessments
+
+On 18 November 2026 the planner's initial assessment has two scores of 4, on Mandatory Requirements and Maintenance Programmes. Eight of nine applicable Continuing Airworthiness questions have been scored. Their total is 45 and their average is 5.6 to one decimal place. Working Under Supervision runs until 18 January 2027, after Human Factors training on 14 January. The L2 engineer has an assessment booked on 25 November and review staff on 2 December. The latter has two support measures, mentoring and Human Factors training. The earlier periodic records report averages of 6.8 for Ellie Ward, 7.4 for Lucy Grant, 7.9 for Sam Patel and 8.2 for Chris Moore. The source board supplies their summaries and does not provide the earlier item-level scores.

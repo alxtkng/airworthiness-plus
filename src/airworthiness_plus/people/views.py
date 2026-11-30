@@ -24,7 +24,6 @@ from airworthiness_plus.people.forms import (
     MaintenanceAuthorisationForm,
     MaintenanceAuthorisationWithdrawalForm,
     PersonForm,
-    RecurrentTrainingForm,
 )
 from airworthiness_plus.people.models import (
     ExperienceEvidence,
@@ -32,6 +31,7 @@ from airworthiness_plus.people.models import (
     Person,
     StaffGroup,
 )
+from airworthiness_plus.training import services as training_services
 from airworthiness_rules.maintenance_experience import window_start
 
 
@@ -46,7 +46,7 @@ def _user(request: HttpRequest) -> User:
 def staff_page(request: HttpRequest) -> HttpResponse:
     """Everyone of the organisation, and those who have left (REQ-205)."""
     staff = services.staff(_user(request).organisation)
-    training = services.current_recurrent_training(_user(request).organisation)
+    training = training_services.latest_for_staff(_user(request).organisation)
     return render(
         request,
         "people/staff.html",
@@ -106,7 +106,13 @@ def _person_page(request: HttpRequest, person: Person, form: PersonForm) -> Http
         {
             "person": person,
             "reports": person.reports.filter(left_on__isnull=True),
-            "training_records": person.recurrent_training.all(),
+            "training_records": training_services.person_training(person),
+            "assessments": person.competency_assessments.select_related("assessor").order_by(
+                "-scheduled_on"
+            ),
+            "assessment_manager": _user(request).may(Action.MANAGE_ASSESSMENTS),
+            "earlier_training": training_services.earlier_evidence(person),
+            "may_record_training": _user(request).may(Action.RECORD_TRAINING),
             "certifying_staff": person.staff_group == StaffGroup.CERTIFYING,
             "form": form,
             **_shown_to(request),
@@ -191,20 +197,13 @@ def add_maintenance_authorisation(request: HttpRequest, person_id: uuid.UUID) ->
 
 
 @never_cache
-@requires(Action.ADD_OR_CHANGE_PERSON)
+@requires(Action.RECORD_TRAINING)
 @require_http_methods(["GET", "POST"])
 def add_recurrent_training(request: HttpRequest, person_id: uuid.UUID) -> HttpResponse:
-    """Record a person's training evidence and stated renewal date (REQ-299)."""
-    person = get_object_or_404(Person, pk=person_id)
-    form = RecurrentTrainingForm(request.POST or None)
-    if request.method == "POST" and form.is_valid():
-        try:
-            services.record_recurrent_training(person, **form.cleaned_data)
-        except services.RefusedError as error:
-            form.add_error(None, str(error))
-        else:
-            return redirect("person", person_id=person.id)
-    return render(request, "people/recurrent_training.html", {"person": person, "form": form})
+    """Record a person's training from their page (REQ-299), into the training record (REQ-581)."""
+    from airworthiness_plus.training.views import record_person_training
+
+    return record_person_training(request, person_id)
 
 
 def _experience_page(
