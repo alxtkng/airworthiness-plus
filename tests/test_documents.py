@@ -537,10 +537,10 @@ def test_exposition_links_current_non_cao_approval_procedures_when_available(
     assert target not in page(reader, "/documents/exposition/")
 
     class Integrated:
-        urlpatterns = [
+        urlpatterns = (
             *urls.urlpatterns,
             path(target[1:], views.exposition_page, name="procedures_by_approval"),
-        ]
+        )
 
     with override_settings(ROOT_URLCONF=Integrated):
         assert f'href="{target}"' in page(reader, "/documents/exposition/")
