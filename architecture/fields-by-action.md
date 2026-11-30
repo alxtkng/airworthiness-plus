@@ -237,3 +237,18 @@ The system sets these itself, whatever is sent:
 - A note on a problem, an entry of the history and an entry of the access log are added and never changed.
 - The last active Administrator of an organisation cannot lose the role or be made inactive, and no one makes themselves inactive.
 - The highest certificate serial stated for an organisation is set only by the owner of the tables, outside the application, and is never lowered.
+
+## Credential Form Inventory
+
+REQ-780 to REQ-789. The read-only account comes from the authenticated session or the organisation-scoped recipient chosen in Users. Each action below continues to determine the acting account on the server.
+
+| Page or Action | Credential Controls and Account |
+|---|---|
+| Sign In, password and passkey | A labelled user name is used with the current password or the explicit passkey button. The browser supplies the passkey response. |
+| Set Up Authenticator and Authenticator Code | Each asks for the one-time code for the account whose password has just been accepted. Set Up also displays the enrolment key. |
+| Change Password, including the mandatory change at first sign-in | The read-only account precedes Current Password, New Password and New Password Again. An older verification also requires a code or an available passkey verification. |
+| Users, Add a User | The Administrator supplies the recipient's user name and personal details. The service generates the first password and displays it once. |
+| Users, Give a New First Password and Reset Second Factor | Each action identifies its recipient in the organisation. The password reset form shows their read-only user name. The service generates the first password. A factor reset takes no credential from the recipient. |
+| Passkeys, registration and removal | Registration takes a display name and a browser-created credential for the signed-in account. Removal identifies a registered credential. Each uses the shared verification prompt when required. |
+| Verify again with password and code, or a passkey | Changing roles, active status, issuing a first password, adding a user, resetting a second factor and managing passkeys use the acting user's read-only account, current password and one-time code. The same prompt serves review certificate issue and extension, synthetic work-card attestation and technical-log transcription. The passkey button uses the browser credential ceremony. |
+| Verify again with a code, or an available passkey | Ending the user's own sessions, ending another user's sessions and changing the name of a person with a sign-in use the common code prompt. Non-credential action values are carried through verification. |

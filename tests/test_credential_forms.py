@@ -18,10 +18,10 @@ from django.test import Client
 
 from airworthiness_plus.accounts import passwords, sign_in, users
 from airworthiness_plus.accounts.models import AccessEntry, User
-from airworthiness_plus.accounts.user_forms import ChangePasswordForm
-from tests.conftest import as_owner
 from airworthiness_plus.accounts.roles import Role
+from airworthiness_plus.accounts.user_forms import ChangePasswordForm
 from airworthiness_plus.history.session import working_for
+from tests.conftest import as_owner
 from tests.support import Sample, page, post, signed_in
 from tests.test_sign_in import Clock, code_now, give_password
 from tests.test_users import FIRST, NEW, SECOND, sign_in_with
@@ -220,7 +220,7 @@ def test_change_password_gives_the_user_name_and_names_each_password(
 def test_the_password_rules_on_the_page_are_the_rules_that_are_checked(
     sample: Sample, new_user: User, clock: Clock, settings: Any
 ) -> None:
-    """REQ-784. The words, ``minlength`` and ``passwordrules`` come from AUTH_PASSWORD_VALIDATORS."""
+    """REQ-784. The length, password rules and help follow AUTH_PASSWORD_VALIDATORS."""
     client = Client()
     sign_in_with(client, clock, NEW, FIRST)
     body = page(client, "/account/password/")
@@ -503,3 +503,78 @@ def test_a_refusal_to_verify_again_does_not_say_which_was_wrong(
     message = "The Code From Your Authenticator Application Is Not Right"
     assert summary(alone) == f"There Is a Problem {CODE_LABEL}, {message}"
     assert described(alone, "code") == f"6 Digits Error, {message}"
+
+
+def test_administrator_reset_names_the_target_and_reverification_names_the_actor(
+    sample: Sample, new_user: User, clock: Clock
+) -> None:
+    admin = signed_in(sample.administrator)
+    body = page(admin, "/users/")
+    account = control(body, f"reset-user-name-{new_user.pk}")
+    assert account["value"] == NEW and account["autocomplete"] == "username"
+    assert "readonly" in account and "name" not in account
+    clock.advance(minutes=6)
+    for action in ("password", "second-factor"):
+        prompt = post(admin, f"/users/{new_user.pk}/{action}/").content.decode()
+        assert control(prompt, "account-user-name")["value"] == sample.administrator.username
+
+
+def test_passkey_controls_describe_the_result(sample: Sample) -> None:
+    registration = page(signed_in(sample.administrator), "/account/passkeys/")
+    assert control(registration, "passkey-name")["autocomplete"] == "off"
+    for body, action in ((registration, "register"), (page(Client(), "/sign-in/"), "sign-in")):
+        assert re.search(
+            rf'<button[^>]*data-passkey="{action}"[^>]*aria-describedby="passkey-message"', body
+        )
+        assert 'id="passkey-message"' in body
+
+
+def test_short_malformed_code_still_counts_as_a_failed_attempt(
+    sample: Sample, new_user: User, stale: Client
+) -> None:
+    """The six-digit hint must not bypass the attempt accounting on a form previously accepted."""
+    new = secrets.token_urlsafe(18)
+    body = change(stale, current=SECOND, new=new, again=new, code="not-a-code").content.decode()
+    assert "A Code Is 6 Digits" in described(body, "id_code")
+    assert failures(new_user) == ["Wrong Code at a Change of Password"]
+
+
+def test_account_hint_cannot_change_whose_password_is_set(
+    sample: Sample, new_user: User, clock: Clock
+) -> None:
+    client = Client()
+    sign_in_with(client, clock, NEW, FIRST)
+    account = control(page(client, "/account/password/"), "account-user-name")
+    assert account["name"] == "username"
+    done = change(
+        client, current=FIRST, new=SECOND, again=SECOND, username=sample.administrator.username
+    )
+    assert done.status_code == 302
+    with as_owner():
+        assert User.objects.get(pk=new_user.pk).check_password(SECOND)
+        assert not User.objects.get(pk=sample.administrator.pk).check_password(SECOND)
+
+
+def test_absent_code_is_identified_and_keeps_its_attempt_accounting(
+    sample: Sample, new_user: User, stale: Client
+) -> None:
+    new = secrets.token_urlsafe(18)
+    for current in ("", SECOND):
+        body = change(stale, current=current, new=new, again=new).content.decode()
+        assert "Not Given" in described(body, "id_code")
+    assert failures(new_user) == ["Wrong Code at a Change of Password"]
+
+
+def test_an_overlength_password_is_refused_without_echo_or_truncation(
+    sample: Sample, new_user: User, stale: Client, clock: Clock
+) -> None:
+    new = secrets.token_urlsafe(160)
+    assert len(new) > 200
+    body = change(
+        stale, current=SECOND, new=new, again=new, code=code_now(NEW, clock)
+    ).content.decode()
+    for identifier in ("id_new", "id_again"):
+        assert "200 characters" in described(body, identifier)
+        assert "maxlength" not in control(body, identifier)
+    assert new not in body
+    assert failures(new_user) == []

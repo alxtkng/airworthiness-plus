@@ -41,6 +41,20 @@ def counter_at(moment: datetime) -> int:
     return int(moment.timestamp()) // STEP_SECONDS
 
 
+def normalise(submitted: str) -> str:
+    """Remove the grouping spaces used by authenticator applications."""
+    return "".join(submitted.split())
+
+
+def format_problem(code: str) -> str:
+    """Describe an absent or malformed normalised code."""
+    if not code:
+        return "Not Given"
+    if len(code) != DIGITS or not (code.isascii() and code.isdigit()):
+        return f"A Code Is {DIGITS} Digits"
+    return ""
+
+
 def matching_counter(
     secret: str, submitted: str, moment: datetime, *, after: int | None
 ) -> int | None:
@@ -51,8 +65,8 @@ def matching_counter(
     one accepted for this user, is refused, so a code that has been used
     cannot be used again.
     """
-    code = "".join(submitted.split())
-    if len(code) != DIGITS or not (code.isascii() and code.isdigit()):
+    code = normalise(submitted)
+    if format_problem(code):
         return None
     key = base64.b32decode(secret)
     now = counter_at(moment)

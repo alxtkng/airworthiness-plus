@@ -375,3 +375,11 @@ The certificate-acceptance service requires ordered uncertainty and coverage for
 Tool custody adds scoped write routes in Fields by Action (8.1.2). PostgreSQL protects the linked issue, inspection, use, return and release evidence. Approval, delegation, person and package checks apply to the normal write paths.
 
 Affected-work review uses the action and field inventory and CSRF checks (8.1.2). Dated case-site authority controls technical review and separate closure. Database rules prevent cross-tenant and mismatched case or search links and protect audit evidence (8.2.2, 16.2.2, 16.4.2). Affected-work tests exercise retries, closure and evidence retention.
+
+### Credential Form Evidence, 30 November 2026
+
+| ASVS 5.0.0 | Evidence for This Change |
+|---|---|
+| 6.2.3, 6.2.6, 6.2.7 and 6.2.8 | The password change asks for the current password and two masked new-password entries. Passwords are accepted verbatim up to the existing server limit. Paste and password-manager filling are supported. The page supplies the account, generation hints and field purposes. `tests/test_credential_forms.py` and `tests/e2e/test_accounts.py` cover these behaviours. |
+| 6.3.8, Level 3, response content | The refusal for an unknown account and for a wrong password has the same text and markup. Full re-verification gives the same refusal for either wrong factor. `tests/test_credential_forms.py` compares the responses after removing the per-request anti-forgery token. This comparison covers the response body. |
+| 6.3.1 and 7.5.1 | A stale session still uses the existing verification and lockout path. A wrong code is logged at the existing point and a code is consumed only after the password checks. `tests/test_users.py` covers lockout and replay. The browser journey ages a disposable session and completes a forced change with a fresh code. |
