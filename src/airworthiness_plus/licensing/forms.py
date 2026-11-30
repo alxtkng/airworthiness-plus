@@ -10,8 +10,10 @@ from airworthiness_plus.licensing.models import (
     EVERY_MODULE,
     ROUTE_CHOICES,
     ActivityType,
+    AircraftGroup,
     Examiner,
     HeldCategory,
+    TypeCategory,
 )
 from airworthiness_plus.people.models import Person, StaffGroup
 from airworthiness_rules.licensing import Category, Route
@@ -171,3 +173,75 @@ class CountersignForm(Form):
     supervision_confirmed = forms.BooleanField(
         label="The Supervisor Personally Supervised the Task and Signed for It", required=False
     )
+
+
+# Type training and on the job training (REQ-720 to REQ-729)
+
+
+class TypeCourseForm(Form):
+    """Record a type course when it is booked (REQ-720)."""
+
+    person = _person_field()
+
+    type_rating = forms.CharField(label="Type Rating", max_length=150)
+    category = forms.ChoiceField(label="Category", choices=TypeCategory.choices)
+    aircraft_group = forms.ChoiceField(label="Aircraft Group", choices=AircraftGroup.choices)
+    provider = forms.CharField(label="Part-147 Organisation and Approval", max_length=200)
+    theory_starts_on = forms.DateField(label="Theory From")
+    theory_ends_on = forms.DateField(label="Theory To")
+    practical_starts_on = forms.DateField(label="Practical From", required=False)
+    practical_ends_on = forms.DateField(label="Practical To", required=False)
+
+
+_PERCENT = {"min_value": 0, "max_value": 100, "required": False}
+
+
+class CourseResultsForm(Form):
+    """Add the results of a type course as they come (REQ-720, REQ-721)."""
+
+    attendance_percent = forms.IntegerField(label="Attendance", **_PERCENT)  # type: ignore[arg-type]
+    examination_on = forms.DateField(label="Examination", required=False)
+    examination_mark = forms.IntegerField(label="Examination Mark", **_PERCENT)  # type: ignore[arg-type]
+    practical_starts_on = forms.DateField(label="Practical From", required=False)
+    practical_ends_on = forms.DateField(label="Practical To", required=False)
+    practical_assessed_on = forms.DateField(label="Practical Assessed", required=False)
+    practical_assessor = forms.CharField(
+        label="Designated Assessor", max_length=200, required=False
+    )
+    certificate_reference = forms.CharField(
+        label="Certificate of Recognition", max_length=80, required=False
+    )
+    certificate_on = forms.DateField(label="Certificate Issued", required=False)
+
+
+class TypeExaminationForm(Form):
+    """Record a type examination taken in place of type training (REQ-722)."""
+
+    person = _person_field()
+
+    type_rating = forms.CharField(label="Type Rating", max_length=150)
+    category = forms.ChoiceField(label="Category", choices=TypeCategory.choices)
+    aircraft_group = forms.ChoiceField(
+        label="Aircraft Group",
+        choices=[(AircraftGroup.GROUP_2, "Group 2"), (AircraftGroup.GROUP_3, "Group 3")],
+    )
+    sat_on = forms.DateField(label="Date")
+    examiner = forms.ChoiceField(label="Examined By", choices=Examiner.choices)
+    examining_organisation = forms.CharField(
+        label="Part-147 Organisation and Approval", max_length=200, required=False
+    )
+    examiner_independent = forms.BooleanField(
+        label="The Examiner Was Not Involved in the Applicant's Training", required=False
+    )
+    passed = forms.TypedChoiceField(
+        label="Result",
+        choices=[("Passed", "Passed"), ("Failed", "Failed")],
+        coerce=lambda value: value == "Passed",
+    )
+    report_reference = forms.CharField(label="Examiner's Report", max_length=80)
+
+    def clean(self) -> dict[str, Any]:
+        data = super().clean() or {}
+        if "examiner" in data:
+            data["examiner"] = Examiner(data["examiner"])
+        return data

@@ -160,3 +160,43 @@ def test_examinations_logbook_and_export_are_recorded(
         ).click()
         expect(page.locator("main h3")).to_contain_text(f"ATA Chapter 12, {TYPE}")
         expect(page.locator("main")).to_contain_text("Chris Moore, Countersigned 17 November 2026")
+
+
+def test_type_course_through_certificate(
+    chromium: Browser, live_site: str, personas: dict[str, tuple[Account, ...]]
+) -> None:
+    with signed_in(chromium, live_site, personas["your-organisation"][3]) as page:
+        page.goto("/training/licence/")
+        page.get_by_role("link", name="Type Training", exact=True).click()
+        page.get_by_role("link", name="Book a Type Course").click()
+        save(
+            page,
+            "Save Type Course",
+            {
+                "person": PLANNER,
+                "type_rating": "Sample type C",
+                "category": "C",
+                "aircraft_group": "Group 3",
+                "provider": "Sample Part-147",
+                "theory_starts_on": "2026-09-01",
+                "theory_ends_on": "2026-09-10",
+            },
+            "Sample type C",
+        )
+        row = row_of(section_table(page, "Type Courses"), "Sample type C")
+        reveal(row).get_by_role("link", name="Record Results").click()
+        save(
+            page,
+            "Save Results",
+            {
+                "attendance_percent": "100",
+                "examination_on": "2026-09-10",
+                "examination_mark": "82",
+                "certificate_reference": "Trial Certificate",
+                "certificate_on": "2026-09-11",
+            },
+            "Sample type C",
+        )
+        expect(
+            reveal(row_of(section_table(page, "Type Courses"), "Sample type C"))
+        ).to_contain_text("Trial Certificate")

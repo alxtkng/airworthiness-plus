@@ -26,16 +26,20 @@ from airworthiness_plus.licensing.forms import (
     CategoryHeldForm,
     ConfirmEmploymentForm,
     CountersignForm,
+    CourseResultsForm,
     EmploymentForm,
     EndEmploymentForm,
     EntryForm,
     ResultForm,
+    TypeCourseForm,
+    TypeExaminationForm,
 )
 from airworthiness_plus.licensing.models import (
     CategoryHeld,
     EmploymentPeriod,
     ExaminationAttempt,
     ExperienceEntry,
+    TypeCourse,
 )
 from airworthiness_plus.people.models import Person
 
@@ -377,3 +381,128 @@ def experience_logbook_csv(request: HttpRequest, person_id: uuid.UUID) -> HttpRe
     name = f"experience-logbook-{long_date(services.today())}.csv"
     response["Content-Disposition"] = f'attachment; filename="{name.replace(" ", "-")}"'
     return response
+
+
+# Type Training (REQ-723)
+
+TYPE_RULES = (
+    (
+        "Course",
+        "A Part-147 Organisation, or as Directly Approved: Theory and Examination, "
+        "Practical Training and Assessment",
+        "66.A.45(b); Appendix III to Part-66, 1",
+    ),
+    ("Examination", "Pass Mark 75%", "Appendix III to Part-66, 4.1(g)"),
+    (
+        "Attendance",
+        "No Certificate of Recognition Below the Minimum Attendance, at Least 90%",
+        "Appendix III, 3.1(d); AMC to Point 3.1(d), (j)",
+    ),
+    (
+        "Time Limit",
+        "Each Element Started and Completed Within 3 Years Before the Application",
+        "Appendix III to Part-66, 1(a)(iv), 1(b)(v)",
+    ),
+    (
+        "First Type Rating",
+        "On the Job Training Too, in Each Category",
+        "66.A.45(c)",
+    ),
+    (
+        "Group 2 and 3, Type Examination",
+        "In Place of Type Training: a Type Examination and Practical Experience on the Type, "
+        "Both Within 3 Years; 30 Days After a First Failure, 60 After a Second, a Year Between "
+        "Sets of 3",
+        "66.A.45(d); Appendix III to Part-66, 5(h)",
+    ),
+    (
+        "Group 3, Full Group Rating",
+        "By Practical Experience, With Limitations for Pressurised, Metal, Composite, Wooden "
+        "and Metal Tubing and Fabric Aeroplanes Unless Shown. Not Recorded Here Yet",
+        "66.A.45(f); 66.A.50",
+    ),
+)
+
+
+def _type_page(request: HttpRequest, message: str = "", status: int = 200) -> HttpResponse:
+    return render(
+        request,
+        "licensing/type_training.html",
+        {
+            "lines": services.course_lines(),
+            "examinations": services.type_examination_lines(),
+            "rules": TYPE_RULES,
+            "may_record": _may_record(request),
+            "message": message,
+        },
+        status=status,
+    )
+
+
+@never_cache
+@requires(Action.VIEW_RECORDS)
+@require_GET
+def type_training(request: HttpRequest) -> HttpResponse:
+    """Type courses, type examinations and the day to apply by (REQ-723)."""
+    return _type_page(request)
+
+
+_BACK_TO_TYPE = ("type_training", "Type Training")
+_BACK_TO_JOB = ("on_the_job_training", "On the Job Training")
+
+
+@never_cache
+@requires(Action.RECORD_LICENCE_TRAINING)
+@require_http_methods(["GET", "POST"])
+def record_type_course(request: HttpRequest) -> HttpResponse:
+    """Record a type course when it is booked (REQ-720)."""
+    form = TypeCourseForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        data = dict(form.cleaned_data)
+        person = data.pop("person")
+        try:
+            services.record_type_course(person, **data)
+        except services.RefusedError as error:
+            form.add_error(None, str(error))
+        else:
+            return redirect("type_training")
+    return _form_page(request, form, "Book a Type Course", "Save Type Course", _BACK_TO_TYPE)
+
+
+@never_cache
+@requires(Action.RECORD_LICENCE_TRAINING)
+@require_http_methods(["GET", "POST"])
+def record_course_results(request: HttpRequest, course_id: uuid.UUID) -> HttpResponse:
+    """Add the results of a type course (REQ-720, REQ-721)."""
+    course = get_object_or_404(TypeCourse.objects.select_related("person"), pk=course_id)
+    initial = {name: getattr(course, name) for name in CourseResultsForm.base_fields}
+    form = CourseResultsForm(request.POST or None, initial=initial)
+    if request.method == "POST" and form.is_valid():
+        try:
+            services.record_course_results(course, **form.cleaned_data)
+        except services.RefusedError as error:
+            form.add_error(None, str(error))
+        else:
+            return redirect("type_training")
+    title = f"Record Results, {course.person.full_name}, {course.type_rating}"
+    return _form_page(request, form, title, "Save Results", _BACK_TO_TYPE)
+
+
+@never_cache
+@requires(Action.RECORD_LICENCE_TRAINING)
+@require_http_methods(["GET", "POST"])
+def record_type_examination(request: HttpRequest) -> HttpResponse:
+    """Record a type examination taken in place of type training (REQ-722)."""
+    form = TypeExaminationForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        data = dict(form.cleaned_data)
+        person = data.pop("person")
+        try:
+            services.record_type_examination(person, **data)
+        except services.RefusedError as error:
+            form.add_error(None, str(error))
+        else:
+            return redirect("type_training")
+    return _form_page(
+        request, form, "Record a Type Examination", "Save Type Examination", _BACK_TO_TYPE
+    )
