@@ -5,6 +5,7 @@ from playwright.sync_api import Browser, Locator, Page, expect
 from airworthiness_plus.accounts.roles import Role
 from tests.e2e.browser import (
     browser_page,
+    enter_password,
     fill,
     form_with,
     reveal,
@@ -12,6 +13,7 @@ from tests.e2e.browser import (
     sign_in_again,
     signed_in,
     submit,
+    totp,
     wait_for_next_code,
 )
 from tests.e2e.conftest import Account, RunningSite
@@ -183,3 +185,30 @@ def test_display_settings_are_kept_and_applied(
         page.get_by_role("group", name="Density").get_by_label("Compact").check()
         submit(page, page.get_by_role("button", name="Save"))
         expect(page.locator("html")).not_to_have_attribute("data-appearance", "dark")
+
+
+def test_first_password_change_with_a_spaced_code_reaches_the_dashboard(
+    chromium: Browser, running_site: RunningSite, personas: dict[str, tuple[Account, ...]]
+) -> None:
+    """REQ-789. A new user returns to their forced change after the freshness window."""
+    account = personas["your-organisation"][3]
+    with browser_page(chromium, running_site.address) as page:
+        enter_password(page, account.username, account.password)
+        key = page.locator("main dd code").first.inner_text()
+        code, step = totp(key)
+        page.get_by_label("Code From Your Authenticator Application").fill(code)
+        submit(page, page.get_by_role("button", name="Confirm and Sign In"))
+        expect(page).to_have_url(running_site.address + "/account/password/")
+        cookie = next(item for item in page.context.cookies() if item["name"] == "sessionid")
+        running_site.advance_verification_age(cookie["value"])
+        page.reload()
+        expect(page.get_by_label("User Name", exact=True)).to_have_value(account.username)
+        page.get_by_label("Current Password", exact=True).fill(account.password)
+        page.get_by_label("New Password", exact=True).fill(account.new_password)
+        page.get_by_label("New Password Again").fill(account.new_password)
+        wait_for_next_code(step)
+        code, _ = totp(key)
+        page.get_by_label("Code From Your Authenticator Application").fill(f"{code[:3]} {code[3:]}")
+        submit(page, page.get_by_role("button", name="Change Password", exact=True))
+        expect(page).to_have_url(running_site.address + "/dashboard/")
+        expect(page.get_by_role("heading", name="Dashboard", exact=True)).to_be_visible()

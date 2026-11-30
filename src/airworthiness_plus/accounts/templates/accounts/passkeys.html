@@ -25,8 +25,8 @@
 {% csrf_token %}
 <p><label for="passkey-name">Passkey Name</label><br>
 <input id="passkey-name" name="name" type="text" placeholder="For example, Work Security Key" autocomplete="off" maxlength="80" required></p>
-<p><button type="submit" class="primary" data-passkey="register" data-url="{% url 'add_passkey' %}" hidden>Add Passkey</button></p>
-<p data-passkey-message role="alert" hidden></p>
+<p><button type="submit" class="primary" data-passkey="register" data-url="{% url 'add_passkey' %}" aria-describedby="passkey-message" hidden>Add Passkey</button></p>
+<p id="passkey-message" data-passkey-message role="alert" hidden></p>
 </form>
 {% endif %}
 <p>Keep your authenticator app available in case you lose access to a passkey.</p>

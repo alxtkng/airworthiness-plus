@@ -411,3 +411,10 @@ Phase 10 (REQ-746). The external team agreement is restricted by tenant, approva
 REQ-747. The server permits progress to managers holding Part-145. Database constraints and triggers refuse out-of-order or conflicting authority decisions independently of the form. See test_concessions.py.
 
 REQ-748. Tests exercise denial to a Part-145-only holder, read-only accounts and other tenants, the manager progress action and refusal of an early submission by the database.
+### Credential Form Evidence, 30 November 2026
+
+| ASVS 5.0.0 | Evidence for This Change |
+|---|---|
+| 6.2.3, 6.2.6, 6.2.7 and 6.2.8 | The password change asks for the current password and two masked new-password entries. Passwords are accepted verbatim up to the existing server limit. Paste and password-manager filling are supported. The page supplies the account, generation hints and field purposes. `tests/test_credential_forms.py` and `tests/e2e/test_accounts.py` cover these behaviours. |
+| 6.3.8, Level 3, response content | The refusal for an unknown account and for a wrong password has the same text and markup. Full re-verification gives the same refusal for either wrong factor. `tests/test_credential_forms.py` compares the responses after removing the per-request anti-forgery token. This comparison covers the response body. |
+| 6.3.1 and 7.5.1 | A stale session still uses the existing verification and lockout path. A wrong code is logged at the existing point and a code is consumed only after the password checks. `tests/test_users.py` covers lockout and replay. The browser journey ages a disposable session and completes a forced change with a fresh code. |

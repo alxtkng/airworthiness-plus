@@ -4,6 +4,7 @@ from typing import Any
 
 from django import forms
 
+from airworthiness_plus.accounts import passwords, totp
 from airworthiness_plus.accounts.models import Appearance, Contrast, Density, ReduceMotion, TextSize
 from airworthiness_plus.accounts.roles import Role
 from airworthiness_plus.interface.forms import Form
@@ -32,6 +33,8 @@ class AddUserForm(Form):
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
+        for name in ("username", "full_name"):
+            self.fields[name].widget.attrs["autocomplete"] = "off"
         # People of the organisation, still here, who have no sign-in.
         without = Person.objects.filter(user__isnull=True, left_on__isnull=True)
         self.fields["person"].queryset = without  # type: ignore[attr-defined]
@@ -65,8 +68,43 @@ class ChangePasswordForm(Form):
         label="New Password Again", widget=forms.PasswordInput, max_length=200, strip=False
     )
     code = forms.CharField(
-        label="Code From Your Authenticator Application", max_length=12, required=False
+        label="Code From Your Authenticator Application",
+        max_length=12,
+        required=False,
+        error_messages={"max_length": "A Code Is 6 Digits"},
     )
+
+    def __init__(self, *args: Any, code_needed: bool = True, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        if not code_needed:
+            del self.fields["code"]
+        minimum = passwords.minimum_length()
+        for name in ("current", "new", "again"):
+            field = self.fields[name]
+            field.error_messages["required"] = "Not Given"
+            attrs = field.widget.attrs
+            # Enforce the existing upper limit on the server and explain the error.
+            # Browser truncation would silently change what was pasted.
+            attrs.pop("maxlength", None)
+            attrs["autocomplete"] = "current-password" if name == "current" else "new-password"
+            if name != "current":
+                if minimum:
+                    attrs["minlength"] = minimum
+                attrs["passwordrules"] = (
+                    f"minlength: {minimum}; " if minimum else ""
+                ) + "allowed: unicode;"
+        self.fields["new"].help_text = passwords.rule_text()
+
+    def clean_code(self) -> str:
+        return totp.normalise(self.cleaned_data["code"])
+
+    def clean(self) -> dict[str, Any]:
+        data = super().clean() or {}
+        # When the other fields are usable, the service checks this code and
+        # accounts for the attempt. On an already-invalid form, show its error too.
+        if self.errors and "code" in data and (reason := totp.format_problem(data["code"])):
+            self.add_error("code", reason)
+        return data
 
 
 class DisplayForm(Form):
