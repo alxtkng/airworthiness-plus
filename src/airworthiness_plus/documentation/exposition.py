@@ -20,7 +20,7 @@ changes to name it, and the page follows: for example B.11 becomes
 from collections.abc import Iterator
 from dataclasses import dataclass
 
-from django.urls import reverse
+from django.urls import get_resolver, reverse
 
 from airworthiness_plus.interface import navigation
 
@@ -44,6 +44,12 @@ class Chapter:
     title: str
     rules: str
     done_by: tuple[str, ...]
+    # A Phase 4.5 procedure becomes available when its workflow has been installed.
+    procedure: tuple[str, str] | None = None
+
+    @property
+    def procedure_installed(self) -> bool:
+        return self.procedure is not None and self.procedure[1] in get_resolver().reverse_dict
 
     @property
     def part(self) -> str:
@@ -53,6 +59,8 @@ class Chapter:
     @property
     def in_airworthiness_plus(self) -> str:
         """Return Exposition Text, Not Yet in Airworthiness+, or the modules that do it."""
+        if self.procedure and self.procedure_installed:
+            return self.procedure[0]
         if self.done_by == EXPOSITION_TEXT:
             return "Exposition Text"
         if self.done_by == NOT_YET:
@@ -62,7 +70,7 @@ class Chapter:
     @property
     def by_module(self) -> bool:
         """Return whether a module of Airworthiness+ does the procedure."""
-        return self.done_by not in (EXPOSITION_TEXT, NOT_YET)
+        return self.procedure_installed or self.done_by not in (EXPOSITION_TEXT, NOT_YET)
 
 
 # fmt: off
@@ -111,8 +119,10 @@ CHAPTERS: tuple[Chapter, ...] = (
             "CAO.A.075(a)/(b)(9); CAO.A.090; CAO.A.100(c); CAO.A.085", ("Aircraft",)),
     Chapter("B.10", "Carrying Out the Airworthiness Review",
             "CAO.A.085; CAO.A.095(c)", ("Airworthiness Reviews",)),
-    Chapter("B.11", "Conformity with Approved Flight Conditions", "CAO.A.095(d)", NOT_YET),
-    Chapter("B.12", "Issue of the Permit to Fly", "CAO.A.095(d); CAO.A.045(a)", NOT_YET),
+    Chapter("B.11", "Conformity with Approved Flight Conditions", "CAO.A.095(d)", NOT_YET,
+            ("Permits to Fly", "permits")),
+    Chapter("B.12", "Issue of the Permit to Fly", "CAO.A.095(d); CAO.A.045(a)", NOT_YET,
+            ("Permits to Fly", "permits")),
     Chapter("C.1", "Maintenance, General", "CAO.A.025(10)", ("Work Packages",)),
     Chapter("C.2", "Work Order Acceptance", "CAO.A.055(b)", ("Enquiries and Quotes",)),
     Chapter("C.3",
@@ -129,7 +139,8 @@ CHAPTERS: tuple[Chapter, ...] = (
     Chapter("C.6", "Prevention of Maintenance Error", "CAO.A.060(g)/(i)", EXPOSITION_TEXT),
     Chapter("C.7", "Critical Maintenance Tasks and Error-Capturing Method",
             "CAO.A.060(h)", ("Work Packages",)),
-    Chapter("C.8", "Fabrication", "CAO.A.020(c)", NOT_YET),
+    Chapter("C.8", "Fabrication", "CAO.A.020(c)", NOT_YET,
+            ("Fabricated Parts", "fabricated_parts")),
     Chapter("C.9", "Certifying Staff Responsibilities and Maintenance Release",
             "CAO.A.040(a); CAO.A.065; CAO.A.070; CAO.A.095(a)(4)", ("Release to Service",)),
     Chapter("C.10", "Defects Arising During Maintenance", "CAO.A.075(b)(6)", ("Defects",)),
@@ -151,7 +162,7 @@ CHAPTERS: tuple[Chapter, ...] = (
             "CAO.A.025(10); CAO.A.095(b)(1); CAO.A.075(a)/(b)(7)/(b)(9)", ("Aircraft",)),
     Chapter("D.2",
             "Minimum Equipment List and Configuration Deviation List Application",
-            "CAO.A.075(a)", NOT_YET),
+            "CAO.A.075(a)", NOT_YET, ("Minimum Equipment Lists", "equipment_lists")),
     Chapter("D.3",
             "Aircraft Maintenance Programme Development, Control and Periodic Review",
             "CAO.A.075(a)/(b)(1)/(b)(2); CAO.A.095(b)(2)", ("Maintenance Programmes",)),
@@ -172,11 +183,13 @@ CHAPTERS: tuple[Chapter, ...] = (
             "CAO.A.095(c)(1)(i)", ("Airworthiness Reviews",)),
     Chapter("D.12", "Airworthiness Review Certificate Extension",
             "CAO.A.095(b)(4)/(c)(1)(ii)", ("Airworthiness Reviews",)),
-    Chapter("D.13", "Maintenance Check Flights", "CAO.A.075(a)", NOT_YET),
+    Chapter("D.13", "Maintenance Check Flights", "CAO.A.075(a)", NOT_YET,
+            ("Maintenance Check Flights", "check_flights")),
     Chapter("E.1", "Sample Documents", "", ("Manuals and Procedures",)),
     Chapter("E.2", "List of Subcontracted Organisations", "", ("Suppliers",)),
     Chapter("E.3", "List of Organisations Contracted by the Organisation", "", ("Suppliers",)),
-    Chapter("E.4", "Aircraft Technical Log System, If Applicable", "", NOT_YET),
+    Chapter("E.4", "Aircraft Technical Log System, If Applicable", "", NOT_YET,
+            ("Aircraft Technical Log", "record_technical_log_system")),
     Chapter("E.5", "List of the Currently Approved Alternative Means of Compliance",
             "", ("Changes",)),
     Chapter("E.6", "Copy of Contracts for Subcontracted Continuing Airworthiness Tasks",
@@ -226,6 +239,12 @@ def known_labels() -> set[str]:
 
 def modules(chapter: Chapter) -> list[Module]:
     """Return the modules that do a chapter, each linked once its page is built."""
+    if chapter.procedure and chapter.procedure_installed:
+        label, route = chapter.procedure
+        if route == "record_technical_log_system":
+            # The technical log belongs to one aircraft. The exposition is organisation-wide.
+            return [Module(f"{label}, Select an Aircraft", reverse("home"))]
+        return [Module(label, reverse(route))]
     if not chapter.by_module:
         return []
     found: dict[str, str | None] = {}
@@ -255,5 +274,7 @@ def totals() -> Totals:
         chapters=len(CHAPTERS),
         by_module=sum(chapter.by_module for chapter in CHAPTERS),
         exposition_text=sum(chapter.done_by == EXPOSITION_TEXT for chapter in CHAPTERS),
-        not_yet=sum(chapter.done_by == NOT_YET for chapter in CHAPTERS),
+        not_yet=sum(
+            chapter.done_by == NOT_YET and not chapter.procedure_installed for chapter in CHAPTERS
+        ),
     )
