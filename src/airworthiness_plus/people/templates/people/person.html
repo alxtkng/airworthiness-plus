@@ -48,10 +48,7 @@
 <h2>Change the Record of {{ person.full_name }}</h2>
 <form method="post" action="{% url 'change_person' person.id %}">
 {% csrf_token %}
-{% error_summary form %}{% if form.non_field_errors %}<p role="alert">{{ form.non_field_errors|join:", " }}</p>{% endif %}
-{% for field in form %}
-<p>{{ field.label_tag }}<br>{{ field }}{% if field.errors %} <span class="field-error" id="{{ field.auto_id }}_error"><span class="visually-hidden">Error, </span>{{ field.errors|join:", " }}</span>{% endif %}</p>
-{% endfor %}
+{% include "interface/form_fields.html" with form=form only %}
 <p><button type="submit">Save the Record of {{ person.full_name }}</button></p>
 </form>
 {% endif %}
