@@ -9,7 +9,12 @@ the pages, and a part already there is left as it is.
 from datetime import date
 
 from airworthiness_plus.approval_procedures import services
-from airworthiness_plus.approval_procedures.models import DataInaccuracy, FollowUp, Problem
+from airworthiness_plus.approval_procedures.models import (
+    DataInaccuracy,
+    ExternalTeam,
+    FollowUp,
+    Problem,
+)
 from airworthiness_plus.maintenance_data import services as data_services
 from airworthiness_plus.maintenance_data.models import DataSet, Kind
 from airworthiness_plus.organisations.models import Organisation
@@ -69,4 +74,23 @@ def add(organisation: Organisation) -> int:
 
     The caller sets the organisation and the user the history names.
     """
-    return add_data_inaccuracy(organisation)
+    count = add_data_inaccuracy(organisation)
+    if not ExternalTeam.objects.filter(
+        organisation=organisation, team="[Second Inspection Team]", scope="[Inspection Work Order]"
+    ).exists():
+        services.record_external_team(
+            organisation,
+            team="[Second Inspection Team]",
+            facility="[Second Hangar]",
+            scope="[Inspection Work Order]",
+            engaged_by="Host Organisation",
+            release_basis="External Team Approval",
+            external_approval="UK.145.[External Team]",
+            hazards="Other work may change the agreed aircraft configuration",
+            controls="Coordinate task limits and brief both teams before work",
+            arrangements="Separate work areas; team release against the inspection work order",
+            dated=date(2026, 11, 12),
+            by=_person(organisation, "[Second Maintenance Manager]"),
+        )
+        count += 1
+    return count

@@ -14,8 +14,10 @@ from airworthiness_plus.aircraft import services as aircraft_services
 from airworthiness_plus.approval_procedures.models import (
     DataInaccuracy,
     DataInaccuracyFollowUp,
+    ExternalTeam,
     FollowUp,
     Problem,
+    ReleaseBasis,
 )
 from airworthiness_plus.maintenance_data.models import DataSet
 from airworthiness_plus.organisations import approvals
@@ -186,3 +188,38 @@ def inaccuracies(organisation: Organisation) -> list[InaccuracyLine]:
     ]
     lines.sort(key=lambda line: (order[line.status], -line.report.found_on.toordinal()))
     return lines
+
+
+def procedure_approval(
+    organisation: Organisation, kind: ApprovalType, dated: date, by: Person
+) -> Approval:
+    """Validate the attested day and operator before looking up the governing approval."""
+    _not_future(dated, "The Recorded Day")
+    _person_on(by, organisation, dated)
+    return _approval_on(organisation, kind, dated)[0]
+
+
+@transaction.atomic
+def record_external_team(
+    organisation: Organisation,
+    *,
+    dated: date,
+    by: Person,
+    release_basis: str,
+    external_approval: str = "",
+    **details: str,
+) -> ExternalTeam:
+    approval = procedure_approval(organisation, ApprovalType.PART_145, dated, by)
+    if (release_basis == ReleaseBasis.TEAM) != bool(external_approval.strip()):
+        raise RefusedError(
+            "Give the External Approval Reference Only When the Team Releases Its Own Work"
+        )
+    return ExternalTeam.objects.create(
+        organisation=organisation,
+        approval=approval,
+        dated=dated,
+        by=by,
+        release_basis=release_basis,
+        external_approval=external_approval.strip(),
+        **details,
+    )

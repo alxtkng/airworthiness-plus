@@ -57,3 +57,30 @@ def test_data_inaccuracy_is_reported_told_and_clarified(
             "Test Notice to Staff",
         )
         assert definition(page, "Status") == "Clarified by the Author"
+
+
+def test_external_team_host_release_agreement(
+    chromium: Browser, live_site: str, personas: dict[str, tuple[Account, ...]]
+) -> None:
+    """REQ-746. CAP 2375 3.18.2: the host retains certification of subcontracted work."""
+    with signed_in(chromium, live_site, personas["second-organisation"][1]) as page:
+        page.goto("/planning/external-teams/")
+        page.get_by_role("link", name="Record an External Working Team").click()
+        save(
+            page,
+            "Record an External Working Team",
+            {
+                "team": "[Test Team]",
+                "facility": "[Test Hangar]",
+                "scope": "[Test Work Order]",
+                "engaged_by": "Host Organisation",
+                "release_basis": "Host Organisation Approval",
+                "hazards": "[Test Concurrent Work Hazard]",
+                "controls": "[Test Segregation]",
+                "arrangements": "[Test Training, Supervision and Release Arrangements]",
+                "dated": "2026-11-18",
+                "by": "[Second Maintenance Manager]",
+            },
+            "[Test Concurrent Work Hazard]",
+        )
+        assert definition(page, "Release Responsibility") == "Host Organisation Approval"

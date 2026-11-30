@@ -4,7 +4,7 @@ from typing import Any
 
 from django import forms
 
-from airworthiness_plus.approval_procedures.models import FollowUp, Problem
+from airworthiness_plus.approval_procedures.models import EngagedBy, FollowUp, Problem, ReleaseBasis
 from airworthiness_plus.interface.forms import Form
 from airworthiness_plus.maintenance_data.models import DataSet
 from airworthiness_plus.organisations.models import Organisation
@@ -68,3 +68,32 @@ class InaccuracyFollowUpForm(Form):
         super().__init__(*args, **kwargs)
         fields: Any = self.fields
         fields["by"].queryset = _people(organisation)
+
+
+class ExternalTeamForm(Form):
+    team = forms.CharField(label="External Working Team", max_length=200)
+    facility = forms.CharField(label="Facility", max_length=200)
+    scope = forms.CharField(label="Work Order and Scope", max_length=400)
+    engaged_by = forms.ChoiceField(label="Contracting Party", choices=EngagedBy.choices)
+    release_basis = forms.ChoiceField(label="Release Responsibility", choices=ReleaseBasis.choices)
+    external_approval = forms.CharField(
+        label="External Team Approval Reference", max_length=40, required=False
+    )
+    hazards = forms.CharField(label="Hazards of Concurrent Work", widget=forms.Textarea)
+    controls = forms.CharField(label="Controls and Coordination", widget=forms.Textarea)
+    arrangements = forms.CharField(
+        label="Oversight and Release Arrangements",
+        widget=forms.Textarea,
+        help_text=(
+            "Record the agreed responsibilities for equipment, instructions, checks and release. "
+            "For host approval, include staff training, supervision and certification."
+        ),
+    )
+    dated = forms.DateField(label="Agreement Date")
+    by = forms.ModelChoiceField(label="Responsible Person", queryset=Person.objects)
+
+    def __init__(self, *args: Any, organisation: Organisation, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        field = self.fields["by"]
+        assert isinstance(field, forms.ModelChoiceField)  # noqa: S101  declared above
+        field.queryset = Person.objects.filter(organisation=organisation).order_by("full_name")

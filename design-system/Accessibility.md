@@ -500,3 +500,7 @@ Added 29 November 2026: the pages of the Part-CAMO and Part-145 procedures, show
 | `/maintenance-data/inaccuracies/report/` | report_data_inaccuracy | `approval_procedures/form.html` | Pass | Fixed | Pass | Pass | Manual | Not Applicable | Pass | Fixed | Fixed | Not Applicable | Fixed | Pass | Not Applicable | Pass | Fixed | Pass | Manual | Not Applicable | Pass | Pass | Not Applicable | Pass | New, Phase 10: structure checked |
 | `/maintenance-data/inaccuracies/<uuid:report_id>/` | data_inaccuracy | `approval_procedures/inaccuracy.html` | Pass | Fixed | Pass | Fixed | Manual | Not Applicable | Pass | Fixed | Fixed | Not Applicable | Fixed | Pass | Fixed | Not Applicable | Not Applicable | Pass | Not Applicable | Not Applicable | Pass | Fixed | Not Applicable | Pass | New, Phase 10: structure checked |
 | `/maintenance-data/inaccuracies/<uuid:report_id>/follow-up/` | follow_up_data_inaccuracy | `approval_procedures/form.html` | Pass | Fixed | Pass | Pass | Manual | Not Applicable | Pass | Fixed | Fixed | Not Applicable | Fixed | Pass | Not Applicable | Pass | Fixed | Pass | Manual | Not Applicable | Pass | Pass | Not Applicable | Pass | New, Phase 10: structure checked |
+
+### External Working Teams
+
+The list has a named table with column headers. The record uses a single first heading and labelled values. Forms use the shared visible labels, error summary and keyboard-operable controls. The live browser test covers recording an agreement for work released under the host approval. Manual assistive-technology inspection remains outstanding.

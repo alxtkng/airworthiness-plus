@@ -74,6 +74,7 @@ class Action(Enum):
     RECORD_DIRECTIVE_COMPLIANCE = "Record Directive Compliance"
     RECORD_MAINTENANCE_DATA = "Record Maintenance Data"
     RECORD_AMENDMENT_CHECK = "Record Amendment Check"
+    RECORD_EXTERNAL_TEAM = "Record External Working Team"
     REPORT_DATA_INACCURACY = "Report Maintenance Data Inaccuracy"
     FOLLOW_UP_DATA_INACCURACY = "Record Data Inaccuracy Follow-Up"
     CARRY_OUT_AIRWORTHINESS_REVIEW = "Carry Out Airworthiness Review"
@@ -135,6 +136,7 @@ MATRIX: dict[Action, frozenset[Role]] = {
     Action.RECORD_DIRECTIVE_COMPLIANCE: frozenset({_MANAGER, _RECORDS}),
     Action.RECORD_MAINTENANCE_DATA: frozenset({_MANAGER, _RECORDS}),
     Action.RECORD_AMENDMENT_CHECK: frozenset({_MANAGER, _RECORDS}),
+    Action.RECORD_EXTERNAL_TEAM: frozenset({_MANAGER, _RECORDS}),
     Action.REPORT_DATA_INACCURACY: frozenset({_MANAGER, _REVIEW, _RECORDS}),
     Action.FOLLOW_UP_DATA_INACCURACY: frozenset({_MANAGER, _RECORDS}),
     Action.CARRY_OUT_AIRWORTHINESS_REVIEW: frozenset({_REVIEW}),
