@@ -15,6 +15,7 @@ from airworthiness_plus.acceptance.models import Problem, ProblemNote
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.aircraft import services as aircraft_services
 from airworthiness_plus.aircraft.models import Aircraft, Counter, UtilisationEntry
+from airworthiness_plus.check_flights.models import CheckFlight, CheckFlightResult
 from airworthiness_plus.components.models import Component, Installation
 from airworthiness_plus.configuration.models import Baseline, Position, Transfer, TransferItem
 from airworthiness_plus.contracts.models import Contract, WorkOrder
@@ -281,6 +282,9 @@ REGISTRY: tuple[Exported, ...] = (
     Exported(Extension, _by("certificate__aircraft")),
     Exported(Review, _by("aircraft")),
     Exported(ReviewItem, _by("review__aircraft")),
+    # Maintenance check flights (REQ-484 to REQ-488): each is an aircraft's.
+    Exported(CheckFlight, _by("aircraft")),
+    Exported(CheckFlightResult, _by("flight__aircraft")),
     # Minimum equipment lists (REQ-479 to REQ-483): each is an aircraft's.
     Exported(EquipmentList, _by("aircraft")),
     Exported(ListNotice, _by("equipment_list__aircraft")),

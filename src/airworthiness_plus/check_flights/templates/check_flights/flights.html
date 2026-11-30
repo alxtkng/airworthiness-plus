@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Maintenance Check Flights{% endblock %}
+{% block content %}
+<h1>Maintenance Check Flights</h1>
+{% if may_record %}<p><a class="button" href="{% url 'plan_check_flight' %}">Plan a Maintenance Check Flight</a></p>{% endif %}
+{% if rows %}
+<table data-search="always">
+<thead><tr><th scope="col">Aircraft Registration</th><th scope="col">Reason for the Flight</th><th scope="col">Scenario</th><th scope="col">Planned For</th><th scope="col">Status</th><th scope="col" data-detail>Rests On</th></tr></thead>
+<tbody>
+{% for flight, state in rows %}
+<tr><td>{{ flight.aircraft.registration }}</td><td><a href="{% url 'check_flight' flight.id %}">{{ flight.reason }}</a></td><td>{{ flight.scenario }}</td><td>{{ flight.planned_on|long_date }}</td><td>{{ state }}</td><td>{% if flight.permit %}{{ flight.permit.reference }}{% else %}{{ flight.release.reference }}{% endif %}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>No Maintenance Check Flight Recorded</p>{% endif %}
+<p>A maintenance check flight is the operator's, under the Air Operations Regulation; the organisation records what the flight rests on and what it found (ML.A.301(f), GM1 ML.A.301(f)).</p>
+{% endblock %}

@@ -7,6 +7,7 @@ from airworthiness_plus.accounts import passkey_views
 from airworthiness_plus.accounts import user_views as users
 from airworthiness_plus.accounts import views as accounts
 from airworthiness_plus.aircraft import views as aircraft
+from airworthiness_plus.check_flights import views as check_flights
 from airworthiness_plus.components import views as components
 from airworthiness_plus.configuration import views as configuration
 from airworthiness_plus.contracts import views as contracts
@@ -55,6 +56,14 @@ urlpatterns: list[URLPattern | URLResolver] = [
         "goods-in/<uuid:receipt_id>/dispose/",
         logistics.record_receiving_disposition,
         name="record_receiving_disposition",
+    ),
+    path("check-flights/", check_flights.check_flights, name="check_flights"),
+    path("check-flights/plan/", check_flights.plan_check_flight, name="plan_check_flight"),
+    path("check-flights/<uuid:flight_id>/", check_flights.check_flight, name="check_flight"),
+    path(
+        "check-flights/<uuid:flight_id>/result/",
+        check_flights.record_check_flight_result,
+        name="record_check_flight_result",
     ),
     path("permits/", permits.permits, name="permits"),
     path("permits/conditions/add/", permits.add_flight_conditions, name="add_flight_conditions"),

@@ -240,6 +240,9 @@ def test_every_table_is_under_the_record_rules() -> None:
         "logistics_stockappointmentwithdrawal": ["INSERT", "SELECT"],
         "logistics_stockallocation": ["INSERT", "SELECT"],
         "logistics_stocksubstitution": ["INSERT", "SELECT"],
+        # Maintenance check flights are added and never changed (REQ-484 to REQ-488).
+        "check_flights_checkflight": ["INSERT", "SELECT"],
+        "check_flights_checkflightresult": ["INSERT", "SELECT"],
         # Minimum equipment lists are added and never changed (REQ-479 to REQ-483).
         "equipment_lists_equipmentlist": ["INSERT", "SELECT"],
         "equipment_lists_listnotice": ["INSERT", "SELECT"],
@@ -345,6 +348,10 @@ def test_every_table_is_under_the_record_rules() -> None:
         "logistics_stockappointmentwithdrawal": {"history_refuse_update"},
         "logistics_stockallocation": {"history_refuse_update", "stores_allocation_rules"},
         "logistics_stocksubstitution": {"history_refuse_update", "stores_stock_substitution_rules"},
+        **{
+            f"check_flights_{name}": {"history_refuse_update", "check_flight_rules"}
+            for name in ("checkflight", "checkflightresult")
+        },
         **{
             f"equipment_lists_{name}": {"history_refuse_update", "equipment_list_rules"}
             for name in ("equipmentlist", "listnotice", "equipmentitem", "listdeferral")

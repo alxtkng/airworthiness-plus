@@ -524,6 +524,26 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
         list_services.link_deferral(
             deferred, item=EquipmentItem.objects.get(chapter=33), evidence="[Technical Log Page]"
         )
+    # A maintenance check flight and its result (REQ-484 to REQ-488).
+    from airworthiness_plus.check_flights import services as flight_services
+    from tests.test_check_flights import incomplete
+
+    with working_for(sample.ours.id, sample.lucy.id):
+        cdef = Aircraft.objects.get(pk=fleet["G-CDEF"].pk)
+        check = flight_services.plan(
+            sample.ours,
+            aircraft=cdef,
+            scenario="Maintenance Data Requires a Flight Before Completion",
+            reason="[Export Trim Check]",
+            data_reference="[Reference]",
+            limitations="Day Only",
+            after_flight="Complete and Release",
+            planned_on=date(2026, 11, 14),
+            release=incomplete(cdef),
+        )
+        flight_services.record_result(
+            check, flown_on=date(2026, 11, 14), outcome="Not Satisfactory", findings="Trim Heavy"
+        )
     return fleet
 
 
