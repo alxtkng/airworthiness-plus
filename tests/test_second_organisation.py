@@ -392,5 +392,5 @@ def test_a_new_test_site_is_given_both_organisations(given: None) -> None:
             f"Administrator {second.ADMINISTRATOR}",
         ]
         assert Organisation.objects.count() == 2
-        assert Person.objects.count() == 16 + 5
+        assert Person.objects.count() == 17 + 5  # The primary sample includes a Safety Manager.
         assert Customer.objects.count() == 7 + 2
