@@ -49,6 +49,7 @@ from airworthiness_plus.logistics.models import (
     SupplierEvaluation,
 )
 from airworthiness_plus.maintenance_data.models import AmendmentCheck, DataSet, Revision
+from airworthiness_plus.management_system.models import Action, Audit, AuditCycle, Finding, Hazard
 from airworthiness_plus.modifications.models import Bulletin, Change, Weighing, WeightSchedule
 from airworthiness_plus.organisations.models import Approval, Organisation
 from airworthiness_plus.people.models import (
@@ -335,4 +336,10 @@ REGISTRY: tuple[Exported, ...] = (
     Exported(PublishedRoster, None),
     Exported(Settings, None),
     Exported(Shift, None),
+    # The Management System (REQ-532): records of the organisation, not of one aircraft.
+    Exported(AuditCycle, None),
+    Exported(Audit, None),
+    Exported(Finding, None),
+    Exported(Hazard, None),
+    Exported(Action, None),
 )

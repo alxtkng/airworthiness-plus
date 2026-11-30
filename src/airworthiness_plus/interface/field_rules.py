@@ -28,6 +28,7 @@ from airworthiness_plus.directives import forms as directives
 from airworthiness_plus.imports import forms as imports
 from airworthiness_plus.logistics import forms as logistics
 from airworthiness_plus.maintenance_data import forms as maintenance_data
+from airworthiness_plus.management_system import forms as management
 from airworthiness_plus.modifications import forms as modifications
 from airworthiness_plus.organisations import forms as organisations
 from airworthiness_plus.people import forms as people
@@ -48,6 +49,16 @@ Sets = tuple[type[forms.Form] | str, ...]
 # Every address that changes something, by its name, with what it may set: the
 # fields of a form, or a value named in words where the address takes it itself.
 WRITES: dict[str, Sets] = {
+    "action_done": (management.DoneForm,),
+    "verify_action": (management.DayForm,),
+    "add_audit_cycle": (management.CycleForm,),
+    "plan_audit": (management.AuditForm,),
+    "complete_audit": (management.CompleteAuditForm,),
+    "raise_finding": (management.FindingForm,),
+    "finding_response": (management.ResponseForm,),
+    "accept_finding_plan": (management.DayForm,),
+    "verify_finding": (management.DayForm,),
+    "add_finding_action": (management.ActionForm,),
     "tool_impact_search": (impact.SearchForm,),
     "record_tool_impact_candidate": (impact.CandidateForm,),
     "tool_impact_disposition": (impact.DispositionForm,),
@@ -257,6 +268,13 @@ WRITES: dict[str, Sets] = {
 # Every address that only shows something.
 READS = frozenset(
     {
+        "hazard_log",
+        "hazard",
+        "actions",
+        "action",
+        "compliance_monitoring",
+        "audit",
+        "finding",
         "home",
         "staff_roster",
         "dispatch_board",
