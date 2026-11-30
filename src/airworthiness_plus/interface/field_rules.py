@@ -28,6 +28,7 @@ from airworthiness_plus.defects import forms as defects
 from airworthiness_plus.directives import forms as directives
 from airworthiness_plus.equipment_lists import forms as equipment_lists
 from airworthiness_plus.fabrication import forms as fabrication
+from airworthiness_plus.documentation import forms as documentation
 from airworthiness_plus.imports import forms as imports
 from airworthiness_plus.logistics import forms as logistics
 from airworthiness_plus.logistics import quarantine_forms as quarantine
@@ -241,11 +242,26 @@ WRITES: dict[str, Sets] = {
     "decide_directive": (directives.DecisionForm,),
     "comply_directive": (directives.ComplianceForm,),
     "terminate_directive": (directives.TerminationForm,),
+    "holding_basis": (maintenance_data.HoldingBasisForm,),
+    "add_data_query": (maintenance_data.DataQueryForm,),
+    "follow_up_query": (maintenance_data.CorrespondenceForm,),
     "add_data": (maintenance_data.DataSetForm,),
     "add_revision": (maintenance_data.RevisionForm,),
     "record_check": (maintenance_data.CheckForm,),
     "customer_status": (maintenance_data.CustomerStatusForm,),
     "end_holding": (maintenance_data.EndHoldingForm,),
+    "issue_notice": (documentation.NoticeForm,),
+    "assign_reading": (documentation.ReadingForm,),
+    "acknowledge_reading": (),
+    "add_document": (documentation.DocumentForm,),
+    "change_document": (documentation.ChangeDocumentForm,),
+    "start_revision": (documentation.RevisionForm, documentation.ExpositionRevisionForm),
+    "put_revision_in_review": (),
+    "return_revision_to_draft": (),
+    "record_revision_approval": (documentation.ApprovalForm,),
+    "issue_revision": (documentation.IssueForm,),
+    "withdraw_revision": (documentation.WithdrawForm,),
+    "record_revision_sent": (documentation.SubmissionForm,),
     "add_maintenance_authorisation": (people.MaintenanceAuthorisationForm,),
     "withdraw_maintenance_authorisation": (people.MaintenanceAuthorisationWithdrawalForm,),
     "record_maintenance_experience": (people.ExperienceEvidenceForm,),
@@ -407,6 +423,7 @@ READS = frozenset(
         "directives",
         "directive_status",
         "maintenance_data",
+        "data_query",
         "data_set",
         "aircraft_data",
         "review_schedule",
@@ -431,6 +448,13 @@ READS = frozenset(
         "settings",
         "users",
         "access_log",
+        "manuals",
+        "notices",
+        "notice",
+        "required_reading",
+        "document",
+        "revisions",
+        "exposition",
     }
 )
 

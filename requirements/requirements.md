@@ -595,3 +595,45 @@ The Occurrence Reports, Compliance Monitoring, Actions, Hazard Log, Safety Repor
 | REQ-692 | Record the root cause, correction, corrective action plan and evidence submission in the finding shape shared with Compliance Monitoring. | CAO.A.115(c), CAMO.A.150, 145.A.95 | Must | Test |
 | REQ-693 | For Level 2, retain the initial deadline when the authority extends its agreed correction period, record the extension reference, and flag a missed current deadline. | CAO.B.060(a)(2), CAMO.B.350(d)(2), 145.B.350(e)(2) | Must | Test |
 | REQ-694 | Record the authority closure reference, date and verification. Preserve scoped history and include audits and findings in organisation exports. | Organisation Oversight decision, ADR-0002, CAO.B.055(e), CAMO.B.350, 145.B.350 | Must | Test |
+### Documentation, Manuals and Procedures, Revisions and the Exposition
+
+Phase 6 of the canvas build (`prompts/canvas-build.md`, Part 5). Sources read in the UK text of Regulation (EU) No 1321/2014, Civil Aviation Authority edition of September 2026, amendment 2, on 29 November 2026. What is ours is in `design-system/Decisions.md`, Phase 6 Documentation.
+
+| ID | Requirement | Source | Priority | Verification |
+|---|---|---|---|---|
+| REQ-540 | The register of controlled documents holds each document with its title, type (Exposition, Safety Policy, Forms, Training, Local Procedure or Manual), owner, the revision in force with the day it took effect, and the next review. A document is entered with the revision in force. A title is used once, an organisation has one exposition, and a document's type never changes | CAO.A.025(a), (c); 145.A.200(a)(5); CAMO.A.200(a)(5) | Must | Test |
+| REQ-541 | The next review is Due Soon from the calendar lead time, Due on its day and Overdue after it, written with its days (12 December 2026, 24 Days). Above the register: the count of documents, of revisions in progress, and of reviews due within the lead time | Ours (decision 6); AMC1 145.A.200(a)(2)(a)(6) | Must | Test |
+| REQ-542 | A revision is started as a Draft, put In Review and returned to Draft, and Issued on the day it takes effect, or Withdrawn. It is issued only from review. A document has one revision in progress at a time. The revision issued before stays, superseded. An issued or withdrawn revision is never changed: the database refuses | CAO.A.025(c); CAO.A.105; CAP 2375 0.3 | Must | Test |
+| REQ-543 | A revision of the exposition is made with Prior Approval (CAO.A.105(a)) or under the organisation's Own Procedure (CAO.A.105(b)); any other document is revised Internal. A revision needing prior approval is issued only once the day of the Civil Aviation Authority's approval is recorded, and not before that day | CAO.A.105(a), (b) | Must | Test |
+| REQ-544 | An issued revision of the exposition under the organisation's own procedure shows the last day to send its description and amendment to the Civil Aviation Authority, 15 days from the day it took effect, Due Soon, Due and Overdue as other calendar limits, until the day it was sent is recorded, once | CAO.A.105(b) | Must | Test |
+| REQ-545 | A revision of the exposition names the chapters of AMC1 CAO.A.025 it changes, shown in order with their descriptions (A.10 List of Certifying Staff, A.12 List of Airworthiness Review Staff). A revision of another document says what changed in words. A chapter that is not of AMC1 CAO.A.025 is refused | AMC1 CAO.A.025 | Must | Test |
+| REQ-546 | A Safety Policy document shows its layout: the statement, the commitments, the safety objectives, endorsement, communication and review, and the signature, each point with its reference | AMC1 145.A.200(a)(2); AMC1 CAMO.A.200(a)(2); GM1 145.A.200(a)(2); CAP 2375 1.2; ours for Part-CAO | Must | Test |
+| REQ-547 | The Administrator and the Continuing Airworthiness Manager record documents and revisions. Every role reads them. Each is a record with its history, kept to its organisation and never deleted, and is in the organisation's export | REQ-006; ADR-0002 | Must | Test |
+| REQ-548 | Issuing a revision sets the document's next review to the day given, which is after the day it takes effect. The next review proposed is the same day a year later | Ours | Should | Test |
+| REQ-560 | The exposition page lists the 59 chapters of AMC1 CAO.A.025 in its five parts, in order, each with its description and the implementing rule references the UK text gives | AMC1 CAO.A.025 | Must | Test |
+| REQ-561 | Each chapter shows the modules that do it, each linked once its page is built and otherwise marked Page Not Yet Built; or Exposition Text; or Not Yet in Airworthiness+. What does each chapter is kept as data in one place, naming the items and tabs of the sidebar | AMC1 CAO.A.025; Procedures.md | Must | Test |
+| REQ-562 | Above the chapters: the revision in force and the day it took effect, the 59 procedures, and how many are done by modules, in the exposition text and not yet in Airworthiness+ | Exposition board | Must | Test |
+| REQ-563 | The exposition page shows the revisions of the exposition with the chapters each changed, its route and status | CAO.A.025(c); CAO.A.105 | Must | Test |
+| REQ-564 | An organisation that does not hold Part-CAO is told that the list is the layout for a Part-CAO and that the index of selected chapters for its Part-CAMO or Part-145 approvals is linked when available. Until then the page identifies CAP 2153 and CAP 2375 | Procedures.md | Should | Test |
+| REQ-565 | The Revisions page lists every revision of every document, those in progress first and then the latest first, with what changed, the route, the status and the day an amendment was sent | Revisions board | Must | Test |
+
+## Phase 6 Notices and Required Reading
+
+| Number | Requirement | Source | Priority | Verification |
+|---|---|---|---|---|
+| REQ-549 | An issued safety or quality notice has a unique reference for its organisation and year, subject, text and issue date. The notice has a stable address that another module can reference. | Notices board | Must | Test |
+| REQ-550 | The notices register shows the issue date, type, subject and number of recipient acknowledgements against each notice. | Notices board | Must | Test |
+| REQ-552 | A reading assignment identifies one issued document revision or notice, with its selected audience, due day and named recipients. A full exposition is assigned to all staff. A part can be assigned to the people whose tasks use it. | AMC2 CAO.A.025(a); Decisions.md | Must | Test |
+| REQ-553 | A new staff record receives the current exposition, where one is held, as reading due before authorisation is issued. | Decisions.md; CAP 2375 example | Must | Test |
+| REQ-554 | Each signed-in person can acknowledge their own assigned reading once. The database retains the person, sign-in and acknowledgement time. | Ours; ADR-0002 | Must | Test |
+| REQ-556 | The reading register shows the names outstanding, the acknowledgements and the due date. The summary counts open dated assignments, overdue recipients and other recipients awaiting a dated acknowledgement. New-starter items retain their event deadline. | Required Reading board; ours | Must | Test |
+| REQ-557 | The Administrator and Continuing Airworthiness Manager issue notices and assign reading. Each notice, assignment and receipt is scoped to its organisation with history and export. Earlier register evidence remains distinct from personal electronic acknowledgements. | ADR-0002; ours | Must | Test |
+
+## Phase 6 Maintenance Data
+
+| Number | Requirement | Source | Priority | Verification |
+|---|---|---|---|---|
+| REQ-566 | The Maintenance Data register counts current organisation holdings, checks due or within the configured lead time, sets not held and open queries. It shows the registrations that need a missing set by its recorded type applicability. | Maintenance Data board; REQ-082 to REQ-089 | Must | Test |
+| REQ-567 | A maintenance data query retains the set, existing internal safety report reference, query and date. The register links matching public assessments when available. Organisations currently holding Part-145 use the Part-145 data inaccuracies procedure. | Ours for Part-CAO; 145.A.45(c) for Part-145 | Must | Test |
+| REQ-568 | A query retains the dated evidence of notifying the author and the subsequent clarification. Completed steps stay in the history and cannot be replaced. | AMC1 145.A.45(c); ours for Part-CAO | Must | Test |
+| REQ-569 | Customer data lists the customer aircraft, amendment evidence and when the holding ends. Where recorded, aircraft-specific data follows that aircraft on its register and export. Older customer records identify an unrecorded aircraft or holding term. | CAO.A.055(a); 145.A.45(a),(g); Maintenance Data board | Must | Test |

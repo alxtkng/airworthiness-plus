@@ -557,7 +557,19 @@ BOARD: tuple[Group, ...] = (
     Group(
         "Documentation",
         (
-            Item("Manuals and Procedures"),
+            Item(
+                "Manuals and Procedures",
+                "manuals",
+                inside=frozenset(
+                    {
+                        "add_document",
+                        "document",
+                        "change_document",
+                        "start_revision",
+                        "exposition",
+                    }
+                ),
+            ),
             Item(
                 "Maintenance Data",
                 "maintenance_data",
@@ -566,15 +578,36 @@ BOARD: tuple[Group, ...] = (
                         "add_data",
                         "data_set",
                         "add_revision",
+                        "holding_basis",
+                        "add_data_query",
+                        "data_query",
+                        "follow_up_query",
                         "record_check",
                         "customer_status",
                         "end_holding",
                     }
                 ),
             ),
-            Item("Revisions"),
-            Item("Required Reading"),
-            Item("Notices"),
+            Item(
+                "Revisions",
+                "revisions",
+                inside=frozenset(
+                    {
+                        "put_revision_in_review",
+                        "return_revision_to_draft",
+                        "record_revision_approval",
+                        "issue_revision",
+                        "withdraw_revision",
+                        "record_revision_sent",
+                    }
+                ),
+            ),
+            Item(
+                "Required Reading",
+                "required_reading",
+                inside=frozenset({"assign_reading", "acknowledge_reading"}),
+            ),
+            Item("Notices", "notices", inside=frozenset({"issue_notice", "notice"})),
         ),
     ),
     Group(

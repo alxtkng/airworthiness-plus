@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Required Reading{% endblock %}
+{% block content %}<h1 class="visually-hidden">Required Reading</h1>
+{% if may_record %}<p><a href="{% url 'assign_reading' %}">Assign Reading</a></p>{% endif %}
+<p class="counts"><span><strong>{{ items }}</strong> Open Items</span> <span><strong>{{ overdue }}</strong> Overdue Acknowledgements</span> <span><strong>{{ awaiting }}</strong> Awaiting Acknowledgement</span></p>
+{% if lines %}<table>
+<thead>
+<tr>
+<th scope="col">Document</th>
+<th scope="col">Assigned To</th>
+<th scope="col">Acknowledged</th>
+<th scope="col">Due</th>
+<th scope="col" data-detail>Outstanding</th>
+<th scope="col">Your Reading</th>
+</tr>
+</thead>
+<tbody>
+{% for line in lines %}
+<tr>
+<td>
+{% if line.entry.notice_id %}<a href="{% url 'notice' line.entry.notice_id %}">{{ line.entry }}</a>{% else %}<a href="{% url 'document' line.entry.revision.document_id %}">{{ line.entry }}</a>{% endif %}{% if line.entry.part %}, Part {{ line.entry.part }}{% endif %}</td>
+<td>{{ line.entry.audience }}</td>
+<td>{{ line.done }} of {{ line.total }}
+{% if line.done %}
+<details>
+<summary>Acknowledgements</summary>
+<ul>{% for r in line.receipts %}{% if r.previous_evidence or r.acknowledged_at %}<li>{{ r.person.full_name }}, {% if r.previous_evidence %}{{ r.previous_evidence }}{% else %}{{ r.acknowledged_at|moment }}{% endif %}</li>{% endif %}{% endfor %}</ul></details>{% endif %}</td>
+<td>{{ line.due }}</td>
+<td>{% for receipt in line.pending %}{{ receipt.person.full_name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+<td>
+{% if line.own %}<form method="post" action="{% url 'acknowledge_reading' line.own.id %}">{% csrf_token %}<button type="submit">Acknowledge</button></form>{% endif %}</td>
+</tr>{% endfor %}
+</tbody>
+</table>{% else %}<p>No Required Reading Assigned</p>{% endif %}{% endblock %}

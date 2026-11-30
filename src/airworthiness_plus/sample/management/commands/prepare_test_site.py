@@ -34,9 +34,11 @@ from airworthiness_plus.sample import (
     build,
     calibration,
     counterfoil,
+    documentation,
     goods_in,
     impact,
     logistics_close_out,
+    maintenance_board,
     planning,
     procedures,
     second,
@@ -47,6 +49,9 @@ from airworthiness_plus.sample import (
     top_up,
 )
 from airworthiness_plus.sample import organisation as organisation_sample
+from airworthiness_plus.sample import (
+    reading as sample_reading,
+)
 from airworthiness_plus.sample.management.commands.seed_sample_organisation import (
     ADMINISTRATOR,
     seed,
@@ -167,6 +172,26 @@ def bring_suppliers(administrator: User) -> str:
                     return f"Suppliers of the Sample Added, {count} Suppliers"
     except Exception as error:
         return f"Sample Suppliers Not Added: {type(error).__name__}"
+    return ""
+
+
+def bring_documentation(administrator: User) -> str:
+    """Add the Documentation sample (Phase 6) to an earlier primary test-site sample, once."""
+    try:
+        with working_for(administrator.organisation_id, administrator.id):
+            organisation = Organisation.objects.get(pk=administrator.organisation_id)
+            if organisation.approval_reference == build.APPROVAL_REFERENCE:
+                count = documentation.add(organisation, administrator)
+                notices = sample_reading.add(organisation, administrator)
+                added_data = maintenance_board.add(organisation, administrator)
+                if added_data and not notices and not count:
+                    return f"Sample Maintenance Data Added, {added_data} Sets"
+                if notices and not count:
+                    return f"Sample Notices Added, {notices}"
+                if count:
+                    return f"Documentation of the Sample Added, {count} Controlled Documents"
+    except Exception as error:
+        return f"Sample Documentation Not Added: {type(error).__name__}"
     return ""
 
 
@@ -421,6 +446,8 @@ class Command(BaseCommand):
                 self.stdout.write(impact_result)
             for line in bring_logistics_close_out(first):
                 self.stdout.write(line)
+            if documentation_result := bring_documentation(first):
+                self.stdout.write(documentation_result)
             work_packages = bring_work_packages(first)
             if work_packages:
                 self.stdout.write(work_packages)

@@ -55,6 +55,7 @@ INSTALLED_APPS = [
     "airworthiness_plus.check_flights",
     "airworthiness_plus.dashboard",
     "airworthiness_plus.management_system",
+    "airworthiness_plus.documentation",
     "airworthiness_plus.sample",
 ]
 

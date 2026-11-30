@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}{{ document.title }}{% endblock %}
+{% block content %}
+<h1>{{ document.title }}</h1>
+<dl>
+<dt>Type</dt><dd>{{ document.kind }}</dd>
+<dt>Revision in Force</dt><dd>{% if current %}{{ current.label }}{% else %}No Revision Issued{% endif %}</dd>
+<dt>Effective</dt><dd>{{ current.issued_on|long_date }}</dd>
+<dt>Owner</dt><dd>{{ document.owner.full_name }}</dd>
+<dt>Next Review</dt><dd>{{ document.next_review_on|long_date }}</dd>
+</dl>
+{% if is_exposition %}<p><a href="{% url 'exposition' %}">The Chapters of the Exposition and What Does Each</a></p>{% endif %}
+{% if refused %}<div role="alert">{% for error in refused.non_field_errors %}<p>{{ error }}</p>{% endfor %}{% for field in refused %}{% for error in field.errors %}<p>{{ field.label }} — {{ error }}</p>{% endfor %}{% endfor %}</div>{% endif %}
+<h2>Revisions</h2>
+{% if lines %}
+{% include "documentation/revision_table.html" with lines=lines only %}
+{% else %}
+<p>No Revisions Recorded</p>
+{% endif %}
+{% if layout %}
+<h2>Safety Policy Layout</h2>
+<p>From {{ amc }}. Part-CAO Asks for No Safety Policy; One Kept by a Part-CAO Is Its Own</p>
+{% for section in layout %}
+<h3>{{ section.heading }}</h3>
+<table>
+<thead><tr><th scope="col">What It Holds</th><th scope="col">Reference</th></tr></thead>
+<tbody>
+{% for point in section.points %}<tr><td>{{ point.text }}</td><td>{{ point.reference }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% endfor %}
+{% endif %}
+{% if may_record %}
+{% if in_progress %}
+<h2>{{ in_progress.label }}, {{ in_progress.stage }}</h2>
+{% if in_progress.stage == draft %}
+<form method="post" action="{% url 'put_revision_in_review' in_progress.id %}">{% csrf_token %}<p><button type="submit">Put in Review</button></p></form>
+{% elif in_progress.stage == in_review %}
+<form method="post" action="{% url 'return_revision_to_draft' in_progress.id %}">{% csrf_token %}<p><button type="submit">Return to Draft</button></p></form>
+{% endif %}
+{% if needs_approval %}
+<h3>Approval by the Civil Aviation Authority</h3>
+<form method="post" action="{% url 'record_revision_approval' in_progress.id %}">
+{% csrf_token %}
+{% include "documentation/fields.html" with form=approval_form only %}
+<p><button type="submit">Record Approval</button></p>
+</form>
+{% endif %}
+{% if in_progress.stage == in_review %}
+<h3>Issue</h3>
+<form method="post" action="{% url 'issue_revision' in_progress.id %}">
+{% csrf_token %}
+{% include "documentation/fields.html" with form=issue_form only %}
+<p><button type="submit">Issue Revision</button></p>
+</form>
+{% endif %}
+<h3>Withdraw</h3>
+<form method="post" action="{% url 'withdraw_revision' in_progress.id %}">
+{% csrf_token %}
+{% include "documentation/fields.html" with form=withdraw_form only %}
+<p><button type="submit">Withdraw Revision</button></p>
+</form>
+{% else %}
+<h2>Start a Revision</h2>
+<form method="post" action="{% url 'start_revision' document.id %}">
+{% csrf_token %}
+{% include "documentation/fields.html" with form=revision_form only %}
+<p><button type="submit">Start Revision</button></p>
+</form>
+{% endif %}
+{% if current and current.route == "Own Procedure" and not current.submitted_on and current.changes != entered %}
+<h2>Amendment Sent to the Civil Aviation Authority, {{ current.label }}</h2>
+<form method="post" action="{% url 'record_revision_sent' current.id %}">
+{% csrf_token %}
+{% include "documentation/fields.html" with form=submission_form only %}
+<p><button type="submit">Record Amendment Sent</button></p>
+</form>
+{% endif %}
+<h2>Owner and Next Review</h2>
+<form method="post" action="{% url 'change_document' document.id %}">
+{% csrf_token %}
+{% include "documentation/fields.html" with form=change_form only %}
+<p><button type="submit">Change Document</button></p>
+</form>
+{% endif %}
+{% endblock %}

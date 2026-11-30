@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% load writing %}
+{% block title %}Notices{% endblock %}
+{% block content %}
+<h1 class="visually-hidden">Notices</h1>
+{% if may_record %}<p><a href="{% url 'issue_notice' %}">Issue a Notice</a></p>{% endif %}
+{% if notices %}<table>
+<thead>
+<tr>
+<th scope="col">Reference</th>
+<th scope="col">Type</th>
+<th scope="col">Subject</th>
+<th scope="col" data-detail>Issued</th>
+<th scope="col">Acknowledged</th>
+</tr>
+</thead>
+<tbody>
+{% for n in notices %}
+<tr>
+<td><a href="{% url 'notice' n.id %}">{{ n.reference }}</a></td>
+<td>{{ n.kind }}</td>
+<td>{{ n.displayed_subject }}</td>
+<td>{{ n.issued_on|long_date }}</td>
+<td>{{ n.acknowledged }} of {{ n.total }}</td>
+</tr>{% endfor %}
+</tbody>
+</table>{% else %}<p>No Notices Issued</p>{% endif %}
+{% endblock %}

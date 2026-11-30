@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Combined Airworthiness Exposition{% endblock %}
+{% block content %}
+<h1>Combined Airworthiness Exposition</h1>
+{% if document %}<p><a href="{% url 'document' document.id %}">{% if current %}{{ current.label }}, Current From {{ current.issued_on|long_date }}{% else %}No Revision Issued{% endif %}</a></p>{% else %}<p>The Exposition Is Not in the Register of Controlled Documents</p>{% endif %}
+{% if not is_cao %}<p>This Is the Layout of AMC1 CAO.A.025 for a Part-CAO.</p>{% endif %}
+{% if has_other_layout %}
+{% url 'procedures_by_approval' as procedure_index %}
+{% if procedure_index %}<p><a href="{{ procedure_index }}">Selected Exposition Chapters for Your Approvals</a></p>
+{% else %}<p>The Layouts for a Part-CAMO, CAP 2153, and a Part-145, CAP 2375, Are Not Yet in Airworthiness+</p>{% endif %}
+{% endif %}
+<p class="counts"><span><strong>{{ totals.chapters }}</strong> Procedures</span> <span><strong>{{ totals.by_module }}</strong> Done by Modules</span> <span><strong>{{ totals.exposition_text }}</strong> Exposition Text</span> <span><strong>{{ totals.not_yet }}</strong> Not Yet in Airworthiness+</span></p>
+<p>AMC1 CAO.A.025, the Outline of an Acceptable Exposition. Personnel Are Familiar With the Parts Relevant to Their Tasks, AMC2 CAO.A.025(a)</p>
+{% for letter, heading, chapters in parts %}
+<h2>{{ heading }}</h2>
+<table>
+<thead><tr><th scope="col">Chapter</th><th scope="col">Procedure</th><th scope="col">In Airworthiness+</th><th scope="col" data-detail>Rule</th></tr></thead>
+<tbody>
+{% for chapter, modules in chapters %}
+<tr>
+<td>{{ chapter.code }}</td>
+<td>{{ chapter.title }}</td>
+<td>{% if modules %}{% for module in modules %}{% if module.url %}<a href="{{ module.url }}">{{ module.label }}</a>{% else %}{{ module.label }}, Page Not Yet Built{% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}{% else %}{{ chapter.in_airworthiness_plus }}{% endif %}</td>
+<td>{{ chapter.rules|default:"None Given" }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endfor %}
+<h2>Revisions of the Exposition</h2>
+{% if lines %}
+{% include "documentation/revision_table.html" with lines=lines only %}
+{% else %}
+<p>No Revisions Recorded</p>
+{% endif %}
+{% endblock %}

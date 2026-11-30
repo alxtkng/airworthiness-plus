@@ -63,6 +63,7 @@ from airworthiness_plus.imports.layouts import CERTIFICATES
 from airworthiness_plus.imports.models import LoadKind
 from airworthiness_plus.logistics import services as logistics_services
 from airworthiness_plus.logistics.models import SubcontractorOutcome, Supplier
+from airworthiness_plus.maintenance_data import queries as data_queries
 from airworthiness_plus.maintenance_data import services as data_services
 from airworthiness_plus.maintenance_data.models import Kind
 from airworthiness_plus.organisations.models import Approval, ApprovalType
@@ -123,7 +124,10 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
     """The sample fleet with at least one record of every type."""
     from airworthiness_plus.people import services as people_services
     from airworthiness_plus.people.models import StaffGroup
+    from airworthiness_plus.sample import documentation, reading
 
+    documentation.add(sample.ours, sample.administrator)
+    reading.add(sample.ours, sample.administrator)
     with working_for(sample.ours.id, sample.administrator.id):
         engineer = people_services.add_person(
             organisation=sample.ours,
@@ -281,6 +285,12 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
             applies_to=[ejkl.type_rating],
             revision="[Revision 1]",
             revision_date=date(2025, 1, 1),
+        )
+        query = data_queries.add_query(
+            data, safety_reference="SR-2026-042", subject="Sample data query", raised_on=TODAY
+        )
+        data_queries.follow_up(
+            query, kind="Author Notified", dated=TODAY, evidence="Synthetic letter"
         )
         data_services.add_revision(data, revision="[Revision 2]", revision_date=date(2026, 1, 1))
         data_services.record_check(
@@ -746,6 +756,7 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
             held = rows(one.table, column, sample.ours.id, omitted)
         # Individually seeded workflows have their own populated export tests.
         if one.table not in {
+            "maintenance_data_maintenanceboardsample",
             "logistics_stockallocation",
             "logistics_stockappointment",
             "logistics_stockappointmentwithdrawal",

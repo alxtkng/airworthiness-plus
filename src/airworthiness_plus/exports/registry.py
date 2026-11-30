@@ -43,6 +43,12 @@ from airworthiness_plus.fabrication.models import (
     FabricatedPart,
     FabricationInspection,
     FabricationScope,
+from airworthiness_plus.documentation.models import (
+    ControlledDocument,
+    DocumentRevision,
+    Notice,
+    Reading,
+    ReadingRecipient,
 )
 from airworthiness_plus.imports.models import Load, LoadedValue, ValueCheck
 from airworthiness_plus.logistics.models import (
@@ -81,6 +87,13 @@ from airworthiness_plus.management_system.models import (
     OccurrenceSending,
     SafetyReport,
     SafetySubmission,
+from airworthiness_plus.maintenance_data.models import (
+    AmendmentCheck,
+    DataQuery,
+    DataSet,
+    MaintenanceBoardSample,
+    QueryCorrespondence,
+    Revision,
 )
 from airworthiness_plus.modifications.models import Bulletin, Change, Weighing, WeightSchedule
 from airworthiness_plus.organisations.models import (
@@ -208,7 +221,13 @@ def _every(aircraft: Aircraft) -> Q:
 def _maintenance_data(prefix: str = "") -> Callable[[Aircraft], Q]:
     # Maintenance data applies to an aircraft through its type rating.
     return lambda aircraft: (
-        Q(**{f"{prefix}applies_to__contains": [aircraft.type_rating]})
+        Q(**{f"{prefix}customer_aircraft": aircraft})
+        | Q(
+            **{
+                f"{prefix}customer_aircraft__isnull": True,
+                f"{prefix}applies_to__contains": [aircraft.type_rating],
+            }
+        )
         | Q(
             **{
                 f"{prefix}pk__in": WorkCard.objects.filter(package__aircraft=aircraft).values(
@@ -301,9 +320,18 @@ REGISTRY: tuple[Exported, ...] = (
     Exported(Source, _every),
     Exported(Applicability, _by("aircraft")),
     Exported(Compliance, _by("applicability__aircraft")),
+    Exported(MaintenanceBoardSample, None),
     Exported(DataSet, _maintenance_data()),
     Exported(Revision, _maintenance_data("data_set__")),
     Exported(AmendmentCheck, _maintenance_data("data_set__")),
+    Exported(DataQuery, _maintenance_data("data_set__")),
+    Exported(QueryCorrespondence, _maintenance_data("query__data_set__")),
+    # Documentation (Phase 6): the organisation's record, not an aircraft's.
+    Exported(ControlledDocument, None),
+    Exported(DocumentRevision, None),
+    Exported(Notice, None),
+    Exported(Reading, None),
+    Exported(ReadingRecipient, None),
     Exported(ReviewStaff, None),
     Exported(Certificate, _by("aircraft")),
     Exported(Extension, _by("certificate__aircraft")),

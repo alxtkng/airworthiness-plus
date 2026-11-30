@@ -1,9 +1,12 @@
 """Forms for maintenance data. Labels follow design-system/Writing.md."""
 
+from typing import Any
+
 from django import forms
 
+from airworthiness_plus.aircraft.models import Aircraft
 from airworthiness_plus.interface.forms import Form
-from airworthiness_plus.maintenance_data.models import Evidence, Kind
+from airworthiness_plus.maintenance_data.models import Evidence, HoldingBasis, Kind, QueryStep
 
 
 class DataSetForm(Form):
@@ -69,3 +72,28 @@ class EndHoldingForm(Form):
     """Mark data as No Longer Held."""
 
     on = forms.DateField(label="No Longer Held From")
+
+
+class HoldingBasisForm(Form):
+    aircraft = forms.ModelChoiceField(
+        label="Aircraft Registration", queryset=Aircraft.objects.none()
+    )
+    held_until = forms.ChoiceField(label="Held Until", choices=HoldingBasis.choices)
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self.fields["aircraft"].queryset = Aircraft.objects.all()  # type: ignore[attr-defined]
+
+
+class DataQueryForm(Form):
+    safety_reference = forms.CharField(
+        label="Existing Internal Safety Report Reference", max_length=60
+    )
+    subject = forms.CharField(label="Query", max_length=400)
+    raised_on = forms.DateField(label="Raised")
+
+
+class CorrespondenceForm(Form):
+    kind = forms.ChoiceField(label="Action", choices=QueryStep.choices)
+    dated = forms.DateField(label="On")
+    evidence = forms.CharField(label="Correspondence Reference or Details", max_length=400)

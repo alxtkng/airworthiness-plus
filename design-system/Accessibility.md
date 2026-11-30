@@ -553,3 +553,10 @@ The Changes board uses labelled native controls, a captioned table with row and 
 ### Authority Oversight
 
 The register has a table caption and labelled columns. Each audit title links to its own heading. Each disclosure identifies its audit or finding and contains native form controls. Errors open the affected disclosure and retain submitted values. Deadlines and overdue findings are given in text. The personal keyboard and screen reader checks remain outstanding.
+### Phase 6 Controlled Documents
+
+The document register, revisions and exposition use named links, table column headings and text status. Each revision form has distinct field identifiers and a refusal identifies the field or transition in words. The live browser journey covers the register, both amendment routes and the exposition. These pages remain part of the manual keyboard and screen-reader pass.
+
+The Notices and Required Reading registers link to the source document or notice and identify acknowledgement status in text. The Acknowledge button belongs to the signed-in recipient's row. Details of completed acknowledgements can be opened from that row with the keyboard.
+
+The Maintenance Data register includes named sections for queries, missing data and customer holdings. The query detail page gives the report reference, status and dated evidence in text. The live browser journey exercises the holding form, query entry and both author correspondence steps.
