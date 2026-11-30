@@ -308,3 +308,7 @@ REQ-717,"Training, Part-66 Licence Route",Must,Test,experience_sections,test_lic
 REQ-718,"Training, Part-66 Licence Route",Must,Test,application_logbook,test_licensing::test_the_export_follows_cap_741_collated_by_ata_chapter,Phase 7 licensing tests and browser journeys,Tested
 REQ-719,"Training, Part-66 Licence Route",Must,Test,"licensing.models, accounts.roles.MATRIX",test_licensing::test_another_organisation_sees_none_of_the_licence_records,Phase 7 licensing tests and browser journeys,Tested
 REQ-730,"Training, Part-66 Licence Route",Must,Test,airworthiness_plus.sample.licensing.add,test_licensing::test_the_sample_is_added_once,"SampleData.md, Licence Training",Tested
+REQ-720,"Training, Part-66 Licence Route",Must,Test,"record_type_course, record_course_results",test_licensing_type::test_course_results_and_deadline,Phase 7 licensing tests and browser journeys,Tested
+REQ-721,"Training, Part-66 Licence Route",Must,Test,_check_certificate,test_licensing_type::test_certificate_chronology_and_category_c,Phase 7 licensing tests and browser journeys,Tested
+REQ-722,"Training, Part-66 Licence Route",Must,Test,record_type_examination,test_licensing_type::test_type_examination_history_and_tenant_scope,Phase 7 licensing tests and browser journeys,Tested
+REQ-723,"Training, Part-66 Licence Route",Must,Test,"course_lines, application_logbook",test_licensing_type::test_course_results_and_deadline,Phase 7 licensing tests and browser journeys,Tested

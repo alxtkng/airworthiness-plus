@@ -728,6 +728,17 @@ def application_logbook(person: Person) -> ApplicationLogbook:
                     f"Passed, {line.result_text}",
                 )
             )
+    for course in TypeCourse.objects.filter(person=person, certificate_on__isnull=False):
+        if course.certificate_on is not None:
+            training.append(
+                TrainingLine(
+                    course.type_rating,
+                    course.provider,
+                    course.theory_starts_on,
+                    course.certificate_on,
+                    f"Certificate of Recognition {course.certificate_reference}",
+                )
+            )
     entries = [
         entry
         for entry in ExperienceEntry.objects.filter(person=person)
@@ -774,7 +785,7 @@ def _check_course(course: TypeCourse, now: date) -> None:
             raise RefusedError("A Result Is Recorded Once Its Day Has Come")
     if course.theory_ends_on < course.theory_starts_on:
         raise RefusedError("The Theory Ends On or After Its First Day")
-    if course.examination_on is not None and course.examination_on < course.theory_starts_on:
+    if course.examination_on is not None and course.examination_on < course.theory_ends_on:
         raise RefusedError("The Examination Follows the Theory")
     if course.practical_starts_on is not None:
         if course.practical_starts_on < course.theory_starts_on:
@@ -788,6 +799,15 @@ def _check_course(course: TypeCourse, now: date) -> None:
             raise RefusedError("The Practical Element Ends On or After Its First Day")
     elif course.practical_ends_on is not None or course.practical_assessed_on is not None:
         raise RefusedError("Give the First Day of the Practical Element")
+    if course.practical_assessed_on and (
+        course.practical_ends_on is None or course.practical_assessed_on < course.practical_ends_on
+    ):
+        raise RefusedError("The Practical Assessment Follows the Practical Training")
+    if course.certificate_on and any(
+        day and course.certificate_on < day
+        for day in (course.examination_on, course.practical_assessed_on)
+    ):
+        raise RefusedError("The Certificate Follows the Examination and Any Practical Assessment")
     if course.examination_mark is not None and course.examination_on is None:
         raise RefusedError("Give the Day of the Examination With Its Mark")
     if course.certificate_reference or course.certificate_on:
@@ -982,18 +1002,23 @@ def record_type_examination(
     if not report_reference.strip():
         raise RefusedError("Give the Examiner's Signed Report (Appendix III, 5(i))")
     type_rating = type_rating.strip()
-    earlier = TypeExamination.objects.filter(
-        person=person, type_rating=type_rating, category=category, sat_on__lt=sat_on
+    attempts = list(
+        TypeExamination.objects.filter(person=person, type_rating=type_rating, category=category)
+        .order_by("sat_on")
+        .values_list("sat_on", "passed")
     )
-    if any(one.passed for one in earlier):
-        raise RefusedError("This Type Examination Is Already Passed")
-    next_from = rules.type_examination_next([(one.sat_on, one.passed) for one in earlier])
-    if next_from is not None and sat_on < next_from:
-        raise RefusedError(f"The Next Attempt Is From {long_date(next_from)} (Appendix III, 5(h)1)")
-    if TypeExamination.objects.filter(
-        person=person, type_rating=type_rating, category=category, sat_on=sat_on
-    ).exists():
+    if any(day == sat_on for day, _ in attempts):
         raise RefusedError("A Type Examination Is Already Recorded on This Day")
+    history: list[tuple[date, bool]] = []
+    for day, result in sorted([*attempts, (sat_on, passed)]):
+        if history and history[-1][1]:
+            raise RefusedError("This Type Examination Is Already Passed")
+        next_from = rules.type_examination_next(history)
+        if next_from is not None and day < next_from:
+            raise RefusedError(
+                f"The Next Attempt Is From {long_date(next_from)} (Appendix III, 5(h)1)"
+            )
+        history.append((day, result))
     return TypeExamination.objects.create(
         organisation_id=person.organisation_id,
         person=person,

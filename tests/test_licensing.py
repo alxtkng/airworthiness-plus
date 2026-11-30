@@ -44,7 +44,7 @@ def sample_day(monkeypatch: pytest.MonkeyPatch) -> None:
 @pytest.fixture
 def trained(sample: Sample) -> Sample:
     """The sample with its licence training, added as the test site adds it."""
-    assert sample_licensing.add(sample.ours, sample.administrator) == 27
+    assert sample_licensing.add(sample.ours, sample.administrator) == 29
     return sample
 
 

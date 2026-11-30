@@ -444,7 +444,7 @@ BOARD: tuple[Group, ...] = (
                 tabs=(
                     Tab("Basic Examinations", "basic_examinations"),
                     Tab("Experience Logbook", "experience_logbook"),
-                    Tab("Type Training"),
+                    Tab("Type Training", "type_training"),
                     Tab("On the Job Training"),
                 ),
                 inside=frozenset(
@@ -460,6 +460,9 @@ BOARD: tuple[Group, ...] = (
                         "countersign_experience_entry",
                         "experience_logbook_application",
                         "experience_logbook_csv",
+                        "record_type_course",
+                        "record_course_results",
+                        "record_type_examination",
                     }
                 ),
             ),

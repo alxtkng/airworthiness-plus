@@ -13,7 +13,7 @@ from django.db import transaction
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.history.session import working_for
 from airworthiness_plus.licensing import services
-from airworthiness_plus.licensing.models import ActivityType, Examiner, LicenceAim
+from airworthiness_plus.licensing.models import ActivityType, Examiner, LicenceAim, TypeCourse
 from airworthiness_plus.organisations.models import Organisation
 from airworthiness_plus.people.models import Person
 from airworthiness_rules.licensing import Category, Route
@@ -76,12 +76,48 @@ def add(organisation: Organisation, administrator: User) -> int:
         organisation = Organisation.objects.select_for_update(no_key=True).get(pk=organisation.pk)
         if organisation.approval_reference != "UK.CAO.[Number]":
             return 0
-        if LicenceAim.objects.exists():
-            return 0
         people = _people("Ellie Ward", *(name for name, _, _ in HELD))
         if people is None:
             return 0
-        return _add_examinations(people) + _add_logbook(people)
+        count = 0
+        if not LicenceAim.objects.exists():
+            count += _add_examinations(people) + _add_logbook(people)
+        if not TypeCourse.objects.exists():
+            count += _add_courses(people)
+        return count
+
+
+def _add_courses(people: dict[str, Person]) -> int:
+    services.record_type_course(
+        people["Ellie Ward"],
+        type_rating=C172,
+        category="B1.2",
+        aircraft_group="Group 3",
+        provider=PART_147,
+        theory_starts_on=date(2026, 3, 9),
+        theory_ends_on=date(2026, 3, 20),
+        examination_on=date(2026, 3, 20),
+        examination_mark=86,
+        attendance_percent=100,
+        practical_starts_on=date(2026, 4, 13),
+        practical_ends_on=date(2026, 4, 24),
+        practical_assessed_on=date(2026, 4, 24),
+        practical_assessor="[Designated Assessor]",
+        certificate_reference="[Reference]",
+        certificate_on=date(2026, 4, 24),
+    )
+    services.record_type_course(
+        people["Chris Moore"],
+        type_rating="Grob G115/120 Series (Lycoming)",
+        category="B1.2",
+        aircraft_group="Group 3",
+        provider=PART_147,
+        theory_starts_on=date(2027, 1, 18),
+        theory_ends_on=date(2027, 1, 22),
+        practical_starts_on=date(2027, 1, 25),
+        practical_ends_on=date(2027, 1, 29),
+    )
+    return 2
 
 
 def _add_examinations(people: dict[str, Person]) -> int:

@@ -58,4 +58,20 @@ urlpatterns: list[URLPattern] = [
         views.experience_logbook_csv,
         name="experience_logbook_csv",
     ),
+    path("training/licence/type-training/", views.type_training, name="type_training"),
+    path(
+        "training/licence/type-training/courses/add/",
+        views.record_type_course,
+        name="record_type_course",
+    ),
+    path(
+        "training/licence/type-training/courses/<uuid:course_id>/results/",
+        views.record_course_results,
+        name="record_course_results",
+    ),
+    path(
+        "training/licence/type-training/examinations/add/",
+        views.record_type_examination,
+        name="record_type_examination",
+    ),
 ]
