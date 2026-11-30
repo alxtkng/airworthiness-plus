@@ -41,6 +41,7 @@ from airworthiness_plus.sample import (
     impact,
     logistics_close_out,
     maintenance_board,
+    licensing,
     phase1,
     planning,
     procedures,
@@ -688,4 +689,5 @@ def build(ours: Organisation, administrator: User) -> Staff:
     sample_reading.add(ours, administrator)
     training.add(ours, administrator)
     competency.add(ours, administrator)
+    licensing.add(ours, administrator)
     return people

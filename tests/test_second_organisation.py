@@ -341,6 +341,7 @@ def test_a_test_site_seeded_before_the_canvas_build_is_given_what_is_missing(
             "Fabricated Parts of the Sample Added, 1 Record",
             "Documentation of the Sample Added, 5 Controlled Documents",
             "Training of the Sample Added, 34 Records",
+            "Licence Training of the Sample Added, 63 Records",
             "Second Sample Organisation Set Up",
             f"Administrator {second.ADMINISTRATOR}",
         ]

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Type Training{% endblock %}
+{% block content %}
+<h1 class="visually-hidden">Type Training</h1>
+{% if may_record %}<p><a href="{% url 'record_type_course' %}">Book a Type Course</a> <a href="{% url 'record_type_examination' %}">Record a Type Examination</a></p>{% endif %}
+<h2>Type Courses</h2>
+{% if lines %}
+<table><thead><tr><th scope="col">Person</th><th scope="col">Type Rating</th><th scope="col">Category</th><th scope="col">Training Organisation</th><th scope="col">Status</th><th scope="col">Apply By</th><th scope="col" data-detail>Theory</th><th scope="col" data-detail>Practical Training</th><th scope="col" data-detail>Certificate of Recognition</th><th scope="col" data-detail>Calculation</th>{% if may_record %}<th scope="col" data-detail>Results</th>{% endif %}</tr></thead><tbody>
+{% for line in lines %}{% with course=line.course %}<tr>
+<td>{{ course.person.full_name }}</td><td>{{ course.type_rating }}</td><td>{{ course.category }}</td><td>{{ course.provider }}</td><td>{{ line.status }}</td><td>{{ line.apply_by|long_date }}</td>
+<td>{{ course.theory_starts_on|long_date }} to {{ course.theory_ends_on|long_date }}{% if course.attendance_percent is not None %}, Attendance {{ course.attendance_percent }}%{% endif %}{% if course.examination_on %}, Examined {{ course.examination_on|long_date }}{% if course.examination_mark is not None %}, {{ course.examination_mark }}%{% endif %}{% endif %}</td>
+<td>{% if course.practical_starts_on %}{{ course.practical_starts_on|long_date }} to {{ course.practical_ends_on|long_date }}{% if course.practical_assessed_on %}, Assessed {{ course.practical_assessed_on|long_date }} by {{ course.practical_assessor }}{% endif %}{% endif %}</td>
+<td>{{ course.certificate_reference }} {{ course.certificate_on|long_date }}</td><td>{% if line.working %}{% include "interface/working.html" with title=line.working.title rule=line.working.rule inputs=line.working.inputs source=line.working.source %}{% endif %}</td>
+{% if may_record %}<td>{% if not course.certificate_on %}<a href="{% url 'record_course_results' course.pk %}">Record Results</a>{% endif %}</td>{% endif %}</tr>{% endwith %}{% endfor %}
+</tbody></table>{% else %}<p>No Type Courses Recorded</p>{% endif %}
+<h2>Type Examinations</h2>
+{% if examinations %}<table><thead><tr><th scope="col">Person</th><th scope="col">Type Rating</th><th scope="col">Category</th><th scope="col">Status</th><th scope="col">Apply By</th><th scope="col">Next Attempt From</th><th scope="col" data-detail>Examinations</th></tr></thead><tbody>
+{% for line in examinations %}<tr><td>{{ line.latest.person.full_name }}</td><td>{{ line.latest.type_rating }}</td><td>{{ line.latest.category }}</td><td>{{ line.status }}</td><td>{{ line.apply_by|long_date }}</td><td>{{ line.next_from|long_date }}</td><td>{% for exam in line.examinations %}{{ exam.sat_on|long_date }}, {{ exam.examiner }}, {{ exam.report_reference }}, {{ exam.passed|yesno:"Passed,Failed" }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</td></tr>{% endfor %}
+</tbody></table>{% else %}<p>No Type Examinations Recorded</p>{% endif %}
+<h2>Type Training Rules</h2>
+<table><thead><tr><th scope="col">Rule</th><th scope="col">Value</th><th scope="col">Point</th></tr></thead><tbody>{% for rule,value,point in rules %}<tr><td>{{ rule }}</td><td>{{ value }}</td><td>{{ point }}</td></tr>{% endfor %}</tbody></table>
+{% endblock %}

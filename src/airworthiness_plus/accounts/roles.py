@@ -118,6 +118,8 @@ class Action(Enum):
     MANAGE_ASSESSMENTS = "Manage Competency Assessments"
     CONDUCT_ASSESSMENT = "Conduct Assigned Assessment"
     SET_TRAINING_CYCLES = "Set Training Cycles"
+    RECORD_LICENCE_TRAINING = "Record Licence Training Evidence"
+    DESIGNATE_TRAINING_STAFF = "Designate Mentors and Assessors"
 
 
 _ADMINISTRATOR = Role.ADMINISTRATOR
@@ -200,6 +202,8 @@ MATRIX: dict[Action, frozenset[Role]] = {
     Action.MANAGE_ASSESSMENTS: frozenset({_MANAGER}),
     Action.CONDUCT_ASSESSMENT: frozenset({_MANAGER, _REVIEW}),
     Action.SET_TRAINING_CYCLES: frozenset({_ADMINISTRATOR}),
+    Action.RECORD_LICENCE_TRAINING: frozenset({_ADMINISTRATOR, _RECORDS}),
+    Action.DESIGNATE_TRAINING_STAFF: frozenset({_ADMINISTRATOR}),
 }
 
 # The Management System (REQ-500). Its two roles are given their own table in

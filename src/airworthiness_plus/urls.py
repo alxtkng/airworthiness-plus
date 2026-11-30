@@ -21,6 +21,7 @@ from airworthiness_plus.documentation import views as documentation
 from airworthiness_plus.exports import views as exports
 from airworthiness_plus.fabrication import views as fabrication
 from airworthiness_plus.imports import views as imports
+from airworthiness_plus.licensing.urls import urlpatterns as licensing_urls
 from airworthiness_plus.logistics import allocation_views
 from airworthiness_plus.logistics import quarantine_views as quarantine
 from airworthiness_plus.logistics import stores_views as stores
@@ -1191,3 +1192,6 @@ urlpatterns: list[URLPattern | URLResolver] = [
         name="change_training_cycle",
     ),
 ]
+
+# The Part-66 licence route (REQ-713 onward).
+urlpatterns += licensing_urls

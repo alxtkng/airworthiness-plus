@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Basic Examinations{% endblock %}
+{% block content %}
+<h1 class="visually-hidden">Basic Examinations</h1>
+{% if may_record %}<p><a href="{% url 'record_examination' %}">Record an Examination</a> <a href="{% url 'record_licence_aim' %}">Record a Licence Aim</a> <a href="{% url 'record_category_held' %}">Record a Category Held</a></p>{% endif %}
+{% if message %}<p role="alert">{{ message }}</p>{% endif %}
+{% for section in sections %}
+<h2>{{ section.person.full_name }}, Toward Part-66 {{ section.category }}</h2>
+<p>{{ section.passed }} of {{ section.lines|length }} Modules Passed</p>
+<table>
+<thead>
+<tr><th scope="col">Module</th><th scope="col">Subject</th><th scope="col">Date</th><th scope="col">Examined By</th><th scope="col">Certificate of Recognition</th><th scope="col">Usable for an Application To</th><th scope="col">Result</th><th scope="col">Status</th><th scope="col" data-detail>Next Attempt</th><th scope="col" data-detail>Attempts</th><th scope="col" data-detail>How Long the Pass Can Be Used</th>{% if may_record %}<th scope="col" data-detail>Record the Result</th>{% endif %}</tr>
+</thead>
+<tbody>
+{% for line in section.lines %}
+<tr>
+<td>Module {{ line.module }}</td>
+<td>{{ line.subject }}</td>
+<td>{% if line.latest %}{{ line.latest.sat_on|long_date }}{% endif %}</td>
+<td>{% if line.latest %}{% if line.latest.examining_organisation %}{{ line.latest.examining_organisation }}{% else %}{{ line.latest.examiner }}{% endif %}{% endif %}</td>
+<td>{{ line.certificate }}</td>
+<td>{{ line.usable_until_text }}</td>
+<td>{{ line.result_text }}</td>
+<td>{{ line.status }}</td>
+<td>{{ line.next_text }}</td>
+<td>{% for attempt in line.attempts %}{{ attempt.sat_on|long_date }}{% if attempt.booked %}, Booked{% else %}{% if attempt.multi_choice_mark is not None %}, Multi-Choice {{ attempt.multi_choice_mark }}%{% endif %}{% if attempt.essay_mark is not None %}, Essay {{ attempt.essay_mark }}%{% endif %}{% endif %}{% if attempt.after_retraining %}, After Part-147 Retraining{% endif %}{% if not forloop.last %}<br>{% endif %}{% empty %}None{% endfor %}</td>
+<td>{% with item=line.working %}{% if item %}{% include "interface/working.html" with title=item.title rule=item.rule inputs=item.inputs source=item.source %}{% endif %}{% endwith %}</td>
+{% if may_record %}<td>{% with attempt=line.booking %}{% if attempt and attempt.sat_on <= line.today %}<form method="post" action="{% url 'record_examination_result' attempt.id %}">
+{% csrf_token %}
+<label for="multi-choice-{{ attempt.id }}">Multi-Choice Mark</label>
+<input type="number" id="multi-choice-{{ attempt.id }}" name="multi_choice_mark" min="0" max="100">
+{% if line.essay %}<label for="essay-{{ attempt.id }}">Essay Mark</label>
+<input type="number" id="essay-{{ attempt.id }}" name="essay_mark" min="0" max="100">{% endif %}
+<label for="certificate-{{ attempt.id }}">Certificate of Recognition</label>
+<input type="text" id="certificate-{{ attempt.id }}" name="certificate_reference" maxlength="80">
+<button type="submit">Record the Result</button>
+</form>{% endif %}{% endwith %}</td>{% endif %}
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% empty %}
+<p>No Licence Aims or Examinations Recorded</p>
+{% endfor %}
+<h2>Licence Holders</h2>
+{% if held %}
+<table>
+<thead>
+<tr><th scope="col">Name</th><th scope="col">Category</th><th scope="col">Licence Number</th><th scope="col">Held Since</th><th scope="col">Validity of Passes</th></tr>
+</thead>
+<tbody>
+{% for one in held %}
+<tr><td>{{ one.person.full_name }}</td><td>Part-66 {{ one.category }}</td><td>{{ one.licence_number }}</td><td>{{ one.held_since|long_date }}</td><td>Used for Licence Issue, No Time Limit</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p>No Licence Categories Recorded</p>
+{% endif %}
+<h2>Examination Rules</h2>
+<table>
+<thead>
+<tr><th scope="col">Rule</th><th scope="col">Value</th><th scope="col">Point</th></tr>
+</thead>
+<tbody>
+{% for rule, value, point in rules %}<tr><td>{{ rule }}</td><td>{{ value }}</td><td>{{ point }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

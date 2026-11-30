@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}On the Job Training{% endblock %}
+{% block content %}
+<h1 class="visually-hidden">On the Job Training</h1>
+{% if message %}<p role="alert">{{ message }}</p>{% endif %}
+{% if may_record %}<p><a href="{% url 'start_task_programme' %}">Start a Task Programme</a></p>{% endif %}
+{% for state in states %}
+{% with programme=state.programme %}
+<section aria-labelledby="programme-{{ programme.pk }}">
+<h2 id="programme-{{ programme.pk }}">{{ programme.person.full_name }}, {{ programme.type_rating }}</h2>
+<p>{{ programme.kind }}, {{ programme.reference }}{% if programme.attempt_number > 1 %}, Attempt {{ programme.attempt_number }}{% endif %}, Part-66 {{ programme.category }}, {{ programme.location }}</p>
+{% if programme.mentor %}<p>Mentor {{ programme.mentor.full_name }}. Assessor {{ programme.assessor.full_name }}.</p>{% endif %}
+<p>{{ state.countersigned }} of {{ programme.tasks_required }} Tasks Countersigned. {{ state.awaiting }} Awaiting Countersignature.</p>
+{% if state.apply_by %}<p>Apply By {{ state.apply_by|long_date }}. Theory Started {{ state.theory_starts_on|long_date }}. First Task {{ state.started_on|long_date }}.</p>{% endif %}
+{% if state.before_theory is not None %}<p>{{ state.before_theory }} Tasks Before Theory, Maximum {{ state.most_before_theory }}.</p>{% endif %}
+{% if state.to_repeat %}<p>The Whole On the Job Training Is to Be Repeated</p>{% elif state.next_assessment and not state.passed %}<p>Next Assessment From {{ state.next_assessment|long_date }}</p>{% endif %}
+{% if may_record and not state.passed %}<p><a href="{% url 'record_task' programme.pk %}">Record a Task</a></p>{% endif %}
+{% if state.tasks %}<table><thead><tr><th scope="col">Date</th><th scope="col">Aircraft</th><th scope="col">Task</th><th scope="col">Job Card</th><th scope="col">Supervisor</th><th scope="col" data-detail>Supervisor Licence</th><th scope="col" data-detail>Countersignature</th></tr></thead><tbody>
+{% for task in state.tasks %}<tr><td>{{ task.done_on|long_date }}</td><td>{{ task.aircraft_registration }}</td><td>{{ task.task }}</td><td>{{ task.job_card }}</td><td>{{ task.supervisor_name }}</td><td>{{ task.supervisor_licence }}</td><td>{% if task.countersigned_on %}{{ task.countersigned_on|long_date }}{% elif may_record %}<form method="post" action="{% url 'countersign_task' task.pk %}">{% csrf_token %}
+<label>Countersigned On <input type="date" name="countersigned_on" required></label><label><input type="checkbox" name="supervision_confirmed" required> Supervisor Confirms Personal Supervision</label><button type="submit">Record Countersignature</button></form>{% else %}Awaiting Countersignature{% endif %}</td></tr>{% endfor %}
+</tbody></table>{% endif %}
+{% if programme.mentor %}<h3>Final Assessment</h3>
+{% if programme.recommended_on %}<p>Mentor Recommended {{ programme.recommended_on|long_date }}</p>{% endif %}
+{% for result in state.assessments %}<p>{{ result.assessed_on|long_date }}, {{ result.assessor_name }}, {{ result.passed|yesno:"Passed,Failed" }}. {{ result.note }}</p>{% empty %}<p>No Final Assessment Recorded</p>{% endfor %}
+{% if may_record and not state.passed and not state.to_repeat %}
+<form method="post" action="{% url 'record_recommendation' programme.pk %}">{% csrf_token %}<label>Mentor Recommended On <input type="date" name="recommended_on" required></label> <button type="submit">Record Recommendation</button></form>
+<p><a href="{% url 'record_final_assessment' programme.pk %}">Record the Final Assessment</a></p>{% endif %}{% endif %}
+</section>{% endwith %}{% empty %}<p>No Task Programmes Recorded</p>{% endfor %}
+<h2>Mentors and Assessors</h2>
+{% if may_designate %}<p><a href="{% url 'designate_training_staff' %}">Designate Training Staff</a></p>{% endif %}
+{% if designations %}<table><thead><tr><th scope="col">Person</th><th scope="col">Role</th><th scope="col">Designated From</th><th scope="col">Exposition Reference</th><th scope="col" data-detail>Ended</th></tr></thead><tbody>
+{% for item in designations %}<tr><td>{{ item.person.full_name }}</td><td>{{ item.role }}</td><td>{{ item.designated_on|long_date }}</td><td>{{ item.reference }}</td><td>{% if item.ended_on %}{{ item.ended_on|long_date }}{% elif may_designate %}<form method="post" action="{% url 'end_designation' item.pk %}">{% csrf_token %}<label>Ended On <input type="date" name="ended_on" required></label> <button type="submit">End Designation</button></form>{% endif %}</td></tr>{% endfor %}</tbody></table>{% endif %}
+<h2>Organisation Rules</h2>
+{% if rules_form %}<form method="post" action="{% url 'set_training_rules' %}">{% csrf_token %}{{ rules_form.as_p }}<button type="submit">Save Rules</button></form>
+{% else %}<p>Mentor Licence Experience {{ training_rules.mentor_years }} Years. Assessor Licence Experience {{ training_rules.assessor_years }} Years. Assessor May Be the Mentor {{ training_rules.assessor_may_be_mentor|yesno:"Yes,No" }}.</p>
+<p>Retake After {{ training_rules.retake_months }} Months. Earlier After Additional Training {{ training_rules.earlier_with_training|yesno:"Yes,No" }}. Repeat the Training After {{ training_rules.failures_before_repeat }} Failures.</p>{% endif %}
+{% endblock %}

@@ -567,3 +567,6 @@ The register uses named headings and column headers. Booking, completion, applic
 ### Competency Assessments
 
 The register uses labelled table headers, and each question group on the form opens with a native disclosure. The assessment can be completed with ordinary links, labelled inputs and buttons. Ratings below the organisation's minimum, the stage of the assessment and the effect on authorisation appear in text. The browser scenario covers both the assessor and candidate journeys. Manual assistive-technology testing remains open.
+## Part-66 Basic Examinations and Experience Logbook
+
+The two licence boards use the shared keyboard-operable table details, headed columns, labelled form fields and text for status. The application view groups printable entries under chapter headings. The browser journey in `tests/e2e/test_licensing.py` submits the forms, checks a rejected retake and opens the application summary.

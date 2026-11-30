@@ -58,6 +58,7 @@ INSTALLED_APPS = [
     "airworthiness_plus.documentation",
     "airworthiness_plus.training",
     "airworthiness_plus.sample",
+    "airworthiness_plus.licensing",
 ]
 
 AUTH_USER_MODEL = "accounts.User"

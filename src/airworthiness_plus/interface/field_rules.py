@@ -30,6 +30,7 @@ from airworthiness_plus.equipment_lists import forms as equipment_lists
 from airworthiness_plus.fabrication import forms as fabrication
 from airworthiness_plus.documentation import forms as documentation
 from airworthiness_plus.imports import forms as imports
+from airworthiness_plus.licensing import forms as licensing
 from airworthiness_plus.logistics import forms as logistics
 from airworthiness_plus.logistics import quarantine_forms as quarantine
 from airworthiness_plus.maintenance_data import forms as maintenance_data
@@ -351,6 +352,28 @@ WRITES: dict[str, Sets] = {
     "code": ("Code From the Authenticator Application",),
     "set_up": ("Code From the Authenticator Application",),
     "sign_out": (),
+    # The Part-66 licence route (REQ-710 to REQ-716).
+    "record_licence_aim": (licensing.AimForm,),
+    "record_category_held": (licensing.CategoryHeldForm,),
+    "record_examination": (licensing.AttemptForm,),
+    "record_examination_result": (licensing.ResultForm,),
+    "record_employment": (licensing.EmploymentForm,),
+    "confirm_employment": (licensing.ConfirmEmploymentForm,),
+    "end_employment": (licensing.EndEmploymentForm,),
+    "record_experience_entry": (licensing.EntryForm,),
+    "countersign_experience_entry": (licensing.CountersignForm,),
+    # Type training and on the job training (REQ-720 to REQ-729).
+    "record_type_course": (licensing.TypeCourseForm,),
+    "record_course_results": (licensing.CourseResultsForm,),
+    "record_type_examination": (licensing.TypeExaminationForm,),
+    "designate_training_staff": (licensing.DesignationForm,),
+    "end_designation": (licensing.EndDesignationForm,),
+    "start_task_programme": (licensing.ProgrammeForm,),
+    "record_task": (licensing.TaskForm,),
+    "countersign_task": (licensing.CountersignForm,),
+    "record_recommendation": (licensing.RecommendationForm,),
+    "record_final_assessment": (licensing.FinalAssessmentForm,),
+    "set_training_rules": (licensing.TrainingRulesForm,),
 }
 
 # Every address that only shows something.
@@ -475,6 +498,12 @@ READS = frozenset(
         "document",
         "revisions",
         "exposition",
+        "basic_examinations",
+        "experience_logbook",
+        "experience_logbook_application",
+        "experience_logbook_csv",
+        "type_training",
+        "on_the_job_training",
     }
 )
 

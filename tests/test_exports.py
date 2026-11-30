@@ -664,6 +664,77 @@ def test_every_type_of_record_is_in_the_export() -> None:
     assert set(exported) == with_history
 
 
+def exercise_licence_records(sample: Sample) -> None:
+    from airworthiness_plus.licensing import services
+    from airworthiness_plus.licensing.models import (
+        AircraftGroup,
+        DesignationRole,
+        Examiner,
+        ProgrammeKind,
+    )
+    from airworthiness_plus.people.models import Person
+    from airworthiness_plus.sample import licensing
+
+    assert licensing.add(sample.ours, sample.administrator) > 0
+    with working_for(sample.ours.id, sample.administrator.id):
+        trainee = Person.objects.get(full_name="Ellie Ward")
+        mentor = Person.objects.get(full_name="Chris Moore")
+        assessor = Person.objects.get(full_name="Sam Patel")
+        rating = "Sample group 3 aeroplane"
+        on = date(2026, 11, 12)
+        services.record_type_course(
+            trainee,
+            type_rating=rating,
+            category="B1.2",
+            aircraft_group=AircraftGroup.GROUP_3,
+            provider="Sample training organisation",
+            theory_starts_on=on,
+            theory_ends_on=on,
+        )
+        services.record_type_examination(
+            trainee,
+            type_rating="Another sample aeroplane",
+            category="B1.2",
+            aircraft_group=AircraftGroup.GROUP_3,
+            sat_on=on,
+            examiner=Examiner.AUTHORITY,
+            examining_organisation="",
+            examiner_independent=True,
+            passed=True,
+            report_reference="Sample report",
+        )
+        services.set_training_rules(sample.ours.id)
+        for person, role in [
+            (mentor, DesignationRole.MENTOR),
+            (assessor, DesignationRole.ASSESSOR),
+        ]:
+            services.designate(person, role=role, designated_on=on, reference="Sample exposition")
+        programme = services.start_programme(
+            trainee,
+            kind=ProgrammeKind.ON_THE_JOB,
+            type_rating=rating,
+            category="B1.2",
+            reference="Sample programme",
+            tasks_required=1,
+            location="Sample hangar",
+            mentor=mentor,
+            assessor=assessor,
+        )
+        task = services.record_task(
+            programme,
+            done_on=on,
+            aircraft_registration="G-EJKL",
+            task="Wheel check",
+            job_card="Sample card",
+            supervisor=mentor,
+        )
+        services.countersign_task(task, countersigned_on=on, supervision_confirmed=True)
+        services.recommend(programme, recommended_on=on)
+        services.record_final_assessment(
+            programme, assessed_on=on, passed=True, diversity_confirmed=True, candidate_signed=True
+        )
+
+
 def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
     sample: Sample, fleet: dict[str, Aircraft], monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -701,6 +772,7 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
             interval_months=24,
             required_for=[],
         )
+    exercise_licence_records(sample)
     card, user = make_job(sample, monkeypatch, fleet["G-EJKL"])
     exercise_custody(sample, card, user)
     exercise_release(sample, card)
