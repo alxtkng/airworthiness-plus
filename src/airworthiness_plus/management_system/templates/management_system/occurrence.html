@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% load writing %}{% block title %}Occurrence {{ report.reference }}{% endblock %}
+{% block content %}<h1>{{ report.reference }}</h1><p>{{ report.description }}</p>
+<dl><dt>Aircraft</dt><dd>{{ report.aircraft.registration|default:"None" }}</dd><dt>Identified</dt><dd>{{ report.identified_at|moment }}, {{ report.identified_by.full_name }}</dd><dt>Report Due</dt><dd>{{ deadline|moment }}</dd><dt>Sending</dt><dd>{{ sending_status }}</dd><dt>Exceptional Circumstances</dt><dd>{{ report.exceptional_circumstances|default:"Not Recorded" }}</dd><dt>Follow-Up Due</dt><dd>{{ follow_due|long_date }}</dd><dt>Follow-Up</dt><dd>{{ follow_status }}</dd></dl>
+{% if report.followed_on %}<p>{{ report.followed_on|long_date }}. {{ report.preventive_action }}</p>{% elif report.no_follow_up_reason %}<p>{{ report.no_follow_up_reason }}</p>{% endif %}
+<h2>Sendings</h2><ul>{% for s in report.sendings.all %}<li>{{ s.recipient }}, {{ s.sent_at|moment }}, {{ s.reference }}</li>{% empty %}<li>No Sendings Recorded</li>{% endfor %}</ul>
+{% if may_record %}<h2>Record a Sending</h2>{% url 'add_occurrence_sending' report.pk as address %}{% include "management_system/form.html" with address=address form=sending button="Record Sending" %}
+{% if follow_status != 'Closed' %}<h2>Record the Follow-Up</h2>{% url 'occurrence_follow_up' report.pk as address %}{% include "management_system/form.html" with address=address form=follow button="Record Follow-Up" %}{% endif %}{% endif %}{% endblock %}

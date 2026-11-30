@@ -220,3 +220,74 @@ class Action(Record):
 
     def __str__(self) -> str:
         return self.text
+
+
+class Occurrence(Record):
+    """External occurrence and recorded follow-up (REQ-501 to REQ-505)."""
+
+    organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
+    reference = models.CharField("Reference", max_length=24)
+    aircraft = models.ForeignKey(
+        "aircraft.Aircraft", on_delete=models.PROTECT, null=True, blank=True
+    )
+    description = models.TextField("What Was Found")
+    identified_at = models.DateTimeField("Identified")
+    identified_by = models.ForeignKey(Person, on_delete=models.PROTECT, related_name="+")
+    exceptional_circumstances = models.TextField("Exceptional Circumstances", blank=True)
+    followed_on = models.DateField("Follow-Up Sent", null=True, blank=True)
+    preventive_action = models.TextField("Preventive Action", blank=True)
+    no_follow_up_reason = models.TextField("Why No Follow-Up Is Needed", blank=True)
+
+    class Meta:
+        ordering = ["-identified_at", "reference"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["organisation", "reference"], name="occurrence_reference_once"
+            ),
+            models.CheckConstraint(
+                condition=~Q(description="") & ~Q(reference=""), name="occurrence_has_description"
+            ),
+            models.CheckConstraint(
+                condition=(
+                    Q(followed_on__isnull=True, preventive_action="")
+                    | (
+                        Q(followed_on__isnull=False, no_follow_up_reason="")
+                        & ~Q(preventive_action="")
+                    )
+                ),
+                name="occurrence_follow_up_has_outcome",
+            ),
+        ]
+
+
+class Recipient(models.TextChoices):
+    AUTHORITY = "Civil Aviation Authority", "Civil Aviation Authority"
+    DESIGN = "Design Approval Holder", "Design Approval Holder"
+    OWNER = "Owner", "Owner"
+    CAMO = (
+        "Continuing Airworthiness Management Organisation",
+        "Continuing Airworthiness Management Organisation",
+    )
+    CAO = "Combined Airworthiness Organisation", "Combined Airworthiness Organisation"
+    OPERATOR = "Operator", "Operator"
+
+
+class OccurrenceSending(Record):
+    organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
+    occurrence = models.ForeignKey(Occurrence, on_delete=models.PROTECT, related_name="sendings")
+    recipient = models.CharField(max_length=60, choices=Recipient.choices)
+    sent_at = models.DateTimeField("Sent")
+    reference = models.CharField("Sending Reference", max_length=100)
+
+    class Meta:
+        ordering = ["sent_at", "id"]
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(recipient__in=Recipient.values) & ~Q(reference=""),
+                name="occurrence_sending_known_recipient",
+            ),
+            models.UniqueConstraint(
+                fields=["occurrence", "recipient", "sent_at", "reference"],
+                name="occurrence_sending_once",
+            ),
+        ]

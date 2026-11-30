@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Record an Occurrence{% endblock %}
+{% block content %}<h1>Record an Occurrence</h1>{% url 'add_occurrence' as address %}{% include "management_system/form.html" with address=address form=form button="Record Occurrence" %}{% endblock %}
