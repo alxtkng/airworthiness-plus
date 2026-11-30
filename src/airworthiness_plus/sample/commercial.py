@@ -58,7 +58,14 @@ def add_enquiries(organisation: Organisation, actor: User) -> int:
     """
     with working_for(organisation.id, actor.id), transaction.atomic():
         organisation = Organisation.objects.select_for_update().get(pk=organisation.pk)
-        if Enquiry.objects.exists():
+        required = {entry[2] for entry in ENQUIRIES if not entry[1]}
+        owned = Aircraft.objects.filter(
+            organisation=organisation, registration__in=required, customer__isnull=False
+        )
+        if (
+            Enquiry.objects.filter(organisation=organisation).exists()
+            or set(owned.values_list("registration", flat=True)) != required
+        ):
             return 0
         added = 0
         for (

@@ -283,6 +283,9 @@ def test_every_table_is_under_the_record_rules() -> None:
     # While a user name is being checked at sign-in, that one user can be read.
     extra_policies = {"accounts_user": ["sign_in_lookup"]}
     extra_triggers = {
+        "commercial_enquiry": {"enquiry_rules"},
+        "commercial_quote": {"quote_rules"},
+        "commercial_quoteline": {"quoteline_rules"},
         "logistics_receipt": {"receipt_rules"},
         "logistics_receivingcheck": {"receiving_check_rules"},
         "logistics_receivingdisposition": {
