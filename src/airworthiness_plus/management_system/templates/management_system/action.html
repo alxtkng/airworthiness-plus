@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Action{% endblock %}
+{% block content %}
+{% if message %}<p role="alert">{{ message }}</p>{% endif %}
+<h1>{{ action.text }}</h1>
+<dl>
+{% if action.hazard %}<dt>Hazard</dt><dd>{{ action.hazard.reference }} {{ action.hazard.title }}</dd>{% endif %}
+{% if action.finding %}<dt>Finding</dt><dd><a href="{% url 'finding' action.finding.id %}">{{ action.finding.reference }} {{ action.finding.title }}</a></dd>{% endif %}
+<dt>Owner</dt><dd>{{ action.owner.full_name }}</dd>
+<dt>Due</dt><dd>{{ action.due_on|long_date }}</dd>
+<dt>Done</dt><dd>{% if action.done_on %}{{ action.done_on|long_date }}, {{ action.done_note }}{% else %}Not Yet{% endif %}</dd>
+<dt>Verified</dt><dd>{% if action.verified_on %}{{ action.verified_by.full_name }}, {{ action.verified_on|long_date }}{% else %}Not Yet{% endif %}</dd>
+<dt>Status</dt><dd>{{ status }}</dd>
+</dl>
+{% if record_action and not action.done_on %}<h2>Record It Done</h2>
+{% url 'action_done' action.id as address %}{% include "management_system/form.html" with form=done_form address=address button="Record Done" %}{% endif %}
+{% if verify_action and action.done_on and not action.verified_on %}<h2>Verify It</h2>
+{% url 'verify_action' action.id as address %}{% include "management_system/form.html" with form=verify_form address=address button="Verify Action" %}{% endif %}
+{% endblock %}

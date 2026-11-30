@@ -76,7 +76,7 @@ REFUSED = (
 """What a service says when the records as they now stand do not take a row of the sample."""
 
 
-def aircraft_of_the_sample() -> Fleet:
+def aircraft_of_the_sample(organisation: Organisation | None = None) -> Fleet:
     """Return the aircraft the sample gave the organisation, by Aircraft Registration.
 
     An aircraft is known by its registration and the type rating the sample
@@ -85,9 +85,12 @@ def aircraft_of_the_sample() -> Fleet:
     """
     wanted = {registration: type_rating for registration, type_rating, _, _ in build.FLEET}
     wanted["G-HKLM"] = build.PA38
+    aircraft_rows = Aircraft.objects.all()
+    if organisation is not None:
+        aircraft_rows = aircraft_rows.filter(organisation=organisation)
     return {
         aircraft.registration: aircraft
-        for aircraft in Aircraft.objects.all()
+        for aircraft in aircraft_rows
         if wanted.get(aircraft.registration) == aircraft.type_rating
     }
 

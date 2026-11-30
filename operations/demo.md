@@ -243,3 +243,7 @@ In **Stores**, open **Practise Stock Lookup** and compare ZRH Main, ZRH and the 
 The structured work-card signing queue needs the synthetic trial setting enabled in an isolated local environment. Follow the mobile journey and review the archived version while independent inspection is outstanding. For the two-organisation stop, fallback and cutover exercises, follow the [parallel handover protocol](amos-parallel-handover.md). The locally tested outcomes and outstanding operational evidence are in the [case matrix](../assurance/amos-evidence-matrix.md).
 
 For a fictitious custody and release journey, issue a test work package and select the governing maintenance approval. Register and issue an adapter with a before-use control. On the issue, record a satisfactory inspection and a signed use for the selected work card and revision. Record the actual return destination and condition. Complete the card, record the certifier’s separate clearance and panel findings, and record the tool-accountability evidence before release.
+
+## Compliance Monitoring and Actions
+
+Open Compliance Monitoring in the primary sample to see the 2025–2026 audit cycle and its findings. Open 2026-F04 to see its completed action awaiting independent verification. The Actions register also lists work arising from the hazard log.

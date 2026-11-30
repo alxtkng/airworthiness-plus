@@ -22,6 +22,7 @@ from airworthiness_plus.logistics import stores_views as stores
 from airworthiness_plus.logistics import views as logistics
 from airworthiness_plus.logistics.models import AllocationKind
 from airworthiness_plus.maintenance_data import views as data
+from airworthiness_plus.management_system import views as management
 from airworthiness_plus.modifications import views as modifications
 from airworthiness_plus.organisations import views as settings
 from airworthiness_plus.people import views as people
@@ -38,6 +39,54 @@ from airworthiness_plus.tooling import impact_views as impact
 from airworthiness_plus.tooling import views as tooling
 
 urlpatterns: list[URLPattern | URLResolver] = [
+    # The Management System (REQ-511 to REQ-533).
+    path("actions/", management.actions_page, name="actions"),
+    path("actions/<uuid:action_id>/", management.action_page, name="action"),
+    path("actions/<uuid:action_id>/done/", management.action_done, name="action_done"),
+    path("actions/<uuid:action_id>/verify/", management.verify_action, name="verify_action"),
+    path("compliance-monitoring/", management.compliance_monitoring, name="compliance_monitoring"),
+    path("compliance-monitoring/cycles/add/", management.add_audit_cycle, name="add_audit_cycle"),
+    path(
+        "compliance-monitoring/cycles/<uuid:cycle_id>/audits/add/",
+        management.plan_audit,
+        name="plan_audit",
+    ),
+    path("compliance-monitoring/audits/<uuid:audit_id>/", management.audit_page, name="audit"),
+    path(
+        "compliance-monitoring/audits/<uuid:audit_id>/complete/",
+        management.complete_audit,
+        name="complete_audit",
+    ),
+    path(
+        "compliance-monitoring/audits/<uuid:audit_id>/findings/add/",
+        management.raise_finding,
+        name="raise_finding",
+    ),
+    path(
+        "compliance-monitoring/findings/<uuid:finding_id>/",
+        management.finding_page,
+        name="finding",
+    ),
+    path(
+        "compliance-monitoring/findings/<uuid:finding_id>/response/",
+        management.finding_response,
+        name="finding_response",
+    ),
+    path(
+        "compliance-monitoring/findings/<uuid:finding_id>/accept/",
+        management.accept_finding_plan,
+        name="accept_finding_plan",
+    ),
+    path(
+        "compliance-monitoring/findings/<uuid:finding_id>/verify/",
+        management.verify_finding,
+        name="verify_finding",
+    ),
+    path(
+        "compliance-monitoring/findings/<uuid:finding_id>/actions/add/",
+        management.add_finding_action,
+        name="add_finding_action",
+    ),
     path("goods-in/", logistics.goods_in, name="goods_in"),
     path("goods-in/receive/", logistics.receive, name="receive_item"),
     path("goods-in/<uuid:receipt_id>/", logistics.receipt, name="goods_receipt"),

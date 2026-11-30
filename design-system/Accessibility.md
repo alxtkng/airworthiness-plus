@@ -489,3 +489,7 @@ One row for each canvas page and shared part, with the same columns.
 ## Keeping It Current
 
 A pull request that adds or changes a page passes the accessibility checks and updates this audit (`CONTRIBUTING.md`). A new page or component passes the checklist in `Components.md` before it is merged or published.
+
+## Management System, Compliance Monitoring and Actions
+
+The live browser journey opens an audit, records a finding and follows the action from completion to independent verification. Each field has a visible label, refusals keep the entered values, and states are given in words. Unit tests also exercise the read-only pages and the server checks on who may act.

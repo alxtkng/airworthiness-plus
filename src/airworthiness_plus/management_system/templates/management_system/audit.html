@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Audit, {{ audit.area }}{% endblock %}
+{% block content %}
+{% if message %}<p role="alert">{{ message }}</p>{% endif %}
+<h1>{{ audit.area }}</h1>
+<dl>
+<dt>Planned</dt><dd>{{ audit.planned_on|long_date }}</dd>
+<dt>Audit Type</dt><dd>{{ audit.kind }}</dd>
+<dt>Auditor</dt><dd>{{ audit.auditor.full_name }}</dd>
+<dt>Responsible for the Area</dt><dd>{{ audit.responsible.full_name }}</dd>
+<dt>Completed</dt><dd>{% if audit.completed_on %}{{ audit.completed_on|long_date }}{% else %}Not Yet Done{% endif %}</dd>
+{% if audit.report %}<dt>What Was Checked</dt><dd>{{ audit.report }}</dd>{% endif %}
+<dt>Next Due</dt><dd>{% if line.next_due %}{{ line.next_due|long_date }}{% else %}Within 12 Months of Completion{% endif %}</dd>
+<dt>Status</dt><dd>{{ line.status|status }}</dd>
+</dl>
+<h2>Findings</h2>
+{% if audit.findings.all %}<ul>{% for finding in audit.findings.all %}<li><a href="{% url 'finding' finding.id %}">{{ finding.reference }} {{ finding.title }}</a></li>{% endfor %}</ul>{% else %}<p>No Findings</p>{% endif %}
+{% if record_audit_programme and not audit.completed_on %}<h2>Record It Completed</h2>
+{% url 'complete_audit' audit.id as address %}{% include "management_system/form.html" with form=complete_form address=address button="Record Completed" %}{% endif %}
+{% if raise_or_verify_finding and audit.completed_on %}<h2>Raise a Finding</h2>
+{% url 'raise_finding' audit.id as address %}{% include "management_system/form.html" with form=finding_form address=address button="Raise Finding" %}{% endif %}
+{% endblock %}

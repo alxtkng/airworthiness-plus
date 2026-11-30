@@ -231,7 +231,7 @@ def test_every_form_belongs_to_an_address_that_sets_something() -> None:
     used = {one for sets in field_rules.WRITES.values() for one in sets if not isinstance(one, str)}
     declared = set()
     for module in pkgutil.walk_packages(airworthiness_plus.__path__, "airworthiness_plus."):
-        if ".migrations" in module.name or ".management" in module.name:
+        if {"migrations", "management"}.intersection(module.name.split(".")):
             continue
         for value in vars(importlib.import_module(module.name)).values():
             if (

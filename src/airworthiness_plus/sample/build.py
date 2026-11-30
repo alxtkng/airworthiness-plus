@@ -185,7 +185,8 @@ _M, _C, _R, _O = (
 _CONTRACTED = Employment.CONTRACTED
 _MANAGER = "[Continuing Airworthiness Manager]"
 _MAINTENANCE = "[Maintenance Manager]"
-_COMPLIANCE = "[Compliance Monitoring Manager]"
+# A Part-CAO designates a quality manager (CAO.A.100(a); Decisions.md, Phase 5).
+_COMPLIANCE = "[Quality Manager]"
 PEOPLE: tuple[
     tuple[str, str, StaffGroup, str, Employment, str, date | None, date | None], ...
 ] = (
@@ -194,7 +195,7 @@ PEOPLE: tuple[
      Employment.EMPLOYED, "", None, None),
     (_MAINTENANCE, "Maintenance Manager", _M, "[Accountable Manager]",
      Employment.EMPLOYED, "", None, None),
-    (_COMPLIANCE, "Compliance Monitoring Manager", _M, "[Accountable Manager]",
+    (_COMPLIANCE, "Quality Manager", _M, "[Accountable Manager]",
      Employment.EMPLOYED, "", None, None),
     ("Lucy Grant", "Airworthiness Review Staff", _R, _MANAGER, Employment.EMPLOYED, "", None, None),
     ("[Review Name]", "Airworthiness Review Staff", _R, _MANAGER,
@@ -655,4 +656,7 @@ def build(ours: Organisation, administrator: User) -> Staff:
     calibration.add(ours, administrator)
     stores.add_postings(ours, administrator)
     impact.add(ours, administrator)
+    from airworthiness_plus.sample import management_system
+
+    management_system.top_up(ours, administrator)
     return people
