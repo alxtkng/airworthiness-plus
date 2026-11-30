@@ -1,6 +1,6 @@
 # Demo Guide
 
-Date: 27 November 2026. What can be shown on the test site, in what order, signed in as whom.
+Date: 27 November 2026. Corrected 29 November 2026: the test site runs on Alex King's computer, not Render (ADR-0016). What can be shown on the test site, in what order, signed in as whom.
 
 The test site holds sample data only. No real record is ever entered on it (`test-site.md`).
 
@@ -10,14 +10,14 @@ Today on the test site is the real day, not the sample's 18 November 2026. So da
 
 Do this once, the day before.
 
-1. Open https://airworthiness-plus-test.onrender.com. The first page can take a minute: the free host sleeps.
+1. Start Docker Desktop, then in Terminal, in the repository, `docker compose up --detach`. Open https://localhost:8443 (`test-site.md`, Making It). For someone who is not at this computer, make a demo link (`test-site.md`, A Demo Link) and send it shortly before the demo.
 2. Sign in as the Administrator, `accountable.manager@your-organisation.example` (`test-site.md`, Signing In).
 3. Open Users, under Organisation.
 4. Give Lucy Grant a first password. The page shows it once. Write it down.
 5. Do the same for `planning@your-organisation.example` and `reader@your-organisation.example`.
 6. Sign out. Sign in as each of them once, set up the authenticator and choose a password.
 
-For the second organisation, do the same with its Administrator, `accountable.manager@second-organisation.example`. Its first password is its own value in Render, `AIRWORTHINESS_TEST_SITE_SECOND_ADMINISTRATOR_PASSWORD`, never the first Administrator's. It works for 7 days from the day the second organisation was made.
+For the second organisation, do the same with its Administrator, `accountable.manager@second-organisation.example`. Its first password is its own value in `.env`, `AIRWORTHINESS_TEST_SITE_SECOND_ADMINISTRATOR_PASSWORD`, never the first Administrator's. It works for 7 days from the day the second organisation was made.
 
 ## The Sample Users
 
@@ -67,8 +67,6 @@ Say: the Dashboard works nothing out. It reads the same figures as the pages.
 4. Open Aircraft, then G-EJKL. Scroll to Owner of G-EJKL. Choose another customer and save.
 5. Go back to Customers. The aircraft has moved.
 
-Note: on a test site made before 24 November 2026, three aircraft share one customer named Pilot-Owner. That is what was typed before customers were records. It is put right at the next remake (`test-site.md`).
-
 ### Settings
 
 1. Sign in as the Administrator. Open Settings, at the foot of the sidebar.
@@ -101,7 +99,7 @@ About 15 minutes. Sign in as Lucy Grant.
 
 ## Part 3. Continuing Airworthiness, the Rest (Phase 1)
 
-Sign in as Lucy Grant. The sample of this part is added to the test site at its next start (REQ-294), but for the two defects and the two certificates that name certifying staff, which arrive once its database has been remade from the sample (Issue 100).
+Sign in as Lucy Grant. The sample of this part is on the test site from its first start (REQ-294).
 
 ### The Fleet
 

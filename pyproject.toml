@@ -20,6 +20,8 @@ dev = [
     "ruff>=0.8",
     "pip-audit>=2.7",
     "detect-secrets>=1.5",
+    # tests/test_test_site.py reads compose.yaml (ADR-0016).
+    "pyyaml>=6",
     "django-stubs>=5.2,<5.3",
     "pytest-django>=4.9",
     "playwright>=1.63",

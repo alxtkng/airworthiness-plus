@@ -123,7 +123,7 @@ organisation and access, with roles, two-factor sign-in, users and an access log
 
 In rough order.
 
-1. **Rent a server, when there is a budget.** Corrected 20 November 2026: this asked for access to the server. There is no existing server; his search that day found none, and there is no budget for one now. Until there is a paid server this review stays Not Ready for Sign-Off, and that is expected. The only hosting is the free test site on Render, with the sample (`operations/test-site.md`).
+1. **Rent a server, when there is a budget.** Corrected 20 November 2026: this asked for access to the server. There is no existing server; his search that day found none, and there is no budget for one now. Until there is a paid server this review stays Not Ready for Sign-Off, and that is expected. The only hosting is the free test site, with the sample (`operations/test-site.md`): on Render until 29 November 2026, and on Alex King's own computer under Docker from then (ADR-0016).
 2. **Paid services: none for now.** Corrected 20 November 2026: there is no budget, so backup storage, the penetration test (Issue 40) and Cyber Essentials Plus all wait. `operations/backup-storage-options.md` is kept for when a server is rented. Before 20 December 2026, remake the test site's free database (Issue 100).
 3. **Confirm the readings of the regulation** listed under Questions. On 19 November 2026 he asked us to decide them; each is kept as built and recorded as ours in `design-system/Decisions.md`. That is a decision to proceed, not his confirmation of the reading, so the four hazards stay Mitigated and are not marked Verified.
 4. **Confirm Level 2**, and the two ASVS items accepted for private beta on his instruction to decide (breached passwords, passkeys). The other five items of Issue 69 were met on 19 November 2026.
@@ -184,7 +184,7 @@ Each is recorded where it arose; this is the list in one place.
 | Question |
 |---|
 | Nothing is ever deleted. How long is the access log kept, and how is anything removed when its period ends or an organisation leaves, given that the application cannot delete? |
-| Where are the server and the backup storage, by country? There is no server and no backup storage. The test site is on Render in Frankfurt, Germany, and holds the sample only; its access log does record the network address of anyone who signs in or tries to |
+| Where are the server and the backup storage, by country? There is no server and no backup storage. The test site was on Render in Frankfurt, Germany, until 29 November 2026, and is now on Alex King's own computer (ADR-0016). It holds the sample only; its access log does record the network address of anyone who signs in or tries to, and while a demo link is open those requests pass through Cloudflare |
 | Is the company registered with the Information Commissioner's Office? |
 | What does CAP 562 Leaflet C-90 say, in its current issue, about the description of the system, the parallel run and the problem log? It could not be read in the build session |
 
