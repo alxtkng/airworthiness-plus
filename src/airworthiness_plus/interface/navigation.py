@@ -583,10 +583,33 @@ BOARD: tuple[Group, ...] = (
             Item(
                 "Approval and Scope",
                 "organisation",
-                inside=frozenset({"record_records_approval", "record_parallel_run"}),
+                inside=frozenset(
+                    {
+                        "record_records_approval",
+                        "record_parallel_run",
+                        "set_approval_privileges",
+                        "add_scope_line",
+                        "remove_scope_line",
+                    }
+                ),
             ),
-            Item("Changes"),
-            Item("Oversight"),
+            Item(
+                "Changes",
+                "organisation_changes",
+                inside=frozenset({"add_organisation_change", "record_change_evidence"}),
+            ),
+            Item(
+                "Oversight",
+                "authority_oversight",
+                inside=frozenset(
+                    {
+                        "add_authority_audit",
+                        "record_audit_evidence",
+                        "raise_authority_finding",
+                        "record_authority_response",
+                    }
+                ),
+            ),
             # Records and Users are ours: the acceptance records of CAP 562 C-90
             # and the accounts of REQ-005 (Decisions.md, Interface).
             Item(

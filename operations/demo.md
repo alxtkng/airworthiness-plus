@@ -278,3 +278,8 @@ Open Hazard Log and select 2026-0007. The initial risk is 12 Unacceptable. Its r
 Open Occurrence Reports and select OR-2026-002 to see the sending receipts for the trim-cable occurrence. Its initial report reached the authority on 15 November. The follow-up date is 14 December.
 
 Open Safety Reports. SR-2026-015 is awaiting assessment, and SR-2026-014 links to hazard 2026-0007. A reporter can see their submissions and private feedback under Report a Safety Issue. A Safety Manager can assess a report and record feedback.
+## Part 7. Organisation (Phase 5)
+
+### Approval and Scope
+
+Sign in as Read Only and open **Organisation → Approval and Scope**. Under Part-CAO, UK.CAO.[Number], the certificate is CAA Form 3-CAO, Unlimited, CAO.A.110(a), with 4 of 4 privileges held, each with its point. The scope of work is the board's five lines, with Not Applicable where management or review does not apply to an engine or a component. Sign in as the Administrator to see **Add to the Scope of Work** and, in the detail of each line, **Remove From the Scope**: add a fictitious component rating and remove it, and it stays under Removed From the Scope. As the second organisation's Administrator the page shows CAA Form 14 for the Part-CAMO, 3 of 6 privileges held, and CAA Form 3-145 for the Part-145, 5 of 6. Tick airworthiness review and permit to fly under the Part-CAMO and **Record Privileges**; tick permit to fly alone to see it refused with CAMO.A.125(f). Airworthiness review is still not offered to the second organisation (Decisions.md, Phase 5 Organisation).

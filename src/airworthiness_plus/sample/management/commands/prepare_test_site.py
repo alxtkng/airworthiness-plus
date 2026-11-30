@@ -46,6 +46,7 @@ from airworthiness_plus.sample import (
     tools,
     top_up,
 )
+from airworthiness_plus.sample import organisation as organisation_sample
 from airworthiness_plus.sample.management.commands.seed_sample_organisation import (
     ADMINISTRATOR,
     seed,
@@ -279,6 +280,22 @@ def bring_staffing(username: str, approval_reference: str) -> str:
     return ""
 
 
+def bring_organisation(username: str, approval_reference: str) -> str:
+    """Give an earlier test site the sample of the Organisation section, once (REQ-680)."""
+    try:
+        administrator = administrator_named(username)
+        if administrator is not None:
+            with working_for(administrator.organisation_id, administrator.id):
+                theirs = Organisation.objects.get(pk=administrator.organisation_id)
+                if theirs.approval_reference == approval_reference:
+                    count = organisation_sample.add(theirs, administrator)
+                    if count:
+                        return f"Scope of Work of the Sample Added, {count} Lines"
+    except Exception as error:
+        return f"Sample Scope of Work Not Added: {type(error).__name__}"
+    return ""
+
+
 def second_organisation() -> str:
     """Set up the second sample organisation if it can be, and say what was done.
 
@@ -426,3 +443,5 @@ class Command(BaseCommand):
             result = bring_staffing(username, reference)
             if result:
                 self.stderr.write(result)
+            if scope_result := bring_organisation(username, reference):
+                self.stdout.write(scope_result)

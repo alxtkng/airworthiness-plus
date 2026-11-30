@@ -398,3 +398,14 @@ Added on 29 November 2026 (Phase 4.5, exposition D.2). No board shows a minimum 
 ## Maintenance Check Flights
 
 Added on 29 November 2026 (Phase 4.5, exposition D.13). The sample has none: no board shows one. Tests use G-CDEF with a made-up certificate after incomplete maintenance, Elevator Trim Rigging, Flight Check Outstanding, 12 November 2026.
+## Organisation Section
+
+Added 29 November 2026 for the Organisation half of Phase 5 (Approval and Scope, Changes, Oversight), from the boards. To be confirmed by Alex King.
+
+- Approval and Scope, first organisation: the board's five lines of the scope of work, each with no limitation and no day it came into scope recorded. Aircraft, Aeroplanes, 2,730 Kilograms Maximum Take-Off Mass or Less: Maintenance Yes, Management Yes, Review Yes. Aircraft, Sailplanes and Powered Sailplanes: No, Yes, Yes. Engines, Piston Engines, Lycoming and Continental: Yes, Not Applicable, Not Applicable. Components, C14 Landing Gear and C16 Propellers: Yes, Not Applicable, Not Applicable. The board's Engines and Components show a dash for management and review; the system writes Not Applicable.
+- Approval and Scope, second organisation (made up): Part-CAMO, Aircraft, Aeroplanes, 2,730 Kilograms Maximum Take-Off Mass or Less, Management Yes, Review No. Part-145, Aircraft, A2 Aeroplanes of 5,700 Kilograms Maximum Take-Off Mass and Below, limitation Piper PA-28 Series (Lycoming); Cessna/Reims-Cessna 172/F172 Series (Lycoming); Base, Maintenance Yes, Review No. Neither approval holds the privileges that need specific approval: Part-CAMO 3 of 6 privileges held, Part-145 5 of 6.
+- Changes, first organisation, as at 18 November 2026. The nominated person application was sent on 2 November. The Piper PA-38 scope change was made on 9 November and is due for submission on 24 November. Exposition Revision 7 was made on 30 October and submitted on 5 November. The submission reference is a sample placeholder.
+
+### Oversight
+
+The first organisation's authority audit on 14 March 2025 has two Level 2 findings, closed on 9 June 2025. The product audit of G-CDEF on 2 October 2025 has no findings. The next organisation audit is planned for March 2027. These dates and counts come from the Oversight board. The example finding text, report references, initial deadlines, plan and submission dates are synthetic. The product audit is entered as closed on the day of the audit for this sample. The example owner is another person in the sample organisation and the sample Administrator records verification.

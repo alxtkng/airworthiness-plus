@@ -354,3 +354,50 @@ REQ-530,Compliance Monitoring,Must,Test,"management_system models, findings, ser
 REQ-531,Compliance Monitoring,Must,Test,"management_system models, findings, services and views",tests/test_management_system.py,"Decisions.md, Phase 5 Management System",Tested
 REQ-532,Management System,Must,Test,"management_system migrations, access rules, navigation and export registry",tests/test_management_system.py; tests/test_safety_reports.py; tests/test_roles.py,"Decisions.md, Phase 5 Management System",Tested
 REQ-533,Management System,Must,Test,"management_system migrations, access rules, navigation and export registry",tests/test_management_system.py; tests/test_safety_reports.py; tests/test_roles.py,"Decisions.md, Phase 5 Management System",Tested
+REQ-680,"Organisation, Approval and Scope",Must,Test,"organisations.scope.certificates, CERTIFICATE; organisations/approval_and_scope.html","test_approval_scope: the_part_cao_certificate_is_as_the_board_gives_it, the_second_organisations_certificates_name_their_forms","Decisions.md, Phase 5 Organisation",Tested
+REQ-681,"Organisation, Approval and Scope",Must,Test,organisations.scope.CATALOGUE; PrivilegeLine,"test_approval_scope: the_part_cao_certificate_is_as_the_board_gives_it, a_privilege_not_held_is_shown_as_not_held, the_second_organisations_certificates_name_their_forms","Decisions.md, Phase 5 Organisation",Tested
+REQ-682,"Organisation, Approval and Scope",Must,Test,"Approval.privileges; ApprovalPrivilege; organisations.scope.set_privileges; scope_views.set_privileges; constraints approval_privileges_are_those_of_the_approval, approval_permit_to_fly_needs_review","test_approval_scope: the_administrator_records_the_privileges_of_a_part_camo, the_database_holds_each_approval_to_its_own_privileges, the_privileges_of_a_part_cao_are_not_changed_on_the_page, a_privilege_a_line_relies_on_is_not_taken_away, only_the_administrator_changes_the_approval_and_scope","Decisions.md, Phase 5 Organisation",Tested
+REQ-683,"Organisation, Approval and Scope",Must,Test,"ScopeLine; organisations.scope.add_line, applies; organisations_scope_line_rules trigger; sample.organisation","test_approval_scope: the_scope_of_work_is_the_boards_table, each_column_applies_as_the_approval_and_the_class_say, the_database_holds_a_line_to_its_approval_and_privileges, a_line_that_does_not_agree_is_refused_on_the_page, another_organisations_approval_and_scope_are_not_seen_or_changed","Decisions.md, Phase 5 Organisation",Tested
+REQ-684,"Organisation, Approval and Scope",Must,Test,"ScopeLine.removed_on; organisations.scope.remove_line; organisations_scope_line_rules trigger","test_approval_scope: the_administrator_adds_a_line_and_removes_it_and_it_stays, what_a_line_says_is_never_altered_and_it_is_removed_once, the_sample_is_added_once","Decisions.md, Phase 5 Organisation",Tested
+REQ-685,Organisation Changes,Must,Test,OrganisationChange and changes_page,test_organisation_changes: test_cao_own_procedure_notification_and_isolation,Changes board,Tested
+REQ-686,Organisation Changes,Must,Test,changes.validate_change,test_organisation_changes: test_prior_change_requires_approval_before_implementation,CAO.B.065(a) and CAMO.A.130(b) and 145.A.85(b),Tested
+REQ-687,Organisation Changes,Must,Golden,changes.notification_deadline and status,test_organisation_changes: test_cao_submission_deadline and test_cao_own_procedure_notification_and_isolation,CAO.A.105(b),Tested
+REQ-688,Organisation Changes,Must,Test,changes.add_evidence and change_views.record_change_evidence,test_organisation_changes: test_cao_submission_deadline and test_cao_own_procedure_notification_and_isolation,CAMO.A.130(c) and 145.A.85(c),Tested
+REQ-500,Management System,Must,Test,accounts.roles and migration 0010,test_roles.py role matrix and database constraints,"Decisions.md, Phase 5 Management System",Tested
+REQ-501,Occurrence Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-502,Occurrence Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-503,Occurrence Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-504,Occurrence Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-505,Occurrence Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-506,Safety Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-507,Safety Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-508,Safety Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-509,Safety Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-510,Safety Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-511,Hazard Log,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-512,Hazard Log,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-513,Hazard Log,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-514,Hazard Log,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-515,Hazard Log,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-516,Hazard Log,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-517,Hazard Log,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-520,Actions,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-521,Actions,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-522,Actions,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-523,Actions,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-524,Compliance Monitoring,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-525,Compliance Monitoring,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-526,Compliance Monitoring,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-527,Compliance Monitoring,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-528,Compliance Monitoring,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-529,Compliance Monitoring,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-530,Compliance Monitoring,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-531,Compliance Monitoring,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-532,Management System,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-533,Management System,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-689,Organisation Oversight,Must,Test,AuthorityAudit and Oversight board,test_authority_oversight: test_authority_sample_and_level_one_urgency,Oversight board and Phase 5 Organisation Regulation Facts,Tested
+REQ-690,Organisation Oversight,Must,Test,oversight.services.record_audit,test_authority_oversight: test_authority_audit_and_finding_from_plan_to_closure,Oversight board and Phase 5 Organisation Regulation Facts,Tested
+REQ-691,Organisation Oversight,Must,Golden,oversight.services.initial_period and raise_finding,test_authority_oversight: test_level_two_initial_period_bounds and test_authority_sample_and_level_one_urgency,Oversight board and Phase 5 Organisation Regulation Facts,Tested
+REQ-692,Organisation Oversight,Must,Test,AuthorityFinding and respond,test_authority_oversight: test_authority_audit_and_finding_from_plan_to_closure,Oversight board and Phase 5 Organisation Regulation Facts,Tested
+REQ-693,Organisation Oversight,Must,Test,AuthorityFinding extension and respond,test_authority_oversight: test_authority_audit_and_finding_from_plan_to_closure,Oversight board and Phase 5 Organisation Regulation Facts,Tested
+REQ-694,Organisation Oversight,Must,Test,AuthorityFinding verification and export registry,test_authority_oversight: test_authority_audit_and_finding_from_plan_to_closure and test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it,Oversight board and Phase 5 Organisation Regulation Facts,Tested

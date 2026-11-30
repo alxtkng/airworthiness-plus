@@ -383,7 +383,7 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
             critical=True,
         )
     with working_for(sample.ours.id, sample.administrator.id):
-        from airworthiness_plus.organisations import approvals
+        from airworthiness_plus.organisations import approvals, scope
 
         approvals.record(
             sample.ours,
@@ -391,6 +391,44 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
             reference="[Part-145 Reference]",
         )
         approval = Approval.objects.get(approval=ApprovalType.PART_145)
+        from airworthiness_plus.organisations.models import ChangeCategory, OrganisationChange
+        from airworthiness_plus.oversight.models import AuthorityAudit, AuthorityFinding
+
+        audit = AuthorityAudit.objects.create(
+            organisation=sample.ours,
+            approval=approval,
+            title="Sample Audit",
+            audited_on=date(2026, 11, 2),
+            report_reference="Sample CAA Report",
+        )
+        AuthorityFinding.objects.create(
+            organisation=sample.ours,
+            audit=audit,
+            reference="Sample-F1",
+            title="Sample Finding",
+            level="Level 2",
+            raised_on=date(2026, 11, 2),
+            due_on=date(2026, 12, 2),
+            owner=sample.lucy.person,
+        )
+
+        OrganisationChange.objects.create(
+            organisation=sample.ours,
+            approval=approval,
+            title="Exposition Revision",
+            category=ChangeCategory.OWN,
+            basis="Exposition Change Procedure",
+            made_on=date(2026, 11, 9),
+            procedure_due_on=date(2026, 11, 23),
+        )
+        scope.add_line(
+            approval,
+            scope_class="Aircraft",
+            rating="Piper PA-28 Series (Lycoming)",
+            maintenance=scope.YES,
+            management=scope.NOT_APPLICABLE,
+            review=scope.NO,
+        )
         demand = staffing_services.record_demand(
             actor=sample.planner,
             approval=approval,

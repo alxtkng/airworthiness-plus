@@ -323,6 +323,7 @@ def test_every_table_is_under_the_record_rules() -> None:
         "management_system_safetysubmission": ["safety_feedback_write", "safety_original_read"],
     }
     extra_triggers = {
+        "organisations_scopeline": {"scope_line_rules"},
         "logistics_receipt": {"receipt_rules"},
         "logistics_receivingcheck": {"receiving_check_rules"},
         "logistics_receivingdisposition": {

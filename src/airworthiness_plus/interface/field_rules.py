@@ -36,6 +36,7 @@ from airworthiness_plus.management_system import forms as management
 from airworthiness_plus.management_system import report_forms
 from airworthiness_plus.modifications import forms as modifications
 from airworthiness_plus.organisations import forms as organisations
+from airworthiness_plus.oversight import forms as oversight
 from airworthiness_plus.people import forms as people
 from airworthiness_plus.permits import forms as permits
 from airworthiness_plus.planning import forms as planning
@@ -279,6 +280,16 @@ WRITES: dict[str, Sets] = {
     "change_organisation_details": (organisations.DetailsForm,),
     "record_approval_held": (organisations.ApprovalHeldForm,),
     "end_approval_held": (organisations.EndApprovalForm,),
+    # Approval and Scope (REQ-682 to REQ-684).
+    "add_authority_audit": (oversight.AuditForm,),
+    "record_audit_evidence": (oversight.AuditEvidence,),
+    "raise_authority_finding": (oversight.FindingForm,),
+    "record_authority_response": (oversight.ResponseForm,),
+    "add_organisation_change": (organisations.OrganisationChangeForm,),
+    "record_change_evidence": (organisations.ChangeEvidenceForm,),
+    "set_approval_privileges": (organisations.PrivilegesForm,),
+    "add_scope_line": (organisations.ScopeLineForm,),
+    "remove_scope_line": (organisations.RemoveScopeLineForm,),
     "set_lead_times": (organisations.LeadTimesForm,),
     "set_reweigh_threshold": (organisations.ReweighThresholdForm,),
     "set_deferral_limits": (organisations.DeferralLimitsForm,),
@@ -415,6 +426,8 @@ READS = frozenset(
         "import_report",
         "problem_log",
         "organisation",
+        "organisation_changes",
+        "authority_oversight",
         "settings",
         "users",
         "access_log",

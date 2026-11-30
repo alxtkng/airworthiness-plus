@@ -29,7 +29,9 @@ from airworthiness_plus.maintenance_data import views as data
 from airworthiness_plus.management_system import occurrence_views, safety_views
 from airworthiness_plus.management_system import views as management
 from airworthiness_plus.modifications import views as modifications
+from airworthiness_plus.organisations import change_views, scope_views
 from airworthiness_plus.organisations import views as settings
+from airworthiness_plus.oversight import views as oversight
 from airworthiness_plus.people import views as people
 from airworthiness_plus.permits import views as permits
 from airworthiness_plus.planning import views as planning
@@ -968,7 +970,45 @@ urlpatterns: list[URLPattern | URLResolver] = [
     path("problem-log/", acceptance.problem_log, name="problem_log"),
     path("problem-log/add/", acceptance.add_problem, name="add_problem"),
     path("problem-log/<uuid:problem_id>/notes/", acceptance.add_note, name="add_problem_note"),
+    path("organisation/oversight/", oversight.oversight, name="authority_oversight"),
+    path(
+        "organisation/oversight/audits/", oversight.add_authority_audit, name="add_authority_audit"
+    ),
+    path(
+        "organisation/oversight/audits/<uuid:audit_id>/record/",
+        oversight.record_audit_evidence,
+        name="record_audit_evidence",
+    ),
+    path(
+        "organisation/oversight/audits/<uuid:audit_id>/findings/",
+        oversight.raise_authority_finding,
+        name="raise_authority_finding",
+    ),
+    path(
+        "organisation/oversight/findings/<uuid:finding_id>/response/",
+        oversight.record_authority_response,
+        name="record_authority_response",
+    ),
+    path("organisation/changes/", change_views.changes_page, name="organisation_changes"),
+    path("organisation/changes/add/", change_views.add_change, name="add_organisation_change"),
+    path(
+        "organisation/changes/<uuid:change_id>/evidence/",
+        change_views.record_change_evidence,
+        name="record_change_evidence",
+    ),
     path("organisation/", acceptance.organisation_page, name="organisation"),
+    # Approval and Scope (REQ-680 to REQ-684).
+    path(
+        "organisation/approvals/<uuid:approval_id>/privileges/",
+        scope_views.set_privileges,
+        name="set_approval_privileges",
+    ),
+    path("organisation/scope/add/", scope_views.add_line, name="add_scope_line"),
+    path(
+        "organisation/scope/<uuid:line_id>/remove/",
+        scope_views.remove_line,
+        name="remove_scope_line",
+    ),
     path("organisation/approval/", acceptance.record_approval, name="record_records_approval"),
     path("organisation/parallel-run/", acceptance.record_parallel_run, name="record_parallel_run"),
     path("settings/", settings.settings_page, name="settings"),

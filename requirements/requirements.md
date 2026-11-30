@@ -526,6 +526,26 @@ Phase 4.5 finishes Logistics and gives each Part-CAO exposition chapter that was
 | REQ-492 | Alongside the source flight and its reports, transcribe times, flying hours, landings, fuel, oil, pre-flight signatory, commander and any signed nil-defect entry. Identify the original page. | AMC M.A.306(a), Section 3; REQ-304, REQ-305 | Must | Test |
 | REQ-493 | Keep one detail entry per flight and check its running total against surrounding flights of the same aircraft, including flights entered out of order. | AMC M.A.306(a), Section 3(iv); transcription checks (D) | Must | Test |
 | REQ-494 | Restrict the system record to the Continuing Airworthiness Manager and flight details to the roles permitted to transcribe flight records. Preserve the original entries and include both in the organisation and aircraft exports. | CAO.A.075(b)(9); REQ-006, REQ-134 | Must | Test |
+### Organisation, Approval and Scope (Phase 5)
+
+The Approval and Scope board (`canvas/Approval.dc.html`). Read in the Civil Aviation Authority's text of UK Regulation (EU) No 1321/2014, fifth edition, amendment 2, September 2026, on 29 November 2026 (Decisions.md, Phase 5 Organisation).
+
+| ID | Requirement | Source | Priority | Verification |
+|---|---|---|---|---|
+| REQ-680 | Approval and Scope shows the certificate of each approval held, the one the organisation was set up with first: its reference, its form (CAA Form 3-CAO, CAA Form 14 or CAA Form 3-145), that it is of unlimited duration with the point that says so, and how many of the approval's privileges are held, as 4 of 4 | CAO.A.020(b), CAO.B.050, CAO.A.110(a); CAMO.A.125(a), CAMO.B.310(e)(1), (g); 145.B.310(e)(1), (g); Approval and Scope board | Must | Test |
+| REQ-681 | Each approval's privileges are listed with the point that gives each and whether it is held: CAO.A.095(a) to (d) for a Part-CAO, read from the organisation record; CAMO.A.125(d)(1), (3), (4), (5), (e) and (f) for a Part-CAMO; 145.A.75(a) to (f) for a Part-145. A privilege every holder of the approval has is shown as held With the Approval | CAO.A.095; CAMO.A.125(d) to (f); 145.A.75 | Must | Test |
+| REQ-682 | The Administrator records which of a Part-CAMO's or a Part-145's privileges that need specific approval are held: limited tasks with subcontracted organisations, airworthiness review and permit to fly (CAMO.A.125(d)(3), (e), (f)), and airworthiness review of Part-ML aircraft (145.A.75(f)). The database refuses a privilege the approval cannot carry and a permit to fly without airworthiness review. A privilege that a current line of the scope relies on is not taken away. The privileges of a Part-CAO stay as set up. Recording a privilege does not open airworthiness review to the organisation (REQ-200) | CAMO.A.125(d)(3), (e), (f); 145.A.75(f); Decisions.md, Phase 0 (privileges of the other approvals) | Must | Test |
+| REQ-683 | The scope of work of each approval is a table of lines: class, rating, limitation, and whether maintenance, management and review are within it, each Yes, No or Not Applicable. The classes are Aircraft, Engines, Components and Non-Destructive Testing, and Aircraft alone for a Part-CAMO. Maintenance does not apply to a Part-CAMO, management not to a Part-145, and management and review only to aircraft. Yes needs the privilege held. The service and the database both hold these rules. The page says that the exposition defines the exact limits | Appendix I to Part-CAO, points (a) to (e); Appendix II to Part-145, points (a) to (c), (l); CAMO.A.125(c); AMC1 CAO.A.025 (A.4); Approval and Scope board | Must | Test |
+| REQ-684 | The Administrator adds a line to the scope, and records the day a line was removed. What a line says is never altered and its removal is recorded once, by the database; a removed line is kept and listed under Removed From the Scope | REQ-131; CAP 562 C-90; Decisions.md, Phase 5 Organisation | Must | Test |
+
+### Organisation Changes
+
+| ID | Requirement | Source | Priority | Verification |
+|---|---|---|---|---|
+| REQ-685 | The Administrator records a change against an approval held, its category and its regulatory or exposition basis. The Changes board shows its route, dates and status to readers of the organisation's records. | CAO.A.105, CAMO.A.130, 145.A.85, Changes board | Must | Test |
+| REQ-686 | A prior-approval change records application and formal approval evidence before implementation. Implementation cannot predate approval. | CAO.B.065(a), CAMO.A.130(b), 145.A.85(b) | Must | Test |
+| REQ-687 | For a change under its own Part-CAO procedure, calculate the deadline for submission of the description and corresponding exposition amendments as the implementation date plus 15 calendar days. Keep and distinguish late submissions. | CAO.A.105(b), Changes board | Must | Golden |
+| REQ-688 | For Part-CAMO and Part-145 changes under their own approved procedure, show the recorded procedure deadline and actual submission. Preserve recorded evidence and scope each change to the organisation and approval. | CAMO.A.130(c), 145.A.85(c), ADR-0002 | Must | Test |
 ## Canvas Build, Phase 5 Management System
 
 The Occurrence Reports, Compliance Monitoring, Actions, Hazard Log, Safety Reports and Report a Safety Issue boards (`canvas/Occurrences.dc.html`, `Audit.dc.html`, `Actions.dc.html`, `Reports.dc.html`, `SafetyReport.dc.html`; the Hazard Log is the hazard table of `Actions.dc.html` and the Hazard Log boards of `canvas.json`). Read against the UK text on 29 November 2026; Decisions.md, Phase 5 Management System. Approval and Scope, Changes and Oversight are built under REQ-680 to REQ-699.
@@ -564,3 +584,14 @@ The Occurrence Reports, Compliance Monitoring, Actions, Hazard Log, Safety Repor
 | REQ-531 | The Compliance Monitoring page shows the cycle, audits complete of the total, findings open, Level 1 findings, the findings filtered All, Open, Awaiting Verification and Closed, the audit programme and the finding levels | Compliance Monitoring board | Must | Test |
 | REQ-532 | Every Management System record is under the record rules: row-level security, the hashed history, no delete, references only within the organisation, the export, the role matrix and `architecture/fields-by-action.md` | ADR-0002; REQ-002, REQ-130, REQ-134; CAP 562 C-90 | Must | Test |
 | REQ-533 | The five Management System pages appear in the sidebar as built, for Part-CAO, Part-CAMO and Part-145 alike | Decisions.md, Canvas Build, decision 5; Sidebar board | Must | Test |
+
+### Organisation Oversight
+
+| ID | Requirement | Source | Priority | Verification |
+|---|---|---|---|---|
+| REQ-689 | Record planned and actual authority audits against the affected approval. Show the recorded next audit month, oversight cycle guidance and count of open authority findings. | Oversight board, CAO.B.055, CAMO.B.305, 145.B.305 | Must | Test |
+| REQ-690 | Record actual audit and report evidence. Close an audit only after all its authority findings have closed. Retain the dated audit history. | CAO.B.055, CAMO.B.305, 145.B.305; Organisation Oversight decision | Must | Test |
+| REQ-691 | Record the written authority finding, level, owner and initial deadline. Level 1 shows immediate authority action. An initial Level 2 deadline is the authority's date and is no more than three calendar months from written communication. | CAO.A.115, CAO.B.060, CAMO.B.350, 145.B.350 | Must | Golden |
+| REQ-692 | Record the root cause, correction, corrective action plan and evidence submission in the finding shape shared with Compliance Monitoring. | CAO.A.115(c), CAMO.A.150, 145.A.95 | Must | Test |
+| REQ-693 | For Level 2, retain the initial deadline when the authority extends its agreed correction period, record the extension reference, and flag a missed current deadline. | CAO.B.060(a)(2), CAMO.B.350(d)(2), 145.B.350(e)(2) | Must | Test |
+| REQ-694 | Record the authority closure reference, date and verification. Preserve scoped history and include audits and findings in organisation exports. | Organisation Oversight decision, ADR-0002, CAO.B.055(e), CAMO.B.350, 145.B.350 | Must | Test |
