@@ -70,6 +70,15 @@ def review_certificate_lead_days(calendar_days: int, earlier_alert_days: int | N
     return max(calendar_days, earlier_alert_days)
 
 
+def calendar_flag(remaining_days: int, lead_days: int) -> Flag:
+    """Mark a calendar limit Due Soon from the organisation's lead time (REQ-055)."""
+    if remaining_days < 0:
+        return Flag.OVERDUE
+    if remaining_days == 0:
+        return Flag.DUE
+    return Flag.DUE_SOON if remaining_days <= lead_days else Flag.NONE
+
+
 def limit_flag(limit: Limit, thresholds: Thresholds) -> Flag:
     """Return the flag for one limit (REQ-055, REQ-056).
 

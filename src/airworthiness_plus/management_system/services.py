@@ -29,7 +29,8 @@ from airworthiness_plus.organisations import approvals
 from airworthiness_plus.organisations.models import ApprovalType, Organisation
 from airworthiness_plus.people.models import Person
 from airworthiness_rules import risk
-from airworthiness_rules.dates import add_months
+from airworthiness_rules.dates import add_months, days_between
+from airworthiness_rules.programme import calendar_flag
 
 __all__ = ["RefusedError"]
 
@@ -47,15 +48,7 @@ def _lock(organisation: Organisation) -> None:
 
 
 def _due(day: date, on: date, lead_days: int) -> str:
-    """Return Overdue, Due or Due Soon for a day, or nothing (REQ-055; Interface)."""
-    left = (day - on).days
-    if left < 0:
-        return OVERDUE
-    if left == 0:
-        return DUE
-    if left <= lead_days:
-        return DUE_SOON
-    return ""
+    return calendar_flag(days_between(on, day), lead_days).value
 
 
 def compliance_post(organisation: Organisation) -> str:

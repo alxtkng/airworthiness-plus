@@ -21,7 +21,7 @@ the regulation either: its due day is the organisation's.
 from datetime import date
 
 from airworthiness_rules.dates import add_days, add_years, days_between
-from airworthiness_rules.programme import Flag
+from airworthiness_rules.programme import Flag, calendar_flag
 
 AUTHORITY_SUBMISSION_DAYS = 15
 """CAO.A.105(b): within 15 days from the day on which the change took place."""
@@ -59,15 +59,5 @@ def reading_flag(today: date, due_on: date | None, *, outstanding: int, lead_day
 
 
 def date_flag(today: date, due_on: date, lead_days: int) -> Flag:
-    """Return Overdue after ``due_on``, Due on it, Due Soon from ``lead_days`` before it.
-
-    Used for a document's next review and an amendment to send (REQ-541, REQ-544).
-    """
-    left = days_left(today, due_on)
-    if left < 0:
-        return Flag.OVERDUE
-    if left == 0:
-        return Flag.DUE
-    if left <= lead_days:
-        return Flag.DUE_SOON
-    return Flag.NONE
+    """Return the flag for a document review or amendment to send (REQ-541, REQ-544)."""
+    return calendar_flag(days_left(today, due_on), lead_days)

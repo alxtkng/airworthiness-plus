@@ -36,7 +36,7 @@ from dataclasses import dataclass, replace
 from datetime import date
 
 from airworthiness_rules.dates import add_months, days_between
-from airworthiness_rules.programme import Flag
+from airworthiness_rules.programme import Flag, calendar_flag
 
 RECURRENT = "Recurrent"
 
@@ -166,10 +166,5 @@ def next_due(cycle: Cycle, *, joined: date | None, completions: Iterable[Complet
 
 
 def training_flag(today: date, due: date, lead_days: int) -> Flag:
-    """Return the flag of a due date: Overdue after it, Due on it, Due Soon within the lead time."""
-    remaining = days_between(today, due)
-    if remaining < 0:
-        return Flag.OVERDUE
-    if remaining == 0:
-        return Flag.DUE
-    return Flag.DUE_SOON if remaining <= lead_days else Flag.NONE
+    """Return the flag for the training due date."""
+    return calendar_flag(days_between(today, due), lead_days)
