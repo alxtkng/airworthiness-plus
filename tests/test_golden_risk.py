@@ -78,3 +78,11 @@ def test_more_likely_or_more_severe_is_never_a_lower_class(severity: int, likeli
     assert order.index(risk.assess(severity, likelihood + 1).risk_class) >= here
     if severity < 5:
         assert order.index(risk.assess(severity + 1, likelihood).risk_class) >= here
+
+
+@pytest.mark.parametrize("severity,likelihood", [(True, 2), (3, 2.0), (None, 4), (2.5, 4)])
+def test_values_outside_integer_scale_have_no_matrix_cell(
+    severity: object, likelihood: object
+) -> None:
+    with pytest.raises(ValueError):
+        risk.assess(severity, likelihood)  # type: ignore[arg-type]

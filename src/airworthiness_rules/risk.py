@@ -58,6 +58,6 @@ class Risk:
 def assess(severity: int, likelihood: int) -> Risk:
     """Return the risk of a severity and a likelihood, each from 1 to 5."""
     for name, value in (("Severity", severity), ("Likelihood", likelihood)):
-        if value not in SEVERITY:
+        if type(value) is not int or value not in SEVERITY:
             raise ValueError(f"{name} Is From 1 to 5")
     return Risk(severity, likelihood, severity * likelihood, _MATRIX[severity][likelihood - 1])
