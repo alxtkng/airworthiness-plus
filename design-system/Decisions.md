@@ -477,6 +477,7 @@ Decided 18 November 2026 (REQ-006, REQ-007). Write access by role is a condition
 | Record Minimum Equipment List | No | Yes | No | No | No |
 | Link a Deferral to the Minimum Equipment List | No | Yes | No | Yes | No |
 | Record Maintenance Check Flight | No | Yes | No | Yes | No |
+| Record Technical Log System | No | Yes | No | No | No |
 | Plan Work Package | No | Yes | No | Yes | No |
 | Record Work Card Evidence | No | Yes | No | Yes | No |
 | Record Work Order | No | Yes | No | Yes | No |

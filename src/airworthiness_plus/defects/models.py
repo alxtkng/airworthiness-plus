@@ -359,3 +359,107 @@ class FlightReportRelease(Record):
         FlightReport, on_delete=models.PROTECT, related_name="certification"
     )
     release = models.ForeignKey("releases.Release", on_delete=models.PROTECT, related_name="+")
+
+
+# The technical log, Part-CAO exposition E.4 (REQ-489 to REQ-494). M.A.306(a): for commercial
+# air transport, commercial specialised operations and commercial training, the operator
+# uses a technical log with information about each flight, the current release, the next
+# maintenance due, the outstanding deferred defects and maintenance support guidance; (b) its
+# initial issue is approved by the Civil Aviation Authority and its amendments are managed
+# under CAO.A.025(c). CAO.A.075(b)(9): the CAO archives it where there is one.
+
+
+class LogBasis(models.TextChoices):
+    """Why the aircraft has a technical log (M.A.306(a))."""
+
+    COMMERCIAL_AIR_TRANSPORT = "Commercial Air Transport", "Commercial Air Transport"
+    SPECIALISED = "Commercial Specialised Operations", "Commercial Specialised Operations"
+    TRAINING = "Commercial Training Organisation", "Commercial Training Organisation"
+    CHOSEN = "Kept by the Owner's Choice", "Kept by the Owner's Choice"
+
+
+REQUIRED_BASES = (
+    LogBasis.COMMERCIAL_AIR_TRANSPORT,
+    LogBasis.SPECIALISED,
+    LogBasis.TRAINING,
+)
+
+
+class TechnicalLogSystem(Record):
+    """One version of an aircraft's technical log system. The latest stands."""
+
+    organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
+    aircraft = models.ForeignKey(Aircraft, on_delete=models.PROTECT, related_name="+")
+    basis = models.CharField(
+        "Why There Is a Technical Log", max_length=60, choices=LogBasis.choices
+    )
+    operator = models.CharField("Operator Name and Address", max_length=300)
+    reference = models.CharField("Technical Log System Reference", max_length=150)
+    approval_reference = models.CharField(
+        "Civil Aviation Authority Approval of the Initial Issue", max_length=150, blank=True
+    )
+    approved_on = models.DateField("Approved On", null=True, blank=True)
+    amendment_procedure = models.CharField(
+        "Exposition Procedure for Amendments", max_length=200, blank=True
+    )
+    support = models.CharField("Maintenance Support Information", max_length=600)
+    effective_on = models.DateField("Effective From")
+    recorded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-effective_on", "-recorded_at"]
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(basis__in=LogBasis.values)
+                & ~Q(operator="")
+                & ~Q(reference="")
+                & ~Q(support="")
+                & (
+                    Q(basis=LogBasis.CHOSEN)
+                    | (
+                        ~Q(approval_reference="")
+                        & Q(approved_on__isnull=False)
+                        & ~Q(amendment_procedure="")
+                    )
+                ),
+                name="technical_log_system_required_one_is_approved",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.reference
+
+
+class FlightDetail(Record):
+    """What the technical log holds of one flight, beyond its reference and places."""
+
+    organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
+    flight = models.OneToOneField(FlightEvent, on_delete=models.PROTECT, related_name="detail")
+    took_off_at = models.TimeField("Take-Off Time")
+    landed_at = models.TimeField("Landing Time")
+    flight_hours = models.DecimalField("Flight Time in Hours", max_digits=5, decimal_places=1)
+    landings = models.PositiveSmallIntegerField("Landings")
+    total_hours = models.DecimalField(
+        "Running Total of Flying Hours", max_digits=8, decimal_places=1
+    )
+    fuel = models.CharField("Fuel Uplifted and on Board", max_length=200)
+    oil = models.CharField("Oil Uplifted", max_length=100)
+    pre_flight_by = models.CharField("Pre-Flight Inspection Signed By", max_length=200)
+    commander = models.CharField("Commander", max_length=200)
+    nil_defects = models.BooleanField("Commander Signed for No Defects")
+    source_reference = models.CharField("Technical Log Page", max_length=150)
+    recorded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(flight_hours__gt=0, flight_hours__lte=24, landings__gte=1)
+                & Q(total_hours__gte=F("flight_hours"))
+                & ~Q(fuel="")
+                & ~Q(oil="")
+                & ~Q(pre_flight_by="")
+                & ~Q(commander="")
+                & ~Q(source_reference=""),
+                name="flight_detail_is_complete",
+            ),
+        ]

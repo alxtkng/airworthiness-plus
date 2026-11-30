@@ -544,6 +544,11 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
         flight_services.record_result(
             check, flown_on=date(2026, 11, 14), outcome="Not Satisfactory", findings="Trim Heavy"
         )
+    # The technical log system and the details of a flight (REQ-489 to REQ-494).
+    from airworthiness_plus.sample import procedures
+
+    with working_for(sample.ours.id, sample.lucy.id):
+        procedures.add_technical_log(sample.ours, sample.lucy)
     return fleet
 
 

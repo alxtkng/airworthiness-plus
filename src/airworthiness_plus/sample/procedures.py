@@ -5,12 +5,20 @@ Each part is added once, only where the organisation holds no record of its kind
 nothing that exists is changed.
 """
 
-from datetime import date
+from datetime import date, time
+from decimal import Decimal
 
 from django.db import transaction
 
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.aircraft.models import Aircraft
+from airworthiness_plus.defects import technical_log
+from airworthiness_plus.defects.models import (
+    FlightDetail,
+    FlightEvent,
+    LogBasis,
+    TechnicalLogSystem,
+)
 from airworthiness_plus.equipment_lists import services as list_services
 from airworthiness_plus.equipment_lists.models import EquipmentList
 from airworthiness_plus.fabrication import services as fabrication_services
@@ -176,4 +184,49 @@ def add_equipment_lists(organisation: Organisation, actor: User) -> int:
             interval_days=10,
             maintenance_procedure="Radio Isolated and Placarded",
         )
+        return 1
+
+
+def add_technical_log(organisation: Organisation, actor: User) -> int:
+    """G-BXYZ's technical log system and one flight of it. Return systems added."""
+    with working_for(organisation.id, actor.id), transaction.atomic():
+        organisation = Organisation.objects.select_for_update(no_key=True).get(pk=organisation.pk)
+        if not _primary(organisation) or TechnicalLogSystem.objects.exists():
+            return 0
+        aircraft = Aircraft.objects.filter(registration="G-BXYZ").first()
+        if aircraft is None:
+            return 0
+        technical_log.record_system(
+            aircraft,
+            basis=LogBasis.TRAINING,
+            operator="[Sample Flying School], [Sample Address]",
+            reference="[Technical Log System Reference], Issue 1",
+            approval_reference="[Approval of the Initial Issue]",
+            approved_on=date(2026, 10, 1),
+            amendment_procedure="Exposition E.4, Technical Log",
+            support="[Sample Out of Hours Telephone], on the Inside Cover of the Log",
+            effective_on=date(2026, 10, 2),
+        )
+        flight, _ = FlightEvent.objects.get_or_create(
+            organisation=organisation,
+            aircraft=aircraft,
+            reference="[Technical Log Page 0001]",
+            flown_on=date(2026, 11, 16),
+            defaults={"departure": "[Sample Airfield]", "arrival": "[Sample Airfield]"},
+        )
+        if not FlightDetail.objects.filter(flight=flight).exists():
+            technical_log.record_detail(
+                flight,
+                took_off_at=time(9, 10),
+                landed_at=time(10, 25),
+                flight_hours=Decimal("1.3"),
+                landings=3,
+                total_hours=Decimal("4321.3"),
+                fuel="[Sample Uplift], [Sample Fuel on Board]",
+                oil="[Sample Oil Uplift]",
+                pre_flight_by="[Sample Pilot]",
+                commander="[Sample Pilot]",
+                nil_defects=True,
+                source_reference="[Technical Log Page 0001]",
+            )
         return 1

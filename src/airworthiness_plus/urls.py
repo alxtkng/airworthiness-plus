@@ -683,6 +683,16 @@ urlpatterns: list[URLPattern | URLResolver] = [
         aircraft_records.link_report_release,
         name="link_technical_log_release",
     ),
+    path(
+        "aircraft/<uuid:aircraft_id>/technical-log/system/",
+        aircraft_records.record_technical_log_system,
+        name="record_technical_log_system",
+    ),
+    path(
+        "aircraft/<uuid:aircraft_id>/technical-log/flights/<uuid:flight_id>/details/",
+        aircraft_records.record_flight_detail,
+        name="record_technical_log_flight_detail",
+    ),
     path("aircraft/add/", aircraft.add_aircraft, name="add_aircraft"),
     path("aircraft/<uuid:aircraft_id>/", aircraft.aircraft_page, name="aircraft"),
     path("aircraft/<uuid:aircraft_id>/details/", aircraft.record_details, name="aircraft_details"),

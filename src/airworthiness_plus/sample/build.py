@@ -662,4 +662,5 @@ def build(ours: Organisation, administrator: User) -> Staff:
     procedures.add_permits(ours, administrator)
     procedures.add_fabrication(ours, administrator)
     procedures.add_equipment_lists(ours, administrator)
+    procedures.add_technical_log(ours, administrator)
     return people

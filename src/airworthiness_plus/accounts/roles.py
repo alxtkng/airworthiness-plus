@@ -75,6 +75,7 @@ class Action(Enum):
     RECORD_EQUIPMENT_LIST = "Record Minimum Equipment List"
     LINK_LIST_DEFERRAL = "Link a Deferral to the Minimum Equipment List"
     RECORD_CHECK_FLIGHT = "Record Maintenance Check Flight"
+    RECORD_TECHNICAL_LOG_SYSTEM = "Record Technical Log System"
     PLAN_WORK_PACKAGE = "Plan Work Package"
     RECORD_WORK_CARD = "Record Work Card Evidence"
     RECORD_WORK_ORDER = "Record Work Order"
@@ -146,6 +147,7 @@ MATRIX: dict[Action, frozenset[Role]] = {
     Action.RECORD_EQUIPMENT_LIST: frozenset({_MANAGER}),
     Action.LINK_LIST_DEFERRAL: frozenset({_MANAGER, _RECORDS}),
     Action.RECORD_CHECK_FLIGHT: frozenset({_MANAGER, _RECORDS}),
+    Action.RECORD_TECHNICAL_LOG_SYSTEM: frozenset({_MANAGER}),
     Action.PLAN_WORK_PACKAGE: frozenset({_MANAGER, _RECORDS}),
     Action.RECORD_WORK_CARD: frozenset({_MANAGER, _RECORDS}),
     Action.RECORD_WORK_ORDER: frozenset({_MANAGER, _RECORDS}),

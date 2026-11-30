@@ -252,6 +252,7 @@ def bring_logistics_close_out(administrator: User) -> list[str]:
         ("Permits to Fly", procedures.add_permits),
         ("Fabricated Parts", procedures.add_fabrication),
         ("Minimum Equipment Lists", procedures.add_equipment_lists),
+        ("Technical Log Systems", procedures.add_technical_log),
     ):
         try:
             with working_for(administrator.organisation_id, administrator.id):

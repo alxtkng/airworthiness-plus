@@ -138,6 +138,8 @@ BOARD: tuple[Group, ...] = (
                         "transcribe_technical_log_report",
                         "technical_log_report",
                         "link_technical_log_release",
+                        "record_technical_log_system",
+                        "record_technical_log_flight_detail",
                         "aircraft_maintenance_history",
                         "aircraft_configuration",
                         "add_position",
