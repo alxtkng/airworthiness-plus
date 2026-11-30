@@ -168,6 +168,23 @@ def test_type_course_through_certificate(
     with signed_in(chromium, live_site, personas["your-organisation"][3]) as page:
         page.goto("/training/licence/")
         page.get_by_role("link", name="Type Training", exact=True).click()
+        page.get_by_role("link", name="Record a Type Examination").click()
+        save(
+            page,
+            "Save Type Examination",
+            {
+                "person": PLANNER,
+                "type_rating": "Trial examination type",
+                "category": "B1.2",
+                "aircraft_group": "Group 3",
+                "sat_on": "2026-09-30",
+                "examiner": "Civil Aviation Authority",
+                "examiner_independent": "on",
+                "passed": "Passed",
+                "report_reference": "Trial report",
+            },
+            "Examination Passed",
+        )
         page.get_by_role("link", name="Book a Type Course").click()
         save(
             page,
