@@ -9,12 +9,21 @@ test site seeded before this phase is given the sample at its next start,
 and nothing is added again after that.
 """
 
+from datetime import date
+
 from django.db import transaction
 
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.history.session import working_for
-from airworthiness_plus.organisations import approvals, scope
-from airworthiness_plus.organisations.models import ApprovalType, Organisation, ScopeLine
+from airworthiness_plus.organisations import approvals, changes, scope
+from airworthiness_plus.organisations.models import (
+    Approval,
+    ApprovalType,
+    ChangeCategory,
+    Organisation,
+    OrganisationChange,
+    ScopeLine,
+)
 
 YES, NO, NOT_APPLICABLE = scope.YES, scope.NO, scope.NOT_APPLICABLE
 
@@ -55,13 +64,53 @@ SECOND_SCOPE = {
 }
 
 
+def _add_changes(organisation: Organisation, approval: Approval) -> None:
+    """The three entries shown on the Changes board for the sample Part-CAO."""
+    records = (
+        OrganisationChange(
+            organisation=organisation,
+            approval=approval,
+            title="Nominated Person, Continuing Airworthiness Management",
+            category=ChangeCategory.NOMINATED,
+            basis="CAO.A.105(a)(2)",
+            applied_on=date(2026, 11, 2),
+        ),
+        OrganisationChange(
+            organisation=organisation,
+            approval=approval,
+            title="Piper PA-38 Series (Lycoming) Added to Scope",
+            category=ChangeCategory.OWN,
+            basis="Approved exposition procedure for changes under CAO.A.105(b)",
+            made_on=date(2026, 11, 9),
+        ),
+        OrganisationChange(
+            organisation=organisation,
+            approval=approval,
+            title="Exposition Revision 7",
+            category=ChangeCategory.OWN,
+            basis="Approved exposition procedure for changes under CAO.A.105(b)",
+            made_on=date(2026, 10, 30),
+            notified_on=date(2026, 11, 5),
+            notification_reference="[Revision 7 Submission Reference]",
+        ),
+    )
+    for change in records:
+        if not OrganisationChange.objects.filter(approval=approval, title=change.title).exists():
+            changes.validate_change(change, date(2026, 11, 18))
+            change.save()
+
+
 def add(organisation: Organisation, actor: User) -> int:
     """Add the sample's scope of work once. Return how many lines were added."""
     with working_for(organisation.id, actor.id), transaction.atomic():
         organisation = Organisation.objects.select_for_update(no_key=True).get(pk=organisation.pk)
+        held = {one.approval: one for one in approvals.held(organisation)}
+        if organisation.approval_type == ApprovalType.PART_CAO and (
+            cao := held.get(ApprovalType.PART_CAO)
+        ):
+            _add_changes(organisation, cao)
         if ScopeLine.objects.exists():
             return 0
-        held = {one.approval: one for one in approvals.held(organisation)}
         rows: list[tuple[ApprovalType, tuple[str, str, str, str, str, str]]] = []
         if organisation.approval_type == ApprovalType.PART_CAO:
             rows = [

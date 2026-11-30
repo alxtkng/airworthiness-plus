@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% load writing %}
+{% block title %}Changes to the Organisation{% endblock %}
+{% block content %}
+<h1>Changes to the Organisation</h1>
+<p>Under CAO.A.105(b), submit the description and corresponding exposition amendments within 15 days of the change. For Part-CAMO and Part-145, follow the notification procedure approved by the Civil Aviation Authority.</p>
+{% if rows %}<table>
+<caption>Changes</caption>
+<thead><tr><th scope="col">Change</th><th scope="col">Approval</th><th scope="col">Route</th><th scope="col">Status</th><th scope="col">Evidence</th></tr></thead>
+<tbody>{% for change, status, day, evidence in rows %}<tr>
+<th scope="row">{{ change.title }}</th><td>{{ change.approval.approval }}</td>
+<td>{% if change.category == own %}Own Procedure{% else %}Prior Approval{% endif %}<br>{{ change.get_category_display }}<br>{{ change.basis }}</td>
+<td>{{ status }}{% if day %} {{ day|long_date }}{% endif %}</td>
+<td><details{% if evidence.errors %} open{% endif %}><summary>Evidence for {{ change.title }}</summary>
+<dl>{% if change.applied_on %}<dt>Application Sent</dt><dd>{{ change.applied_on|long_date }}</dd>{% endif %}
+{% if change.approved_on %}<dt>Formal Approval Received</dt><dd>{{ change.approved_on|long_date }}, {{ change.approval_reference }}</dd>{% endif %}
+{% if change.made_on %}<dt>Change Made</dt><dd>{{ change.made_on|long_date }}</dd>{% endif %}
+{% if change.procedure_due_on %}<dt>Deadline Under Approved Procedure</dt><dd>{{ change.procedure_due_on|long_date }}</dd>{% endif %}
+{% if change.notified_on %}<dt>Description and Amendments Submitted</dt><dd>{{ change.notified_on|long_date }}, {{ change.notification_reference }}</dd>{% endif %}</dl>
+{% if may_change %}<form method="post" action="{% url 'record_change_evidence' change.pk %}">{% csrf_token %}
+{% include 'maintenance_data/form_fields.html' with form=evidence %}<button type="submit">Record Evidence</button></form>{% endif %}
+</details></td></tr>{% endfor %}</tbody></table>
+{% else %}<p>No Changes Recorded</p>{% endif %}
+{% if may_change %}<h2>Record a Change</h2><form method="post" action="{% url 'add_organisation_change' %}">{% csrf_token %}
+{% include 'maintenance_data/form_fields.html' %}<button type="submit">Record a Change</button></form>{% endif %}
+{% endblock %}
