@@ -11,6 +11,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods
 
 from airworthiness_plus.accounts.permissions import requires, signed_in
+from airworthiness_plus.accounts.permissions import signed_in_user as _user
 from airworthiness_plus.accounts.roles import Action
 from airworthiness_plus.aircraft import services as aircraft
 from airworthiness_plus.interface.forms import Form
@@ -22,7 +23,6 @@ from airworthiness_plus.training.models import (
     AssessmentStandard,
     SupportMeasure,
 )
-from airworthiness_plus.training.views import _user
 from airworthiness_rules.competency import CHECKS, QUESTIONS, SECTIONS, TRIGGERS
 
 

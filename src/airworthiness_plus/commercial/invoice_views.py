@@ -8,13 +8,14 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
 from airworthiness_plus.accounts.permissions import requires
+from airworthiness_plus.accounts.permissions import signed_in_user as _user
 from airworthiness_plus.accounts.roles import Action
 from airworthiness_plus.aircraft import services as aircraft_services
 from airworthiness_plus.commercial import invoices
 from airworthiness_plus.commercial.forms import CorrectionForm, InvoiceForm, ReceiptForm
 from airworthiness_plus.commercial.models import Invoice, InvoicedRelease, Payment
 from airworthiness_plus.commercial.services import RefusedError
-from airworthiness_plus.commercial.views import _form_page, _user
+from airworthiness_plus.commercial.views import _form_page
 from airworthiness_plus.releases.models import Release
 from airworthiness_rules import money
 

@@ -10,6 +10,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
 from airworthiness_plus.accounts.permissions import requires
+from airworthiness_plus.accounts.permissions import signed_in_user as _user
 from airworthiness_plus.accounts.roles import Action
 from airworthiness_plus.aircraft import services as aircraft_services
 from airworthiness_plus.aircraft.models import Aircraft
@@ -17,7 +18,7 @@ from airworthiness_plus.commercial import directory, marketplace
 from airworthiness_plus.commercial.forms import OutgoingForm, SentForm
 from airworthiness_plus.commercial.models import DirectoryEnquiry
 from airworthiness_plus.commercial.services import RefusedError
-from airworthiness_plus.commercial.views import _form_page, _user, _uuid
+from airworthiness_plus.commercial.views import _form_page, _uuid
 from airworthiness_plus.logistics.services import maintenance_approvals
 
 

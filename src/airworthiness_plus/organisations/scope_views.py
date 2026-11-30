@@ -18,6 +18,7 @@ from django.views.decorators.http import require_POST
 
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.accounts.permissions import requires
+from airworthiness_plus.accounts.permissions import signed_in_user as _user
 from airworthiness_plus.accounts.roles import Action
 from airworthiness_plus.organisations import approvals, scope
 from airworthiness_plus.organisations.forms import (
@@ -26,12 +27,6 @@ from airworthiness_plus.organisations.forms import (
     ScopeLineForm,
 )
 from airworthiness_plus.organisations.models import Approval, Organisation, ScopeLine
-
-
-def _user(request: HttpRequest) -> User:
-    user = request.user
-    assert isinstance(user, User)  # noqa: S101  guaranteed by ``requires``
-    return user
 
 
 def _privilege_choices(approval: Approval) -> list[tuple[str, str]]:

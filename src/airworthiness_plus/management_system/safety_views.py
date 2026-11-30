@@ -8,6 +8,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST
 
 from airworthiness_plus.accounts.permissions import requires
+from airworthiness_plus.accounts.permissions import signed_in_user as _user
 from airworthiness_plus.accounts.roles import Action
 from airworthiness_plus.management_system import safety
 from airworthiness_plus.management_system.models import SafetyReport, SafetySubmission
@@ -16,7 +17,6 @@ from airworthiness_plus.management_system.report_forms import (
     SafetyFeedbackForm,
     SafetyIssueForm,
 )
-from airworthiness_plus.management_system.views import _user
 
 
 @never_cache

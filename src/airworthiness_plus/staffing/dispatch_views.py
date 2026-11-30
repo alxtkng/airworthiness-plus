@@ -11,6 +11,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_safe
 
 from airworthiness_plus.accounts.permissions import requires
+from airworthiness_plus.accounts.permissions import signed_in_user as _user
 from airworthiness_plus.accounts.roles import Action
 from airworthiness_plus.aircraft import services as aircraft_services
 from airworthiness_plus.staffing import dispatch, roster
@@ -24,7 +25,6 @@ from airworthiness_plus.staffing.dispatch_models import DispatchAssignment
 from airworthiness_plus.staffing.roster_rules import week_of
 from airworthiness_plus.staffing.roster_views import _show_form
 from airworthiness_plus.staffing.services import RefusedError
-from airworthiness_plus.staffing.views import _user
 
 
 def _selected_day(request: HttpRequest) -> date:

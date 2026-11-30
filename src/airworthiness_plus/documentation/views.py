@@ -15,8 +15,8 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST
 
-from airworthiness_plus.accounts.models import User
 from airworthiness_plus.accounts.permissions import requires
+from airworthiness_plus.accounts.permissions import signed_in_user as _user
 from airworthiness_plus.accounts.roles import Action
 from airworthiness_plus.documentation import exposition, reading, safety_policy, services
 from airworthiness_plus.documentation.forms import (
@@ -46,12 +46,6 @@ from airworthiness_plus.interface.forms import Form
 from airworthiness_plus.organisations import approvals
 from airworthiness_plus.organisations.models import ApprovalType
 from airworthiness_rules.documents import next_review_proposed
-
-
-def _user(request: HttpRequest) -> User:
-    user = request.user
-    assert isinstance(user, User)  # noqa: S101  guaranteed by ``requires``
-    return user
 
 
 @never_cache
