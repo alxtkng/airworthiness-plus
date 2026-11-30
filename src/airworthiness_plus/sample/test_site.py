@@ -2,8 +2,8 @@
 
     python -m airworthiness_plus.sample.test_site gunicorn airworthiness_plus.wsgi:application ...
 
-The test site (operations/test-site.md) runs on a host that gives a
-service no way to run a command before it starts and no terminal. So the
+The test site (operations/test-site.md, ADR-0016) is started by
+``docker compose up``, with nothing typed into the container. So the
 owner's work, which on the server is done by hand before the service is
 started (operations/deployment.md), is done here each time the container
 starts: the tables are brought up to date, the role the service signs in
@@ -26,7 +26,7 @@ from collections.abc import Mapping, Sequence
 
 PREFIX = "AIRWORTHINESS_TEST_SITE_"
 
-# Set by the host for the test site alone.
+# Set by compose.yaml, from .env, for the test site alone.
 OWNER_USER = PREFIX + "OWNER_USER"
 OWNER_PASSWORD = PREFIX + "OWNER_PASSWORD"
 ADMINISTRATOR_PASSWORD = PREFIX + "ADMINISTRATOR_PASSWORD"
@@ -42,10 +42,6 @@ DATABASE_USER = "AIRWORTHINESS_DATABASE_USER"
 # The name of a setting, not a password.
 DATABASE_PASSWORD = "AIRWORTHINESS_DATABASE_PASSWORD"  # noqa: S105  # pragma: allowlist secret
 OWNER_WORK = "AIRWORTHINESS_DATABASE_OWNER_WORK"
-ALLOWED_HOSTS = "AIRWORTHINESS_ALLOWED_HOSTS"
-
-# The host name the host gives the service, used when none is set by hand.
-HOST_NAME_FROM_THE_HOST = "RENDER_EXTERNAL_HOSTNAME"
 
 
 class RefusedError(Exception):
@@ -76,14 +72,11 @@ def owner_environment(environment: Mapping[str, str]) -> dict[str, str]:
 
 def service_environment(environment: Mapping[str, str]) -> dict[str, str]:
     """Return the environment for the running service: nothing of the owner's."""
-    kept = {
+    return {
         name: value
         for name, value in environment.items()
         if not name.startswith(PREFIX) and name != OWNER_WORK
     }
-    if not kept.get(ALLOWED_HOSTS) and environment.get(HOST_NAME_FROM_THE_HOST):
-        kept[ALLOWED_HOSTS] = environment[HOST_NAME_FROM_THE_HOST]
-    return kept
 
 
 def main(arguments: Sequence[str]) -> int:

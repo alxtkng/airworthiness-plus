@@ -1,29 +1,35 @@
 # The Test Site
 
-Date: 20 November 2026. Decision: `architecture/decisions/ADR-0003-test-site.md` (Issue 96).
+Date: 29 November 2026. Decision: `architecture/decisions/ADR-0016-local-test-site.md`, which replaces ADR-0003 (Render).
 
 ## Status
 
-Built and rehearsed away from the host. Not yet made on Render: that needs Alex King's account. What could not be tried is under Not Yet Shown.
+Rehearsed in the build environment on 29 November 2026 (ADR-0016, Rehearsal). Not yet started on Alex King's Mac. What could not be tried is under Not Yet Shown.
+
+Until 29 November 2026 the test site ran on Render's free plan. Render is taken down by the steps under Removing the Render Test Site. Nothing in the repository depends on it.
 
 ## What It Is
 
-The service as the image builds it, on Render's free plan, with the sample organisation of `design-system/SampleData.md` and no other record. It is for trying the service before the server exists. **No real record is ever entered on it.**
+The service as the image builds it, run by Docker on Alex King's own computer, with the sample organisation of `design-system/SampleData.md` and no other record. It is for trying the service before the server exists. **No real record is ever entered on it.**
 
-It is not the server. `deployment.md` describes the server and is unchanged.
+It is there while the computer is on and Docker is running, and not otherwise. It is not the server. `deployment.md` describes the server and is unchanged.
 
 ## What Runs
 
+All of it is in `compose.yaml` at the root of the repository.
+
 | Part | What It Is | Notes |
 |---|---|---|
-| The service | The image built from `Dockerfile`, unchanged | Free plan, Frankfurt, Germany. Sleeps after 15 minutes without a request; the next request waits about a minute |
-| The database | PostgreSQL 18, free plan | Closed to every address outside Render's own network. Deleted 30 days after it is made |
-| The proxy | Render's | Ends HTTPS and sends plain HTTP to port 8000 of the service |
-| The set-up | `render.yaml` at the root of the repository | The whole of it. Checked against Render's published schema on 20 November 2026 |
+| The service | The image built from `Dockerfile`, unchanged | Publishes no port. Reached only through the proxy |
+| The database | PostgreSQL 18.7, the image and digest the pipeline tests against | Publishes no port. Kept in the Docker volume `test-site-database` until it is removed. Its owner, `airworthiness_owner`, is not a superuser and may create roles (`local-test-site/make-owner.sh`) |
+| The proxy | Caddy 2.11.9 (`local-test-site/Caddyfile`) | https://localhost:8443, on this computer only. Ends HTTPS and sends plain HTTP to port 8000 of the service. Sets `X-Forwarded-Proto` and `X-Forwarded-For` itself. Refuses a request over 2 megabytes |
+| The demo link | A Cloudflare quick tunnel, only with `--profile share` | Off unless asked for. Its address ends `.trycloudflare.com` and changes each time |
+
+Every image is pinned by digest (threat TH-061). A test fails the build if one is not.
 
 ## How It Starts
 
-Render gives a free service no way to run a command before it starts and no terminal. So each time the container starts, `airworthiness_plus.sample.test_site` does the owner's work and then becomes the service:
+Nothing is typed into the container. So each time the service's container starts, `airworthiness_plus.sample.test_site` does the owner's work and then becomes the service:
 
 1. `manage.py prepare_test_site` runs as the owner of the tables:
    - It refuses any database it did not find empty and mark as the test site's own.
@@ -32,66 +38,105 @@ Render gives a free service no way to run a command before it starts and no term
    - It sets up the sample organisation, if it is not there, and the second sample organisation, if it is not there.
 2. The service is started by the `Dockerfile`'s own command, in place of the program, with every `AIRWORTHINESS_TEST_SITE_` value removed from its environment. The running service holds its own role's credentials and no others (ADR-0002).
 
-If step 1 fails, the service is not started and Render shows the deploy as failed.
+If step 1 fails, the service is not started: `docker compose up` shows the service's container as exited, and its log says why.
 
 ## Secrets
 
-None is in the repository, none is typed by anyone, and none is given to an assistant. Render generates each when the test site is made.
+None is in the repository, none is typed by anyone, and none is given to an assistant. `scripts/local_test_site_env.py` generates each into `.env` at the root of the repository, on the computer that uses it. Git ignores `.env`. The file is readable by its user alone. The script never replaces a `.env` that is there, because the database keeps the passwords it was first given.
 
-| Value | What It Is For | Made By | Who Can Read It |
-|---|---|---|---|
-| `AIRWORTHINESS_SECRET_KEY` | The application's signing key | Render: 256 random bits, 44 characters. The server's rule of 50 characters stands for the server | Whoever can sign in to the Render account |
-| `AIRWORTHINESS_DATABASE_PASSWORD` | The service's role | Render | As above |
-| `AIRWORTHINESS_TEST_SITE_OWNER_PASSWORD` | The owner of the tables | Render, with the database | As above. Never in the running service |
-| `AIRWORTHINESS_TEST_SITE_ADMINISTRATOR_PASSWORD` | The sample Administrator's first password | Render | As above. Never in the running service. It is the password at the first sign-in only, and must be used within 7 days of the database being made. The Administrator chooses a new one at that sign-in. Changing it in Render after the sample organisation is set up changes nothing for that organisation |
-| `AIRWORTHINESS_TEST_SITE_SECOND_ADMINISTRATOR_PASSWORD` | The first password of the second sample organisation's Administrator. Its own value, never the one above | Render | As above. Never in the running service. Read at the start that sets the second organisation up, and not after. If it is not set, or is the same as the value above, the second organisation is not set up: the start says so in its log and carries on |
+| Value | What It Is For | Who Can Read It |
+|---|---|---|
+| `AIRWORTHINESS_SECRET_KEY` | The application's signing key. 48 random bytes, 64 characters: the server's rule of 50 is kept | Whoever can sign in to the computer as Alex King |
+| `AIRWORTHINESS_TEST_SITE_SUPERUSER_PASSWORD` | The database's own superuser. Used once, at the database's first start, to make the owner. Given to the database's container alone | As above |
+| `AIRWORTHINESS_TEST_SITE_OWNER_PASSWORD` | The owner of the tables | As above. Never in the running service |
+| `AIRWORTHINESS_DATABASE_PASSWORD` | The service's role | As above |
+| `AIRWORTHINESS_TEST_SITE_ADMINISTRATOR_PASSWORD` | The sample Administrator's first password | As above. Never in the running service. It is the password at the first sign-in only, and must be used within 7 days of the database being made. The Administrator chooses a new one at that sign-in. Changing it in `.env` after the sample organisation is set up changes nothing for that organisation |
+| `AIRWORTHINESS_TEST_SITE_SECOND_ADMINISTRATOR_PASSWORD` | The first password of the second sample organisation's Administrator. Its own value, never the one above | As above. Read at the start that sets the second organisation up, and not after. If it is not set, or is the same as the value above, the second organisation is not set up: the start says so in its log and carries on |
+
+Anyone who can run `docker inspect` on the computer can also read the values given to a container. That is the same person.
 
 ## Making It
 
-Done once by Alex King. Nothing is installed on his computer.
+Done once by Alex King, in Terminal, in his copy of the repository. Docker Desktop must be running.
 
-1. Merge the pull request, so that `render.yaml` is on `main`.
-2. At render.com, sign up with the GitHub account. Choose the free plan.
-3. Choose New, then Blueprint. Give Render access to the `airworthiness-plus` repository and choose it.
-4. Render lists one web service and one database, both free. Apply.
-5. Wait for the service to show as live. The first build takes several minutes.
-6. Open the service's address, which ends `.onrender.com`. The sign-in page appears.
+1. Merge the pull request, then `git pull`, so that `compose.yaml` is in his copy.
+2. `python3 scripts/local_test_site_env.py`. It says `.env made`.
+3. `docker compose up --build --detach`. The first build takes several minutes.
+4. `docker compose logs service`. Wait for Sample Organisation Set Up and Second Sample Organisation Set Up, then Gunicorn's Listening At.
+5. Open https://localhost:8443. The browser warns that it does not know the certificate, because Caddy made it on this computer. Go on to the site, or trust the certificate once as below. The sign-in page appears.
+
+To trust the certificate, so that the browser stops warning: `docker compose cp proxy:/data/caddy/pki/authorities/local/root.crt ~/Desktop/airworthiness-test-site.crt`, open the file, add it to the login keychain in Keychain Access, open it there and set Trust to Always Trust. It is trusted for certificates Caddy makes on this computer and for nothing else. Remove it from Keychain Access to undo this.
+
+The site sends HSTS, as the server will. A browser may then insist on HTTPS for anything else run at `localhost`. That is cleared in the browser's settings for the site.
+
+## Starting and Stopping
+
+| To | Run |
+|---|---|
+| Start it | `docker compose up --detach` |
+| Stop it, keeping the database | `docker compose stop` |
+| See what is running | `docker compose ps` |
+| Read the service's log | `docker compose logs service` |
+
+Stopping, a restart of the computer or quitting Docker Desktop keeps the database. Nothing restarts by itself.
+
+The service and the proxy are locked down: neither can write to its own image, neither holds a Linux capability except the one Caddy needs to start, and neither can gain a privilege. The service is limited to 512 megabytes, as on Render's free plan. The proxy starts only once the service answers its health check (REQ-440, REQ-441).
 
 ## Signing In
 
-1. In Render, open the service `airworthiness-plus-test`, then Environment. Show the value of `AIRWORTHINESS_TEST_SITE_ADMINISTRATOR_PASSWORD`.
+1. Open `.env` in a text editor and read `AIRWORTHINESS_TEST_SITE_ADMINISTRATOR_PASSWORD`. Close it without saving.
 2. Sign in as `accountable.manager@your-organisation.example` with that value.
 3. Set up an authenticator application when asked. Every user has two factors, here as on the server.
-4. Choose a new password when asked. The value in Render no longer works after this.
+4. Choose a new password when asked. The value in `.env` no longer works after this.
 5. The other sample users have no password. The Administrator gives each a first password on the Users page (`user-administration.md`).
 6. For the second organisation, sign in as `accountable.manager@second-organisation.example` with the value of `AIRWORTHINESS_TEST_SITE_SECOND_ADMINISTRATOR_PASSWORD`, and do the same.
 
-Do this within 7 days of the database being made. After 7 days the first password is refused, as every first password is, and the database has to be made again (see When the Database Is Deleted).
+Do this within 7 days of the database being made. After 7 days the first password is refused, as every first password is, and the database has to be made again (see Remaking the Database).
 
-The database live on 20 November 2026 was made before this rule reached the sample. On it the system does not ask for a new password at step 4. Choose one on the Change Password page after signing in.
+Five failed sign-ins lock a user name for 15 minutes. It passes on its own.
 
-Five failed sign-ins lock a user name for 15 minutes. The address is public, so anyone can cause that. It passes on its own.
+## A Demo Link
+
+For someone who is not at this computer.
+
+1. `docker compose --profile share up --detach`.
+2. `docker compose logs tunnel`. Find the address ending `.trycloudflare.com`. Send it.
+3. When the demo is over: `docker compose stop tunnel`. The link stops working at once, and the next one is different.
+
+While the link is open, anyone who has it can reach the sign-in page, and Cloudflare carries every request. The sample alone is there, as always. Requests logged by the service while it is open show the proxy's own address, not the visitor's.
 
 ## When Something Changes
 
-- A change merged to `main` reaches the test site after the pipeline has passed, and not before.
-- A change to `render.yaml` is applied by Render when it is merged.
-- A migration is applied at the next start, by step 1 above.
+- A change merged to `main` reaches the test site when Alex King runs `git pull` and then `docker compose up --build --detach`, and not before.
+- A change to `compose.yaml` takes effect at the same step.
+- A migration is applied at the next start, by step 1 of How It Starts.
 
-## What the Canvas Build Changes on a Database Already Made
+## Remaking the Database
 
-Added 24 November 2026. The database live on that day was seeded before the canvas build began. Each migration adds what is missing and changes nothing that is there.
+The database is no longer deleted every 30 days. It is remade only when wanted: after the first passwords have run out, or to start the sample afresh. Everything in it is lost; nothing else was ever there.
 
-| What | On the Database Already Made | After the Next Remake (Issue 100) |
-|---|---|---|
-| Approvals held | The sample organisation is given the record of its Part-CAO approval | The same |
-| People | Each of the 5 sign-ins is given a person record by the migration. At the next start the 10 people with no sign-in are added and the 5 records are completed (REQ-218) | The same 14 people and the former review staff member |
-| The second organisation | Set up at the next start: [Second Organisation], Part-CAMO and Part-145, with 5 people, 2 customers and 2 aircraft | The same |
-| Customers | One customer for each different text that was typed as Owned By: 5 customers for the 7 aircraft. The three aircraft typed as Pilot-Owner share one customer, named Pilot-Owner, until each is given its own on the aircraft's page | The 7 customers of `SampleData.md`, one for each aircraft |
+1. `docker compose down --volumes`. The database and the proxy's certificate are removed.
+2. `docker compose up --build --detach`. The start makes the tables, the role and the sample afresh.
+3. Sign in as under Signing In, within 7 days. Authenticators are set up again.
 
-The second organisation's Administrator is `accountable.manager@second-organisation.example`. Its first password is the value of `AIRWORTHINESS_TEST_SITE_SECOND_ADMINISTRATOR_PASSWORD` in Render on the day it is set up. It is changed at the first sign-in and works for 7 days from that day. After 7 days nobody can sign in to the second organisation until the database is remade.
+`.env` is kept. To change its values too, remove `.env` after step 1 and run `python3 scripts/local_test_site_env.py` before step 2.
 
-Corrected 27 November 2026, after the independent review of 24 November 2026 (finding 9). Until then the second organisation was set up with the first Administrator's value, so one value opened both organisations. A second organisation set up before the correction keeps the password it was given: sign in to it and choose a new one, or remake the database. The start never changes a password that is there.
+## Removing It
+
+`docker compose down --volumes --rmi local`, then remove `.env`. Nothing is left, and nothing on the server or in the repository depends on it.
+
+## Removing the Render Test Site
+
+Done once by Alex King, after this change is merged. Render held the sample only, so nothing is exported first.
+
+1. At dashboard.render.com, open the service `airworthiness-plus-test`. Settings, then Delete Web Service.
+2. Open the database `airworthiness-plus-test-database`. Delete it.
+3. Open Blueprints. Delete the Blueprint for `airworthiness-plus`.
+4. Optional: in GitHub, Settings, Applications, remove Render's access to the repository.
+
+The address https://airworthiness-plus-test.onrender.com then stops answering. Render's email of 29 November 2026 about the database's suspension on 20 December 2026 needs no other answer.
+
+## What a Start Says
 
 What a start writes to its log, one line each: Service Role Made or Service Role Password Set Again; Sample Organisation Set Up or Already Set Up; People of the Sample Brought Up to Date, with how many were added, when any were; for each part of the Phase 1 sample that is added, its name and how many records, as Components of the Sample Added, 7 Records, or its name and Not Added with the kind of fault; Second Sample Organisation Set Up or Already Set Up, or Second Sample Organisation Not Set Up with the reason. The reasons are that its first password is not set, that it is the first Administrator's, or that one of its three user names is already taken. None of them stops the start. No password is written.
 
@@ -101,67 +146,29 @@ The Phase 1 sample is added the same way, from 27 November 2026 (REQ-294): defec
 
 The Suppliers board adds its five example suppliers to the marked primary sample database. A matching supplier name is left as recorded. A successful top-up is marked once, and a failed top-up rolls back and is logged for the next start.
 
-Not yet seen on the test site itself: the build session may not reach it. It was rehearsed on 24 November 2026 on a database seeded from `main` before the canvas build, with an owner of the tables that is not a superuser, as Render's is. Every migration applied, 10 people were added and then none, the second organisation was set up, and the records agreed with their history. `demo.md` says what to show.
-
-## When the Database Is Deleted
-
-Render deletes a free database 30 days after it is made, after warning by email. The sample is lost; nothing else was ever there.
-
-The database made on 20 November 2026 ends on 20 December 2026, as Alex King read it from Render. It is remade from the sample before then by the steps below (Issue 100). Each remake starts another 30 days, so the next date is entered here and in a new Issue each time.
-
-1. In Render, delete the database `airworthiness-plus-test-database` if it is still listed.
-2. Open the Blueprint and sync it. Render makes a new, empty database.
-3. Deploy the service again. The start makes the tables, the role and the sample afresh.
-4. Sign in as under Signing In, within 7 days. Authenticators are set up again.
-
-## Removing It
-
-In Render, delete the service, then the database, then the Blueprint. Nothing is left, and nothing on the server or in the repository depends on it.
-
 ## What It Shows, and What It Does Not
 
 | Shown | Not Shown |
 |---|---|
 | The image runs outside the build environment | Any of the 17 checks of the server and its proxy (`deployment.md`) |
-| The two database roles work on a hosted database whose owner is not a superuser | Backup and restore (REQ-150 to REQ-153): the free database has none |
-| Sign-in, the second factor and the pages over real HTTPS | Rate limiting, request size limits and forwarded-address handling by our own proxy |
+| The two database roles work on a database whose owner is not a superuser | Backup and restore (REQ-150 to REQ-153): the test site has none |
+| Sign-in, the second factor and the pages over HTTPS | Rate limiting by our own proxy |
 | The sample as a user sees it | Any exit item of `assurance/readiness-review.md` |
 
-The address logged for a request is the last one in `X-Forwarded-For`. Behind Render's proxy that may be one of Render's own addresses, not the visitor's. It is to be looked at on the first sign-in and recorded here.
+## Rehearsal
 
-## Rehearsal, 20 November 2026
+29 November 2026, in the build environment, from `compose.yaml` as committed: ADR-0016, Rehearsal. The rehearsal of 20 November 2026 for Render is in ADR-0003 and the history of this file.
 
-Run in the build environment, not on Render. PostgreSQL 16 with password sign-in (SCRAM-SHA-256) over the network, a database owned by a role that is not a superuser and may create roles, as a hosted database's is. The environment was the one `render.yaml` describes, and the start command was read from `render.yaml`.
+### Locked Down and the Forwarded Address, 29 November 2026
 
-| Step | Result |
-|---|---|
-| `render.yaml` against Render's published schema | No error. A wrong plan name was refused, so the check can fail |
-| First start, empty database | Database marked; migrations applied; Service Role Made; Sample Organisation Set Up |
-| Second and third starts | Service Role Password Set Again; Sample Organisation Already Set Up |
-| A start with a different password for the service's role | The role's password set to it. The database then accepted the new password and refused the old |
-| The service's role, read from the catalogue | May sign in; no power of its own; member of `airworthiness_application` only; password stored as SCRAM-SHA-256 |
-| The running Gunicorn processes, read from the operating system | Database user `airworthiness_service`; no `AIRWORTHINESS_TEST_SITE_` value and no owner-work flag in any of the three |
-| `/health/` over plain HTTP, as the host's check asks it | 200, OK |
-| A page over plain HTTP | 301 to HTTPS at the host name |
-| A request for another host name | 400 |
-| Sign-in as the Administrator with the generated first password | Accepted; the authenticator set-up page followed |
-| Sign-in with a wrong password | Refused |
-| Memory, Gunicorn and two workers | About 140 megabytes, of 512 allowed |
-| The tests | 680 pass: the 657 from before and 23 new, in `tests/test_test_site.py` |
-| The new tests against deliberate faults | Eight faults put into the code one at a time; each was caught |
+Run in the build environment from `compose.yaml` with the lock-down added. All three started; both sample organisations were set up; the first Administrator signed in and reached the authenticator set-up page. Inside the service, writing to `/app` was refused (read-only file system), its process held no capability and could gain none. Memory: service about 146 megabytes of 512, database 60, proxy 14.
 
-One thing the rehearsal found: the owner of the tables, when not a superuser, is shown no organisation's rows, because row-level security is forced on the owner too (ADR-0002). So the check in `seed_sample_organisation` that the sample is already set up finds nothing on such a database, and a second run is stopped only by the user name being taken. `prepare_test_site` asks as the sign-in page does, by user name. The command for the server is left as it is and the point is recorded for the server's first deployment.
+A failed sign-in sent with a forged `X-Forwarded-For: 203.0.113.9` was recorded against 172.18.0.1, the address the proxy saw, and not the forged one nor the proxy's own (172.18.0.4). This closes the point ADR-0003 left open. On a Mac every visitor arrives from Docker's own gateway, so that is the address recorded; a visitor's own address would be seen only on a Linux server.
 
 ## Not Yet Shown
 
-Each is expected from Render's documents. None could be tried from the build session.
-
 | Expected | How It Is Shown |
 |---|---|
-| The free plan builds and runs a `Dockerfile` service | The first deploy goes live |
-| Render sends requests to port 8000, set by `PORT` | The sign-in page appears at the `.onrender.com` address |
-| The database's user may create a role and owns its database | The first deploy's log reads Service Role Made |
-| Render sets `X-Forwarded-Proto`, so the service knows a request came over HTTPS | The sign-in page appears and does not redirect without end |
-| The service's host name is the one in `RENDER_EXTERNAL_HOSTNAME` | The sign-in page appears and is not refused with 400 |
-| A free database may be closed to all outside addresses | The Blueprint applies without error |
-| The free plan asks for no payment card | Seen at sign-up |
+| The image builds and runs on Alex King's Mac, an Apple silicon machine | Making It, step 4: the log reads Sample Organisation Set Up |
+| The sign-in page appears at https://localhost:8443 | Making It, step 5 |
+| A quick tunnel passes the visitor's host name on, so that the page appears at the `.trycloudflare.com` address and a form is accepted | A Demo Link, step 2, then a sign-in through the link |
