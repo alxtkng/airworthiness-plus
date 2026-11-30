@@ -240,6 +240,12 @@ def test_every_table_is_under_the_record_rules() -> None:
         "logistics_stockappointmentwithdrawal": ["INSERT", "SELECT"],
         "logistics_stockallocation": ["INSERT", "SELECT"],
         "logistics_stocksubstitution": ["INSERT", "SELECT"],
+        # Quarantine and Scrap is added to and never changed (REQ-460 to REQ-463).
+        "logistics_quarantineitem": ["INSERT", "SELECT"],
+        "logistics_quarantineresponsibility": ["INSERT", "SELECT"],
+        "logistics_quarantineresponsibilityend": ["INSERT", "SELECT"],
+        "logistics_quarantinedecision": ["INSERT", "SELECT"],
+        "logistics_quarantinecompletion": ["INSERT", "SELECT"],
         "tooling_workpackageapproval": ["INSERT", "SELECT"],
         "tooling_toolissue": ["INSERT", "SELECT"],
         "tooling_toolpreuseinspection": ["INSERT", "SELECT"],
@@ -266,6 +272,12 @@ def test_every_table_is_under_the_record_rules() -> None:
         "tooling_toolcontrolevent": ["INSERT", "SELECT"],
         "tooling_tooldelegation": ["INSERT", "SELECT"],
         "tooling_tooldelegationwithdrawal": ["INSERT", "SELECT"],
+        # Alternative tooling and tooling needs are added and never changed (REQ-464 to REQ-467).
+        "tooling_alternativetoolassessment": ["INSERT", "SELECT"],
+        "tooling_alternativetoolstep": ["INSERT", "SELECT"],
+        "tooling_alternativetooldecision": ["INSERT", "SELECT"],
+        "tooling_toolingevaluation": ["INSERT", "SELECT"],
+        "tooling_toolingneed": ["INSERT", "SELECT"],
         "staffing_review": ["INSERT", "SELECT"],
         "staffing_report": ["INSERT", "SELECT"],
         "staffing_absence": ["INSERT", "SELECT"],
@@ -319,6 +331,20 @@ def test_every_table_is_under_the_record_rules() -> None:
         "logistics_stockappointmentwithdrawal": {"history_refuse_update"},
         "logistics_stockallocation": {"history_refuse_update", "stores_allocation_rules"},
         "logistics_stocksubstitution": {"history_refuse_update", "stores_stock_substitution_rules"},
+        **{
+            f"tooling_{name}": {"history_refuse_update", "tooling_assessment_rules"}
+            for name in (
+                "alternativetoolassessment",
+                "alternativetoolstep",
+                "alternativetooldecision",
+                "toolingevaluation",
+                "toolingneed",
+            )
+        },
+        **{
+            f"logistics_quarantine{name}": {"history_refuse_update", "quarantine_rules"}
+            for name in ("item", "responsibility", "responsibilityend", "decision", "completion")
+        },
         "tooling_tool": {"history_refuse_update", "tooling_tool_a_check_evidence"},
         "tooling_toolserviceproviderauthorisation": {
             "history_refuse_update",

@@ -227,6 +227,7 @@ On 0142, inspect the three attributed canvas claims and their evidence gaps. The
 
 On a fictitious calibration order that requires measurement uncertainty, enter an as-found conformity claim without uncertainty. Attempt acceptance and check that the form asks for uncertainty and coverage. Retain the original source and submit the supported evidence as a corrected certificate version.
 
+
 ## What Cannot Be Shown Yet
 
 Choosing the type from the SRG1782 list (REQ-021) and the remaining boards in Phases 4 to 9 of `prompts/canvas-build.md` remain outside this demo. These include further Stores and tooling controls, hazards, audits, training, documents, quotes, invoices and the Marketplace.
@@ -243,3 +244,11 @@ In **Stores**, open **Practise Stock Lookup** and compare ZRH Main, ZRH and the 
 The structured work-card signing queue needs the synthetic trial setting enabled in an isolated local environment. Follow the mobile journey and review the archived version while independent inspection is outstanding. For the two-organisation stop, fallback and cutover exercises, follow the [parallel handover protocol](amos-parallel-handover.md). The locally tested outcomes and outstanding operational evidence are in the [case matrix](../assurance/amos-evidence-matrix.md).
 
 For a fictitious custody and release journey, issue a test work package and select the governing maintenance approval. Register and issue an adapter with a before-use control. On the issue, record a satisfactory inspection and a signed use for the selected work card and revision. Record the actual return destination and condition. Complete the card, record the certifier’s separate clearance and panel findings, and record the tool-accountability evidence before release.
+
+## Phase 4.5
+
+### Quarantine and Scrap, Alternative Tooling and Tooling Needs (Phase 4.5)
+
+Open **Logistics → Stores → Quarantine and Scrap** as Read Only. The alternator is Held in Secure Area for the Civil Aviation Authority, the magneto is Awaiting Despatch, and the G-DGHI trim cable is held for the occurrence follow-up. The spinner and tyre are Mutilated, with what was done in the row's detail. Returned to Supplier lists what Goods In returned. Responsibilities names Chris Moore for the decision on unserviceable components and for unsalvageable disposal, and Chris Moore and Sam Patel for access. As Planning and Records, choose **Quarantine an Item**, record a fictitious item with a certified life limit reached, and see it is Unsalvageable. On it, try **Record a Decision** with Sam Patel and read the refusal; Chris Moore may decide. Try Maintain without an extended life limit or approved repair. As the Continuing Airworthiness Manager, **Name a Responsibility** or end one.
+
+Open **Tools and Equipment → Alternative Tooling**. 2026-A01 was Rejected at Validation, 2026-A02 Released with the Civil Aviation Authority told by 3 December 2026, and 2026-A03 is In Progress, Validation. **Start an Assessment** and record its steps in order: acceptance asks for the tool in the register, and release is refused until every step is satisfactory. Open **Tooling Need Evaluations**: Piper PA-28 Series (Lycoming) shows a Gap for the segregated jack and the magneto indicator not yet validated; every other type rating of the fleet is Not Evaluated. Add a task with the Access Procedure and see it refused unless the tool is used only occasionally.

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}{{ evaluation.type_rating }}{% endblock %}
+{% block content %}
+<h1>{{ evaluation.type_rating }}</h1>
+<p>Tooling Need Evaluation</p>
+<dl>
+<dt>Evaluated On</dt><dd>{{ evaluation.evaluated_on|long_date }}</dd>
+<dt>Evaluated By</dt><dd>{{ evaluation.evaluator_name }}</dd>
+<dt>Approval</dt><dd>{{ evaluation.approval.approval }}, {{ evaluation.approval_reference }}</dd>
+<dt>Scope of the Evaluation</dt><dd>{{ evaluation.basis }}</dd>
+{% if not current %}<dt>Status</dt><dd>Superseded by a Later Evaluation</dd>{% endif %}
+</dl>
+{% if may_record %}<p><a class="button" href="{% url 'add_tooling_need' evaluation.id %}">Add a Task</a> <a class="button" href="{% url 'start_evaluation' %}?type_rating={{ evaluation.type_rating|urlencode }}">Evaluate Again</a></p>{% endif %}
+<h2>Tasks</h2>
+{% if lines %}
+<table data-search="always">
+<thead><tr><th scope="col">Task</th><th scope="col">Tool in the Maintenance Data</th><th scope="col">Control</th><th scope="col">Available As</th><th scope="col" data-detail>Maintenance Data Reference</th><th scope="col" data-detail>Used Only Occasionally</th><th scope="col" data-detail>How</th></tr></thead>
+<tbody>
+{% for line in lines %}
+<tr><td>{{ line.need.task }}</td><td>{{ line.need.named_tool }}</td><td>{{ line.need.control }}</td><td>{{ line.shown }}</td><td>{{ line.need.data_reference }}</td><td>{{ line.need.occasional|yesno:"Yes,No" }}</td><td>{{ line.note }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>No Tasks Recorded</p>{% endif %}
+{% endblock %}

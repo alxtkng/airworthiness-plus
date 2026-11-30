@@ -235,4 +235,9 @@ class ToolControlEvent(SubmittedToolRecord):
 
 
 # Django discovers the associated calibration records with the tooling app.
-from airworthiness_plus.tooling import calibration_models, custody_models, impact_models  # noqa: E402, F401
+from airworthiness_plus.tooling import (  # noqa: E402, F401
+    assessment_models,
+    calibration_models,
+    custody_models,
+    impact_models,
+)

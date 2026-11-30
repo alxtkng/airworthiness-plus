@@ -322,9 +322,18 @@ BOARD: tuple[Group, ...] = (
                 "Stores",
                 "stores_stock",
                 shown_for=MAINTAINS,
-                tabs=(Tab("Stock", "stores_stock"), *_tabs("Quarantine and Scrap")),
+                tabs=(
+                    Tab("Stock", "stores_stock"),
+                    Tab("Quarantine and Scrap", "quarantine_register"),
+                ),
                 inside=frozenset(
                     {
+                        "quarantine_add",
+                        "quarantine_item",
+                        "quarantine_decide",
+                        "quarantine_complete",
+                        "quarantine_name",
+                        "quarantine_end",
                         "stock_entry",
                         "stores_lookup_exercise",
                         "store_locations",
@@ -354,10 +363,18 @@ BOARD: tuple[Group, ...] = (
                 tabs=(
                     Tab("Register", "tool_register"),
                     Tab("Service Providers", "tool_providers"),
-                    *_tabs("Alternative Tooling", "Tooling Need Evaluations"),
+                    Tab("Alternative Tooling", "alternative_tooling"),
+                    Tab("Tooling Need Evaluations", "tooling_needs"),
                 ),
                 inside=frozenset(
                     {
+                        "start_alternative",
+                        "alternative_tool",
+                        "alternative_step",
+                        "alternative_decision",
+                        "start_evaluation",
+                        "tooling_evaluation",
+                        "add_tooling_need",
                         "tool_record",
                         "tool_issue",
                         "issue_tool",

@@ -337,3 +337,27 @@ Service Providers shows C07 despatched with an expected return of 28 November an
 For a fictitious custody journey, issue a before-use adapter to a named person on an issued test package with a pinned approval. Record an inspection, its single use and a return to quarantine. Attach signed clearance and reconciliation evidence to the test release. The earlier 0142 chronology and the balancing kit conditions remain sourced as recorded.
 
 The marked sample also retains the reported 0142 work claims for G-FMNO (14 May), G-BXYZ (2 August) and G-ABCD (disputed 12 September), with their sources and gaps. These entries require review before technical disposition. A report of a recheck or re-torque needs its own signed evidence and any required logbook, release or notification links.
+
+## Quarantine and Scrap
+
+Added on 29 November 2026 for the Quarantine and Scrap board (Phase 4.5). Every day marked on the board is the board's; the identities are placeholders.
+
+| Item | Class | Reason | Since | Decision | Decided By | Status |
+|---|---|---|---|---|---|---|
+| Alternator, owner supplied for G-FMNO (RX-004) | Unserviceable | No Information to Determine Status or Eligibility (ML.A.504(a)(3)): Suspected Unapproved Part, CAA Form 1 Does Not Match | 6 November 2026 | Store, Held for the Civil Aviation Authority, 7 November 2026 | Chris Moore | Held in Secure Area |
+| Magneto, found in Bay A at the stock check | Unserviceable | No Information to Determine Status or Eligibility: No Release Document | 9 November 2026 | Maintain, To [Engine Overhaul Organisation] for Inspection and CAA Form 1, 10 November 2026 | Chris Moore | Awaiting Despatch |
+| Stabilator Trim Cable, removed from G-DGHI, WP-2026-046 | Unsalvageable | Non-Repairable Defect or Malfunction: Frayed at Pulley | 15 November 2026 | Store, Retained for OR-2026-002 Follow-Up, 16 November 2026 | Chris Moore | Held in Secure Area |
+| Propeller Spinner, removed from G-CDEF, WP-2026-043 | Unsalvageable | Non-Repairable Defect or Malfunction: Cracked | 2 November 2026 | Mutilate, 2 November 2026; Cut Into Several Pieces, 6 November 2026 | Chris Moore | Mutilated |
+| Main Tyre, removed from G-ABCD, pilot-owner maintenance | Unsalvageable | Non-Repairable Defect or Malfunction: Worn Beyond Limit | 22 October 2026 | Mutilate, Owner Agreed, 23 October 2026; Bead and Sidewall Cut Through, 23 October 2026 | Chris Moore | Mutilated |
+
+- Responsibilities, each from 1 January 2026 (made up), under Exposition C.3: Chris Moore for the decision on unserviceable components, for unsalvageable components and their final disposal, and for access to the quarantine store; Sam Patel for access to the quarantine store. Every item is in [Secure Quarantine Store].
+- Corrected on 29 November 2026: the board has Sam Patel decide the spinner's mutilation. The board names Chris Moore as the person for unsalvageable disposal, as this file's Stores roles do, so the sample has Chris Moore decide it.
+- Returned to Supplier is read from Goods In: the first trim cable assembly (15 November 2026) and the engine oil (29 October 2026). The board's Replaced and Credited are not recorded.
+
+## Alternative Tooling and Tooling Need Evaluations
+
+Added on 29 November 2026 for the Alternative Tooling and Tooling Need Evaluations boards (Phase 4.5).
+
+- Assessments, each by Chris Moore under Part-CAO: 2026-A01 Brake Lining Riveting Tool 0302, Rejected at Validation, Named Tool Bought Instead; 2026-A02 Wheel Bearing Puller 0303, Released; 2026-A03 Magneto Timing Indicator 0304, In Progress, Validation, Technical Specification 2026-TS-03, bought from [Parts Distributor] on 3 November 2026.
+- Corrected on 29 November 2026: the board's 2025-A01 is 2026-A01, and its acceptance and release days (June 2026, 10 November 2026) are 18 November 2026. The tool register's sample delegations start on 18 November 2026, so no tool can be registered, and so accepted, before that day. The three tools 0302, 0303 and 0304 are added to the register on that day. 2026-A02 was listed in the exposition on 18 November 2026, so the Civil Aviation Authority is told by 3 December 2026 (CAO.A.105(b), 15 days).
+- Evaluation: Piper PA-28 Series (Lycoming), 10 November 2026, by Chris Moore. The six tasks whose tools the register's sample holds: Fastener Torque (0142, Held), Jacking with the adapter (0301, Held), Jacking with the jack (0210, segregated, so Held, Unserviceable), Main Wheel Bearing Removal (2026-A02, Alternative Tool), Magneto Timing (2026-A03, Not Yet Available), Propeller Dynamic Balance (Access Procedure, Loan From [Propeller Organisation]). By hand: 6 tasks, 3 held, 1 by access, 2 not yet available, Gap. The board's compression tester, cable tensiometer and tyre pressure gauge (0170, 0175, 0151) are not in the register's sample, and the board's other type ratings are not evaluated in the sample, so they show Not Evaluated.

@@ -83,3 +83,12 @@ Owner of every hazard in private beta: Alex King.
 ## Review
 
 The log is reviewed at each step's pull request and in full at the readiness review. Every hazard must be Verified, or Accepted by Alex King, before public beta.
+
+## Phase 4.5 Hazards
+
+Added 29 November 2026 with Phase 4.5, by the method and scales above.
+
+| Identifier | Hazard | Cause | Effect on Airworthiness | Severity | Likelihood | Mitigations | Verification | Owner | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| H-051 | An unsalvageable component goes back into use, or the decision on an unserviceable one cannot be traced to whoever made it | A decision recorded by anyone; an unsalvageable item maintained with nothing to show its life was extended or its repair approved; a decision changed afterwards | A component past its certified life or with a non-repairable defect is fitted (ML.A.504(c), M.A.504(b), 145.A.42(c)(ii)) | High | Possible | An item is kept only in a secure quarantine location, its class follows its reason, a decision is made only by the person named for it on the day, maintaining an unsalvageable item needs the extended limit or approved repair, and every record is added and never changed, by the service and the database (REQ-460 to REQ-463) | Tests | Alex King | Mitigated. Built and tested 29 November 2026 |
+| H-052 | A task is planned with a tool that is not available, or with an alternative that has not been shown to be equivalent | A segregated tool counted as held; an alternative used before validation and listing; the access procedure used for a day-to-day tool | Maintenance done with an unsuitable tool or none, so a measurement or setting is wrong (CAO.A.050(a), 145.A.40(a)) | High | Possible | An alternative is released only with every step satisfactory, by the service and the database; a held tool restricted today and an alternative not released count as not yet available; the access procedure is accepted only for a tool used occasionally (REQ-464 to REQ-467) | Tests | Alex King | Mitigated. Built and tested 29 November 2026. Planning does not yet stop a work package for a gap |

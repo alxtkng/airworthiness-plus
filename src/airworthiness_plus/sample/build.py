@@ -37,6 +37,7 @@ from airworthiness_plus.sample import (
     calibration,
     goods_in,
     impact,
+    logistics_close_out,
     phase1,
     planning,
     stores,
@@ -655,4 +656,6 @@ def build(ours: Organisation, administrator: User) -> Staff:
     calibration.add(ours, administrator)
     stores.add_postings(ours, administrator)
     impact.add(ours, administrator)
+    logistics_close_out.add_quarantine(ours, administrator)
+    logistics_close_out.add_tooling(ours, administrator)
     return people

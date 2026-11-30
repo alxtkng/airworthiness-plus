@@ -335,6 +335,9 @@ def test_a_test_site_seeded_before_the_canvas_build_is_given_what_is_missing(
             "Tools of the Sample Added, 5 Tools",
             "Calibration Orders of the Sample Added, 2 Orders",
             "Affected-Work Claims of the Sample Added, 3 Claims",
+            # From 29 November 2026 the Phase 4.5 Logistics samples (REQ-460 to REQ-467).
+            "Quarantine and Scrap of the Sample Added, 5 Records",
+            "Alternative Tooling and Tooling Needs of the Sample Added, 4 Records",
             "Second Sample Organisation Set Up",
             f"Administrator {second.ADMINISTRATOR}",
         ]

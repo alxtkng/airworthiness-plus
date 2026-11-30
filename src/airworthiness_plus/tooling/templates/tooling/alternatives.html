@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Alternative Tooling{% endblock %}
+{% block content %}
+<h1>Alternative Tooling</h1>
+{% if may_record %}<p><a class="button" href="{% url 'start_alternative' %}">Start an Assessment</a></p>{% endif %}
+<h2>Assessments</h2>
+{% if rows %}
+<table data-search="always">
+<thead><tr><th scope="col">Reference</th><th scope="col">Alternative Tool</th><th scope="col">In Place Of</th><th scope="col">Assessed By</th><th scope="col">Status</th><th scope="col" data-detail>Approval</th><th scope="col" data-detail>Maintenance Data and Revision</th><th scope="col" data-detail>Civil Aviation Authority Told By</th></tr></thead>
+<tbody>
+{% for assessment, state, notice in rows %}
+<tr><td><a href="{% url 'alternative_tool' assessment.id %}">{{ assessment.reference }}</a></td><td>{{ assessment.alternative }}</td><td>{{ assessment.named_tool }}</td><td>{{ assessment.assessor_text }}</td><td>{{ state }}</td><td>{{ assessment.approval.approval }}, {{ assessment.approval_reference }}</td><td>{{ assessment.data_reference }}</td><td>{% if notice %}{{ notice.due_on|long_date }} {% if notice.flag %}{{ notice.flag|status }}{% endif %}{% endif %}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>No Assessments Recorded</p>{% endif %}
+<h2>Rules</h2>
+<table>
+<thead><tr><th scope="col">Approval</th><th scope="col">Rule</th><th scope="col">Point</th></tr></thead>
+<tbody>
+<tr><td>Part-CAO</td><td>Hold the Tools in the Maintenance Data or Verified Equivalents Listed in the Exposition</td><td>CAO.A.050(a)(1)</td></tr>
+<tr><td>Part-CAO</td><td>A Change of Tools Under the Exposition Procedure Is Described to the Civil Aviation Authority Within 15 Days</td><td>CAO.A.105(b)</td></tr>
+<tr><td>Part-145</td><td>Tools the Manufacturer Specifies Unless an Alternative Is Agreed by the Civil Aviation Authority Through Exposition Procedures</td><td>145.A.40(a)</td></tr>
+<tr><td>Part-145</td><td>Instructions Modified for an Alternative Tool: Demonstrated to Compliance Monitoring, Approved, Author Informed</td><td>145.A.45(d), AMC1 145.A.45(d)</td></tr>
+</tbody>
+</table>
+{% endblock %}

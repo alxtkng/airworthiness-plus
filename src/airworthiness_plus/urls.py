@@ -18,6 +18,7 @@ from airworthiness_plus.directives import views as directives
 from airworthiness_plus.exports import views as exports
 from airworthiness_plus.imports import views as imports
 from airworthiness_plus.logistics import allocation_views
+from airworthiness_plus.logistics import quarantine_views as quarantine
 from airworthiness_plus.logistics import stores_views as stores
 from airworthiness_plus.logistics import views as logistics
 from airworthiness_plus.logistics.models import AllocationKind
@@ -32,6 +33,7 @@ from airworthiness_plus.reviews import views as reviews
 from airworthiness_plus.staffing import dispatch_views as dispatch
 from airworthiness_plus.staffing import roster_views as roster
 from airworthiness_plus.staffing import views as staffing
+from airworthiness_plus.tooling import assessment_views as assessments
 from airworthiness_plus.tooling import calibration_views as calibration
 from airworthiness_plus.tooling import custody_views as custody
 from airworthiness_plus.tooling import impact_views as impact
@@ -52,6 +54,29 @@ urlpatterns: list[URLPattern | URLResolver] = [
         name="record_receiving_disposition",
     ),
     path("stores/", logistics.stores_stock, name="stores_stock"),
+    path("stores/quarantine/", quarantine.quarantine_register, name="quarantine_register"),
+    path("stores/quarantine/add/", quarantine.quarantine_add, name="quarantine_add"),
+    path("stores/quarantine/<uuid:item_id>/", quarantine.quarantine_item, name="quarantine_item"),
+    path(
+        "stores/quarantine/<uuid:item_id>/decide/",
+        quarantine.quarantine_decide,
+        name="quarantine_decide",
+    ),
+    path(
+        "stores/quarantine/<uuid:item_id>/complete/",
+        quarantine.quarantine_complete,
+        name="quarantine_complete",
+    ),
+    path(
+        "stores/quarantine/responsibilities/add/",
+        quarantine.quarantine_name,
+        name="quarantine_name",
+    ),
+    path(
+        "stores/quarantine/responsibilities/<uuid:responsibility_id>/end/",
+        quarantine.quarantine_end,
+        name="quarantine_end",
+    ),
     path("stores/<uuid:stock_id>/", logistics.stock_entry, name="stock_entry"),
     path(
         "stores/lookup-exercise/", logistics.stores_lookup_exercise, name="stores_lookup_exercise"
@@ -204,6 +229,35 @@ urlpatterns: list[URLPattern | URLResolver] = [
     path("stores/lots/<uuid:lot_id>/count/", stores.count_stock, name="count_stock"),
     path("stores/counts/<uuid:count_id>/adjust/", stores.adjust_stock, name="adjust_stock"),
     path("tools/", tooling.tool_register, name="tool_register"),
+    path("tools/alternatives/", assessments.alternative_tooling, name="alternative_tooling"),
+    path("tools/alternatives/start/", assessments.start_alternative, name="start_alternative"),
+    path(
+        "tools/alternatives/<uuid:assessment_id>/",
+        assessments.alternative_tool,
+        name="alternative_tool",
+    ),
+    path(
+        "tools/alternatives/<uuid:assessment_id>/step/",
+        assessments.alternative_step,
+        name="alternative_step",
+    ),
+    path(
+        "tools/alternatives/<uuid:assessment_id>/decision/",
+        assessments.alternative_decision,
+        name="alternative_decision",
+    ),
+    path("tools/needs/", assessments.tooling_needs, name="tooling_needs"),
+    path("tools/needs/start/", assessments.start_evaluation, name="start_evaluation"),
+    path(
+        "tools/needs/<uuid:evaluation_id>/",
+        assessments.tooling_evaluation,
+        name="tooling_evaluation",
+    ),
+    path(
+        "tools/needs/<uuid:evaluation_id>/add/",
+        assessments.add_tooling_need,
+        name="add_tooling_need",
+    ),
     path("tools/add/", tooling.add_tool, name="add_tool"),
     path("tools/delegations/", tooling.tool_delegations, name="tool_delegations"),
     path("tools/delegations/add/", tooling.add_tool_delegation, name="add_tool_delegation"),

@@ -48,6 +48,13 @@ from airworthiness_plus.logistics.models import (
     Supplier,
     SupplierEvaluation,
 )
+from airworthiness_plus.logistics.quarantine_models import (
+    QuarantineCompletion,
+    QuarantineDecision,
+    QuarantineItem,
+    QuarantineResponsibility,
+    QuarantineResponsibilityEnd,
+)
 from airworthiness_plus.maintenance_data.models import AmendmentCheck, DataSet, Revision
 from airworthiness_plus.modifications.models import Bulletin, Change, Weighing, WeightSchedule
 from airworthiness_plus.organisations.models import Approval, Organisation
@@ -94,6 +101,13 @@ from airworthiness_plus.staffing.roster_models import (
     Shift,
     ShiftPattern,
     StaffingMinimum,
+)
+from airworthiness_plus.tooling.assessment_models import (
+    AlternativeToolAssessment,
+    AlternativeToolDecision,
+    AlternativeToolStep,
+    ToolingEvaluation,
+    ToolingNeed,
 )
 from airworthiness_plus.tooling.calibration_models import (
     CalibrationCertificate,
@@ -280,6 +294,12 @@ REGISTRY: tuple[Exported, ...] = (
     Exported(StockAllocation, None),
     Exported(StockSubstitution, None),
     Exported(SubcontractorAssessment, None),
+    # Quarantine and Scrap (REQ-460 to REQ-463): an item removed from an aircraft is its record.
+    Exported(QuarantineItem, _by("aircraft")),
+    Exported(QuarantineDecision, _by("item__aircraft")),
+    Exported(QuarantineCompletion, _by("item__aircraft")),
+    Exported(QuarantineResponsibility, None),
+    Exported(QuarantineResponsibilityEnd, None),
     Exported(
         Tool,
         lambda aircraft: (
@@ -323,6 +343,12 @@ REGISTRY: tuple[Exported, ...] = (
     Exported(ToolControlEvent, None),
     Exported(ToolDelegation, None),
     Exported(ToolDelegationWithdrawal, None),
+    # Alternative tooling and tooling need evaluations (REQ-464 to REQ-467).
+    Exported(AlternativeToolAssessment, None),
+    Exported(AlternativeToolStep, None),
+    Exported(AlternativeToolDecision, None),
+    Exported(ToolingEvaluation, None),
+    Exported(ToolingNeed, None),
     Exported(Report, None),
     Exported(Absence, None),
     Exported(BankHoliday, None),

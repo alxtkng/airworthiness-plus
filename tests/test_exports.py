@@ -477,6 +477,28 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
             parts="Cable Checked In",
         )
     baseline_for_the_export(sample, fleet)
+    # Phase 4.5 Logistics (REQ-460 to REQ-467): the board samples, with a quarantine store.
+    from airworthiness_plus.logistics import stores as stores_service
+    from airworthiness_plus.sample import logistics_close_out
+
+    with working_for(sample.ours.id, sample.lucy.id):
+        stores_service.add_location(
+            sample.ours,
+            name="[Secure Quarantine Store]",
+            kind="Quarantine",
+            holds_components=True,
+            holds_standard_parts=False,
+            holds_materials=False,
+            secure=True,
+        )
+    assert logistics_close_out.add_quarantine(sample.ours, sample.administrator) == 5
+    assert logistics_close_out.add_tooling(sample.ours, sample.administrator) == 4
+    from airworthiness_plus.logistics import quarantine
+    from airworthiness_plus.logistics.quarantine_models import QuarantineResponsibility
+
+    with working_for(sample.ours.id, sample.lucy.id):
+        access = QuarantineResponsibility.objects.filter(person_name="Sam Patel").get()
+        quarantine.end_responsibility(access, ends_on=TODAY, reason="[Handover to Line]")
     return fleet
 
 
