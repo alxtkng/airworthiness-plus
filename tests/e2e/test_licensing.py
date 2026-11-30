@@ -10,7 +10,7 @@ TYPE = "Cessna/Reims-Cessna 172/F172 Series (Lycoming)"
 
 
 def section_table(page: Page, heading: str) -> Locator:
-    return page.locator("main h2", has_text=heading).locator("xpath=following-sibling::table[1]")
+    return page.get_by_role("table", name=heading, exact=True)
 
 
 def row_of(table: Locator, text: str) -> Locator:
@@ -101,8 +101,8 @@ def test_examinations_logbook_and_export_are_recorded(
         )
         form.locator('[name="recent_for"][value="B2"]').set_checked(True)
         submit(page, page.get_by_role("button", name="Save Employment", exact=True))
-        employment = page.locator("main h3", has_text="Employment").last.locator(
-            "xpath=following-sibling::table[1]"
+        employment = page.get_by_role("table", name="Employment", exact=True).filter(
+            has_text="[Test Employer]"
         )
         expect(row_of(employment, "[Test Employer]")).to_contain_text("Awaiting Confirmation")
         details = reveal(row_of(employment, "[Test Employer]"))
@@ -116,8 +116,8 @@ def test_examinations_logbook_and_export_are_recorded(
             },
         )
         submit(page, confirm)
-        employment = page.locator("main h3", has_text="Employment").last.locator(
-            "xpath=following-sibling::table[1]"
+        employment = page.get_by_role("table", name="Employment", exact=True).filter(
+            has_text="[Test Employer]"
         )
         expect(row_of(employment, "[Test Employer]")).to_contain_text("[Test Manager]")
         details = reveal(row_of(employment, "[Test Employer]"))
@@ -143,8 +143,8 @@ def test_examinations_logbook_and_export_are_recorded(
             },
             "Tyre Pressures Checked",
         )
-        entries = page.locator("main h2", has_text=PLANNER).locator(
-            "xpath=following-sibling::table[1]"
+        entries = page.get_by_role("table", name="Entries", exact=True).filter(
+            has_text="Tyre Pressures Checked"
         )
         details = reveal(row_of(entries, "Tyre Pressures Checked"))
         countersign = details.get_by_role("button", name="Record the Countersignature", exact=True)
@@ -155,6 +155,8 @@ def test_examinations_logbook_and_export_are_recorded(
         submit(page, countersign)
         expect(page.locator("main")).to_contain_text("Countersigned 17 November 2026")
 
-        page.get_by_role("link", name=f"Export for Licence Application, {PLANNER}").click()
+        page.get_by_role("link", name="Export for Licence Application").filter(
+            has_text=PLANNER
+        ).click()
         expect(page.locator("main h3")).to_contain_text(f"ATA Chapter 12, {TYPE}")
         expect(page.locator("main")).to_contain_text("Chris Moore, Countersigned 17 November 2026")

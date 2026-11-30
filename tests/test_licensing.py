@@ -463,7 +463,7 @@ def test_the_licence_tables_refuse_deletion(trained: Sample) -> None:
         for table in ("licensing_examinationattempt", "licensing_experienceentry"):
             with (
                 pytest.raises(
-                    DatabaseError, match="permission denied|never changed in place or deleted"
+                    DatabaseError, match=r"permission denied|never changed in place or deleted"
                 ),
                 transaction.atomic(),
                 connection.cursor() as cursor,
