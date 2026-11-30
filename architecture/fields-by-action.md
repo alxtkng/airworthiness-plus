@@ -20,11 +20,6 @@ Each line is an address that changes something: the action it needs, the roles t
 
 | Action | Roles | Address | What It Does | Values It May Set |
 |---|---|---|---|---|
-| Record Hazard | Continuing Airworthiness Manager, Airworthiness Review Staff, Planning and Records, Safety Manager | `/hazard-log/add/` | Record a hazard and its risk (REQ-511) | Hazard; Source; Raised; Controls in Place; Severity Now; Likelihood Now; Further Mitigation; Severity After Mitigation; Likelihood After Mitigation; Owner; Mitigation Due; Assessed By; Next Review |
-| Record Hazard | Continuing Airworthiness Manager, Airworthiness Review Staff, Planning and Records, Safety Manager | `/hazard-log/<uuid:hazard_id>/second-assessment/` | Record the second assessment of a hazard (REQ-513) | Name; Day |
-| Record Hazard | Continuing Airworthiness Manager, Airworthiness Review Staff, Planning and Records, Safety Manager | `/hazard-log/<uuid:hazard_id>/endorse/` | Record the endorsement of a risk left in Review (REQ-514) | Name; Day |
-| Record Hazard | Continuing Airworthiness Manager, Airworthiness Review Staff, Planning and Records, Safety Manager | `/hazard-log/<uuid:hazard_id>/review/` | Record a review of a hazard and the day of the next (REQ-515) | Reviewed; Next Review |
-| Record Action | Continuing Airworthiness Manager, Airworthiness Review Staff, Planning and Records, Safety Manager, Compliance Monitoring | `/hazard-log/<uuid:hazard_id>/actions/add/` | Add an action to a hazard (REQ-520) | Action; Owner; Due |
 | Record Action | Continuing Airworthiness Manager, Airworthiness Review Staff, Planning and Records, Safety Manager, Compliance Monitoring | `/actions/<uuid:action_id>/done/` | Record an action done (REQ-520, REQ-522) | Done; What Was Done |
 | Verify Action | Safety Manager, Compliance Monitoring | `/actions/<uuid:action_id>/verify/` | Verify an action done (REQ-521, REQ-522) | Day |
 | Record Audit Programme | Compliance Monitoring | `/compliance-monitoring/cycles/add/` | Record an audit cycle (REQ-524) | First Day; Last Day |

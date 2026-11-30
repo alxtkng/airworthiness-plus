@@ -268,8 +268,6 @@ WRITES: dict[str, Sets] = {
 # Every address that only shows something.
 READS = frozenset(
     {
-        "hazard_log",
-        "hazard",
         "actions",
         "action",
         "compliance_monitoring",

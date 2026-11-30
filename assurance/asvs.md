@@ -375,3 +375,5 @@ The certificate-acceptance service requires ordered uncertainty and coverage for
 Tool custody adds scoped write routes in Fields by Action (8.1.2). PostgreSQL protects the linked issue, inspection, use, return and release evidence. Approval, delegation, person and package checks apply to the normal write paths.
 
 Affected-work review uses the action and field inventory and CSRF checks (8.1.2). Dated case-site authority controls technical review and separate closure. Database rules prevent cross-tenant and mismatched case or search links and protect audit evidence (8.2.2, 16.2.2, 16.4.2). Affected-work tests exercise retries, closure and evidence retention.
+
+For the Compliance Monitoring and Actions boards, the role matrix limits writes to authorised roles. The action completion and finding response routes check the signed-in person against the owner. The queries use organisation-scoped tables. The role checks and organisation isolation are exercised in `tests/test_management_system.py`.

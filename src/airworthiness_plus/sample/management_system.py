@@ -17,6 +17,7 @@ from airworthiness_plus.management_system.models import Audit, AuditKind, Findin
 from airworthiness_plus.organisations.models import Organisation
 from airworthiness_plus.people import services as people_services
 from airworthiness_plus.people.models import Person, StaffGroup
+from airworthiness_plus.sample.models import Added, Part
 
 ACCOUNTABLE = "[Accountable Manager]"
 MANAGER = "[Continuing Airworthiness Manager]"
@@ -127,6 +128,8 @@ def add_management_system(ours: Organisation, by: User) -> ManagementSystem:
     """Add the sample's Management System to the organisation, as ``by``."""
     with working_for(ours.id, by.id):
         people = {person.full_name: person for person in Person.objects.all()}
+        if QUALITY not in people and "[Compliance Monitoring Manager]" in people:
+            people[QUALITY] = people["[Compliance Monitoring Manager]"]
         accountable = people[ACCOUNTABLE]
         if SAFETY not in people:
             people[SAFETY] = people_services.add_person(
@@ -220,3 +223,13 @@ def add_management_system(ours: Organisation, by: User) -> ManagementSystem:
             if verified is not None:
                 services.verify_finding(found[reference], by=quality, on=verified)
     return ManagementSystem(hazards, found, audits)
+
+
+def top_up(ours: Organisation, by: User) -> None:
+    """Add the fictitious board records once on both new and existing sample sites."""
+    with working_for(ours.id, by.id):
+        Organisation.objects.select_for_update().get(pk=ours.pk)
+        if Added.objects.filter(part=Part.MANAGEMENT).exists():
+            return
+        add_management_system(ours, by)
+        Added.objects.create(organisation=ours, part=Part.MANAGEMENT)

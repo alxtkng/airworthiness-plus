@@ -158,3 +158,7 @@ Hazards answered: H-005.
 - A pull request that adds evidence changes the Status here in the same pull request.
 - A new hazard is added to the hazard log and to the sub-claim that answers it.
 - The case is reviewed in full at the readiness review. Reviewed 19 November 2026: every sub-claim's evidence and status brought up to date. No sub-claim is Planned except C3.5, the external test.
+
+### Management System audit findings and actions
+
+REQ-520 to REQ-531 are exercised with the sample cycle, findings and actions in `tests/test_management_system.py`. The browser journey in `tests/e2e/test_management.py` performs the response and verification under separate sign-ins.
