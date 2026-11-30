@@ -542,6 +542,10 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
     sample: Sample, fleet: dict[str, Aircraft], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """REQ-135. Every type of record, compared with the database, with its whole history."""
+    from airworthiness_plus.people.models import RecurrentTraining
+    from airworthiness_plus.sample import training
+    from airworthiness_plus.training import services as training_services
+    from airworthiness_plus.training.models import Subject
     from tests.test_calibration import (
         certificate,
         complete_results,
@@ -553,6 +557,22 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
     from tests.test_tool_custody import exercise_custody, exercise_release, grant, make_job
     from tests.test_tool_impact import search_fields
 
+    training.add(sample.ours, sample.administrator)
+    with working_for(sample.ours.id, sample.administrator.id):
+        RecurrentTraining.objects.create(
+            organisation=sample.ours,
+            person=sample.planner.person,
+            subject="Earlier Workshop Course",
+            completed_on=date(2025, 3, 1),
+            evidence_reference="TEST-ARCHIVE",
+        )
+        training_services.set_cycle(
+            sample.ours,
+            subject=Subject.HUMAN_FACTORS,
+            first_due_months=6,
+            interval_months=24,
+            required_for=[],
+        )
     card, user = make_job(sample, monkeypatch, fleet["G-EJKL"])
     exercise_custody(sample, card, user)
     exercise_release(sample, card)

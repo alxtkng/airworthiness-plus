@@ -221,6 +221,7 @@ def test_every_table_is_under_the_record_rules() -> None:
         "people_maintenanceauthorisationwithdrawal": ["INSERT", "SELECT"],
         "people_experienceevidence": ["INSERT", "SELECT"],
         "people_experiencewithdrawal": ["INSERT", "SELECT"],
+        "training_trainingrecord": ["INSERT", "SELECT"],
         "people_recurrenttraining": ["INSERT", "SELECT"],
         "planning_workcardattestation": ["INSERT", "SELECT"],
         "planning_workcardstepsignoff": ["INSERT", "SELECT"],

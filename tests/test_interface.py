@@ -208,6 +208,7 @@ def test_the_sidebar_the_breadcrumb_and_the_tabs_say_where_a_page_is(
         "Suppliers",
         "Staff",
         "Authorisations",
+        "Recurrent Training",
         "Maintenance Data",
         "Approval and Scope",
         "Records",
