@@ -95,6 +95,9 @@ def test_the_administrator_does_not_change_airworthiness_records() -> None:
         Action.CHANGE_ORGANISATION_RECORD,
         Action.ADD_OR_CHANGE_PERSON,
         Action.MANAGE_TOOL_DELEGATIONS,
+        Action.RECORD_TRAINING,
+        Action.BOOK_TRAINING,
+        Action.SET_TRAINING_CYCLES,
         Action.ADD_TO_PROBLEM_LOG,
     }
     for role in Role:

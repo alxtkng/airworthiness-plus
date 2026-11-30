@@ -41,7 +41,7 @@ DEFAULT_REQUIRED_FOR: dict[str, tuple[str, ...]] = {
 }
 # Where each default was taken from, shown in the Training Cycles table.
 FIRST_DUE_TEXT = {
-    Subject.HUMAN_FACTORS: "Within {months} Months of Joining",
+    Subject.HUMAN_FACTORS: "No First Due Interval Set",
     Subject.EWIS: "Initial Course",
     Subject.FUEL_TANK_SAFETY: "Phase 1 Within {months} Months, Phase 2 Within {second} Months",
     Subject.CONTINUATION: "Before First Authorisation",

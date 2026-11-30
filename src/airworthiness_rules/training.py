@@ -13,9 +13,9 @@ Read in the UK text in the Civil Aviation Authority Regulatory Library on
 - AMC5 145.A.30(e): the organisation assesses whether training such as
   Electrical Wiring Interconnection System training is needed, with
   AMC 20-22 as guidance. It gives no period.
-- Fuel Tank Safety: the AMC points to Appendix IV to AMC5 145.A.30(e),
-  which could not be read. The phases and periods below are the Recurrent
-  Training board's and are To Be Checked.
+- Fuel Tank Safety: Appendix IV to AMC5 145.A.30(e), sections A to D, gives
+  the phases and periods for specified Part-145 work. The sample organisation
+  adopts this cycle for the staff groups it selects.
 
 A Part-CAO is given no training period at all: CAO.A.040 gives none for
 certifying staff, and AMC1 CAO.A.035(e) asks only that initial and
@@ -99,7 +99,7 @@ FUEL_TANK_SAFETY = Cycle(
     "Fuel Tank Safety",
     (Stage("Phase 1", 6), Stage("Phase 2", 12)),
     24,
-    "Appendix IV to AMC5 145.A.30(e), To Be Checked",
+    "Appendix IV to AMC5 145.A.30(e), Applicable Part-145 Work",
 )
 CONTINUATION = Cycle(
     "continuation",

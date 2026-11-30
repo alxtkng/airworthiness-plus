@@ -171,7 +171,7 @@ def test_the_cycles_are_shown_with_where_each_came_from(trained: Sample) -> None
     assert rows[0][4] == "AMC4 145.A.30(e)"
     assert rows[1][4] == "AMC5 145.A.30(e); 24 Months Set by the Organisation"
     assert rows[2][1] == "Phase 1 Within 6 Months, Phase 2 Within 12 Months"
-    assert rows[2][4] == "Appendix IV to AMC5 145.A.30(e), To Be Checked"
+    assert rows[2][4] == "Appendix IV to AMC5 145.A.30(e), Applicable Part-145 Work"
     assert rows[3][:2] == ["Continuation Training", "Before First Authorisation"]
     assert rows[3][3] == "Certifying Staff"
 
@@ -401,3 +401,16 @@ def test_phase_2_records_are_carried_over_once(sample: Sample) -> None:
         assert not TrainingRecord.objects.filter(evidence_reference="TR-201").exists()
     detail = page(signed_in(sample.reader), f"/staff/{person(sample, 'Chris Moore').id}/")
     assert "Earlier Training Evidence" in detail and "Company Procedures" in detail
+
+
+def test_human_factors_without_a_first_due_interval_has_a_readable_cycle(sample: Sample) -> None:
+    with working_for(sample.ours.id, sample.administrator.id):
+        services.set_cycle(
+            sample.ours,
+            subject=Subject.HUMAN_FACTORS,
+            first_due_months=None,
+            interval_months=None,
+            required_for=[],
+        )
+        setting = services.settings_of(sample.ours)[Subject.HUMAN_FACTORS]
+        assert setting.first_due_text == "No First Due Interval Set"

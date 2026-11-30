@@ -13,8 +13,8 @@ Read in the UK text in the Civil Aviation Authority Regulatory Library on
   such as Electrical Wiring Interconnection System training is needed. No
   period is given; the 24 months are the canvas value, kept as ours.
 - Fuel Tank Safety Phase 1 within 6 months and Phase 2 within 12 months,
-  then every 2 years, are the Recurrent Training board's. The source,
-  Appendix IV to AMC5 145.A.30(e), could not be read: To Be Checked.
+  then every 2 years, are the sample organisation's planning settings.
+  Appendix IV to AMC5 145.A.30(e) gives these intervals for affected Part-145 work.
 
 The people are those of design-system/SampleData.md, Recurrent Training.
 Today in the sample world is 18 November 2026; the calendar lead time is

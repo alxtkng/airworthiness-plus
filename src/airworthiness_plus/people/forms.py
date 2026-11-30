@@ -60,15 +60,6 @@ class MaintenanceAuthorisationForm(Form):
     valid_to = forms.DateField(label="Valid To", required=False)
 
 
-class RecurrentTrainingForm(Form):
-    """Record completed training from the organisation's evidence."""
-
-    subject = forms.CharField(label="Training Subject", max_length=160)
-    evidence_reference = forms.CharField(label="Evidence Reference", max_length=160)
-    completed_on = forms.DateField(label="Completed On")
-    due_on = forms.DateField(label="Renewal Due On", required=False)
-
-
 class ExperienceEvidenceForm(Form):
     """Record only evidence already assessed against the authorisation scope."""
 
