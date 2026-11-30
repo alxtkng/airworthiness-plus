@@ -677,3 +677,11 @@ Decided as ours while building from 29 November 2026 (REQ-620 onward). Each can 
 ### Phase 8 Customer Accounts — Our Decisions
 
 Show the recorded open work orders and unreleased packages on the customer record. An order uses the customer on its quote or contract where available. Otherwise its aircraft supplies the customer. The balance belongs to the customer recorded on each invoice and includes tax. List each outstanding invoice with its due date and show the overdue portion of the balance separately.
+
+### Phase 8 Marketplace — Our Decisions
+
+- Join approved entries on the supplied company number. Where the number is absent, group exact legal names with a matching postcode, and retain a separate entry by reference where the postcode is also absent. Omit addresses, email fields and free text containing an email address from the packaged projection. Keep the dated source's approval references, scopes and business website origin.
+- Offer each organisation its own recorded fleet in For Aircraft Registration. Match explicit manufacturer, designation or type wording in published scope. A broad class entry can still be found by searching the full directory. The filter supports discovery, and the organiser checks the holder’s current scope before arranging work.
+- Outgoing enquiries use the existing Record Enquiry permission. Preparing one retains the recipient, message and aircraft registration. Open Email Draft lets the sender enter a separately verified recipient address. Record Sent Enquiry retains the date and the sender’s correspondence reference. Supplier selection starts the existing supplier evaluation with the legal name filled in.
+- Omit Claim This Listing. The source supplies no identity-verification process for a claimant and the product has no authorised way to let a listing holder edit the authority’s published data.
+- Enable the directory only on the signed-in local test site. Before external use Alex arranges the privacy and licensing review documented in `operations/data-protection/marketplace-review.md`. Issue 25 remains open.

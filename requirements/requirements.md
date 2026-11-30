@@ -489,3 +489,13 @@ The boards of Phase 8 (`prompts/canvas-build.md`, Part 5): Customers, Enquiries,
 | ID | Requirement | Source | Priority | Verification |
 |---|---|---|---|---|
 | REQ-639 | Show each customer's aircraft, current contracts, open work orders and unreleased packages. Show outstanding invoice balances in whole pence, with due dates, the overdue portion and links to the invoices. Use the customer retained on an invoice even when the aircraft changes owner. | Customers board and commercial decision 7 (D) | Must | Golden |
+
+## Phase 8. Marketplace
+
+| ID | Requirement | Source | Priority | Verification |
+|---|---|---|---|---|
+| REQ-640 | Show the dated approved-organisation directory only to signed-in users on the local test site. The service image includes a projection that omits email values, addresses and the source's sample registration lists. Exclude suspended entries. | Canvas build decision 8 and Marketplace board (D) | Must | Test |
+| REQ-641 | Group approval entries by legal entity using its company number where available. Show source references and scopes, with search, approval and rating filters. | Marketplace board (D) | Must | Test |
+| REQ-642 | Offer only the signed-in organisation's own aircraft registrations. Match explicit aircraft type or designation text against scoped approval entries and retain the published scope for inspection. | Canvas build Phase 8, Marketplace (D) | Must | Test |
+| REQ-643 | Prepare an outgoing enquiry for a selected entity and optional fleet aircraft. Open the message in the user's mail app for a verified recipient. Record transmission once with its external correspondence reference. Keep each organisation's enquiries in its protected records and export. | Marketplace board (D), REQ-003 and REQ-130 | Must | Test |
+| REQ-644 | Carry the named entity into the existing supplier evaluation process. Preserve the user's evaluation, evidence and approval checks. Omit Claim This Listing until an authorised claim and verification process exists. | Marketplace board and canvas Phase 8 (D) | Must | Test |

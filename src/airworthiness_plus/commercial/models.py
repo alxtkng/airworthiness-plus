@@ -406,3 +406,36 @@ class Payment(Record):
                 name="payment_withdrawn_has_a_reason",
             ),
         ]
+
+
+class DirectoryEnquiry(Record):
+    """An outgoing enquiry prepared for an organisation in the dated CAA directory."""
+
+    organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
+    entity_key = models.UUIDField()
+    recipient = models.CharField(max_length=250)
+    source_date = models.CharField(max_length=50)
+    aircraft = models.ForeignKey(Aircraft, on_delete=models.PROTECT, null=True, related_name="+")
+    registration = models.CharField(max_length=10, blank=True)
+    subject = models.CharField(max_length=160)
+    message = models.CharField(max_length=2000)
+    sent_on = models.DateField(null=True)
+    reference = models.CharField(max_length=160, blank=True)
+    submission = models.UUIDField()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["organisation", "submission"], name="outgoing_enquiry_once"
+            ),
+            models.CheckConstraint(
+                condition=~Q(recipient="")
+                & ~Q(subject="")
+                & ~Q(message="")
+                & (
+                    Q(sent_on__isnull=True, reference="")
+                    | (Q(sent_on__isnull=False) & ~Q(reference=""))
+                ),
+                name="outgoing_enquiry_has_recipient_and_correspondence",
+            ),
+        ]

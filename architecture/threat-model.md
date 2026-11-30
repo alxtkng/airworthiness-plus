@@ -275,3 +275,7 @@ The canvas build, Phase 8 (`prompts/canvas-build.md`): Commercial.
 ### Commercial Invoice Integrity
 
 The invoice register takes its customer from the contract or release evidence, locks the issuing organisation for numbering and seals its lines before commit. Receipt changes lock the invoice and a database guard enforces the available balance. Repeated form submissions share a reference. The database retains the initial receipt and subsequent withdrawal. Scope, history and whole-pence arithmetic are exercised by the export, data-layer and invoice checks (REQ-632 to REQ-638).
+
+### Marketplace Exposure
+
+The directory requires a signed-in local test-site request. Its build projection drops source addresses and emails. Each outgoing enquiry is organisation-scoped, immutable apart from its sent reference, protected by database history, and included in export. Preparing correspondence leaves the external recipient for the sender to verify. REQ-640 to REQ-644 cover these controls.

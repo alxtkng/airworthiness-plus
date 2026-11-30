@@ -10,6 +10,7 @@ import re
 from datetime import date
 
 import pytest
+from django.test import override_settings
 from django.urls import reverse
 
 from airworthiness_plus.history.session import working_for
@@ -218,7 +219,8 @@ def test_what_is_built_has_an_address_and_what_is_not_has_none() -> None:
                 assert tab.address is not None
                 assert reverse(tab.address).startswith("/"), tab.label
     not_built = [item for group in navigation.BOARD for item in group.items if item.address is None]
-    assert {"Hazard Log", "Marketplace", "Help"} <= {item.label for item in not_built}
+    assert "Marketplace" in built
+    assert {"Hazard Log", "Help"} <= {item.label for item in not_built}
     for item in not_built:
         assert item.inside == frozenset(), item.label
         assert all(tab.address is None for tab in item.tabs), item.label
@@ -241,12 +243,13 @@ def test_settings_and_help_stand_at_the_foot_of_the_board() -> None:
 
 
 @pytest.mark.django_db
+@override_settings(MARKETPLACE_TEST_SITE=True, ALLOWED_HOSTS=["localhost"])
 def test_the_sidebar_shows_every_page_and_marks_what_is_not_built() -> None:
     """REQ-420, REQ-421. Every item of the board for the approvals held, each with its
     icon; an item not built has no link and says so to a screen reader; Settings and
     Help are in their own navigation at the foot."""
     sample = make_sample()
-    body = signed_in(sample.reader).get("/", secure=True).content.decode()
+    body = signed_in(sample.reader).get("/", secure=True, HTTP_HOST="localhost").content.decode()
     raw = body.split('<nav aria-label="Sections">', 1)[1].split("</nav>", 1)[0]
     sections = sidebar_of(body)
     shown_labels = re.findall(r"</svg>([^<]+)(?:</a>|<span)", raw)

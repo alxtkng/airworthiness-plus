@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Marketplace{% endblock %}
+{% block content %}
+<h1>Marketplace</h1>
+<p>Civil Aviation Authority Directory, {{ source_date }}. Confirm the current approval and scope before arranging work.</p>
+<form method="get"><p><label for="q">Search by Organisation, Approval Reference or Scope</label><br><input id="q" name="q" value="{{ q }}" maxlength="160"></p>
+<p><label for="aircraft">For Aircraft Registration</label><br><select id="aircraft" name="aircraft"><option value="">All Aircraft</option>{% for a in fleet %}<option value="{{ a.pk }}"{% if a.pk == aircraft.pk %} selected{% endif %}>{{ a.registration }}</option>{% endfor %}</select></p>
+<p><label for="approval">Approval</label><br><select id="approval" name="approval"><option value="">All Approvals</option>{% for one in kinds %}<option{% if kind == one %} selected{% endif %}>{{ one }}</option>{% endfor %}</select></p>
+<p><label for="rating">Rating</label><br><select id="rating" name="rating"><option value="">All Ratings</option>{% for one in ratings %}<option{% if rating == one %} selected{% endif %}>{{ one }}</option>{% endfor %}</select></p>
+<button type="submit">Find Organisations</button></form>
+<p>{{ page.paginator.count }} Organisation{{ page.paginator.count|pluralize }}</p>
+<ul>{% for one in page %}<li><a href="{% url 'marketplace_listing' one.key %}">{{ one.name }}</a>{% for approval in one.approvals %}, {{ approval.kind }}{% if approval.reference %} {{ approval.reference }}{% endif %}{% endfor %}</li>{% empty %}<li>No Organisations Match</li>{% endfor %}</ul>
+{% if page.has_other_pages %}<nav aria-label="Result Pages">{% if page.has_previous %}<a href="?{{ filters }}&amp;page={{ page.previous_page_number }}">Previous Page</a>{% endif %} Page {{ page.number }} of {{ page.paginator.num_pages }} {% if page.has_next %}<a href="?{{ filters }}&amp;page={{ page.next_page_number }}">Next Page</a>{% endif %}</nav>{% endif %}
+<h2>Outgoing Enquiries</h2>
+<ul>{% for record in outgoing %}<li><a href="{% url 'outgoing_enquiry' record.pk %}">{{ record.subject }}</a>, {{ record.recipient }}, {% if record.sent_on %}Sent{% else %}Prepared{% endif %}</li>{% empty %}<li>No Outgoing Enquiries</li>{% endfor %}</ul>
+{% endblock %}

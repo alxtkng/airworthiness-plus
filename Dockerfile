@@ -16,6 +16,9 @@ RUN python -m pip install --no-cache-dir "uv==0.11.32"
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
 COPY src ./src
+COPY data/caa/marketplace5.json ./source/marketplace5.json
+RUN python src/airworthiness_plus/commercial/directory.py source/marketplace5.json \
+    src/airworthiness_plus/commercial/marketplace-directory.json
 RUN uv sync --locked --no-dev --no-editable
 
 # Gather the stylesheet, the script and the fonts. No database is touched: the

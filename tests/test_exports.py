@@ -542,6 +542,9 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
     sample: Sample, fleet: dict[str, Aircraft], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """REQ-135. Every type of record, compared with the database, with its whole history."""
+    from uuid import uuid4
+
+    from airworthiness_plus.commercial import marketplace
     from airworthiness_plus.commercial import services as commercial_services
     from airworthiness_plus.commercial.invoices import raise_invoice, record_payment
     from airworthiness_plus.commercial.models import InvoiceKind, Method, Source
@@ -559,6 +562,20 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
     from tests.test_tool_impact import search_fields
 
     with working_for(sample.ours.id, sample.lucy.id):
+        marketplace.prepare(
+            sample.ours,
+            {
+                "key": str(uuid4()),
+                "name": "[Sample Directory Organisation]",
+                "website": "",
+                "company": "",
+                "approvals": [],
+            },
+            subject="Sample Enquiry",
+            message="Please quote for a check.",
+            aircraft=fleet["G-EJKL"],
+            submission=uuid4(),
+        )
         commercial_services.change_settings(
             sample.ours,
             reply_working_days=3,

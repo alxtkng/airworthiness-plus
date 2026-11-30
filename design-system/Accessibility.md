@@ -509,3 +509,7 @@ Invoice detail and correction forms have a page heading, explicit field labels a
 ### Customer Balances and Open Work
 
 The customer register labels its current contract, open work and balance columns. Customer detail has separate Open Work and Money Owed headings. The text of each outstanding invoice link identifies the invoice.
+
+### Marketplace
+
+The search form labels each filter and exposes a result count. Each listed entity has a detail link. Outgoing enquiries have labelled fields, error summaries and a separate action to record sending. The browser check uses a fictional directory entity and confirms the retained thread and supplier-name handoff.

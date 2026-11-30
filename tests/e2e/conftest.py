@@ -141,6 +141,7 @@ def seeded_database(
                     AIRWORTHINESS_DATABASE_USER=runtime,
                     AIRWORTHINESS_DATABASE_PASSWORD=runtime_password,
                     AIRWORTHINESS_DATABASE_OWNER_WORK="false",
+                    AIRWORTHINESS_MARKETPLACE_TEST_SITE="true",
                 ),
             )
         finally:

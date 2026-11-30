@@ -7,7 +7,7 @@ from airworthiness_plus.accounts import passkey_views
 from airworthiness_plus.accounts import user_views as users
 from airworthiness_plus.accounts import views as accounts
 from airworthiness_plus.aircraft import views as aircraft
-from airworthiness_plus.commercial import invoice_views
+from airworthiness_plus.commercial import invoice_views, marketplace_views
 from airworthiness_plus.commercial import views as commercial
 from airworthiness_plus.components import views as components
 from airworthiness_plus.configuration import views as configuration
@@ -371,6 +371,23 @@ urlpatterns: list[URLPattern | URLResolver] = [
         name="baseline",
     ),
     # Commercial (Phase 8 of the canvas build).
+    path("marketplace/", marketplace_views.marketplace_page, name="marketplace"),
+    path("marketplace/<uuid:entity_id>/", marketplace_views.listing, name="marketplace_listing"),
+    path(
+        "marketplace/<uuid:entity_id>/enquire/",
+        marketplace_views.prepare_enquiry,
+        name="prepare_outgoing_enquiry",
+    ),
+    path(
+        "marketplace/outgoing/<uuid:enquiry_id>/",
+        marketplace_views.outgoing_enquiry,
+        name="outgoing_enquiry",
+    ),
+    path(
+        "marketplace/outgoing/<uuid:enquiry_id>/sent/",
+        marketplace_views.mark_enquiry_sent,
+        name="mark_enquiry_sent",
+    ),
     path("invoices/", invoice_views.invoice_register, name="invoices"),
     path("invoices/raise/", invoice_views.raise_invoice, name="raise_invoice"),
     path("invoices/<uuid:invoice_id>/", invoice_views.invoice_page, name="invoice"),
