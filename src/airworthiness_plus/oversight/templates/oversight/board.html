@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% load writing %}
+{% block title %}Civil Aviation Authority Oversight{% endblock %}
+{% block content %}
+<h1>Civil Aviation Authority Oversight</h1>
+<dl><dt>Oversight Cycle</dt><dd>{% if "Part-CAO" in held %}Part-CAO audits and the accountable manager meeting are due at least every 24 months. {% endif %}{% if "Part-CAMO" in held or "Part-145" in held %}The standard oversight planning cycle is up to 24 months. The authority may shorten it or extend it under the applicable conditions.{% endif %}</dd>
+<dt>Next Recorded Audit</dt><dd>{% if planned %}{{ planned.planned_month|date:"F Y" }}, {{ planned.title }}{% else %}None Planned{% endif %}</dd>
+<dt>Open Authority Findings</dt><dd>{{ open_findings }}</dd></dl>
+<h2>Authority Audits</h2>
+{% if rows %}<table><caption>Authority Audit Register</caption><thead><tr><th scope="col">Date</th><th scope="col">Audit</th><th scope="col">Approval</th><th scope="col">Findings</th><th scope="col">Status</th></tr></thead><tbody>
+{% for audit, findings, evidence, finding_form in rows %}<tr><td>{% if audit.audited_on %}{{ audit.audited_on|long_date }}{% else %}{{ audit.planned_month|date:"F Y" }}{% endif %}</td>
+<td><a href="#audit-{{ audit.pk }}">{{ audit.title }}</a></td><td>{{ audit.approval.approval }}</td><td>{{ findings|length }}</td><td>{% if audit.closed_on %}Closed {{ audit.closed_on|long_date }}{% elif audit.audited_on %}Open{% else %}Planned{% endif %}</td></tr>{% endfor %}</tbody></table>
+{% else %}<p>No Authority Audits Recorded</p>{% endif %}
+{% for audit, findings, evidence, finding_form in rows %}
+<h3 id="audit-{{ audit.pk }}">{{ audit.title }}</h3>
+{% if audit.report_reference %}<p>Authority Report Reference: {{ audit.report_reference }}</p>{% endif %}
+{% for finding, deadline, overdue, response in findings %}
+<h4>{{ finding.reference }}, {{ finding.title }}</h4>
+<dl><dt>Level</dt><dd>{{ finding.level }}</dd><dt>Owner</dt><dd>{{ finding.owner.full_name }}</dd>
+<dt>Written Communication Received</dt><dd>{{ finding.raised_on|long_date }}</dd>
+<dt>Status</dt><dd>{% if finding.verified_on %}Closed{% elif finding.submitted_on %}Awaiting Verification{% elif finding.level == "Level 1" %}Immediate Authority Action{% else %}Open{% endif %}{% if overdue %}, Overdue{% endif %}</dd>
+<dt>Initial Deadline Set by the Authority</dt><dd>{% if finding.due_on %}{{ finding.due_on|long_date }}{% else %}None Recorded{% endif %}</dd>
+{% if finding.root_cause %}<dt>Root Cause and Contributing Factors</dt><dd>{{ finding.root_cause }}</dd>{% endif %}
+{% if finding.correction %}<dt>Correction</dt><dd>{{ finding.correction }}</dd>{% endif %}
+{% if finding.corrective_action_plan %}<dt>Corrective Action Plan</dt><dd>{{ finding.corrective_action_plan }}</dd>{% endif %}
+{% if finding.plan_accepted_on %}<dt>Plan Accepted by the Authority</dt><dd>{{ finding.plan_accepted_on|long_date }}</dd>{% endif %}
+{% if finding.extension_due_on %}<dt>Extended Authority Deadline</dt><dd>{{ deadline|long_date }}, agreed {{ finding.extension_agreed_on|long_date }}, {{ finding.extension_reference }}</dd>{% endif %}
+{% if finding.submitted_on %}<dt>Action Evidence Submitted</dt><dd>{{ finding.submitted_on|long_date }}</dd>{% endif %}
+{% if finding.verified_on %}<dt>Authority Closure</dt><dd>{{ finding.verified_on|long_date }}, {{ finding.verified_by.full_name }}, {{ finding.closure_reference }}</dd>{% endif %}</dl>
+{% if response %}<details{% if response.errors %} open{% endif %}><summary>Respond to {{ finding.reference }}</summary><form method="post" action="{% url 'record_authority_response' finding.pk %}">{% csrf_token %}{% include 'maintenance_data/form_fields.html' with form=response %}<button type="submit">Record Finding Response</button></form></details>{% endif %}
+{% endfor %}
+{% if may_change and not audit.closed_on %}<details{% if evidence.errors %} open{% endif %}><summary>Audit Evidence for {{ audit.title }}</summary><form method="post" action="{% url 'record_audit_evidence' audit.pk %}">{% csrf_token %}{% include 'maintenance_data/form_fields.html' with form=evidence %}<button type="submit">Record Audit Evidence</button></form></details>
+{% if audit.audited_on %}<details{% if finding_form.errors %} open{% endif %}><summary>Record a Finding for {{ audit.title }}</summary><form method="post" action="{% url 'raise_authority_finding' audit.pk %}">{% csrf_token %}{% include 'maintenance_data/form_fields.html' with form=finding_form %}<button type="submit">Record Authority Finding</button></form></details>{% endif %}{% endif %}
+{% endfor %}
+{% if may_change %}<h2>Record an Audit</h2><form method="post" action="{% url 'add_authority_audit' %}">{% csrf_token %}{% include 'maintenance_data/form_fields.html' with form=new_audit %}<button type="submit">Record an Audit</button></form>{% endif %}
+{% endblock %}

@@ -24,6 +24,7 @@ from airworthiness_plus.organisations.models import (
     OrganisationChange,
     ScopeLine,
 )
+from airworthiness_plus.sample import oversight as oversight_sample
 
 YES, NO, NOT_APPLICABLE = scope.YES, scope.NO, scope.NOT_APPLICABLE
 
@@ -109,6 +110,7 @@ def add(organisation: Organisation, actor: User) -> int:
             cao := held.get(ApprovalType.PART_CAO)
         ):
             _add_changes(organisation, cao)
+            oversight_sample.add(cao, actor)
         if ScopeLine.objects.exists():
             return 0
         rows: list[tuple[ApprovalType, tuple[str, str, str, str, str, str]]] = []

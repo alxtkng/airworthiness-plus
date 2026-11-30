@@ -392,6 +392,25 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
         )
         approval = Approval.objects.get(approval=ApprovalType.PART_145)
         from airworthiness_plus.organisations.models import ChangeCategory, OrganisationChange
+        from airworthiness_plus.oversight.models import AuthorityAudit, AuthorityFinding
+
+        audit = AuthorityAudit.objects.create(
+            organisation=sample.ours,
+            approval=approval,
+            title="Sample Audit",
+            audited_on=date(2026, 11, 2),
+            report_reference="Sample CAA Report",
+        )
+        AuthorityFinding.objects.create(
+            organisation=sample.ours,
+            audit=audit,
+            reference="Sample-F1",
+            title="Sample Finding",
+            level="Level 2",
+            raised_on=date(2026, 11, 2),
+            due_on=date(2026, 12, 2),
+            owner=sample.lucy.person,
+        )
 
         OrganisationChange.objects.create(
             organisation=sample.ours,

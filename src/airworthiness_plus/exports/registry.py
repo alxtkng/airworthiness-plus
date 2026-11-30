@@ -56,6 +56,7 @@ from airworthiness_plus.organisations.models import (
     OrganisationChange,
     ScopeLine,
 )
+from airworthiness_plus.oversight.models import AuthorityAudit, AuthorityFinding
 from airworthiness_plus.people.models import (
     ExperienceEvidence,
     ExperienceWithdrawal,
@@ -197,6 +198,8 @@ REGISTRY: tuple[Exported, ...] = (
     Exported(Approval, None),
     Exported(ScopeLine, None),
     Exported(OrganisationChange, None),
+    Exported(AuthorityAudit, None),
+    Exported(AuthorityFinding, None),
     Exported(User, None),
     Exported(Person, None),
     Exported(MaintenanceAuthorisation, None),

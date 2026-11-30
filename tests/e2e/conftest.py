@@ -52,6 +52,8 @@ def accounts_for(domain: str) -> tuple[Account, ...]:
             ("review", Role.AIRWORTHINESS_REVIEW_STAFF),
             ("planning", Role.PLANNING_AND_RECORDS),
             ("reader", Role.READ_ONLY),
+            ("safety.manager", Role.SAFETY_MANAGER),
+            ("compliance.monitoring", Role.COMPLIANCE_MONITORING),
         )
     )
 

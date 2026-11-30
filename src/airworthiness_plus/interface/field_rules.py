@@ -30,6 +30,7 @@ from airworthiness_plus.logistics import forms as logistics
 from airworthiness_plus.maintenance_data import forms as maintenance_data
 from airworthiness_plus.modifications import forms as modifications
 from airworthiness_plus.organisations import forms as organisations
+from airworthiness_plus.oversight import forms as oversight
 from airworthiness_plus.people import forms as people
 from airworthiness_plus.planning import forms as planning
 from airworthiness_plus.programme import forms as programme
@@ -225,6 +226,10 @@ WRITES: dict[str, Sets] = {
     "record_approval_held": (organisations.ApprovalHeldForm,),
     "end_approval_held": (organisations.EndApprovalForm,),
     # Approval and Scope (REQ-682 to REQ-684).
+    "add_authority_audit": (oversight.AuditForm,),
+    "record_audit_evidence": (oversight.AuditEvidence,),
+    "raise_authority_finding": (oversight.FindingForm,),
+    "record_authority_response": (oversight.ResponseForm,),
     "add_organisation_change": (organisations.OrganisationChangeForm,),
     "record_change_evidence": (organisations.ChangeEvidenceForm,),
     "set_approval_privileges": (organisations.PrivilegesForm,),
@@ -341,6 +346,7 @@ READS = frozenset(
         "problem_log",
         "organisation",
         "organisation_changes",
+        "authority_oversight",
         "settings",
         "users",
         "access_log",

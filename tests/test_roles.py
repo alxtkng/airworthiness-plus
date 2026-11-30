@@ -29,21 +29,41 @@ DECISIONS = Path(__file__).resolve().parent.parent / "design-system" / "Decision
 
 
 def recorded_matrix() -> dict[tuple[str, str], bool]:
-    """Return (action, role) -> permitted, as written in Decisions.md."""
+    """Return (action, role) -> permitted, as written in Decisions.md.
+
+    The first table of Roles and Permissions holds every action and the
+    first five roles. A later table, Roles of the Management System, holds
+    roles of its own; such a role is No for every action it does not list
+    (Decisions.md, Phase 5 Management System).
+    """
     text = DECISIONS.read_text(encoding="utf-8")
     section = text.split("## Roles and Permissions", 1)[1].split("\n## ", 1)[0]
-    rows = [
-        [cell.strip() for cell in line.strip().strip("|").split("|")]
-        for line in section.splitlines()
-        if line.startswith("|") and not line.startswith("|---")
-    ]
-    header, body = rows[0], rows[1:]
-    assert header[0] == "Action"
+    tables: list[list[list[str]]] = []
+    previous = ""
+    for line in section.splitlines():
+        if line.startswith("|") and not line.startswith("|---"):
+            if not previous.startswith("|"):
+                tables.append([])
+            tables[-1].append([cell.strip() for cell in line.strip().strip("|").split("|")])
+        previous = line
     found: dict[tuple[str, str], bool] = {}
-    for row in body:
-        for role, cell in zip(header[1:], row[1:], strict=True):
-            assert cell in ("Yes", "No"), f"{row[0]}, {role}: {cell!r}"
-            found[(row[0], role)] = cell == "Yes"
+    actions: list[str] = []
+    for number, (header, *body) in enumerate(tables):
+        assert header[0] == "Action"
+        if number:
+            assert set(header[1:]).isdisjoint({role for _, role in found})
+        for row in body:
+            if number == 0:
+                actions.append(row[0])
+            else:
+                assert row[0] in actions, row[0]
+            for role, cell in zip(header[1:], row[1:], strict=True):
+                assert cell in ("Yes", "No"), f"{row[0]}, {role}: {cell!r}"
+                found[(row[0], role)] = cell == "Yes"
+        if number:
+            for action in actions:
+                for role in header[1:]:
+                    found.setdefault((action, role), False)
     return found
 
 
@@ -96,6 +116,8 @@ def test_the_administrator_does_not_change_airworthiness_records() -> None:
         Action.ADD_OR_CHANGE_PERSON,
         Action.MANAGE_TOOL_DELEGATIONS,
         Action.ADD_TO_PROBLEM_LOG,
+        # Reporting changes no airworthiness record (Decisions.md, Phase 5).
+        Action.REPORT_SAFETY_ISSUE,
     }
     for role in Role:
         if role is not Role.ADMINISTRATOR:
@@ -235,3 +257,34 @@ def test_the_document_is_what_the_code_says() -> None:
     written = Path(__file__).parent.parent / "architecture" / "fields-by-action.md"
     assert field_rules.written_table(written.read_text()) == field_rules.table()
     assert field_rules.with_table(written.read_text()) == written.read_text()
+
+
+def test_only_a_safety_manager_assesses_a_safety_report() -> None:
+    """REQ-500, REQ-507. Regulation (EU) No 376/2014 Article 6(1): designated persons only."""
+    assert MATRIX[Action.ASSESS_SAFETY_REPORT] == {Role.SAFETY_MANAGER}
+
+
+def test_only_compliance_monitoring_raises_and_verifies_findings() -> None:
+    """REQ-500, REQ-527, REQ-529. CAO.A.100(a); CAMO.A.305(a)(4); 145.A.30(b)(2)."""
+    assert MATRIX[Action.RAISE_OR_VERIFY_FINDING] == {Role.COMPLIANCE_MONITORING}
+    assert MATRIX[Action.RECORD_AUDIT_PROGRAMME] == {Role.COMPLIANCE_MONITORING}
+    assert MATRIX[Action.VERIFY_ACTION] == {Role.SAFETY_MANAGER, Role.COMPLIANCE_MONITORING}
+
+
+def test_the_management_system_roles_change_no_airworthiness_record() -> None:
+    """REQ-500. The two roles view, export and work in the Management System only."""
+    management = {
+        Action.VIEW_RECORDS,
+        Action.EXPORT_RECORDS,
+        Action.RECORD_OCCURRENCE_REPORT,
+        Action.REPORT_SAFETY_ISSUE,
+        Action.ASSESS_SAFETY_REPORT,
+        Action.RECORD_HAZARD,
+        Action.RECORD_ACTION,
+        Action.VERIFY_ACTION,
+        Action.RECORD_AUDIT_PROGRAMME,
+        Action.RAISE_OR_VERIFY_FINDING,
+        Action.RECORD_FINDING_RESPONSE,
+    }
+    for role in (Role.SAFETY_MANAGER, Role.COMPLIANCE_MONITORING):
+        assert {action for action in Action if permitted([role], action)} <= management
