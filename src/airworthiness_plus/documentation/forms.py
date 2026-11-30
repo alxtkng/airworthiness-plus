@@ -75,8 +75,12 @@ class ExpositionRevisionForm(Form):
 class IssueForm(Form):
     """Issue a revision in review on the day it takes effect."""
 
-    issued_on = forms.DateField(label="Effective")
-    next_review_on = forms.DateField(label="Next Review")
+    issued_on = forms.DateField(
+        label="Effective", widget=forms.DateInput(format="%Y-%m-%d", attrs={"type": "date"})
+    )
+    next_review_on = forms.DateField(
+        label="Next Review", widget=forms.DateInput(format="%Y-%m-%d", attrs={"type": "date"})
+    )
 
 
 class ApprovalForm(Form):
