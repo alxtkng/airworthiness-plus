@@ -34,6 +34,15 @@ class Chapter:
 CHAPTERS: tuple[Chapter, ...] = (
     Chapter(
         ApprovalType.PART_145,
+        "3.18",
+        "Management of External Working Teams",
+        MODULE,
+        "airworthiness_plus.approval_procedures",
+        "external_teams",
+        "145.A.47(d); GM1 145.A.47(d); GM2 145.A.205; CAP 2375 3.18 (REQ-746)",
+    ),
+    Chapter(
+        ApprovalType.PART_145,
         "2.26",
         "Shift/Task Handover Procedures",
         MODULE,

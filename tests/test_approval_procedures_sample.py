@@ -57,7 +57,7 @@ def test_an_earlier_second_organisation_is_given_it_once(
         with working_for(organisation.id):
             assert not DataInaccuracy.objects.filter(organisation=organisation).exists()
         assert prepare_test_site.bring_approval_procedures() == (
-            "Phase 10 Procedures of the Second Sample Added, 4 Records"
+            "Phase 10 Procedures of the Second Sample Added, 5 Records"
         )
         assert prepare_test_site.bring_approval_procedures() == ""
         with working_for(organisation.id):

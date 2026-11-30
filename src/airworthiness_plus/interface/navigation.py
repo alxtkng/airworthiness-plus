@@ -252,6 +252,13 @@ BOARD: tuple[Group, ...] = (
         "Planning",
         (
             Item(
+                "External Working Teams",
+                "external_teams",
+                shown_for=frozenset({str(P145)}),
+                inside=frozenset({"external_team", "record_external_team"}),
+                ours=True,
+            ),
+            Item(
                 "Work Packages",
                 "work_packages",
                 shown_for=MAINTAINS,

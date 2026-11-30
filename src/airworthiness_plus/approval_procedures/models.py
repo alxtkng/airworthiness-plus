@@ -108,3 +108,70 @@ class DataInaccuracyFollowUp(Record):
                 name="data_inaccuracy_follow_up_says_what_was_done",
             ),
         ]
+
+
+class ProcedureRecord(Record):
+    """An immutable procedure record with its historic approval and named operator."""
+
+    organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
+    approval = models.ForeignKey(
+        "organisations.Approval", on_delete=models.PROTECT, related_name="+"
+    )
+    approval_reference = models.CharField("Approval Reference", max_length=40)
+    dated = models.DateField("Recorded On")
+    by = models.ForeignKey("people.Person", on_delete=models.PROTECT, related_name="+")
+    by_name = models.CharField("Person at Recording", max_length=200)
+
+    class Meta:
+        abstract = True
+        ordering = ["-dated", "pk"]
+
+
+class EngagedBy(models.TextChoices):
+    HOST = "Host Organisation", "Host Organisation"
+    CONTINUING = (
+        "Continuing Airworthiness Organisation or Person",
+        "Continuing Airworthiness Organisation or Person",
+    )
+    OTHER = "Other Contracting Party", "Other Contracting Party"
+
+
+class ReleaseBasis(models.TextChoices):
+    TEAM = "External Team Approval", "External Team Approval"
+    HOST = "Host Organisation Approval", "Host Organisation Approval"
+
+
+class ExternalTeam(ProcedureRecord):
+    """One agreement for an outside team's work at the organisation's facilities."""
+
+    team = models.CharField("External Working Team", max_length=200)
+    facility = models.CharField("Facility", max_length=200)
+    scope = models.CharField("Work Order and Scope", max_length=400)
+    engaged_by = models.CharField("Contracting Party", max_length=60, choices=EngagedBy.choices)
+    release_basis = models.CharField(
+        "Release Responsibility", max_length=40, choices=ReleaseBasis.choices
+    )
+    external_approval = models.CharField(
+        "External Team Approval Reference", max_length=40, blank=True
+    )
+    hazards = models.TextField("Hazards of Concurrent Work")
+    controls = models.TextField("Controls and Coordination")
+    arrangements = models.TextField("Oversight and Release Arrangements")
+
+    class Meta(ProcedureRecord.Meta):
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(engaged_by__in=EngagedBy.values)
+                & (
+                    (Q(release_basis=ReleaseBasis.TEAM) & ~Q(external_approval=""))
+                    | Q(release_basis=ReleaseBasis.HOST, external_approval="")
+                )
+                & ~Q(team="")
+                & ~Q(facility="")
+                & ~Q(scope="")
+                & ~Q(hazards="")
+                & ~Q(controls="")
+                & ~Q(arrangements=""),
+                name="external_team_agreement_and_release_basis",
+            ),
+        ]

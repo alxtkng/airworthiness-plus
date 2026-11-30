@@ -17,8 +17,12 @@ from airworthiness_plus.accounts.models import User
 from airworthiness_plus.accounts.permissions import ActionRefusedError, requires
 from airworthiness_plus.accounts.roles import Action
 from airworthiness_plus.approval_procedures import services
-from airworthiness_plus.approval_procedures.forms import InaccuracyFollowUpForm, InaccuracyForm
-from airworthiness_plus.approval_procedures.models import DataInaccuracy
+from airworthiness_plus.approval_procedures.forms import (
+    ExternalTeamForm,
+    InaccuracyFollowUpForm,
+    InaccuracyForm,
+)
+from airworthiness_plus.approval_procedures.models import DataInaccuracy, ExternalTeam
 from airworthiness_plus.organisations.models import ApprovalType
 
 
@@ -108,3 +112,46 @@ def follow_up_data_inaccuracy(request: HttpRequest, report_id: UUID) -> HttpResp
         else:
             return redirect("data_inaccuracy", report_id=report.id)
     return _form(request, form, "Record a Follow-Up", record=report)
+
+
+@never_cache
+@requires(Action.VIEW_RECORDS)
+def external_teams(request: HttpRequest) -> HttpResponse:
+    """List external working team agreements (REQ-746)."""
+    user = _access(request, Action.VIEW_RECORDS, ApprovalType.PART_145)
+    return render(
+        request,
+        "approval_procedures/external_teams.html",
+        {
+            "records": ExternalTeam.objects.filter(organisation=user.organisation),
+            "may_record": user.may(Action.RECORD_EXTERNAL_TEAM),
+        },
+    )
+
+
+@never_cache
+@requires(Action.VIEW_RECORDS)
+def external_team(request: HttpRequest, record_id: UUID) -> HttpResponse:
+    """Read the hazard controls and release responsibilities agreed for this visit."""
+    user = _access(request, Action.VIEW_RECORDS, ApprovalType.PART_145)
+    record = get_object_or_404(ExternalTeam, organisation=user.organisation, pk=record_id)
+    return render(request, "approval_procedures/external_team.html", {"record": record})
+
+
+@never_cache
+@requires(Action.RECORD_EXTERNAL_TEAM)
+@require_http_methods(["GET", "POST"])
+def record_external_team(request: HttpRequest) -> HttpResponse:
+    """Record the external working team's agreement (REQ-746)."""
+    user = _access(request, Action.RECORD_EXTERNAL_TEAM, ApprovalType.PART_145)
+    form = ExternalTeamForm(
+        request.POST if request.method == "POST" else None, organisation=user.organisation
+    )
+    if request.method == "POST" and form.is_valid():
+        try:
+            record = services.record_external_team(user.organisation, **form.cleaned_data)
+        except services.RefusedError as error:
+            form.add_error(None, str(error))
+        else:
+            return redirect("external_team", record_id=record.pk)
+    return _form(request, form, "Record an External Working Team")

@@ -5,6 +5,11 @@ from django.urls import URLPattern, path
 from airworthiness_plus.approval_procedures import views
 
 urlpatterns: list[URLPattern] = [
+    path("planning/external-teams/", views.external_teams, name="external_teams"),
+    path(
+        "planning/external-teams/record/", views.record_external_team, name="record_external_team"
+    ),
+    path("planning/external-teams/<uuid:record_id>/", views.external_team, name="external_team"),
     path("maintenance-data/inaccuracies/", views.data_inaccuracies, name="data_inaccuracies"),
     path(
         "maintenance-data/inaccuracies/report/",
