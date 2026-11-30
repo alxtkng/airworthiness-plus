@@ -504,3 +504,7 @@ Added 29 November 2026: the pages of the Part-CAMO and Part-145 procedures, show
 ### External Working Teams
 
 The list has a named table with column headers. The record uses a single first heading and labelled values. Forms use the shared visible labels, error summary and keyboard-operable controls. The live browser test covers recording an agreement for work released under the host approval. Manual assistive-technology inspection remains outstanding.
+
+### Concessions
+
+The list has a named table with column headers. The record uses a single first heading and labelled values. Forms use the shared visible labels, error summary and keyboard-operable controls. The live browser test covers the authority's response to a validated request. Manual assistive-technology inspection remains outstanding.

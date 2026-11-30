@@ -34,6 +34,23 @@ class Chapter:
 CHAPTERS: tuple[Chapter, ...] = (
     Chapter(
         ApprovalType.PART_145,
+        "3.15",
+        "Deviation from Aircraft or Component Maintenance Tasks",
+        TEXT,
+        note="The operator and its continuing airworthiness organisation manage deviations. "
+        "Describe contracted maintenance support and customer procedures (CAP 2375 3.15).",
+    ),
+    Chapter(
+        ApprovalType.PART_145,
+        "3.16",
+        "Concession Control for Deviation from the Organisation's Procedures",
+        MODULE,
+        "airworthiness_plus.approval_procedures",
+        "concessions",
+        "CAP 2375 3.16; AMC1 145.A.70(a) (REQ-747)",
+    ),
+    Chapter(
+        ApprovalType.PART_145,
         "3.18",
         "Management of External Working Teams",
         MODULE,

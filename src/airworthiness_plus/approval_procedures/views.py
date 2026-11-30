@@ -18,11 +18,13 @@ from airworthiness_plus.accounts.permissions import ActionRefusedError, requires
 from airworthiness_plus.accounts.roles import Action
 from airworthiness_plus.approval_procedures import services
 from airworthiness_plus.approval_procedures.forms import (
+    ConcessionForm,
+    ConcessionStepForm,
     ExternalTeamForm,
     InaccuracyFollowUpForm,
     InaccuracyForm,
 )
-from airworthiness_plus.approval_procedures.models import DataInaccuracy, ExternalTeam
+from airworthiness_plus.approval_procedures.models import Concession, DataInaccuracy, ExternalTeam
 from airworthiness_plus.organisations.models import ApprovalType
 
 
@@ -155,3 +157,80 @@ def record_external_team(request: HttpRequest) -> HttpResponse:
         else:
             return redirect("external_team", record_id=record.pk)
     return _form(request, form, "Record an External Working Team")
+
+
+@never_cache
+@requires(Action.VIEW_RECORDS)
+def concessions(request: HttpRequest) -> HttpResponse:
+    """List concessions and their current status (REQ-747)."""
+    user = _access(request, Action.VIEW_RECORDS, ApprovalType.PART_145)
+    records = Concession.objects.filter(organisation=user.organisation).prefetch_related("steps")
+    return render(
+        request,
+        "approval_procedures/concessions.html",
+        {
+            "lines": [(record, services.concession_status(record)) for record in records],
+            "may_record": user.may(Action.RECORD_CONCESSION),
+        },
+    )
+
+
+@never_cache
+@requires(Action.VIEW_RECORDS)
+def concession(request: HttpRequest, record_id: UUID) -> HttpResponse:
+    """Read the record together with each named decision and its evidence."""
+    user = _access(request, Action.VIEW_RECORDS, ApprovalType.PART_145)
+    record = get_object_or_404(
+        Concession.objects.prefetch_related("steps"), organisation=user.organisation, pk=record_id
+    )
+    return render(
+        request,
+        "approval_procedures/concession.html",
+        {
+            "record": record,
+            "status": services.concession_status(record),
+            "may_progress": user.may(Action.PROGRESS_CONCESSION)
+            and bool(services.concession_next(record)),
+        },
+    )
+
+
+@never_cache
+@requires(Action.RECORD_CONCESSION)
+@require_http_methods(["GET", "POST"])
+def record_concession(request: HttpRequest) -> HttpResponse:
+    """Record a Concession Request (REQ-747)."""
+    user = _access(request, Action.RECORD_CONCESSION, ApprovalType.PART_145)
+    form = ConcessionForm(
+        request.POST if request.method == "POST" else None, organisation=user.organisation
+    )
+    if request.method == "POST" and form.is_valid():
+        try:
+            record = services.record_concession(user.organisation, **form.cleaned_data)
+        except services.RefusedError as error:
+            form.add_error(None, str(error))
+        else:
+            return redirect("concession", record_id=record.pk)
+    return _form(request, form, "Record a Concession Request")
+
+
+@never_cache
+@requires(Action.PROGRESS_CONCESSION)
+@require_http_methods(["GET", "POST"])
+def progress_concession(request: HttpRequest, record_id: UUID) -> HttpResponse:
+    """Record Concession Progress (REQ-747)."""
+    user = _access(request, Action.PROGRESS_CONCESSION, ApprovalType.PART_145)
+    record = get_object_or_404(Concession, organisation=user.organisation, pk=record_id)
+    form = ConcessionStepForm(
+        request.POST if request.method == "POST" else None,
+        organisation=user.organisation,
+        case=record,
+    )
+    if request.method == "POST" and form.is_valid():
+        try:
+            services.progress_concession(record, **form.cleaned_data)
+        except services.RefusedError as error:
+            form.add_error(None, str(error))
+        else:
+            return redirect("concession", record_id=record.pk)
+    return _form(request, form, "Record Concession Progress", record=record)

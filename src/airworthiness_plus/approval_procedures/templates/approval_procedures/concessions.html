@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Concessions{% endblock %}
+{% block content %}
+<h1>Concessions</h1>
+{% if may_record %}<p><a class="button" href="{% url 'record_concession' %}">Record a Concession Request</a></p>{% endif %}
+{% if lines %}<table aria-label="Concessions"><thead><tr><th scope="col">Subject</th><th scope="col">Recorded On</th><th scope="col">Status</th></tr></thead><tbody>
+{% for record, status in lines %}<tr><td><a href="{% url 'concession' record.pk %}">{{ record.title }}</a></td><td>{{ record.dated|long_date }}</td><td>{{ status }}</td></tr>{% endfor %}
+</tbody></table>{% else %}<p>No Records</p>{% endif %}
+{% endblock %}

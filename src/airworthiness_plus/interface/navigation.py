@@ -239,6 +239,13 @@ BOARD: tuple[Group, ...] = (
     Group(
         "Management System",
         (
+            Item(
+                "Concessions",
+                "concessions",
+                shown_for=frozenset({str(P145)}),
+                inside=frozenset({"concession", "record_concession", "progress_concession"}),
+                ours=True,
+            ),
             # The board shows these two to Part-CAMO and Part-145. Decisions.md, Canvas
             # Build, decision 5, shows them to Part-CAO as well.
             Item("Hazard Log"),

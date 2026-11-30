@@ -16,6 +16,7 @@ Each function below is added on the data layer of ADR-0002: a record table under
 |---|---|---|---|---|
 | Data Inaccuracy Reports: maintenance data found inaccurate, incomplete or ambiguous, its internal safety report, the notification to the author and the author's clarification | Part-145 | 145.A.45(c); AMC1 145.A.45(c); 145.A.202 | REQ-741 to REQ-744 | MOE 2.27 |
 | External Working Teams | Part-145 | 145.A.47(d); GM1 145.A.47(d); GM2 145.A.205; CAP 2375 3.18 | REQ-746 | 3.18 |
+| Concessions | Part-145 | CAP 2375 3.16; AMC1 145.A.70(a) | REQ-747 | 3.16 |
 
 Later pull requests of the phase add their functions to this table.
 

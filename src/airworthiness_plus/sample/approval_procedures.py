@@ -10,6 +10,7 @@ from datetime import date
 
 from airworthiness_plus.approval_procedures import services
 from airworthiness_plus.approval_procedures.models import (
+    Concession,
     DataInaccuracy,
     ExternalTeam,
     FollowUp,
@@ -90,6 +91,22 @@ def add(organisation: Organisation) -> int:
             controls="Coordinate task limits and brief both teams before work",
             arrangements="Separate work areas; team release against the inspection work order",
             dated=date(2026, 11, 12),
+            by=_person(organisation, "[Second Maintenance Manager]"),
+        )
+        count += 1
+    if not Concession.objects.filter(
+        organisation=organisation, title="[Temporary Records Location]"
+    ).exists():
+        services.record_concession(
+            organisation,
+            title="[Temporary Records Location]",
+            procedure="[Exposition Records Procedure and Revision]",
+            justification="Records room refurbishment",
+            conditions="Maintain access control and inventory at the temporary location",
+            compliance="Record retention and access reviewed against Part-145",
+            valid_from=date(2026, 11, 18),
+            valid_to=date(2026, 11, 30),
+            dated=date(2026, 11, 14),
             by=_person(organisation, "[Second Maintenance Manager]"),
         )
         count += 1

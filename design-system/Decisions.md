@@ -478,6 +478,8 @@ Decided 18 November 2026 (REQ-006, REQ-007). Write access by role is a condition
 | Record Maintenance Data | No | Yes | No | Yes | No |
 | Record Amendment Check | No | Yes | No | Yes | No |
 | Record External Working Team | No | Yes | No | Yes | No |
+| Record Concession Progress | No | Yes | No | No | No |
+| Record Concession Request | No | Yes | No | Yes | No |
 | Report Maintenance Data Inaccuracy | No | Yes | Yes | Yes | No |
 | Record Data Inaccuracy Follow-Up | No | Yes | No | Yes | No |
 | Carry Out Airworthiness Review | No | No | Yes | No | No |
@@ -675,3 +677,5 @@ Read in the Civil Aviation Authority Regulatory Library on 29 November 2026, as 
 | Reliability programme | For complex motor-powered aircraft, when the programme is based on maintenance steering group logic or on condition monitoring, the programme includes a reliability programme. A Part-CAMO ensures that a programme, including any applicable reliability programme as required by M.A.302 or ML.A.302, is developed and controlled. ML.A.302 has no reliability programme | [M.A.302(g)](https://regulatorylibrary.caa.co.uk/1321-2014/Content/Document%20Structure/01%20M/2%20Regs/00250_M.A.302.htm), the point letter counted from the text, which shows none; [CAMO.A.315(b)(1)](https://regulatorylibrary.caa.co.uk/1321-2014/Content/Document%20Structure/05c%20CAMO/2%20Regs/04930_CAMOA315_Continuing_airworthiness_management.htm); [ML.A.302](https://regulatorylibrary.caa.co.uk/1321-2014/Content/Document%20Structure/05b%20ML/2%20Regs/03810_ML.A.302.htm) |
 
 - **External working teams (ours).** Record the agreement for each visit at the host facility. The party commissioning the work and the approval responsible for its release are separate fields. The named responsible person and historical host approval are retained. The register is organisation-wide. The Continuing Airworthiness Manager and Planning and Records may enter the evidence. The record does not issue a release. [CAP 2375, section 3.18](https://www.caa.co.uk/publication/download/22229)
+
+- **Concession decisions (ours).** The Continuing Airworthiness Manager and Planning and Records may transcribe requests. The manager records the named internal validator, authority decision evidence and follow-up. Evidence of the authority response is separate from internal validation. Approval takes effect within the recorded validity window. A refusal ends the request. [CAP 2375, section 3.16](https://www.caa.co.uk/publication/download/22229)
