@@ -162,3 +162,5 @@ Hazards answered: H-005.
 ### Management System audit findings and actions
 
 REQ-520 to REQ-531 are exercised with the sample cycle, findings and actions in `tests/test_management_system.py`. The browser journey in `tests/e2e/test_management.py` performs the response and verification under separate sign-ins.
+
+The independent Management System numerical reference of 30 November 2026 reproduces the 25-cell risk matrix, the seven sample hazards, eight completed audits out of ten and nine distinct actions. The implementation and golden tests agree on those values. The occurrence clock comparison is recorded with the reporting board.

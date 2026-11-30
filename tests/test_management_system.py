@@ -455,3 +455,25 @@ def test_only_a_findings_owner_can_change_the_response(
         corrective_action_plan=finding.corrective_action_plan,
     )
     assert result.status_code == 403
+
+
+def test_a_stale_completion_cannot_replace_the_recorded_evidence(
+    sample: Sample, system: ManagementSystem, working: None
+) -> None:
+    action = Action.objects.get(hazard__reference="2026-0004")
+    stale = Action.objects.get(pk=action.pk)
+    services.record_done(action, on=TODAY, note="First evidence")
+    with pytest.raises(services.RefusedError, match="Already Recorded Done"):
+        services.record_done(stale, on=TODAY, note="Second evidence")
+    action.refresh_from_db()
+    assert action.done_note == "First evidence"
+
+
+def test_a_finding_cannot_be_verified_before_its_completed_action(
+    sample: Sample, system: ManagementSystem, working: None
+) -> None:
+    finding = system.findings["2026-F04"]
+    with pytest.raises(services.RefusedError, match="On or After"):
+        services.verify_finding(
+            finding, by=person(sample, "[Quality Manager]"), on=date(2026, 11, 13)
+        )
