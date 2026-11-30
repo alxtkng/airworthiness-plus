@@ -910,12 +910,16 @@ def course_status(course: TypeCourse, on: date) -> str:
 
 
 def _programme_for(course: TypeCourse | TypeExamination, kind: str) -> TaskProgramme | None:
-    return TaskProgramme.objects.filter(
-        person_id=course.person_id,
-        kind=kind,
-        type_rating=course.type_rating,
-        category=course.category,
-    ).first()
+    return (
+        TaskProgramme.objects.filter(
+            person_id=course.person_id,
+            kind=kind,
+            type_rating=course.type_rating,
+            category=course.category,
+        )
+        .order_by("-attempt_number")
+        .first()
+    )
 
 
 def _first_task(programme: TaskProgramme | None) -> date | None:
@@ -1209,9 +1213,14 @@ def start_programme(
             raise RefusedError("The Organisation Asks That the Assessor Is Not the Mentor")
     else:
         mentor = assessor = None
-    if TaskProgramme.objects.filter(
-        person=person, kind=kind, type_rating=type_rating.strip(), category=category
-    ).exists():
+    previous = (
+        TaskProgramme.objects.filter(
+            person=person, kind=kind, type_rating=type_rating.strip(), category=category
+        )
+        .order_by("-attempt_number")
+        .first()
+    )
+    if previous is not None and not programme_state(previous).to_repeat:
         raise RefusedError("This Programme Is Already Recorded")
     return TaskProgramme.objects.create(
         organisation_id=person.organisation_id,
@@ -1221,6 +1230,7 @@ def start_programme(
         category=category,
         reference=reference.strip(),
         tasks_required=tasks_required,
+        attempt_number=previous.attempt_number + 1 if previous else 1,
         location=location.strip(),
         mentor=mentor,
         assessor=assessor,
@@ -1244,6 +1254,23 @@ def record_task(
         raise RefusedError("Each Task Is Signed Off by the Trainee (Appendix III, Section 6(b))")
     if done_on > today():
         raise RefusedError("A Task Is Recorded Once It Is Done")
+    if programme.attempt_number > 1:
+        last_failure = (
+            FinalAssessment.objects.filter(
+                programme__person=programme.person,
+                programme__kind=programme.kind,
+                programme__type_rating=programme.type_rating,
+                programme__category=programme.category,
+                programme__attempt_number=programme.attempt_number - 1,
+                passed=False,
+            )
+            .order_by("-assessed_on")
+            .first()
+        )
+        if last_failure and done_on <= last_failure.assessed_on:
+            raise RefusedError("Repeat Training Starts After the Previous Assessment")
+    if programme_state(programme).to_repeat:
+        raise RefusedError("The Whole On the Job Training Is to Be Repeated")
     if programme.assessments.filter(passed=True).exists():
         raise RefusedError("This Programme Is Already Assessed as Passed")
     refusal = supervisor_refusal(supervisor, programme.person, done_on)
@@ -1380,6 +1407,10 @@ class ProgrammeState:
             additional_training=additional_training,
         )
 
+    @property
+    def next_assessment(self) -> date | None:
+        return self.next_assessment_from(additional_training=False)
+
     def refusal(self, on: date, *, additional_training: bool) -> str:
         """Return why the final assessment cannot be recorded on ``on``, or nothing."""
         programme = self.programme
@@ -1393,6 +1424,8 @@ class ProgrammeState:
             return f"{self.countersigned} of {programme.tasks_required} Tasks Are Countersigned"
         if self.awaiting:
             return f"{self.awaiting} Tasks Await Countersignature"
+        if any(task.countersigned_on and task.countersigned_on > on for task in self.tasks):
+            return "The Final Assessment Follows the Task Countersignatures"
         if self.theory_starts_on is None:
             return "No Type Course Is Recorded for This Type Rating"
         before = self.before_theory or 0

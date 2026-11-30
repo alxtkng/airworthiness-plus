@@ -446,13 +446,15 @@ class TaskProgramme(Record):
     assessor = models.ForeignKey(
         Person, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
     )
+    attempt_number = models.PositiveIntegerField(default=1)
     recommended_on = models.DateField("Mentor Recommendation", null=True, blank=True)
 
     class Meta:
         ordering = ["person__full_name", "type_rating", "id"]
         constraints = [
             models.UniqueConstraint(
-                fields=["person", "kind", "type_rating", "category"], name="task_programme_once"
+                fields=["person", "kind", "type_rating", "category", "attempt_number"],
+                name="task_programme_attempt_once",
             ),
             models.CheckConstraint(
                 condition=Q(kind__in=ProgrammeKind.values)
