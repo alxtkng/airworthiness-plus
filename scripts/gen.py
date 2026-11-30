@@ -154,15 +154,11 @@ def dot(c):
 def cell(v, strong=False):
     # v: str, or dict(text, sub, dot, mono, bold, href)
     if isinstance(v, str):
-        v = L(v)
-        if False:
-            return f'<span style="color: {{{{t.body}}}}">{E(v)}</span>'
-        return f'<span style="font-weight: {500 if strong else 400}">{E(v)}</span>'
+        return f'<span style="font-weight: {500 if strong else 400}">{E(L(v))}</span>'
     txt = E(L(v.get('text', '')))
     if v.get('href'):
         txt = f'<a href="{v["href"]}" style="color: {{{{t.text}}}}; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: {{{{t.sBorder}}}}">{txt}</a>'
-    style = ''
-    style += 'font-weight: 500;' if v.get('bold', strong) else 'font-weight: 400;'
+    style = 'font-weight: 500;' if v.get('bold', strong) else 'font-weight: 400;'
     if v.get('mono'):
         style += " font-family: 'Geist Mono Embedded', 'Geist Mono', monospace; font-size: 13px;"
     main = f'<span style="{style}">{txt}</span>'
