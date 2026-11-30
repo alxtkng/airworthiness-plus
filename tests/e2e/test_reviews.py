@@ -108,7 +108,7 @@ def test_external_review_certificate_and_extension_copy(
 def test_certificate_copy_and_void_are_retained(
     chromium: Browser, live_site: str, personas: dict[str, tuple[Account, ...]]
 ) -> None:
-    _, _, reviewer, planner, _ = personas["your-organisation"]
+    _, _, reviewer, planner, _ = personas["your-organisation"][:5]
     reference = "UK.CAO.[Number]-ARC-0001"
     with signed_in(chromium, live_site, planner) as page:
         choose_aircraft(page, "G-CDEF", "Airworthiness Review")

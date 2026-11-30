@@ -38,7 +38,7 @@ def test_issued_certificate_keeps_aircraft_identity(
 def test_completed_review_keeps_its_reviewer(
     chromium: Browser, live_site: str, personas: dict[str, tuple[Account, ...]]
 ) -> None:
-    admin, manager, reviewer, _, reader = personas["your-organisation"]
+    admin, manager, reviewer, _, reader = personas["your-organisation"][:5]
     with signed_in(chromium, live_site, manager) as page:
         change_aircraft_details(page, "G-EJKL", "QA152-022")
     with signed_in(chromium, live_site, reviewer) as page:
