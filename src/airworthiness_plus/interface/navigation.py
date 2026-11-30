@@ -333,9 +333,15 @@ BOARD: tuple[Group, ...] = (
                 tabs=(
                     Tab("Stock", "stores_stock"),
                     Tab("Quarantine and Scrap", "quarantine_register"),
+                    # Ours: the Part-CAO exposition's C.8 (Procedures.md).
+                    Tab("Fabricated Parts", "fabricated_parts", ours=True),
                 ),
                 inside=frozenset(
                     {
+                        "list_fabrication_scope",
+                        "record_fabrication",
+                        "fabricated_part",
+                        "inspect_fabricated_part",
                         "quarantine_add",
                         "quarantine_item",
                         "quarantine_decide",

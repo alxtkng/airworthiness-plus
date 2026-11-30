@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}{{ part.part_number }} {{ part.description }}{% endblock %}
+{% block content %}
+<h1>{{ part.part_number }} {{ part.description }}</h1>
+<p>Fabricated Part</p>
+<dl>
+<dt>Kind of Part</dt><dd>{{ part.scope.kind }}, {{ part.scope.exposition_reference }}</dd>
+<dt>Quantity</dt><dd>{{ part.quantity }}</dd>
+<dt>Approved Data and Revision</dt><dd>{{ part.data_reference }}</dd>
+<dt>Data Approved By</dt><dd>{{ part.data_source }}</dd>
+<dt>Material, Specification and Batch</dt><dd>{{ part.material }}</dd>
+<dt>Processes and Inspections the Data Requires</dt><dd>{{ part.processes }}, All Available Within the Organisation</dd>
+<dt>Marking</dt><dd>{{ part.marking }}</dd>
+<dt>For Work Package</dt><dd>{{ part.package.reference|default:"Held for Future Work" }}</dd>
+<dt>Fabricated On</dt><dd>{{ part.fabricated_on|long_date }}</dd>
+<dt>Fabricated By</dt><dd>{{ part.fabricated_by_name }}</dd>
+<dt>Fabrication Record</dt><dd>{{ part.record_reference }}</dd>
+<dt>Status</dt><dd>{{ status }}</dd>
+<dt>Release</dt><dd>Not Released on a CAA Form 1; for Use Within the Organisation Only</dd>
+</dl>
+{% if may_inspect %}<p><a class="button" href="{% url 'inspect_fabricated_part' part.id %}">Inspect the Part</a></p>{% endif %}
+<h2>Inspection</h2>
+{% if inspection %}
+<dl>
+<dt>Inspected On</dt><dd>{{ inspection.inspected_on|long_date }}</dd>
+<dt>Inspected By</dt><dd>{{ inspection.inspector_name }}</dd>
+<dt>Outcome</dt><dd>{{ inspection.outcome }}</dd>
+<dt>Statement and Evidence</dt><dd>{{ inspection.statement }}</dd>
+</dl>
+{% else %}<p>Not Yet Inspected</p>{% endif %}
+{% endblock %}

@@ -11,8 +11,11 @@ from django.db import transaction
 
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.aircraft.models import Aircraft
+from airworthiness_plus.fabrication import services as fabrication_services
+from airworthiness_plus.fabrication.models import DataSource, FabricationScope, InspectionOutcome
 from airworthiness_plus.history.session import working_for
-from airworthiness_plus.organisations.models import Organisation
+from airworthiness_plus.logistics.services import maintenance_approvals
+from airworthiness_plus.organisations.models import ApprovalType, Organisation
 from airworthiness_plus.people.models import Person
 from airworthiness_plus.permits import services as permit_services
 from airworthiness_plus.permits.models import ApprovedBy, FlightConditions, NoticeKind, Purpose
@@ -71,5 +74,58 @@ def add_permits(organisation: Organisation, actor: User) -> int:
             kind=NoticeKind.COPY_SENT,
             on=DAY,
             detail="[Email to the Civil Aviation Authority]",
+        )
+        return 1
+
+
+def add_fabrication(organisation: Organisation, actor: User) -> int:
+    """Two kinds of part from the example exposition's C.8 and one bush. Return parts added."""
+    with working_for(organisation.id, actor.id), transaction.atomic():
+        organisation = Organisation.objects.select_for_update(no_key=True).get(pk=organisation.pk)
+        if (
+            not _primary(organisation)
+            or not any(
+                one.approval == ApprovalType.PART_CAO
+                for one in maintenance_approvals(organisation, DAY)
+            )
+            or FabricationScope.objects.exists()
+        ):
+            return 0
+        sam = Person.objects.filter(full_name="Sam Patel").first()
+        chris = Person.objects.filter(full_name="Chris Moore").first()
+        if sam is None or chris is None:
+            return 0
+        scopes = [
+            fabrication_services.list_scope(
+                organisation,
+                approval=ApprovalType.PART_CAO,
+                kind=kind,
+                exposition_reference="Combined Airworthiness Exposition Revision 7, C.8",
+                listed_on=date(2026, 10, 30),
+            )
+            for kind in ("Bushes and Sleeves", "Control Cables")
+        ]
+        part = fabrication_services.fabricate(
+            organisation,
+            scope=scopes[0],
+            part_number="[Bush Part Number]",
+            description="Stabilator Pulley Bush",
+            quantity=2,
+            data_reference="Structural Repair Manual, Figure [Number], Revision [Revision]",
+            data_source=DataSource.TYPE_HOLDER,
+            material="[Bronze Specification], Batch [Batch Number]",
+            processes="Machining and Dimensional Inspection",
+            processes_held=True,
+            marking="[Bush Part Number] UK.CAO.[Number]",
+            fabricated_on=date(2026, 11, 16),
+            fabricated_by=sam,
+            record_reference="[Fabrication Record 2026-001]",
+        )
+        fabrication_services.inspect(
+            part,
+            inspected_on=date(2026, 11, 17),
+            inspector=chris,
+            outcome=InspectionOutcome.CONFORMS,
+            statement="Dimensions and Material Checked Against Figure [Number]",
         )
         return 1

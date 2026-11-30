@@ -29,6 +29,11 @@ from airworthiness_plus.defects.models import (
     RepeatAction,
 )
 from airworthiness_plus.directives.models import Applicability, Compliance, Directive, Source
+from airworthiness_plus.fabrication.models import (
+    FabricatedPart,
+    FabricationInspection,
+    FabricationScope,
+)
 from airworthiness_plus.imports.models import Load, LoadedValue, ValueCheck
 from airworthiness_plus.logistics.models import (
     Receipt,
@@ -270,6 +275,10 @@ REGISTRY: tuple[Exported, ...] = (
     Exported(Extension, _by("certificate__aircraft")),
     Exported(Review, _by("aircraft")),
     Exported(ReviewItem, _by("review__aircraft")),
+    # Fabricated parts (REQ-475 to REQ-478): those made for a package of the aircraft are its.
+    Exported(FabricationScope, None),
+    Exported(FabricatedPart, _by("package__aircraft")),
+    Exported(FabricationInspection, _by("part__package__aircraft")),
     # Flight conditions and permits to fly (REQ-468 to REQ-474; CAO.A.090(a)(4)).
     Exported(FlightConditions, _by("aircraft")),
     Exported(Attestation, _by("conditions__aircraft")),
