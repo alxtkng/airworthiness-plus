@@ -21,7 +21,7 @@ from airworthiness_plus.organisations.models import Organisation
 from airworthiness_plus.people.models import Person, StaffGroup
 
 NOTICES = (
-    (NoticeKind.SAFETY, "Fuel Drain Checks, From OR-2026-001 G-BXYZ", date(2026, 3, 3)),
+    (NoticeKind.SAFETY, "Fuel Drain Checks, G-BXYZ", date(2026, 3, 3)),
     (NoticeKind.QUALITY, "Engine Oil Batch Rejected, [Oil Supplier] Suspended", date(2026, 10, 29)),
     (NoticeKind.QUALITY, "Suspected Unapproved Parts, From OR-2026-003 G-FMNO", date(2026, 11, 8)),
     (NoticeKind.SAFETY, "Trim Cable Inspection, From OR-2026-002 G-DGHI", date(2026, 11, 18)),
@@ -109,6 +109,13 @@ def add(organisation: Organisation, administrator: User) -> int:
                 subject=subject,
                 body="Sample notice. The retained register gives the subject and date of issue.",
                 issued_on=issued,
+                unverified_attribution=(
+                    "The Notices board names OR-2026-001 as the source. The notice was issued "
+                    "on 3 March 2026 and the occurrence was identified on 3 June 2026. "
+                    "The source of this notice could not be verified."
+                    if issued == date(2026, 3, 3)
+                    else ""
+                ),
             )
             for kind, subject, issued in NOTICES
         ]

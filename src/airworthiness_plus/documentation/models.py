@@ -184,6 +184,7 @@ class Notice(Record):
     kind = models.CharField(max_length=20, choices=NoticeKind.choices)
     subject = models.CharField(max_length=200)
     body = models.TextField("Notice Text")
+    unverified_attribution = models.TextField("Unverified Source Attribution", blank=True)
     issued_on = models.DateField("Issued")
 
     class Meta:
@@ -198,8 +199,14 @@ class Notice(Record):
             ),
         ]
 
+    @property
+    def displayed_subject(self) -> str:
+        if self.unverified_attribution:
+            return f"Source Attribution Unverified — {self.subject}"
+        return self.subject
+
     def __str__(self) -> str:
-        return f"{self.reference} {self.subject}"
+        return f"{self.reference} {self.displayed_subject}"
 
 
 class Audience(models.TextChoices):

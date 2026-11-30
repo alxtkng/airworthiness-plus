@@ -25,7 +25,13 @@ from airworthiness_plus.people.models import Person
 
 @transaction.atomic
 def issue_notice(
-    organisation: Organisation, *, kind: str, subject: str, body: str, issued_on: date
+    organisation: Organisation,
+    *,
+    kind: str,
+    subject: str,
+    body: str,
+    issued_on: date,
+    unverified_attribution: str = "",
 ) -> Notice:
     if kind not in NoticeKind.values or not subject.strip() or not body.strip():
         raise services.RefusedError("Give the Notice Type, Subject and Text")
@@ -41,6 +47,7 @@ def issue_notice(
         kind=kind,
         subject=subject.strip(),
         body=body.strip(),
+        unverified_attribution=unverified_attribution,
         issued_on=issued_on,
     )
 

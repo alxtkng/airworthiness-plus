@@ -100,9 +100,79 @@ def test_retained_sample_reading_keeps_the_board_counts_and_its_earlier_evidence
 
     assert sample_reading.add(sample.ours, sample.administrator) == 4
     assert sample_reading.add(sample.ours, sample.administrator) == 0
-    body = page(signed_in(sample.lucy), "/required-reading/")
+    response = get(signed_in(sample.lucy), "/required-reading/")
+    counts = {}
+    for line in response.context["lines"]:
+        entry = line["entry"]
+        source = entry.notice.reference if entry.notice_id else entry.revision.document.title
+        counts[source, entry.audience] = (line["done"], line["total"], len(line["pending"]))
+    assert counts == {
+        ("Combined Airworthiness Exposition", "All Staff"): (11, 12, 1),
+        ("N-2026-004", "All Staff"): (7, 12, 5),
+        ("Combined Airworthiness Exposition", "New Starter"): (0, 1, 1),
+        ("Company Forms", "Selected Staff"): (5, 5, 0),
+        ("N-2026-003", "All Staff"): (12, 12, 0),
+        ("N-2026-002", "Selected Staff"): (5, 5, 0),
+        ("N-2026-001", "All Staff"): (12, 12, 0),
+    }
+    assert (
+        response.context["items"],
+        response.context["overdue"],
+        response.context["awaiting"],
+    ) == (2, 1, 5)
+    body = response.content.decode()
     assert "11 of 12" in body and "7 of 12" in body and "5 of 5" in body
     assert "Before Authorisation Is Issued" in body
     assert "5 Days Overdue" in body
     notices = page(signed_in(sample.reader), "/notices/")
     assert "N-2026-004" in notices and "7 of 12" in notices and "5 of 5" in notices
+
+
+def test_march_notice_keeps_its_date_and_marks_june_attribution_unverified(sample: Sample) -> None:
+    from airworthiness_plus.documentation.models import Notice
+    from airworthiness_plus.sample import reading as sample_reading
+
+    sample_reading.add(sample.ours, sample.administrator)
+    with working_for(sample.ours.pk, sample.reader.pk):
+        notice = Notice.objects.get(reference="N-2026-001")
+        assert notice.issued_on == date(2026, 3, 3)
+    reader = signed_in(sample.reader)
+    detail = page(reader, f"/notices/{notice.pk}/")
+    assert "Source Attribution Unverified" in detail
+    assert "3 June 2026" in detail and "OR-2026-001" in detail
+    assert "From OR-2026-001" not in detail
+    assert "From OR-2026-001" not in page(reader, "/notices/")
+
+
+def test_earlier_sample_notice_keeps_issued_fields_and_gains_attribution_note(
+    sample: Sample,
+) -> None:
+    from importlib import import_module
+
+    from django.db import connection
+
+    from airworthiness_plus.documentation.models import Notice
+    from tests.conftest import as_owner
+
+    issued = {
+        "reference": "N-2026-001",
+        "kind": "Safety Notice",
+        "issued_on": date(2026, 3, 3),
+        "subject": "Fuel Drain Checks, From OR-2026-001 G-BXYZ",
+        "body": "Sample notice. The retained register gives the subject and date of issue.",
+    }
+    for org, user in ((sample.ours, sample.lucy), (sample.other, sample.stranger)):
+        with working_for(org.pk, user.pk):
+            Notice.objects.create(organisation=org, **issued)
+    migration = import_module(
+        "airworthiness_plus.documentation.migrations.0003_notice_source_attribution"
+    )
+    with as_owner(), connection.cursor() as cursor:
+        cursor.execute(migration.QUALIFY_SAMPLE)
+        cursor.execute(migration.QUALIFY_SAMPLE)
+    with working_for(sample.ours.pk, sample.lucy.pk):
+        old = Notice.objects.get(reference="N-2026-001")
+        assert old.subject == issued["subject"] and old.body == issued["body"]
+        assert old.issued_on == issued["issued_on"] and "3 June 2026" in old.unverified_attribution
+    with working_for(sample.other.pk, sample.stranger.pk):
+        assert Notice.objects.get(reference="N-2026-001").unverified_attribution == ""
