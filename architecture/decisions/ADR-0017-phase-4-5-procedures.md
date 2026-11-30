@@ -1,4 +1,4 @@
-# ADR-0016: Phase 4.5, Quarantine Decisions, Alternative Tooling and the Remaining Part-CAO Procedures
+# ADR-0017: Phase 4.5, Quarantine Decisions, Alternative Tooling and the Remaining Part-CAO Procedures
 
 Status: **Proposed 29 November 2026**, accepted by merging its pull requests.
 
