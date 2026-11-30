@@ -17,6 +17,7 @@ from airworthiness_plus.interface.formatting import long_date
 from airworthiness_plus.interface.working import Working
 from airworthiness_plus.organisations import approvals
 from airworthiness_plus.organisations.models import Organisation
+from airworthiness_plus.people.models import Person
 from airworthiness_plus.programme import due
 from airworthiness_plus.reviews.checklist import CHECKLIST, SURVEY
 from airworthiness_plus.reviews.models import (
@@ -331,6 +332,10 @@ def note_lapse(staff: ReviewStaff, today: date) -> bool:
 
 
 def _authorisation_date_refusal(staff: ReviewStaff, on: date) -> str:
+    from airworthiness_plus.training.competency import restriction
+
+    if limit := restriction(staff.user.person.pk, on):
+        return f"Competency Restriction: {limit}"
     if on < staff.accepted_on:
         return "The Review Staff Member Was Not Yet Accepted"
     if staff.authorisation_valid_to is not None and staff.authorisation_valid_to < on:
@@ -551,6 +556,7 @@ def issue_certificate(
     staff = (
         ReviewStaff.objects.select_for_update(of=("self",)).select_related("user").get(pk=staff.pk)
     )
+    Person.objects.select_for_update(no_key=True).get(user_id=staff.user_id)
     if refusal := _authorisation_date_refusal(staff, issued_on):
         raise RefusedError(refusal)
     if not may_issue(staff, issued_on):
@@ -920,7 +926,10 @@ def start_review(
     if staff.organisation_id != aircraft.organisation_id:
         raise RefusedError("Review Staff Belong to Another Organisation")
     staff = ReviewStaff.objects.select_for_update(of=("self",)).get(pk=staff.pk)
-    if _authorisation_date_refusal(staff, on):
+    Person.objects.select_for_update(no_key=True).get(user_id=staff.user_id)
+    if refusal := _authorisation_date_refusal(staff, on):
+        if refusal.startswith("Competency Restriction"):
+            raise RefusedError(refusal)
         raise RefusedError("The Review Authorisation Does Not Cover the Review Start Date")
     if staff.authorisation_scope:
         if not scope_confirmed:

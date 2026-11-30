@@ -33,6 +33,7 @@ from airworthiness_plus.organisations.models import Organisation
 from airworthiness_plus.sample import (
     build,
     calibration,
+    competency,
     counterfoil,
     goods_in,
     impact,
@@ -160,7 +161,9 @@ def bring_training(administrator: User) -> str:
         with working_for(administrator.organisation_id, administrator.id):
             organisation = Organisation.objects.get(pk=administrator.organisation_id)
             if organisation.approval_reference == build.APPROVAL_REFERENCE:
-                count = training.add(organisation, administrator)
+                count = training.add(organisation, administrator) + competency.add(
+                    organisation, administrator
+                )
                 if count:
                     return f"Training of the Sample Added, {count} Records"
     except Exception as error:

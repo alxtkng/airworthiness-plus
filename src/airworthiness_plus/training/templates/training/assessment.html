@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% load writing %}
+{% block title %}Competency Assessment · {{ record.person.full_name }}{% endblock %}
+{% block content %}
+<nav aria-label="Assessment Breadcrumb"><a href="{% url 'competency_assessments' %}">Competency Assessments</a></nav>
+<h1>Competency Assessment · {{ record.person.full_name }}</h1>
+<dl><dt>Position or Scope</dt><dd>{{ record.scope }}</dd><dt>Reason</dt><dd>{{ record.reason }}</dd><dt>Assessor</dt><dd>{{ record.assessor.full_name }}</dd><dt>Assessment Date</dt><dd>{{ record.scheduled_on|long_date }}</dd><dt>Licence</dt><dd>{{ record.person.licence|default:"None Recorded" }}</dd><dt>Result</dt><dd>{{ state }}</dd><dt>Organisation Minimum</dt><dd>{{ record.minimum }} on a Scale of 1 to 10</dd></dl>
+{% if record.evidence_reference %}<p>Earlier Assessment Evidence · {{ record.evidence_reference }} · {{ record.statement }} · {{ record.effect }}</p>{% endif %}
+<h2>Pre-Interview Checks</h2>
+<dl>{% for title,answer in checks %}<dt>{{ title }}</dt><dd>{{ answer|default:"Not Checked" }}</dd>{% endfor %}</dl>
+{% if edit %}<p><a href="{% url 'assessment_checks' record.pk %}">Record Pre-Interview Checks</a></p>{% endif %}
+{% for section, items, summary in groups %}
+<h2>{{ section }}</h2><p>{{ summary.scored }} of {{ summary.applicable }} Scored · Average {{ summary.average|default_if_none:"—" }} · Lowest {{ summary.lowest|default_if_none:"—" }} · {{ summary.below }} Below the Minimum</p>
+<details><summary>Questions for {{ section }}</summary><dl>
+{% for key,title,prompt,answer in items %}<dt>{% if edit %}<a href="{% url 'assessment_question' record.pk key %}">{{ title }}</a>{% else %}{{ title }}{% endif %}</dt><dd>{{ prompt }} · {{ answer.rating|default:"Not Scored" }}{% if answer.feedback %} · {{ answer.feedback }}{% endif %}</dd>{% endfor %}
+</dl></details>{% endfor %}
+<h2>On the Job</h2><p>{{ record.activity|default:"No Activity Recorded" }}{% if record.observed_on %} · {{ record.observed_on|long_date }} · {{ record.assessor.full_name }}{% endif %}</p>
+<p>Score · {{ job.rating|default:"Not Scored" }}</p>{% if record.development %}<p>Development Action · {{ record.development }}</p>{% endif %}{% if job.feedback %}<p>{{ job.feedback }}</p>{% endif %}
+{% if edit %}<p><a href="{% url 'assessment_observation' record.pk %}">Record Observation</a></p>{% endif %}
+<h2>Scores Below the Minimum</h2>
+{% if low_scores %}<ul>{% for topic,rating in low_scores %}<li>{{ topic }} · {{ rating }}</li>{% endfor %}</ul>{% else %}<p>None Recorded</p>{% endif %}
+<h2>Support Measures</h2>
+{% for item in measures %}<p>{{ item.kind }} · {{ item.need }} · {{ item.progress }} · {{ item.due_on|long_date }}{% if manage and not item.completed_on %} · <a href="{% url 'assessment_progress' item.pk %}">Update Progress</a>{% endif %}</p>{% empty %}<p>No Support Measures Recorded</p>{% endfor %}
+{% if manage %}<p><a href="{% url 'assessment_support' record.pk %}">Add Support Measure</a></p>{% endif %}
+<h2>Statement by Assessor</h2><p>{{ below }} Below the Minimum</p>
+{% if record.assessor_signed_on %}<p>{{ record.statement }} · {{ record.effect }} · Assessor Signed {{ record.assessor_signed_on|long_date }}</p>{% elif edit %}<p><a href="{% url 'assessment_verdict' record.pk %}">Sign as Assessor</a></p>{% endif %}
+{% if record.reassess_on %}<p>Reassessment · {{ record.reassess_on|long_date }}</p>{% endif %}
+<h2>Candidate Feedback</h2>{% if record.candidate_signed_on %}<p>{{ record.candidate_feedback }} · Candidate Signed {{ record.candidate_signed_on|long_date }}</p>{% elif candidate %}<a href="{% url 'assessment_candidate' record.pk %}">Sign as Candidate</a>{% else %}<p>Awaiting Candidate Signature</p>{% endif %}
+{% endblock %}

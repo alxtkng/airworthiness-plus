@@ -459,7 +459,25 @@ BOARD: tuple[Group, ...] = (
                     "On the Job Training",
                 ),
             ),
-            Item("Competency Assessments"),
+            Item(
+                "Competency Assessments",
+                "competency_assessments",
+                inside=frozenset(
+                    [
+                        "start_assessment",
+                        "assessment_standard",
+                        "competency_form",
+                        "assessment_checks",
+                        "assessment_question",
+                        "assessment_observation",
+                        "assessment_verdict",
+                        "assessment_candidate",
+                        "assessment_support",
+                        "assessment_progress",
+                        "assessment_ability",
+                    ]
+                ),
+            ),
         ),
     ),
     Group(

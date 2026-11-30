@@ -189,6 +189,7 @@ def test_every_table_is_under_the_record_rules() -> None:
     assert {"organisations_organisation", "accounts_user", "aircraft_aircraft"} <= records
     usual = ["INSERT", "SELECT", "UPDATE"]
     privileges_expected = {
+        "training_abilitychange": ["INSERT", "SELECT"],
         # The application cannot create an organisation (REQ-004).
         "organisations_organisation": ["SELECT", "UPDATE"],
         # An entry of hours and cycles is added and never changed (REQ-025).
@@ -283,6 +284,7 @@ def test_every_table_is_under_the_record_rules() -> None:
     # While a user name is being checked at sign-in, that one user can be read.
     extra_policies = {"accounts_user": ["sign_in_lookup"]}
     extra_triggers = {
+        "training_assessment": {"seal_signed_assessment"},
         "logistics_receipt": {"receipt_rules"},
         "logistics_receivingcheck": {"receiving_check_rules"},
         "logistics_receivingdisposition": {

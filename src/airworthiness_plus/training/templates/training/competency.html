@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% load writing %}
+{% block title %}Competency Assessments{% endblock %}
+{% block content %}
+<h1>Competency Assessments</h1>
+<p>Organisation Minimum {{ minimum }} on a Scale of 1 to 10{% if may_set %} · <a href="{% url 'assessment_standard' %}">Change Assessment Standard</a>{% endif %}</p>
+{% if manage %}<p><a class="button" href="{% url 'start_assessment' %}">Start an Assessment</a> <a href="{% url 'assessment_ability' %}">Record Change in Ability</a></p>{% endif %}
+<h2>Assessments</h2>
+<table><thead><tr><th scope="col">Candidate</th><th scope="col">Reason</th><th scope="col">Assessor</th><th scope="col">Date</th><th scope="col">Result</th><th scope="col">Authorisation</th></tr></thead><tbody>
+{% for record,state,can_open in rows %}<tr><td>{% if can_open %}<a href="{% url 'competency_form' record.pk %}">{{ record.person.full_name }}</a>{% else %}{{ record.person.full_name }}{% endif %}</td><td>{{ record.reason }}</td><td>{{ record.assessor.full_name }}</td><td>{{ record.scheduled_on|long_date }}</td><td>{{ state }}</td><td>{{ record.effect|default:"Awaiting Decision" }}</td></tr>{% empty %}<tr><td colspan="6">No Assessments Recorded</td></tr>{% endfor %}
+</tbody></table>
+<h2>Support Measures</h2>
+<table><thead><tr><th scope="col">Candidate</th><th scope="col">Measure</th><th scope="col">Need</th><th scope="col">Progress</th><th scope="col">By</th></tr></thead><tbody>
+{% for item in measures %}<tr><td>{{ item.assessment.person.full_name }}</td><td>{{ item.kind }}</td><td>{{ item.need }}</td><td>{{ item.progress|default:"Awaiting Update" }}{% if item.completed_on %} · Completed {{ item.completed_on|long_date }}{% elif manage %} <a href="{% url 'assessment_progress' item.pk %}">Update Progress</a>{% endif %}</td><td>{{ item.due_on|long_date }}</td></tr>{% empty %}<tr><td colspan="5">No Support Measures Recorded</td></tr>{% endfor %}
+</tbody></table>
+{% if manage %}<h2>Changes in Ability</h2>
+<table><thead><tr><th scope="col">Name</th><th scope="col">Change Affecting Work</th><th scope="col">Reported On</th><th scope="col">Next Step</th></tr></thead><tbody>
+{% for item in changes %}<tr><td>{{ item.person.full_name }}</td><td>{{ item.change }}</td><td>{{ item.reported_on|long_date }}</td><td>{{ item.next_step }}{% if item.assessment %} · <a href="{% url 'competency_form' item.assessment.pk %}">Follow-Up Assessment</a>{% endif %}</td></tr>{% empty %}<tr><td colspan="4">No Changes Recorded</td></tr>{% endfor %}
+</tbody></table>{% endif %}
+<h2>When to Assess</h2><dl>{% for reason, scope in triggers %}<dt>{{ reason }}</dt><dd>{{ scope }}</dd>{% endfor %}</dl>
+{% endblock %}
