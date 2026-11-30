@@ -1,0 +1,33 @@
+# The test site's proxy (compose.yaml, operations/test-site.md). It does what
+# Render's did: ends HTTPS and sends plain HTTP to port 8000 of the service,
+# setting X-Forwarded-Proto and X-Forwarded-For itself and never passing on
+# what a client sent. It is not the server's proxy (operations/deployment.md).
+
+{
+	admin off
+	# The certificate is made by Caddy on this computer. Nothing is asked of
+	# any outside authority, and nothing is added to this computer's trust store.
+	local_certs
+	skip_install_trust
+	auto_https disable_redirects
+}
+
+# This computer: https://localhost:8443.
+https://localhost:8443 {
+	tls internal
+	request_body {
+		max_size 2MB
+	}
+	reverse_proxy service:8000
+}
+
+# The way in for the tunnel of a demo, which has already ended HTTPS. Not
+# published: only the tunnel's container can reach it.
+:8080 {
+	request_body {
+		max_size 2MB
+	}
+	reverse_proxy service:8000 {
+		header_up X-Forwarded-Proto https
+	}
+}
