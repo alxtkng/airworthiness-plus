@@ -42,7 +42,11 @@ def test_training_administrator_changes_cycle_records_completion_and_exemption(
             },
         )
         submit(page, page.get_by_role("button", name="Record Not Required"))
-        exemption = page.get_by_role("row").filter(has_text="Wooden Structure Test Scope")
+        exemption = (
+            page.get_by_role("table", name="Not Required for Role")
+            .get_by_role("row")
+            .filter(has_text="Wooden Structure Test Scope")
+        )
         submit(page, reveal(exemption).get_by_role("button", name="Required From Today"))
         expect(exemption).to_have_count(0)
         expect(person.locator("xpath=ancestor::tr")).to_contain_text("14 August 2027")

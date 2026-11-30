@@ -58,7 +58,7 @@ from airworthiness_plus.organisations import configuration
 from airworthiness_plus.organisations.models import Organisation
 from airworthiness_plus.programme import services as programme_services
 from airworthiness_plus.programme.models import Programme
-from airworthiness_plus.sample import build
+from airworthiness_plus.sample import build, training
 from airworthiness_rules.intervals import Interval, Reading, TaskKind
 from tests.conftest import as_owner
 from tests.support import TODAY, Sample, dot, get, make_sample, page, sidebar_of, signed_in
@@ -92,6 +92,7 @@ def sample(day: Day) -> Sample:
     build.add_reviews(sample, fleet)
     build.add_directives(sample, fleet)
     build.add_maintenance_data(sample)
+    training.add(sample.ours, sample.administrator)
     return sample
 
 
@@ -140,8 +141,14 @@ CONTINUING_AIRWORTHINESS = [
 ]  # fmt: skip
 
 PEOPLE = [
+    ["[Review Name]", "Human Factors Training Overdue", "30 October 2026", "19 Days Overdue",
+     "Overdue", "Recurrent Training"],
     ["[Review Name]", "Airworthiness Review Staff Recency Lapses", "2 December 2026", "14 Days",
      "Due Soon", "Authorisations"],
+    ["Sam Patel", "Continuation Training Due", "6 December 2026", "18 Days",
+     "Due Soon", "Recurrent Training"],
+    ["Sam Patel", "Human Factors Training Due", "6 December 2026", "18 Days",
+     "Due Soon", "Recurrent Training"],
 ]  # fmt: skip
 
 DOCUMENTATION = [
@@ -258,7 +265,7 @@ def test_the_dashboard_stands_at_the_head_of_the_sidebar_and_links_to_each_page(
     assert '<h1 class="visually-hidden">Dashboard</h1>' in body
     with working_for(sample.ours.id, sample.reader.id):
         rows = [row for panel in services.dashboard(sample.ours, TODAY) for row in panel.rows]
-    assert len(rows) == 25
+    assert len(rows) == 28
     client = signed_in(sample.reader)
     for row in rows:
         assert f'<a href="{row.url}">{row.page}</a>' in body
@@ -338,7 +345,11 @@ def test_what_is_overdue_is_red_and_comes_first(sample: Sample, day: Day) -> Non
         "Grob G 115 Maintenance Manual", "Maintenance Data Amendment to Check",
         "20 November 2026", "2 Days Overdue", "Overdue", "Maintenance Data",
     ]  # fmt: skip
-    assert shown(found["People"])[0][2:5] == ["2 December 2026", "10 Days", "Due Soon"]
+    assert next(row for row in shown(found["People"]) if row[-1] == "Authorisations")[2:5] == [
+        "2 December 2026",
+        "10 Days",
+        "Due Soon",
+    ]
     assert dot("Overdue") in body
 
 
@@ -518,7 +529,7 @@ def test_review_staff_whose_recency_has_lapsed_are_shown_as_lapsed(
     and stays shown, red, until a restoration is recorded."""
     day.today = date(2026, 12, 2)
     found = panels(page(signed_in(sample.reader), "/dashboard/"))
-    assert shown(found["People"])[0] == [
+    assert next(row for row in shown(found["People"]) if row[-1] == "Authorisations") == [
         "[Review Name]",
         "Airworthiness Review Staff Recency Lapses",
         "2 December 2026",
@@ -528,7 +539,7 @@ def test_review_staff_whose_recency_has_lapsed_are_shown_as_lapsed(
     ]
     day.today = date(2026, 12, 3)
     body = page(signed_in(sample.reader), "/dashboard/")
-    lapsed = panels(body)["People"][0]
+    lapsed = next(row for row in panels(body)["People"] if row[-1] == "Authorisations")
     assert lapsed == [
         "[Review Name]",
         "Airworthiness Review Staff Recency Lapsed",
