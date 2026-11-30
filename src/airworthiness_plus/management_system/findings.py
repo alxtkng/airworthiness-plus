@@ -12,6 +12,7 @@ audit here (``models.Finding``), an audit of the authority under Oversight.
 
 from dataclasses import dataclass
 from datetime import date
+from uuid import UUID
 
 from django.db import models
 from django.db.models import F, Q
@@ -60,6 +61,7 @@ class FindingRecord(Record):
     level = models.CharField("Level", max_length=10, choices=Level.choices)
     raised_on = models.DateField("Raised")
     due_on = models.DateField("Corrective Action Due")
+    owner_id: UUID
     owner = models.ForeignKey(
         Person, on_delete=models.PROTECT, related_name="+", verbose_name="Owner"
     )
