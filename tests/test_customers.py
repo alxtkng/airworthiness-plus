@@ -85,7 +85,7 @@ def test_the_customers_page_lists_the_7_customers_of_the_sample(
 ) -> None:
     """REQ-207, REQ-210. Golden, from the Customers board: 7 Customers, 7 Aircraft."""
     body = page(signed_in(sample.reader), "/customers/")
-    assert rows(body) == EXPECTED
+    assert rows(body) == [[*row, "None", "None", "£0.00"] for row in EXPECTED]
     assert "<p>7 Customers, 7 Aircraft</p>" in body
     assert '<li><a href="/customers/" aria-current="location">Customers</a></li>' in body
     assert "<li>Commercial</li>" in body
@@ -667,3 +667,24 @@ def test_the_customer_pages_offer_only_what_the_role_may_do(sample: Sample, role
         f"/customers/{customer.id}/change/", {"name": "[Another Name]"}, secure=True
     )
     assert refused.status_code == (302 if may else 403)
+
+
+def test_customer_balance_and_open_work_follow_the_records(
+    sample: Sample, fleet: dict[str, Aircraft]
+) -> None:
+    from airworthiness_plus.sample import commercial, phase1
+
+    phase1.add_contracts(sample.ours, sample.lucy, fleet)
+    phase1.add_releases(sample.ours, sample.planner, fleet)
+    commercial.add(sample.ours, sample.planner)
+    cdef = aircraft_of(sample, "G-CDEF")
+    fmno = aircraft_of(sample, "G-FMNO")
+    reader = signed_in(sample.reader)
+    assert "£2,568.00" in page(reader, f"/customers/{cdef.customer_id}/")
+    account = page(reader, f"/customers/{fmno.customer_id}/")
+    assert "50-Hour Check" in account
+    assert "INV-2026-0137" in account and "£222.00" in account
+    assert "INV-2026-0141" not in account
+    listing = rows(page(reader, "/customers/"))
+    own_row = next(row for row in listing if "G-FMNO" in row)
+    assert "£222.00" in own_row and "50-Hour Check" in own_row

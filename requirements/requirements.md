@@ -483,3 +483,9 @@ The boards of Phase 8 (`prompts/canvas-build.md`, Part 5): Customers, Enquiries,
 | REQ-636 | Keep issued lines and sources and retain corrections. A payment may be withdrawn once with a dated reason. An invoice may be made void once with a dated reason when all its payments have been withdrawn. Its number stays used. | Phase 8 Commercial, retention decision (D) | Must | Test |
 | REQ-637 | When invoicing on release is enabled, record the accepted quote price once for completed, unambiguously linked released work. Invoicing runs after the technical record commits. Unpriced or unmatched releases remain visible for manual invoicing. An open package on the same order prevents automatic billing. | Commercial decision 6, Invoices board (D) | Must | Test |
 | REQ-638 | Submitting the same invoice or payment form again retains the original record. Refuse a changed amount or source presented under the same submission reference. | Commercial decision 7, record integrity (D) | Must | Test |
+
+## Phase 8. Customer Accounts
+
+| ID | Requirement | Source | Priority | Verification |
+|---|---|---|---|---|
+| REQ-639 | Show each customer's aircraft, current contracts, open work orders and unreleased packages. Show outstanding invoice balances in whole pence, with due dates, the overdue portion and links to the invoices. Use the customer retained on an invoice even when the aircraft changes owner. | Customers board and commercial decision 7 (D) | Must | Golden |

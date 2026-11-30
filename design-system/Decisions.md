@@ -673,3 +673,7 @@ Decided as ours while building from 29 November 2026 (REQ-620 onward). Each can 
 - Record Invoice follows Record Quote. The Continuing Airworthiness Manager and Planning and Records may raise invoices and record receipts and corrections. Every role may consult its own organisation's register.
 - The organisation’s invoice-on-release setting authorises billing only where a single accepted quote identifies the work. All packages on that order must have complete releases. When a certificate predates the completed work-order link, recording the link also checks for the invoice. An unpriced or ambiguous release stays in the unbilled list. Invoicing runs after the technical transaction commits. An invoice made void requires a human decision to reissue.
 - Repeating a submitted invoice or payment form returns its original record. Each fresh form has a separate submission reference so two genuine receipts of the same amount can be recorded.
+
+### Phase 8 Customer Accounts — Our Decisions
+
+Show the recorded open work orders and unreleased packages on the customer record. An order uses the customer on its quote or contract where available. Otherwise its aircraft supplies the customer. The balance belongs to the customer recorded on each invoice and includes tax. List each outstanding invoice with its due date and show the overdue portion of the balance separately.
