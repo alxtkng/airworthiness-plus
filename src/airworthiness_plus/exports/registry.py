@@ -57,6 +57,8 @@ from airworthiness_plus.management_system.models import (
     Hazard,
     Occurrence,
     OccurrenceSending,
+    SafetyReport,
+    SafetySubmission,
 )
 from airworthiness_plus.modifications.models import Bulletin, Change, Weighing, WeightSchedule
 from airworthiness_plus.organisations.models import Approval, Organisation
@@ -349,6 +351,9 @@ REGISTRY: tuple[Exported, ...] = (
     Exported(Audit, None),
     Exported(Finding, None),
     Exported(Hazard, None),
+    Exported(SafetyReport, None),
+    # The private table exports its value-free history. See migration 0005.
+    Exported(SafetySubmission, None),
     Exported(Occurrence, _by("aircraft")),
     Exported(OccurrenceSending, _by("occurrence__aircraft")),
     Exported(Action, None),

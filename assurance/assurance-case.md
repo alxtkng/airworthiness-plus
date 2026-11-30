@@ -162,3 +162,7 @@ Hazards answered: H-005.
 ### Management System audit findings and actions
 
 REQ-520 to REQ-531 are exercised with the sample cycle, findings and actions in `tests/test_management_system.py`. The browser journey in `tests/e2e/test_management.py` performs the response and verification under separate sign-ins.
+
+### Confidential safety reporting
+
+REQ-506 to REQ-510 and REQ-517 have separate database and application evidence. The original submission is visible only to its reporter and the Safety Manager. The tests exercise the de-identified receipt across three sign-ins, the link into the hazard log, and the absence of original words in the export.

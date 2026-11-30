@@ -275,3 +275,7 @@ The canvas build, Phase 5 (`prompts/canvas-build.md`): Occurrence Reports, Compl
 | TH-503 | A finding, an action or a hazard is closed by the person it holds to account | The verifier is a person other than the owner, checked by the service and by a constraint in the database; verification needs the Compliance Monitoring or Safety Manager role |
 
 Residual risk: the time a report was received and the aircraft it names may point to its reporter in a small organisation. The Safety Manager decides what the de-identified title and summary say.
+
+### Safety report submission, assessment and exports
+
+The application can submit original details only through the database function that checks the current organisation and signed-in user's reporting role. The public receipt and the confidential submission have different read policies. The latter requires the reporter or an active Safety Manager. The database omits the original columns from hashed history, which is also the source for exports. The historical seed function is callable only by the table owner. Assessment and feedback updates require a Safety Manager at the database and the route. REQ-506 to REQ-509, TH-500.

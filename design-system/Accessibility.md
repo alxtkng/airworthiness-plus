@@ -501,3 +501,7 @@ The register and detail show the risk class and both scale values in words. The 
 ## Occurrence Reports
 
 The register and report pages spell out the sending and follow-up status. The application accepts United Kingdom local time at entry, and the reporting clock uses elapsed hours across clock changes. The browser journey enters and follows up a sample report with a separate sending receipt.
+
+## Safety Reports and Report a Safety Issue
+
+Labels identify the confidential original, the public assessment and private feedback. The list gives the assessment status in words. The browser journey submits the report, checks the reader's view and returns as the reporter to read feedback.

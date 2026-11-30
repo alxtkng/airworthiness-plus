@@ -293,18 +293,18 @@ REQ-502,Occurrence Reports,Must,Test,"management_system occurrences, register, s
 REQ-503,Occurrence Reports,Must,Test,"management_system occurrences, register, sendings and follow-up",tests/test_occurrence_reports.py; tests/e2e/test_management.py,"Decisions.md, Phase 5 Management System",Tested
 REQ-504,Occurrence Reports,Must,Test,"management_system occurrences, register, sendings and follow-up",tests/test_occurrence_reports.py; tests/e2e/test_management.py,"Decisions.md, Phase 5 Management System",Tested
 REQ-505,Occurrence Reports,Must,Test,"management_system occurrences, register, sendings and follow-up",tests/test_occurrence_reports.py; tests/e2e/test_management.py,"Decisions.md, Phase 5 Management System",Tested
-REQ-506,Safety Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-507,Safety Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-508,Safety Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-509,Safety Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-510,Safety Reports,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-506,Safety Reports,Must,Test,"management_system safety reporting, assessment, PostgreSQL restrictive policies and confidential intake",tests/test_safety_reports.py; tests/e2e/test_management.py,"Decisions.md, Phase 5 Management System",Tested
+REQ-507,Safety Reports,Must,Test,"management_system safety reporting, assessment, PostgreSQL restrictive policies and confidential intake",tests/test_safety_reports.py; tests/e2e/test_management.py,"Decisions.md, Phase 5 Management System",Tested
+REQ-508,Safety Reports,Must,Test,"management_system safety reporting, assessment, PostgreSQL restrictive policies and confidential intake",tests/test_safety_reports.py; tests/e2e/test_management.py,"Decisions.md, Phase 5 Management System",Tested
+REQ-509,Safety Reports,Must,Test,"management_system safety reporting, assessment, PostgreSQL restrictive policies and confidential intake",tests/test_safety_reports.py; tests/e2e/test_management.py,"Decisions.md, Phase 5 Management System",Tested
+REQ-510,Safety Reports,Must,Test,"management_system safety reporting, assessment, PostgreSQL restrictive policies and confidential intake",tests/test_safety_reports.py; tests/e2e/test_management.py,"Decisions.md, Phase 5 Management System",Tested
 REQ-511,Hazard Log,Must,Test,"management_system Hazard, services and views; airworthiness_rules.risk",tests/test_management_system.py and tests/test_golden_risk.py,"Decisions.md, Phase 5 Management System",Tested
 REQ-512,Hazard Log,Must,Test,"management_system Hazard, services and views; airworthiness_rules.risk",tests/test_management_system.py and tests/test_golden_risk.py,"Decisions.md, Phase 5 Management System",Tested
 REQ-513,Hazard Log,Must,Test,"management_system Hazard, services and views; airworthiness_rules.risk",tests/test_management_system.py and tests/test_golden_risk.py,"Decisions.md, Phase 5 Management System",Tested
 REQ-514,Hazard Log,Must,Test,"management_system Hazard, services and views; airworthiness_rules.risk",tests/test_management_system.py and tests/test_golden_risk.py,"Decisions.md, Phase 5 Management System",Tested
 REQ-515,Hazard Log,Must,Test,"management_system Hazard, services and views; airworthiness_rules.risk",tests/test_management_system.py and tests/test_golden_risk.py,"Decisions.md, Phase 5 Management System",Tested
 REQ-516,Hazard Log,Must,Test,"management_system Hazard, services and views; airworthiness_rules.risk",tests/test_management_system.py and tests/test_golden_risk.py,"Decisions.md, Phase 5 Management System",Tested
-REQ-517,Hazard Log,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-517,Hazard Log,Must,Test,"management_system safety reporting, assessment, PostgreSQL restrictive policies and confidential intake",tests/test_safety_reports.py; tests/e2e/test_management.py,"Decisions.md, Phase 5 Management System",Tested
 REQ-520,Actions,Must,Test,"management_system models, findings, services and views",tests/test_management_system.py,"Decisions.md, Phase 5 Management System",Tested
 REQ-521,Actions,Must,Test,"management_system models, findings, services and views",tests/test_management_system.py,"Decisions.md, Phase 5 Management System",Tested
 REQ-522,Actions,Must,Test,"management_system models, findings, services and views",tests/test_management_system.py,"Decisions.md, Phase 5 Management System",Tested
@@ -317,5 +317,5 @@ REQ-528,Compliance Monitoring,Must,Test,"management_system models, findings, ser
 REQ-529,Compliance Monitoring,Must,Test,"management_system models, findings, services and views",tests/test_management_system.py,"Decisions.md, Phase 5 Management System",Tested
 REQ-530,Compliance Monitoring,Must,Test,"management_system models, findings, services and views",tests/test_management_system.py,"Decisions.md, Phase 5 Management System",Tested
 REQ-531,Compliance Monitoring,Must,Test,"management_system models, findings, services and views",tests/test_management_system.py,"Decisions.md, Phase 5 Management System",Tested
-REQ-532,Management System,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
-REQ-533,Management System,Must,Test,Not Yet Built,No Test,"Decisions.md, Phase 5 Management System",Not Yet Built
+REQ-532,Management System,Must,Test,"management_system migrations, access rules, navigation and export registry",tests/test_management_system.py; tests/test_safety_reports.py; tests/test_roles.py,"Decisions.md, Phase 5 Management System",Tested
+REQ-533,Management System,Must,Test,"management_system migrations, access rules, navigation and export registry",tests/test_management_system.py; tests/test_safety_reports.py; tests/test_roles.py,"Decisions.md, Phase 5 Management System",Tested

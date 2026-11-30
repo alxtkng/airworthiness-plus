@@ -291,3 +291,95 @@ class OccurrenceSending(Record):
                 name="occurrence_sending_once",
             ),
         ]
+
+
+class SafetyKind(models.TextChoices):
+    ERROR = "Error", "Error"
+    NEAR_MISS = "Near Miss", "Near Miss"
+    HAZARD = "Hazard", "Hazard"
+    CONCERN = "Concern", "Concern"
+
+
+class SafetyReport(Record):
+    """Public receipt and de-identified assessment; original words are kept separately."""
+
+    organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
+    reference = models.CharField(max_length=24)
+    received_at = models.DateTimeField()
+    kind = models.CharField(max_length=20, choices=SafetyKind.choices)
+    title = models.CharField(max_length=300, blank=True)
+    summary = models.TextField(blank=True)
+    assessment = models.TextField(blank=True)
+    assessed_on = models.DateField(null=True, blank=True)
+    hazard = models.ForeignKey(
+        Hazard, on_delete=models.PROTECT, null=True, blank=True, related_name="safety_reports"
+    )
+    feedback_on = models.DateField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-received_at", "reference"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["organisation", "reference"], name="safety_ref_once_per_org"
+            ),
+            models.CheckConstraint(
+                condition=Q(kind__in=SafetyKind.values), name="safety_report_known_kind"
+            ),
+            models.CheckConstraint(
+                condition=Q(
+                    assessed_on__isnull=True,
+                    title="",
+                    summary="",
+                    assessment="",
+                    hazard__isnull=True,
+                    feedback_on__isnull=True,
+                )
+                | (
+                    Q(assessed_on__isnull=False) & ~Q(title="") & ~Q(summary="") & ~Q(assessment="")
+                ),
+                name="safety_assessment_complete",
+            ),
+            models.CheckConstraint(
+                condition=Q(feedback_on__isnull=True) | Q(feedback_on__gte=F("assessed_on")),
+                name="safety_feedback_after_assessment",
+            ),
+        ]
+
+    @property
+    def status(self) -> str:
+        if self.assessed_on is None:
+            return "To Assess"
+        return "In Hazard Log" if self.hazard_id else "Closed"
+
+
+class SafetySubmission(Record):
+    """The reporter's confidential submission and their private feedback."""
+
+    organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
+    report = models.OneToOneField(SafetyReport, on_delete=models.PROTECT, related_name="submission")
+    reporter = models.ForeignKey(
+        "accounts.User", on_delete=models.PROTECT, related_name="+", null=True
+    )
+    reporter_name = models.CharField(max_length=200)
+    section = models.CharField(max_length=200)
+    aircraft = models.ForeignKey(
+        "aircraft.Aircraft", on_delete=models.PROTECT, null=True, blank=True
+    )
+    event_at = models.DateTimeField()
+    location = models.CharField(max_length=300)
+    description = models.TextField()
+    prevention = models.TextField(blank=True)
+    likelihood = models.CharField(max_length=20)
+    outcome = models.CharField(max_length=30)
+    feedback = models.TextField(blank=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=~Q(description="")
+                & ~Q(reporter_name="")
+                & Q(likelihood__in=["Unlikely", "Probable", "Likely"])
+                & Q(outcome__in=["Negligible", "Serious Incident", "Fatal Accident"]),
+                name="safety_original_has_valid_details",
+            ),
+        ]

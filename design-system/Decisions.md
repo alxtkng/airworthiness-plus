@@ -747,3 +747,9 @@ Read in the CAA's UK Regulation (EU) No. 1321/2014, Fifth edition, amendment 2, 
 The initial clock counts 72 elapsed hours through both United Kingdom clock changes. The follow-up uses the local calendar day. An owner's receipt remains distinct from the CAA receipt. [ML.A.202](https://regulatorylibrary.caa.co.uk/1321-2014/Content/Document%20Structure/05b%20ML/2%20Regs/03780_ML.A.202.htm)
 
 For Part-145, 145.A.60 remains applicable alongside the additional management system reporting provisions in 145.A.61. The 72-hour deadline in 145.A.60(e) concerns the organisation identifying the condition. [145.A.60](https://regulatorylibrary.caa.co.uk/1321-2014/Content/Document%20Structure/02%20145/2%20Regs/01654%20145.A.60%20Occurrence%20reporting.htm)
+
+### Confidential safety report intake
+
+The ordinary intake always uses the current sign-in. The sample contains three historical original accounts with names supplied by the board but no corresponding sign-in. Only a Safety Manager can read those sample originals. No synthetic user is given somebody else's account.
+
+An assessment records a public summary and outcome with names removed, and may link an existing hazard. The report and hazard link to each other. Feedback for the reporter is confidential. The role of Safety Manager designates who may handle the original account in this application. [Regulation (EU) No 376/2014, Article 16(2), UK text](https://www.caa.co.uk/media/tfwcibgu/law-376-2014-30-mar-2021.pdf)

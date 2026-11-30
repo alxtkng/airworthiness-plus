@@ -50,6 +50,9 @@ Sets = tuple[type[forms.Form] | str, ...]
 # Every address that changes something, by its name, with what it may set: the
 # fields of a form, or a value named in words where the address takes it itself.
 WRITES: dict[str, Sets] = {
+    "report_safety_issue": (report_forms.SafetyIssueForm,),
+    "assess_safety_report": (report_forms.SafetyAssessmentForm,),
+    "safety_feedback": (report_forms.SafetyFeedbackForm,),
     "add_occurrence": (report_forms.OccurrenceForm,),
     "add_occurrence_sending": (report_forms.SendingForm,),
     "occurrence_follow_up": (report_forms.FollowUpForm,),
@@ -277,6 +280,8 @@ WRITES: dict[str, Sets] = {
 # Every address that only shows something.
 READS = frozenset(
     {
+        "safety_reports",
+        "safety_report",
         "occurrences",
         "occurrence",
         "hazard_log",
