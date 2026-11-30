@@ -537,3 +537,22 @@ def test_the_generated_secrets_are_random_and_cover_every_secret() -> None:
         assert len(made[0][name]) >= 24 and made[0][name] != made[1][name], name
     assert len(made[0]["AIRWORTHINESS_SECRET_KEY"]) >= 50
     assert len(set(made[0].values())) == len(made[0])
+
+
+def test_the_service_and_the_proxy_are_locked_down() -> None:
+    """REQ-440: nothing written to the image, no capability, no new privilege."""
+    services = compose()["services"]
+    for name in ("service", "proxy"):
+        service = services[name]
+        assert service["read_only"] is True, name
+        assert service["cap_drop"] == ["ALL"], name
+        assert service["security_opt"] == ["no-new-privileges:true"], name
+    assert services["service"].get("cap_add") is None
+    assert services["proxy"]["cap_add"] == ["NET_BIND_SERVICE"]
+    assert services["service"]["deploy"]["resources"]["limits"]["memory"] == "512M"
+
+
+def test_the_proxy_waits_for_the_service_to_be_healthy() -> None:
+    """REQ-441: the first page is never an error from the proxy."""
+    waits = compose()["services"]["proxy"]["depends_on"]
+    assert waits == {"service": {"condition": "service_healthy"}}
