@@ -12,35 +12,15 @@ TOOL = lambda name, n, href=None: {'text': name + ' ' + n, 'href': href}
 # ---------- Register: a filtered table, so its rows carry a filter key ----------
 def ftable(cols, rows, minw=1040):
     """gen.table with each row (and its detail) shown only while its filter group is on."""
-    th = ''.join(f'<th scope="col" style="padding: 12px 16px; font-weight: 500; white-space: nowrap; border-bottom: 1px solid {{{{t.border}}}}; text-align: {a}{"; width: " + w if w else ""}">{E(l)}</th>' for l, w, a in cols)
-    th = '<th scope="col" style="width: 40px; padding: 12px 0 12px 12px; border-bottom: 1px solid {{t.border}}"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Details</span></th>' + th
-    body, groups = '', []
-    for key, r, extra in rows:
-        rid = 'r%d' % (len(gen.ROWS) + 1)
-        gen.ROWS.append(rid)
-        groups.append([rid, key])
-        line = '{{line.%s}}' % rid
-        b = (f'<td style="width: 40px; padding: 10px 0 10px 12px; border-bottom: 1px solid {line}; vertical-align: middle">'
-             f'<button type="button" aria-expanded="{{{{exp.{rid}}}}}" aria-label="Show Details" onClick="{{{{tog.{rid}}}}}" style="font: inherit; width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center">{gen.CHEV % rid}</button></td>')
-        tds = ''.join(
-            f'<td style="padding: 12px 16px; border-bottom: 1px solid {line}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: {(w if w else "360px")}; text-align: {cols[i][2]}">{cell(plain(v), i == 0)}</td>'
-            for i, (v, (l, w, a)) in enumerate(zip(r, cols)))
-        facts = [(cols[i][0], v) for i, v in enumerate(r) if has_text(v)] + extra
-        fx = ''.join(
-            f'<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-size: 13px; line-height: 16px; color: {{{{t.muted}}}}">{E(l)}</span><span style="font-size: 14px; line-height: 20px">{cell(v)}</span></div>'
-            for l, v in facts)
-        detail = (f'<sc-if value="{{{{open.{rid}}}}}" hint-placeholder-val="{{{{false}}}}"><tr><td colspan="{len(cols) + 1}" style="padding: 4px 16px 16px 52px; border-bottom: 1px solid {{{{t.row}}}}">'
-                  f'<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); column-gap: 32px; row-gap: 14px">{fx}</div></td></tr></sc-if>')
-        body += f'<sc-if value="{{{{vis.{rid}}}}}" hint-placeholder-val="{{{{true}}}}"><tr style="background: {{{{bg.{rid}}}}}">{b}{tds}</tr>{detail}</sc-if>\n'
-    html_ = f'''<div style="overflow-x: auto; border: 1px solid {{{{t.border}}}}; border-radius: 6px">
-<table style="width: 100%; min-width: {minw}px; border-collapse: collapse; font-size: 14px; line-height: 20px">
-<thead><tr style="background: {{{{t.sidebar}}}}; color: {{{{t.muted}}}}; font-size: 13px; text-align: left">{th}</tr></thead>
-<tbody>
-{body}</tbody>
-</table>
-</div>
-'''
-    return html_, groups
+    groups = []
+
+    def filtered_rows():
+        for key, values, extra in rows:
+            rid, row = gen.disclosure_row(cols, values, extra)
+            groups.append([rid, key])
+            yield f'<sc-if value="{{{{vis.{rid}}}}}" hint-placeholder-val="{{{{true}}}}">{row}</sc-if>'
+
+    return gen.disclosure_table(cols, minw, filtered_rows()), groups
 
 
 SEG = '''    <div role="group" aria-label="Control" style="align-self: flex-start; display: inline-flex; flex-wrap: wrap; padding: 3px; border-radius: 6px; background: {{t.empty}}; gap: 2px">

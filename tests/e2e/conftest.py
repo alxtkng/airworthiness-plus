@@ -52,6 +52,8 @@ def accounts_for(domain: str) -> tuple[Account, ...]:
             ("review", Role.AIRWORTHINESS_REVIEW_STAFF),
             ("planning", Role.PLANNING_AND_RECORDS),
             ("reader", Role.READ_ONLY),
+            ("safety.manager", Role.SAFETY_MANAGER),
+            ("compliance.monitoring", Role.COMPLIANCE_MONITORING),
         )
     )
 
@@ -127,6 +129,7 @@ def seeded_database(
             run = partial(subprocess.run, cwd=ROOT, env=owner_env, check=True, timeout=90)
             run(
                 [sys.executable, "-m", "tests.e2e.server", "seed"],
+                timeout=300,
                 input=json.dumps(
                     [[asdict(person) for person in group] for group in personas.values()]
                 ),
@@ -141,6 +144,7 @@ def seeded_database(
                     AIRWORTHINESS_DATABASE_USER=runtime,
                     AIRWORTHINESS_DATABASE_PASSWORD=runtime_password,
                     AIRWORTHINESS_DATABASE_OWNER_WORK="false",
+                    AIRWORTHINESS_MARKETPLACE_TEST_SITE="true",
                 ),
             )
         finally:

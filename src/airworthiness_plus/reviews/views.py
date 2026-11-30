@@ -18,8 +18,8 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST
 
 from airworthiness_plus.accounts import sign_in
-from airworthiness_plus.accounts.models import User
 from airworthiness_plus.accounts.permissions import ActionRefusedError, address_of, requires
+from airworthiness_plus.accounts.permissions import signed_in_user as _user
 from airworthiness_plus.accounts.roles import Action
 from airworthiness_plus.accounts.user_views import code_page
 from airworthiness_plus.aircraft import services as aircraft_services
@@ -51,12 +51,6 @@ from airworthiness_plus.reviews.models import (
     ReviewItem,
     ReviewStaff,
 )
-
-
-def _user(request: HttpRequest) -> User:
-    user = request.user
-    assert isinstance(user, User)  # noqa: S101  guaranteed by ``requires``
-    return user
 
 
 def _refusal(request: HttpRequest) -> str:

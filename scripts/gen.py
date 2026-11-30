@@ -154,15 +154,11 @@ def dot(c):
 def cell(v, strong=False):
     # v: str, or dict(text, sub, dot, mono, bold, href)
     if isinstance(v, str):
-        v = L(v)
-        if False:
-            return f'<span style="color: {{{{t.body}}}}">{E(v)}</span>'
-        return f'<span style="font-weight: {500 if strong else 400}">{E(v)}</span>'
+        return f'<span style="font-weight: {500 if strong else 400}">{E(L(v))}</span>'
     txt = E(L(v.get('text', '')))
     if v.get('href'):
         txt = f'<a href="{v["href"]}" style="color: {{{{t.text}}}}; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: {{{{t.sBorder}}}}">{txt}</a>'
-    style = ''
-    style += 'font-weight: 500;' if v.get('bold', strong) else 'font-weight: 400;'
+    style = 'font-weight: 500;' if v.get('bold', strong) else 'font-weight: 400;'
     if v.get('mono'):
         style += " font-family: 'Geist Mono Embedded', 'Geist Mono', monospace; font-size: 13px;"
     main = f'<span style="{style}">{txt}</span>'
@@ -181,26 +177,32 @@ def plain(v):
 def has_text(v):
     return bool(v.get('text') or v.get('sub')) if isinstance(v, dict) else bool(v)
 
-def table(cols, rows, minw=1040):
-    # One line per row, truncated; a disclosure button opens the full row detail beneath it.
+def disclosure_row(cols, values, extra_facts):
+    """Render a summary and its expanded details with one page-wide row ID."""
+    rid = f'r{len(ROWS) + 1}'
+    ROWS.append(rid)
+    line = '{{line.%s}}' % rid
+    button = (
+        f'<td style="width: 40px; padding: 10px 0 10px 12px; border-bottom: 1px solid {line}; vertical-align: middle">'
+        f'<button type="button" aria-expanded="{{{{exp.{rid}}}}}" aria-label="Show Details" onClick="{{{{tog.{rid}}}}}" '
+        'style="font: inherit; width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; '
+        f'cursor: pointer; display: inline-flex; align-items: center; justify-content: center">{CHEV % rid}</button></td>'
+    )
+    cells = ''.join(
+        f'<td style="padding: 12px 16px; border-bottom: 1px solid {line}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: {width or "360px"}; text-align: {align}">{cell(plain(value), i == 0)}</td>'
+        for i, (value, (_, width, align)) in enumerate(zip(values, cols)))
+    facts = [(cols[i][0], value) for i, value in enumerate(values) if has_text(value)] + extra_facts
+    expanded = ''.join(
+        f'<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-size: 13px; line-height: 16px; color: {{{{t.muted}}}}">{E(label)}</span><span style="font-size: 14px; line-height: 20px">{cell(value)}</span></div>'
+        for label, value in facts)
+    detail = (f'<sc-if value="{{{{open.{rid}}}}}" hint-placeholder-val="{{{{false}}}}"><tr><td colspan="{len(cols) + 1}" style="padding: 4px 16px 16px 52px; border-bottom: 1px solid {{{{t.row}}}}">'
+              f'<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); column-gap: 32px; row-gap: 14px">{expanded}</div></td></tr></sc-if>')
+    return rid, f'<tr style="background: {{{{bg.{rid}}}}}">{button}{cells}</tr>{detail}'
+
+def disclosure_table(cols, minw, rendered_rows):
     th = ''.join(f'<th scope="col" style="padding: 12px 16px; font-weight: 500; white-space: nowrap; border-bottom: 1px solid {{{{t.border}}}}; text-align: {a}{"; width: " + w if w else ""}">{E(l)}</th>' for l, w, a in cols)
     th = '<th scope="col" style="width: 40px; padding: 12px 0 12px 12px; border-bottom: 1px solid {{t.border}}"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Details</span></th>' + th
-    body = ''
-    for r in rows:
-        rid = 'r%d' % (len(ROWS) + 1)
-        ROWS.append(rid)
-        line = '{{line.%s}}' % rid
-        btn_ = (f'<td style="width: 40px; padding: 10px 0 10px 12px; border-bottom: 1px solid {line}; vertical-align: middle">'
-                f'<button type="button" aria-expanded="{{{{exp.{rid}}}}}" aria-label="Show Details" onClick="{{{{tog.{rid}}}}}" style="font: inherit; width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center">{CHEV % rid}</button></td>')
-        tds = ''.join(
-            f'<td style="padding: 12px 16px; border-bottom: 1px solid {line}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: {(w if w else "360px")}; text-align: {cols[i][2]}">{cell(plain(v), i == 0)}</td>'
-            for i, (v, (l, w, a)) in enumerate(zip(r, cols)))
-        facts = ''.join(
-            f'<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-size: 13px; line-height: 16px; color: {{{{t.muted}}}}">{E(cols[i][0])}</span><span style="font-size: 14px; line-height: 20px">{cell(v)}</span></div>'
-            for i, v in enumerate(r) if has_text(v))
-        detail = (f'<sc-if value="{{{{open.{rid}}}}}" hint-placeholder-val="{{{{false}}}}"><tr><td colspan="{len(cols) + 1}" style="padding: 4px 16px 16px 52px; border-bottom: 1px solid {{{{t.row}}}}">'
-                  f'<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); column-gap: 32px; row-gap: 14px">{facts}</div></td></tr></sc-if>')
-        body += f'<tr style="background: {{{{bg.{rid}}}}}">{btn_}{tds}</tr>{detail}\n'
+    body = ''.join(row + '\n' for row in rendered_rows)
     return f'''<div style="overflow-x: auto; border: 1px solid {{{{t.border}}}}; border-radius: 6px">
 <table style="width: 100%; min-width: {minw}px; border-collapse: collapse; font-size: 14px; line-height: 20px">
 <thead><tr style="background: {{{{t.sidebar}}}}; color: {{{{t.muted}}}}; font-size: 13px; text-align: left">{th}</tr></thead>
@@ -209,6 +211,9 @@ def table(cols, rows, minw=1040):
 </table>
 </div>
 '''
+
+def table(cols, rows, minw=1040):
+    return disclosure_table(cols, minw, (disclosure_row(cols, row, [])[1] for row in rows))
 
 def section(hid, heading, inner, intro='', right=''):
     i = f'<p style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 400; color: {{{{t.muted}}}}">{E(L(intro))}</p>' if intro else ''

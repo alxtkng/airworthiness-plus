@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}{{ record.title }} · Concessions{% endblock %}
+{% block content %}
+<h1>{{ record.title }}</h1>
+<dl>
+<dt>Exposition Procedure and Revision</dt><dd>{{ record.procedure }}</dd>
+<dt>Justification</dt><dd>{{ record.justification }}</dd>
+<dt>Compensating Conditions</dt><dd>{{ record.conditions }}</dd>
+<dt>How Regulatory Requirements Remain Satisfied</dt><dd>{{ record.compliance }}</dd>
+<dt>Requested From</dt><dd>{{ record.valid_from|long_date }}</dd>
+<dt>Requested Until</dt><dd>{{ record.valid_to|long_date }}</dd>
+<dt>Recorded On</dt><dd>{{ record.dated|long_date }}</dd>
+<dt>Responsible Person</dt><dd>{{ record.by_name }}</dd>
+<dt>Organisation Approval</dt><dd>{{ record.approval_reference }}</dd>
+<dt>Status</dt><dd>{{ status }}</dd>
+</dl>
+{% if may_progress %}<p><a class="button" href="{% url 'progress_concession' record.pk %}">Record Concession Progress</a></p>{% endif %}
+<h2>Progress</h2>
+{% if record.steps.all %}
+<table aria-label="Recorded Progress"><thead><tr><th scope="col">Decision</th><th scope="col">Date</th><th scope="col">Responsible Person</th><th scope="col">Evidence</th></tr></thead><tbody>
+{% for step in record.steps.all %}<tr><td>{{ step.kind }}</td><td>{{ step.dated|long_date }}</td><td>{{ step.by_name }}</td><td>{{ step.evidence }}{% if step.granted_from %}<dl>
+<dt>Approved From</dt><dd>{{ step.granted_from|long_date }}</dd>
+<dt>Approved Until</dt><dd>{{ step.granted_to|long_date }}</dd>
+<dt>Conditions in the Authority Decision</dt><dd>{{ step.granted_conditions }}</dd>
+</dl>{% endif %}</td></tr>{% endfor %}
+</tbody></table>
+{% else %}<p>No Decisions Recorded</p>{% endif %}
+{% endblock %}

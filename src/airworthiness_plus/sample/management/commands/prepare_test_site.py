@@ -31,18 +31,31 @@ from airworthiness_plus.history.session import working_for
 from airworthiness_plus.history.sql import APPLICATION_ROLE, SIGNING_IN_SETTING
 from airworthiness_plus.organisations.models import Organisation
 from airworthiness_plus.sample import (
+    approval_procedures,
     build,
     calibration,
+    commercial,
+    competency,
     counterfoil,
+    documentation,
     goods_in,
     impact,
+    licensing,
+    logistics_close_out,
+    maintenance_board,
     planning,
+    procedures,
     second,
     staffing,
     stores,
     suppliers,
     tools,
     top_up,
+    training,
+)
+from airworthiness_plus.sample import organisation as organisation_sample
+from airworthiness_plus.sample import (
+    reading as sample_reading,
 )
 from airworthiness_plus.sample.management.commands.seed_sample_organisation import (
     ADMINISTRATOR,
@@ -153,6 +166,22 @@ def bring_work_packages(administrator: User) -> str:
     return ""
 
 
+def bring_training(administrator: User) -> str:
+    """Add only the Recurrent Training board sample to an earlier marked test site."""
+    try:
+        with working_for(administrator.organisation_id, administrator.id):
+            organisation = Organisation.objects.get(pk=administrator.organisation_id)
+            if organisation.approval_reference == build.APPROVAL_REFERENCE:
+                count = training.add(organisation, administrator) + competency.add(
+                    organisation, administrator
+                )
+                if count:
+                    return f"Training of the Sample Added, {count} Records"
+    except Exception as error:
+        return f"Sample Training Not Added: {type(error).__name__}"
+    return ""
+
+
 def bring_suppliers(administrator: User) -> str:
     """Add only the Suppliers board sample to an earlier marked test site."""
     try:
@@ -164,6 +193,40 @@ def bring_suppliers(administrator: User) -> str:
                     return f"Suppliers of the Sample Added, {count} Suppliers"
     except Exception as error:
         return f"Sample Suppliers Not Added: {type(error).__name__}"
+    return ""
+
+
+def bring_documentation(administrator: User) -> str:
+    """Add the Documentation sample (Phase 6) to an earlier primary test-site sample, once."""
+    try:
+        with working_for(administrator.organisation_id, administrator.id):
+            organisation = Organisation.objects.get(pk=administrator.organisation_id)
+            if organisation.approval_reference == build.APPROVAL_REFERENCE:
+                count = documentation.add(organisation, administrator)
+                notices = sample_reading.add(organisation, administrator)
+                added_data = maintenance_board.add(organisation, administrator)
+                if added_data and not notices and not count:
+                    return f"Sample Maintenance Data Added, {added_data} Sets"
+                if notices and not count:
+                    return f"Sample Notices Added, {notices}"
+                if count:
+                    return f"Documentation of the Sample Added, {count} Controlled Documents"
+    except Exception as error:
+        return f"Sample Documentation Not Added: {type(error).__name__}"
+    return ""
+
+
+def bring_commercial(administrator: User) -> str:
+    """Add the Commercial boards' sample to an earlier primary test-site sample (Phase 8)."""
+    try:
+        with working_for(administrator.organisation_id, administrator.id):
+            organisation = Organisation.objects.get(pk=administrator.organisation_id)
+            if organisation.approval_reference == build.APPROVAL_REFERENCE:
+                count = commercial.add(organisation, administrator)
+                if count:
+                    return f"Commercial Records of the Sample Added, {count} Records"
+    except Exception as error:
+        return f"Sample Commercial Records Not Added: {type(error).__name__}"
     return ""
 
 
@@ -241,6 +304,38 @@ def bring_tool_impact(administrator: User) -> str:
     return ""
 
 
+def bring_logistics_close_out(administrator: User) -> list[str]:
+    """Add the Quarantine and Scrap and tooling samples to an earlier marked test site."""
+    lines = []
+    for name, add in (
+        ("Quarantine and Scrap", logistics_close_out.add_quarantine),
+        ("Alternative Tooling and Tooling Needs", logistics_close_out.add_tooling),
+        ("Permits to Fly", procedures.add_permits),
+        ("Fabricated Parts", procedures.add_fabrication),
+        ("Minimum Equipment Lists", procedures.add_equipment_lists),
+        ("Technical Log Systems", procedures.add_technical_log),
+    ):
+        try:
+            with working_for(administrator.organisation_id, administrator.id):
+                organisation = Organisation.objects.get(pk=administrator.organisation_id)
+                if count := add(organisation, administrator):
+                    noun = "Record" if count == 1 else "Records"
+                    lines.append(f"{name} of the Sample Added, {count} {noun}")
+        except Exception as error:
+            lines.append(f"Sample {name} Not Added: {type(error).__name__}")
+    return lines
+
+
+def bring_licensing(administrator: User) -> str:
+    """Add the licence training of the sample to an earlier test site (REQ-730)."""
+    try:
+        if count := licensing.add(administrator.organisation, administrator):
+            return f"Licence Training of the Sample Added, {count} Records"
+    except Exception as error:
+        return f"Sample Licence Training Not Added: {type(error).__name__}"
+    return ""
+
+
 def bring_staffing(username: str, approval_reference: str) -> str:
     """Give an earlier test site the staffing sample for its own approval."""
     try:
@@ -252,6 +347,22 @@ def bring_staffing(username: str, approval_reference: str) -> str:
                     staffing.add(organisation, administrator)
     except Exception as error:
         return f"Sample Staffing Plan Not Added: {type(error).__name__}"
+    return ""
+
+
+def bring_organisation(username: str, approval_reference: str) -> str:
+    """Give an earlier test site the sample of the Organisation section, once (REQ-680)."""
+    try:
+        administrator = administrator_named(username)
+        if administrator is not None:
+            with working_for(administrator.organisation_id, administrator.id):
+                theirs = Organisation.objects.get(pk=administrator.organisation_id)
+                if theirs.approval_reference == approval_reference:
+                    count = organisation_sample.add(theirs, administrator)
+                    if count:
+                        return f"Scope of Work of the Sample Added, {count} Lines"
+    except Exception as error:
+        return f"Sample Scope of Work Not Added: {type(error).__name__}"
     return ""
 
 
@@ -290,6 +401,22 @@ def second_organisation() -> str:
         # holds that. Nothing was made: ``seed`` is one piece of work.
         return "Second Sample Organisation Not Set Up: One of Its User Names Is Already Taken"
     return f"Second Sample Organisation Set Up\nAdministrator {second.ADMINISTRATOR}"
+
+
+def bring_approval_procedures() -> str:
+    """Give a second organisation set up before Phase 10 its sample procedures (REQ-745)."""
+    try:
+        found = administrator_named(second.ADMINISTRATOR)
+        if found is not None:
+            with working_for(found.organisation_id, found.id):
+                theirs = Organisation.objects.get(pk=found.organisation_id)
+                if theirs.approval_reference == second.APPROVAL_REFERENCE and (
+                    count := approval_procedures.add(theirs)
+                ):
+                    return f"Phase 10 Procedures of the Second Sample Added, {count} Records"
+    except Exception as error:
+        return f"Phase 10 Procedures of the Second Sample Not Added: {type(error).__name__}"
+    return ""
 
 
 def service_role(name: str, password: str) -> bool:
@@ -354,6 +481,12 @@ class Command(BaseCommand):
             added = complete_the_people(first)
             if added:
                 self.stdout.write(f"People of the Sample Brought Up to Date, {added} Added")
+            from airworthiness_plus.sample import management_system, occurrences, safety
+
+            with working_for(first.organisation_id, first.id):
+                management_system.top_up(first.organisation, first)
+                occurrences.top_up(first.organisation, first)
+                safety.top_up(first.organisation, first)
             for line in bring_phase_1(first):
                 self.stdout.write(line)
             supplier_result = bring_suppliers(first)
@@ -372,6 +505,16 @@ class Command(BaseCommand):
                 self.stdout.write(postings_result)
             if impact_result := bring_tool_impact(first):
                 self.stdout.write(impact_result)
+            for line in bring_logistics_close_out(first):
+                self.stdout.write(line)
+            if documentation_result := bring_documentation(first):
+                self.stdout.write(documentation_result)
+            if training_result := bring_training(first):
+                self.stdout.write(training_result)
+            if licensing_result := bring_licensing(first):
+                self.stdout.write(licensing_result)
+            if commercial_result := bring_commercial(first):
+                self.stdout.write(commercial_result)
             work_packages = bring_work_packages(first)
             if work_packages:
                 self.stdout.write(work_packages)
@@ -387,6 +530,8 @@ class Command(BaseCommand):
                 self.stderr.write(f"Counterfoil Sample Not Added: {type(error).__name__}")
         # The second sample organisation holds Part-CAMO and Part-145 (REQ-218).
         self.stdout.write(second_organisation())
+        if procedures_result := bring_approval_procedures():
+            self.stdout.write(procedures_result)
         for username, reference in (
             (ADMINISTRATOR, build.APPROVAL_REFERENCE),
             (second.ADMINISTRATOR, second.APPROVAL_REFERENCE),
@@ -394,3 +539,5 @@ class Command(BaseCommand):
             result = bring_staffing(username, reference)
             if result:
                 self.stderr.write(result)
+            if scope_result := bring_organisation(username, reference):
+                self.stdout.write(scope_result)

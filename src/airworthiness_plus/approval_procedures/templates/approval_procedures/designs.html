@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Modification and Repair Designs{% endblock %}
+{% block content %}
+<h1>Modification and Repair Designs</h1>
+{% if may_record %}<p><a class="button" href="{% url 'record_design' %}">Record a Modification or Repair Design</a></p>{% endif %}
+{% if lines %}<table aria-label="Modification and Repair Designs"><thead><tr><th scope="col">Subject</th><th scope="col">Recorded On</th><th scope="col">Status</th></tr></thead><tbody>
+{% for record, status in lines %}<tr><td><a href="{% url 'design' record.pk %}">{{ record.title }}</a></td><td>{{ record.dated|long_date }}</td><td>{{ status }}</td></tr>{% endfor %}
+</tbody></table>{% else %}<p>No Records</p>{% endif %}
+{% endblock %}

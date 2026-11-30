@@ -7,7 +7,7 @@ from django import forms
 
 from airworthiness_plus.interface.forms import Form
 from airworthiness_plus.organisations.configuration import MOST_CYCLES, MOST_DAYS, MOST_HOURS
-from airworthiness_plus.organisations.models import ApprovalType
+from airworthiness_plus.organisations.models import ApprovalType, ChangeCategory
 
 
 class DetailsForm(Form):
@@ -100,3 +100,77 @@ class DeferralLimitsForm(Form):
     deferral_days_certifying_staff = forms.IntegerField(
         label="Certifying Staff, Other Defects, Days", min_value=1, max_value=MOST_DAYS
     )
+
+
+# Approval and Scope (REQ-682 to REQ-684)
+
+_WORDS = (("Yes", "Yes"), ("No", "No"), ("Not Applicable", "Not Applicable"))
+
+
+class PrivilegesForm(Form):
+    """The privileges of a Part-CAMO or a Part-145 that need specific approval."""
+
+    privileges = forms.MultipleChoiceField(
+        label="Privileges Held",
+        choices=(),
+        widget=forms.CheckboxSelectMultiple,
+        required=False,
+    )
+
+    def __init__(self, *args: Any, choices: list[tuple[str, str]], **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self.fields["privileges"].choices = choices  # type: ignore[attr-defined]
+
+
+class ScopeLineForm(Form):
+    """Add a line to the scope of work of an approval held."""
+
+    approval = forms.ChoiceField(label="Approval", choices=())
+    scope_class = forms.ChoiceField(label="Class", choices=())
+    rating = forms.CharField(label="Rating", max_length=200)
+    limitation = forms.CharField(label="Limitation", max_length=300, required=False)
+    maintenance = forms.ChoiceField(label="Maintenance", choices=_WORDS)
+    management = forms.ChoiceField(label="Management", choices=_WORDS)
+    review = forms.ChoiceField(label="Review", choices=_WORDS)
+    in_scope_from = forms.DateField(label="In Scope From", required=False)
+
+    def __init__(
+        self, *args: Any, approvals: list[tuple[str, str]], classes: list[str], **kwargs: Any
+    ) -> None:
+        super().__init__(*args, **kwargs)
+        self.fields["approval"].choices = approvals  # type: ignore[attr-defined]
+        self.fields["scope_class"].choices = [(one, one) for one in classes]  # type: ignore[attr-defined]
+
+
+class RemoveScopeLineForm(Form):
+    """Record that a line was taken out of the scope of work."""
+
+    on = forms.DateField(label="Removed From Scope")
+
+
+class ChangeEvidenceForm(Form):
+    applied_on = forms.DateField(label="Application Sent", required=False)
+    approved_on = forms.DateField(label="Formal Approval Received", required=False)
+    approval_reference = forms.CharField(
+        label="Formal Approval Reference", required=False, max_length=200
+    )
+    made_on = forms.DateField(label="Change Made", required=False)
+    procedure_due_on = forms.DateField(label="Deadline Under Approved Procedure", required=False)
+    notified_on = forms.DateField(label="Description and Amendments Submitted", required=False)
+    notification_reference = forms.CharField(
+        label="Submission Evidence Reference", required=False, max_length=250
+    )
+
+
+class OrganisationChangeForm(ChangeEvidenceForm):
+    approval = forms.ChoiceField(label="Approval", choices=())
+    title = forms.CharField(label="Change", max_length=200)
+    category = forms.ChoiceField(label="Change Category", choices=ChangeCategory.choices)
+    basis = forms.CharField(label="Regulation or Exposition Procedure", max_length=250)
+    field_order = ["approval", "title", "category", "basis"]
+
+    def __init__(
+        self, *args: Any, approvals: list[tuple[str, str]] | None = None, **kwargs: Any
+    ) -> None:
+        super().__init__(*args, **kwargs)
+        self.fields["approval"].choices = approvals or []  # type: ignore[attr-defined]

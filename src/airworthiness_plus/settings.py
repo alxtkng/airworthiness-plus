@@ -30,6 +30,7 @@ INSTALLED_APPS = [
     "airworthiness_plus.people",
     "airworthiness_plus.interface",
     "airworthiness_plus.customers",
+    "airworthiness_plus.approval_procedures",
     "airworthiness_plus.defects",
     "airworthiness_plus.components",
     "airworthiness_plus.modifications",
@@ -41,15 +42,26 @@ INSTALLED_APPS = [
     "airworthiness_plus.reviews",
     "airworthiness_plus.exports",
     "airworthiness_plus.acceptance",
+    "airworthiness_plus.oversight",
     "airworthiness_plus.imports",
     "airworthiness_plus.contracts",
+    "airworthiness_plus.commercial",
     "airworthiness_plus.planning",
     "airworthiness_plus.staffing",
     "airworthiness_plus.logistics",
     "airworthiness_plus.tooling",
     "airworthiness_plus.releases",
+    "airworthiness_plus.permits",
+    "airworthiness_plus.fabrication",
+    "airworthiness_plus.equipment_lists",
+    "airworthiness_plus.check_flights",
     "airworthiness_plus.dashboard",
+    "airworthiness_plus.management_system",
+    "airworthiness_plus.documentation",
+    "airworthiness_plus.training",
+    "airworthiness_plus.help",
     "airworthiness_plus.sample",
+    "airworthiness_plus.licensing",
 ]
 
 AUTH_USER_MODEL = "accounts.User"
@@ -93,6 +105,7 @@ TEMPLATES = [
 # and is subject to row-level security (REQ-003, REQ-131, threats TH-020,
 # TH-021). Migrations and the setting up of a new organisation are run
 # separately, as the owner of the tables, with this flag set (threat TH-024).
+MARKETPLACE_TEST_SITE = flag("AIRWORTHINESS_MARKETPLACE_TEST_SITE")
 DATABASE_OWNER_WORK = flag("AIRWORTHINESS_DATABASE_OWNER_WORK")
 
 DATABASES = {
@@ -197,7 +210,6 @@ SESSION_IDLE_MINUTES = 60 if flag("AIRWORTHINESS_MANAGED_DEVICES_ONLY") else 30
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 SESSION_COOKIE_AGE = 12 * 60 * 60
 CSRF_COOKIE_SAMESITE = "Lax"
-X_FRAME_OPTIONS = "DENY"
 
 # HTTP Strict Transport Security is set for this host only. Including
 # subdomains or preloading would bind every other service under the domain,

@@ -35,15 +35,29 @@ from airworthiness_plus.reviews import services as review_services
 from airworthiness_plus.reviews.models import Certificate, ReviewStaff
 from airworthiness_plus.sample import (
     calibration,
+    commercial,
+    competency,
+    documentation,
     goods_in,
     impact,
+    licensing,
+    logistics_close_out,
+    maintenance_board,
     phase1,
     planning,
+    procedures,
     stores,
     suppliers,
     tools,
+    training,
+)
+from airworthiness_plus.sample import organisation as organisation_sample
+from airworthiness_plus.sample import (
+    reading as sample_reading,
 )
 from airworthiness_plus.sample.models import Added, Part
+from airworthiness_plus.training import services as training_services
+from airworthiness_plus.training.models import Subject
 from airworthiness_rules.intervals import Interval, Reading, TaskKind
 
 TODAY = date(2026, 11, 18)
@@ -162,9 +176,10 @@ def add_people(ours: Organisation, administrator: User) -> Staff:
     add_person_records(ours, administrator)
     with working_for(ours.id, administrator.id):
         sam = Person.objects.get(full_name="Sam Patel")
-        people_services.record_recurrent_training(
+        training_services.record_training(
             sam,
-            subject="Human Factors",
+            subject=Subject.HUMAN_FACTORS,
+            stage="Recurrent",
             evidence_reference="[Training Certificate]",
             completed_on=date(2024, 12, 6),
             due_on=date(2026, 12, 6),
@@ -185,7 +200,8 @@ _M, _C, _R, _O = (
 _CONTRACTED = Employment.CONTRACTED
 _MANAGER = "[Continuing Airworthiness Manager]"
 _MAINTENANCE = "[Maintenance Manager]"
-_COMPLIANCE = "[Compliance Monitoring Manager]"
+# A Part-CAO designates a quality manager (CAO.A.100(a); Decisions.md, Phase 5).
+_COMPLIANCE = "[Quality Manager]"
 PEOPLE: tuple[
     tuple[str, str, StaffGroup, str, Employment, str, date | None, date | None], ...
 ] = (
@@ -194,7 +210,7 @@ PEOPLE: tuple[
      Employment.EMPLOYED, "", None, None),
     (_MAINTENANCE, "Maintenance Manager", _M, "[Accountable Manager]",
      Employment.EMPLOYED, "", None, None),
-    (_COMPLIANCE, "Compliance Monitoring Manager", _M, "[Accountable Manager]",
+    (_COMPLIANCE, "Quality Manager", _M, "[Accountable Manager]",
      Employment.EMPLOYED, "", None, None),
     ("Lucy Grant", "Airworthiness Review Staff", _R, _MANAGER, Employment.EMPLOYED, "", None, None),
     ("[Review Name]", "Airworthiness Review Staff", _R, _MANAGER,
@@ -647,6 +663,7 @@ def build(ours: Organisation, administrator: User) -> Staff:
     add_reviews(people, fleet)
     add_directives(people, fleet)
     add_maintenance_data(people)
+    maintenance_board.add(ours, administrator)
     planning.add_work_packages(ours, people.planner, fleet["G-EJKL"])
     suppliers.add(ours, administrator)
     goods_in.add(ours, administrator)
@@ -655,4 +672,25 @@ def build(ours: Organisation, administrator: User) -> Staff:
     calibration.add(ours, administrator)
     stores.add_postings(ours, administrator)
     impact.add(ours, administrator)
+    logistics_close_out.add_quarantine(ours, administrator)
+    logistics_close_out.add_tooling(ours, administrator)
+    procedures.add_permits(ours, administrator)
+    procedures.add_fabrication(ours, administrator)
+    procedures.add_equipment_lists(ours, administrator)
+    procedures.add_technical_log(ours, administrator)
+    from airworthiness_plus.sample import management_system, occurrences, safety
+
+    management_system.top_up(ours, administrator)
+    occurrences.top_up(ours, administrator)
+    safety.top_up(ours, administrator)
+    # The Organisation section (Phase 5 of the canvas build).
+    organisation_sample.add(ours, administrator)
+    # Documentation (Phase 6 of the canvas build).
+    documentation.add(ours, administrator)
+    sample_reading.add(ours, administrator)
+    training.add(ours, administrator)
+    competency.add(ours, administrator)
+    licensing.add(ours, administrator)
+    # Commercial (Phase 8 of the canvas build).
+    commercial.add(ours, administrator)
     return people

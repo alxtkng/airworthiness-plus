@@ -287,6 +287,13 @@ def close_work_order(
     order.outcome = outcome
     order.work_done = work_done
     order.save(update_fields=["closed_on", "outcome", "work_done"])
+    if work_done is not None:
+        from airworthiness_plus.commercial.invoices import after_release
+        from airworthiness_plus.releases.models import Release
+
+        release = Release.objects.filter(work=work_done).first()
+        if release:
+            after_release(release)
     return order
 
 

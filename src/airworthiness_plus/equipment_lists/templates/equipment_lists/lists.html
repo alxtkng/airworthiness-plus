@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Minimum Equipment Lists{% endblock %}
+{% block content %}
+<h1>Minimum Equipment Lists</h1>
+{% if may_record %}<p><a class="button" href="{% url 'add_equipment_list' %}">Record a Minimum Equipment List</a></p>{% endif %}
+{% if rows %}
+<table data-search="always">
+<thead><tr><th scope="col">Aircraft Registration</th><th scope="col">Reference</th><th scope="col">Revision</th><th scope="col">Effective From</th><th scope="col">In Force</th><th scope="col">Notified to the Civil Aviation Authority</th><th scope="col" data-detail>Master List and Revision</th></tr></thead>
+<tbody>
+{% for one, current, notice in rows %}
+<tr><td>{{ one.aircraft.registration }}</td><td><a href="{% url 'equipment_list' one.id %}">{{ one.reference }}</a></td><td>{{ one.revision }}</td><td>{{ one.effective_on|long_date }}</td><td>{{ current|yesno:"Yes,No" }}</td><td>{% include "equipment_lists/notice.html" %}</td><td>{{ one.master_list }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>No Minimum Equipment List Recorded</p>{% endif %}
+<p>A list is notified to the Civil Aviation Authority with every amendment (NCO.GEN.155(b)); after a change to the master list, within 90 days of its effective date (AMC1 NCO.GEN.155(b)).</p>
+{% endblock %}

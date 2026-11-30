@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}{{ record.team }} · External Working Teams{% endblock %}
+{% block content %}
+<h1>{{ record.team }}</h1>
+<dl>
+<dt>Facility</dt><dd>{{ record.facility }}</dd>
+<dt>Work Order and Scope</dt><dd>{{ record.scope }}</dd>
+<dt>Contracting Party</dt><dd>{{ record.engaged_by }}</dd>
+<dt>Release Responsibility</dt><dd>{{ record.release_basis }}</dd>
+{% if record.external_approval %}<dt>External Team Approval Reference</dt><dd>{{ record.external_approval }}</dd>{% endif %}
+<dt>Hazards of Concurrent Work</dt><dd>{{ record.hazards }}</dd>
+<dt>Controls and Coordination</dt><dd>{{ record.controls }}</dd>
+<dt>Oversight and Release Arrangements</dt><dd>{{ record.arrangements }}</dd>
+<dt>Agreement Date</dt><dd>{{ record.dated|long_date }}</dd>
+<dt>Responsible Person</dt><dd>{{ record.by_name }}</dd>
+<dt>Host Part-145 Approval</dt><dd>{{ record.approval_reference }}</dd>
+</dl>
+{% endblock %}

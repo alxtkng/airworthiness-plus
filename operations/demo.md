@@ -227,6 +227,8 @@ On 0142, inspect the three attributed canvas claims and their evidence gaps. The
 
 On a fictitious calibration order that requires measurement uncertainty, enter an as-found conformity claim without uncertainty. Attempt acceptance and check that the form asks for uncertainty and coverage. Retain the original source and submit the supported evidence as a corrected certificate version.
 
+
+
 ## What Cannot Be Shown Yet
 
 Choosing the type from the SRG1782 list (REQ-021) and the remaining boards in Phases 4 to 9 of `prompts/canvas-build.md` remain outside this demo. These include further Stores and tooling controls, hazards, audits, training, documents, quotes, invoices and the Marketplace.
@@ -243,3 +245,76 @@ In **Stores**, open **Practise Stock Lookup** and compare ZRH Main, ZRH and the 
 The structured work-card signing queue needs the synthetic trial setting enabled in an isolated local environment. Follow the mobile journey and review the archived version while independent inspection is outstanding. For the two-organisation stop, fallback and cutover exercises, follow the [parallel handover protocol](amos-parallel-handover.md). The locally tested outcomes and outstanding operational evidence are in the [case matrix](../assurance/amos-evidence-matrix.md).
 
 For a fictitious custody and release journey, issue a test work package and select the governing maintenance approval. Register and issue an adapter with a before-use control. On the issue, record a satisfactory inspection and a signed use for the selected work card and revision. Record the actual return destination and condition. Complete the card, record the certifier’s separate clearance and panel findings, and record the tool-accountability evidence before release.
+
+## Phase 4.5
+
+### Permits to Fly (Phase 4.5, Exposition B.11 and B.12)
+
+Open **Aircraft → Permits to Fly**. UK.CAO.[Number]-PTF-0001 is G-DGHI's ferry permit, issued by Lucy Grant on 18 November 2026 and valid to 30 November 2026, with its copy sent that day. Open its flight conditions to see what 21.A.708 asks for. As the Continuing Airworthiness Manager, **Record Flight Conditions** for a fictitious ferry flight; try a design organisation for conditions not related to the safety of the design. Sign in as Lucy Grant and **Attest Conformity**, then **Issue the Permit**: a permit valid beyond its conditions, or for more than 12 months, is refused. On the permit, the copy to the Civil Aviation Authority is due 3 days after issue. Use **Record What Followed** to record the copy, a revocation and that the authority was told.
+
+### Quarantine and Scrap, Alternative Tooling and Tooling Needs (Phase 4.5)
+
+Open **Logistics → Stores → Quarantine and Scrap** as Read Only. The alternator is Held in Secure Area for the Civil Aviation Authority, the magneto is Awaiting Despatch, and the G-DGHI trim cable is held for the occurrence follow-up. The spinner and tyre are Mutilated, with what was done in the row's detail. Returned to Supplier lists what Goods In returned. Responsibilities names Chris Moore for the decision on unserviceable components and for unsalvageable disposal, and Chris Moore and Sam Patel for access. As Planning and Records, choose **Quarantine an Item**, record a fictitious item with a certified life limit reached, and see it is Unsalvageable. On it, try **Record a Decision** with Sam Patel and read the refusal; Chris Moore may decide. Try Maintain without an extended life limit or approved repair. As the Continuing Airworthiness Manager, **Name a Responsibility** or end one.
+
+Open **Tools and Equipment → Alternative Tooling**. 2026-A01 was Rejected at Validation, 2026-A02 Released with the Civil Aviation Authority told by 3 December 2026, and 2026-A03 is In Progress, Validation. **Start an Assessment** and record its steps in order: acceptance asks for the tool in the register, and release is refused until every step is satisfactory. Open **Tooling Need Evaluations**: Piper PA-28 Series (Lycoming) shows a Gap for the segregated jack and the magneto indicator not yet validated; every other type rating of the fleet is Not Evaluated. Add a task with the Access Procedure and see it refused unless the tool is used only occasionally.
+
+### Fabricated Parts (Phase 4.5, Exposition C.8)
+
+Open **Logistics → Stores → Fabricated Parts**. The exposition allows bushes and sleeves and control cables. The stabilator pulley bush was made by Sam Patel on 16 November 2026 and inspected by Chris Moore the next day: Fit for Use Within the Organisation, not released on a CAA Form 1. As Planning and Records, **Record a Fabricated Part** with a fictitious part, then try **Inspect the Part** as the person who made it, and read the refusal.
+
+### Minimum Equipment Lists (Phase 4.5, Exposition D.2)
+
+Open **Defects → Minimum Equipment Lists**. G-BXYZ's [MEL Reference G-BXYZ], Revision 2, followed a master list change of 1 September 2026 and was notified on 2 October 2026. Open it for the landing light and radio items. As the Continuing Airworthiness Manager, **Record a Minimum Equipment List** for a fictitious revision after a master list change and see the 90-day notice due. On **Defects → Record a Defect**, defer a fictitious landing light defect by the Pilot-in-Command using the list, then return to the list and **Link a Deferral**: a limit beyond the item's 10 days is refused.
+
+### Maintenance Check Flights (Phase 4.5, Exposition D.13)
+
+Open **Aircraft → Maintenance Check Flights** as Planning and Records. **Plan a Maintenance Check Flight** for G-CDEF, chosen after the spinner replacement, on the WP-2026-043 certificate. Try the scenario the data requires before completion on the same certificate and read the refusal: it needs a certificate after incomplete maintenance. Try a diagnosis in flight on G-DGHI with its ferry permit: refused, because the permit is not for troubleshooting or checking systems. **Record the Result**.
+## Compliance Monitoring and Actions
+
+Open Compliance Monitoring in the primary sample to see the 2025–2026 audit cycle and its findings. Open 2026-F04 to see its completed action awaiting independent verification. The Actions register also lists work arising from the hazard log.
+
+Open Hazard Log and select 2026-0007. The initial risk is 12 Unacceptable. Its residual risk of 6 Review requires endorsement by the Accountable Manager. The detail also shows the next review and the related action.
+
+Open Occurrence Reports and select OR-2026-002 to see the sending receipts for the trim-cable occurrence. Its initial report reached the authority on 15 November. The follow-up date is 14 December.
+
+Open Safety Reports. SR-2026-015 is awaiting assessment, and SR-2026-014 links to hazard 2026-0007. A reporter can see their submissions and private feedback under Report a Safety Issue. A Safety Manager can assess a report and record feedback.
+## Part 7. Organisation (Phase 5)
+
+### Approval and Scope
+
+Sign in as Read Only and open **Organisation → Approval and Scope**. Under Part-CAO, UK.CAO.[Number], the certificate is CAA Form 3-CAO, Unlimited, CAO.A.110(a), with 4 of 4 privileges held, each with its point. The scope of work is the board's five lines, with Not Applicable where management or review does not apply to an engine or a component. Sign in as the Administrator to see **Add to the Scope of Work** and, in the detail of each line, **Remove From the Scope**: add a fictitious component rating and remove it, and it stays under Removed From the Scope. As the second organisation's Administrator the page shows CAA Form 14 for the Part-CAMO, 3 of 6 privileges held, and CAA Form 3-145 for the Part-145, 5 of 6. Tick airworthiness review and permit to fly under the Part-CAMO and **Record Privileges**; tick permit to fly alone to see it refused with CAMO.A.125(f). Airworthiness review is still not offered to the second organisation (Decisions.md, Phase 5 Organisation).
+## Part 8. Commercial (Phase 8)
+
+### Enquiries
+
+Sign in as Planning and Records and open **Commercial → Enquiries and Quotes**. E-2026-036, from a prospective customer through the Marketplace, is **To Answer** with Reply by 19 November 2026: received on Tuesday 17 November, answered within the organisation's 2 working days. Expand it to see Not Yet a Customer and Wooden Structure. Under **Closed, Last 90 Days**, E-2026-031 ended with the G-HKLM contract signed on 9 November, and E-2026-029 was declined as outside the scope of approval. Use **Record an Enquiry** for a fictitious enquiry, then record its reply and close it. As the Administrator, open **Settings → Commercial Settings** to see the reply days, quote validity, payment terms, Value Added Tax rate and invoicing on release, each the organisation's own setting.
+
+### Quotes
+
+Open the **Quotes** tab. Q-2026-023 for G-EJKL, £1,860.00, is Awaiting Acceptance and valid to 17 December 2026, the organisation's 30 days from 17 November; open it to see its four lines and the total excluding Value Added Tax. The accepted quotes for G-FMNO, G-DGHI and G-ABCD show the work order each became, and Q-2026-019 the order for G-CDEF's 100-hour check. As Planning and Records, record acceptance of Q-2026-023: the work order appears under **Contracts**, ordered by the owner that day. Back on **Enquiries**, E-2026-035 is now Accepted. Use **Write a Quote** from a fictitious enquiry to price a job line by line.
+
+### Invoices and Payments
+
+Open Invoices in Commercial. Check the G-CDEF release and priced lines on INV-2026-0141, then compare the G-BXYZ contract fee and recorded receipt. Planning and Records can record a partial payment, check the remaining balance and withdraw a receipt entered in error with a dated reason.
+
+Open the G-FMNO owner under Customers. Follow the open 50-hour check to its work order and INV-2026-0137 to the unpaid receiving inspection. Compare its £222 balance with the G-CDEF syndicate’s £2,568 balance.
+
+### Local Marketplace
+
+On the signed-in local test site, open Marketplace, choose a fleet registration and inspect a listed scope. Open Email Draft for an outgoing enquiry and record the correspondence reference after sending through an independently verified contact. A manager can use Add to Suppliers to start the existing evaluation with the listed name.
+## Part 10. Help (Phase 9)
+
+Sign in as any role and choose **Help** at the foot of the sidebar.
+
+1. **On This Page** lists the four parts. Choose **Sidebar Items**. Type `Part-145` in the search above the table: the items shown for Part-145 remain. Open **Hazard Log**: it is Not Yet Built, comes with Phase 5, and the board's Part-CAMO and Part-145 is replaced by every approval, decision 5.
+2. Open **Release to Service**: Shown For is Part-CAO, Part-145, read from the sidebar itself. Find **Users**. Every role can read its description. The Administrator can follow its link to the page.
+3. Choose **Time Limits Used in Alerts**. The lead times are the organisation's own: sign in as the Administrator, change the calendar lead time in **Settings**, and Help shows the new value.
+4. In **Limits Held in Airworthiness+**, open **Copy of the Review Certificate to the Civil Aviation Authority**: Within 10 Days, ML.A.903(f), with the board's ML.A.904 listed as corrected. **Occurrence Report** says To Be Confirmed When Phase 5 Lands.
+5. **Competency Assessment Scale** says it waits for Phase 7, Training.
+## Phase 10, Part-CAMO and Part-145 Procedures
+
+Sign in as the second organisation's Continuing Airworthiness Manager, manager@second-organisation.example, which holds Part-CAMO and Part-145. The first organisation holds Part-CAO alone and is not shown these items.
+
+1. Documentation, Data Inaccuracy Reports. DI-2026-001: the Piper PA-28 Series Maintenance Manual's trim cable tension table, Ambiguous, internal safety report SR-2026-003, Awaiting the Author (145.A.45(c)).
+2. Open it, then Record a Follow-Up: Clarified by the Author, with how staff were told. The status becomes Clarified by the Author. A clarification before the author was told is refused with the reason.
+3. Sign in as the first organisation's Read Only user and see that Data Inaccuracy Reports is not in the sidebar.

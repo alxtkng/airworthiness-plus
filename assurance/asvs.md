@@ -366,6 +366,8 @@ Goods In uses the generated action and field inventory (8.1.2), server-side role
 
 Stores PR 1 (REQ-358) adds six write routes to the generated action and field inventory (8.1.2), each behind a server-side role check, CSRF protection and the maintenance approval check. Quantities are parsed as exact decimals and refused, never rounded, outside the unit scale and range (2.2.1). PostgreSQL enforces organisation scope and parent links, one posting per disposition, the lot lock and non-negative balances, and keeps every resolution, posting, count and movement append-only in hashed history (8.2.2, 16.2.2 and 16.4.2). Concurrent sessions are tested against committed PostgreSQL transactions (15.4.2).
 
+
+
 ### Tool register and control evidence
 
 REQ-360 to REQ-363 add the register, control and delegation surfaces. The field inventory maps each POST to its allowed values and role (8.1.2). The service checks the linked person, action, approval, dated authority and site. The database checks tenant boundaries and consistency of the tool, basis and delegation (8.2, 8.3). Session-bound CSRF validation applies to every write. Hashed, attributable record history and the existing export verification cover retained decisions and retries (16.2.2 and 16.4.2). The tooling service, database, browser and export tests exercise the new surface.
@@ -375,3 +377,44 @@ The certificate-acceptance service requires ordered uncertainty and coverage for
 Tool custody adds scoped write routes in Fields by Action (8.1.2). PostgreSQL protects the linked issue, inspection, use, return and release evidence. Approval, delegation, person and package checks apply to the normal write paths.
 
 Affected-work review uses the action and field inventory and CSRF checks (8.1.2). Dated case-site authority controls technical review and separate closure. Database rules prevent cross-tenant and mismatched case or search links and protect audit evidence (8.2.2, 16.2.2, 16.4.2). Affected-work tests exercise retries, closure and evidence retention.
+
+### Phase 4.5
+
+Permits to Fly (REQ-468 to REQ-474) adds four write routes to the generated inventory (8.1.2), each behind a server-side role check, CSRF protection and the CAO.A.095(d) privilege check, whose refusals are logged (16.3.2). PostgreSQL writes what a permit keeps, refuses a permit without the privilege or past 12 months, and refuses every update; the serial is unique per organisation (8.2.2, 16.2.2, 16.4.2).
+
+Quarantine and Scrap, Alternative Tooling and Tooling Need Evaluations (REQ-460 to REQ-467) add ten write routes to the generated action and field inventory (8.1.2), each behind a server-side role check, CSRF protection and the maintenance approval check. PostgreSQL scopes every reference to the organisation, writes the names that a decision or an assessment keeps, refuses the rules the service refuses and refuses every update, so the records are append-only in hashed history (8.2.2, 16.2.2 and 16.4.2). Concurrent requests on one item are serialised by an advisory lock, as Stores are (15.4.2).
+
+Fabricated Parts (REQ-475 to REQ-478) adds three write routes to the generated inventory (8.1.2), each behind a server-side role check, CSRF protection and the maintenance approval check. PostgreSQL writes the names kept, refuses an inspection by whoever fabricated the part or dated before it, and refuses every update (8.2.2, 16.2.2, 16.4.2).
+
+Minimum Equipment Lists (REQ-479 to REQ-483) adds four write routes to the generated inventory (8.1.2), each behind a server-side role check and CSRF protection. PostgreSQL refuses a deferral linked outside its aircraft's list, chapter or interval, and every update (8.2.2, 16.2.2, 16.4.2).
+
+Maintenance Check Flights (REQ-484 to REQ-488) adds two write routes to the generated inventory (8.1.2), behind a server-side role check and CSRF protection. PostgreSQL refuses a flight before completion without a certificate after incomplete maintenance, a permit of another aircraft, and every update (8.2.2, 16.2.2, 16.4.2).
+For the Compliance Monitoring and Actions boards, the role matrix limits writes to authorised roles. The action completion and finding response routes check the signed-in person against the owner. The queries use organisation-scoped tables. The role checks and organisation isolation are exercised in `tests/test_management_system.py`.
+
+Confidential safety reports exercise database-enforced row access, column-specific update grants, independent role checks and redaction of confidential values from history and exports. The end-to-end test uses separate reporter, reader and safety manager sessions. Evidence is in `tests/test_safety_reports.py` and `tests/e2e/test_management.py`.
+### Invoice Register
+
+REQ-632 to REQ-638 use the existing signed-in role and organisation controls. The tests exercise reader and writer routes, another organisation’s invoice address, repeated submissions and retained corrections. Adjustments and receipts are local accounting records.
+
+### Local Marketplace
+
+REQ-640 to REQ-644 exercise host and role restrictions, cross-organisation record hiding, contact-free directory fields, retained history and the ordinary supplier-evaluation boundary. The Chromium journey uses a synthetic source listing.
+## Help
+
+The Help route requires View Records. The organisation used for settings comes from the authenticated user and the page sets private, no-store caching. Sidebar item links use the existing navigation permissions. The role and organisation boundary tests in `tests/test_help.py` cover the route (ASVS 8.2, REQ-667).
+## Phase 10 procedure routes
+
+Data Inaccuracy Reports add two write routes, listed with their action and values in Fields by Action (8.1.2), each a POST with the forgery token behind the role matrix and a check of the approval held. PostgreSQL scopes every parent reference to the organisation, writes the approval reference and names, keeps the follow-up in order and refuses update and delete (8.2.2, 16.4.2). `tests/test_data_inaccuracies.py` tries each from the page and from the database.
+
+Phase 10 (REQ-746). The external team agreement is restricted by tenant, approval and role at all routes. The external approval is required only for an external release. The named operator must belong on the agreement date. See test_external_working_teams.py.
+
+REQ-747. The server permits progress to managers holding Part-145. Database constraints and triggers refuse out-of-order or conflicting authority decisions independently of the form. See test_concessions.py.
+
+REQ-748. Tests exercise denial to a Part-145-only holder, read-only accounts and other tenants, the manager progress action and refusal of an early submission by the database.
+### Credential Form Evidence, 30 November 2026
+
+| ASVS 5.0.0 | Evidence for This Change |
+|---|---|
+| 6.2.3, 6.2.6, 6.2.7 and 6.2.8 | The password change asks for the current password and two masked new-password entries. Passwords are accepted verbatim up to the existing server limit. Paste and password-manager filling are supported. The page supplies the account, generation hints and field purposes. `tests/test_credential_forms.py` and `tests/e2e/test_accounts.py` cover these behaviours. |
+| 6.3.8, Level 3, response content | The refusal for an unknown account and for a wrong password has the same text and markup. Full re-verification gives the same refusal for either wrong factor. `tests/test_credential_forms.py` compares the responses after removing the per-request anti-forgery token. This comparison covers the response body. |
+| 6.3.1 and 7.5.1 | A stale session still uses the existing verification and lockout path. A wrong code is logged at the existing point and a code is consumed only after the password checks. `tests/test_users.py` covers lockout and replay. The browser journey ages a disposable session and completes a forced change with a fresh code. |

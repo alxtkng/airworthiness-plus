@@ -98,9 +98,9 @@ def test_the_people_of_the_sample_are_those_of_the_staff_board(sample: Sample) -
     assert by_group == {
         "Management": [
             "[Accountable Manager]",
-            "[Compliance Monitoring Manager]",
             "[Continuing Airworthiness Manager]",
             "[Maintenance Manager]",
+            "[Quality Manager]",
         ],
         "Certifying Staff": [
             "Chris Moore",
@@ -353,7 +353,7 @@ def test_the_staff_page_lists_everyone_and_those_who_have_left(sample: Sample) -
     assert by_name["Ellie Ward"][5] == "6 January 2025"
     assert by_name["[Independent Auditor]"][:3] == [
         "Auditor",
-        "Compliance Monitoring Manager",
+        "Quality Manager",
         "Contracted",
     ]
     assert by_name["[Accountable Manager]"][1] == ""
@@ -967,7 +967,8 @@ def test_staff_shows_recurrent_training_evidence_and_due_date(sample: Sample) ->
         )
     path = f"/staff/{engineer.id}/recurrent-training/"
     fields = {
-        "subject": "Human Factors",
+        "subject": "human_factors",
+        "stage": "Recurrent",
         "evidence_reference": "TR-65",
         "completed_on": "2024-12-06",
         "due_on": "2026-12-06",
@@ -977,10 +978,8 @@ def test_staff_shows_recurrent_training_evidence_and_due_date(sample: Sample) ->
     administrator = signed_in(sample.administrator)
     assert post(administrator, path, **{**fields, "due_on": "2024-12-05"}).status_code == 200
     assert post(administrator, path, **fields).status_code == 302
-    assert (
-        "Already Recorded"
-        in post(administrator, path, **{**fields, "subject": "HUMAN FACTORS"}).content.decode()
-    )
+    # Recorded into the training record of REQ-581, which refuses the same completion twice.
+    assert "Already Recorded" in post(administrator, path, **fields).content.decode()
     reader = signed_in(sample.reader)
     detail = page(reader, f"/staff/{engineer.id}/")
     assert "Human Factors" in detail and "TR-65" in detail
@@ -989,7 +988,8 @@ def test_staff_shows_recurrent_training_evidence_and_due_date(sample: Sample) ->
         post(
             administrator,
             path,
-            subject="Human Factors",
+            subject="human_factors",
+            stage="Recurrent",
             evidence_reference="TR-66",
             completed_on="2025-12-05",
             due_on="2027-12-05",

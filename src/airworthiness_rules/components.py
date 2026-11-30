@@ -34,7 +34,7 @@ from airworthiness_rules.intervals import (
     limits,
     projected_days,
 )
-from airworthiness_rules.programme import Flag
+from airworthiness_rules.programme import Flag, calendar_flag
 
 MOST_HOURS = Decimal("999999.9")
 """Ours: the most hours a component or an airframe is recorded with."""
@@ -136,14 +136,5 @@ def due_within_months(
 
 
 def due_back_flag(today: date, due_back: date, lead_days: int) -> Flag:
-    """Return the flag for a component due back from maintenance (REQ-236).
-
-    Overdue once the day has passed, Due on the day, and Due Soon from the
-    organisation's lead time in days.
-    """
-    remaining = days_between(today, due_back)
-    if remaining < 0:
-        return Flag.OVERDUE
-    if remaining == 0:
-        return Flag.DUE
-    return Flag.DUE_SOON if remaining <= lead_days else Flag.NONE
+    """Return the flag for a component due back from maintenance (REQ-236)."""
+    return calendar_flag(days_between(today, due_back), lead_days)

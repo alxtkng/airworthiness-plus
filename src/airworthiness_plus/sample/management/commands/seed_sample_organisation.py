@@ -13,13 +13,13 @@ Every name that is not real is in square brackets, and the records are
 dated for the sample world, in which today is 18 November 2026.
 """
 
-import getpass
 from typing import Any
 
 from django.core.exceptions import ValidationError
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
+from airworthiness_plus.organisations.management import prompt_administrator_password
 from airworthiness_plus.organisations.models import Organisation, Privilege
 from airworthiness_plus.organisations.provisioning import provision_organisation
 from airworthiness_plus.sample import build
@@ -56,9 +56,7 @@ class Command(BaseCommand):
         """Ask for the Administrator's password, then build the sample."""
         if Organisation.objects.filter(approval_reference=build.APPROVAL_REFERENCE).exists():
             raise CommandError("The sample organisation is already set up")
-        password = getpass.getpass("Administrator Password: ")
-        if password != getpass.getpass("Administrator Password Again: "):
-            raise CommandError("The two passwords differ")
+        password = prompt_administrator_password()
         organisation = seed(password)
         self.stdout.write(f"Organisation {organisation.id}")
         self.stdout.write(f"Administrator {ADMINISTRATOR}")

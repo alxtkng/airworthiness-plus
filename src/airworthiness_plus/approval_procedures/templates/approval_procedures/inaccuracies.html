@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Data Inaccuracy Reports{% endblock %}
+{% block content %}
+<h1>Data Inaccuracy Reports</h1>
+{% if may_report %}<p><a class="button" href="{% url 'report_data_inaccuracy' %}">Report a Data Inaccuracy</a></p>{% endif %}
+{% if lines %}
+<table data-search="always">
+<thead><tr><th scope="col">Reference</th><th scope="col">Maintenance Data</th><th scope="col">Problem</th><th scope="col">Found On</th><th scope="col">Status</th><th scope="col" data-detail>Revision Used</th><th scope="col" data-detail>Task, Page or Paragraph</th><th scope="col" data-detail>Author</th><th scope="col" data-detail>Internal Safety Report</th><th scope="col" data-detail>Found By</th></tr></thead>
+<tbody>
+{% for line in lines %}
+<tr><td><a href="{% url 'data_inaccuracy' line.report.id %}">{{ line.report.reference }}</a></td><td>{{ line.report.data_set.title }}</td><td>{{ line.report.problem }}</td><td>{{ line.report.found_on|long_date }}</td><td>{{ line.status }}</td><td>{{ line.report.revision }}</td><td>{{ line.report.location }}</td><td>{{ line.report.data_set.author }}</td><td>{{ line.report.safety_report }}</td><td>{{ line.report.found_by_name }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>No Data Inaccuracy Reported</p>{% endif %}
+{% endblock %}

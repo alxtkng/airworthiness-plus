@@ -14,7 +14,7 @@ from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
 
-from airworthiness_plus.accounts import sign_in
+from airworthiness_plus.accounts import sign_in, totp
 from airworthiness_plus.accounts.models import AccessKind, User
 from airworthiness_plus.accounts.roles import Role
 from airworthiness_plus.organisations.models import Organisation
@@ -24,7 +24,11 @@ if TYPE_CHECKING:
 
 
 class RefusedError(Exception):
-    """What was asked cannot be done. The message says why."""
+    """What was asked cannot be done. A refusal may belong to one input."""
+
+    def __init__(self, message: str, *, field: str | None = None) -> None:
+        super().__init__(message)
+        self.field = field
 
 
 class CodeRefusedError(RefusedError):
@@ -35,7 +39,7 @@ def _validated(password: str, user: User | None = None) -> None:
     try:
         validate_password(password, user)
     except ValidationError as error:
-        raise RefusedError(" ".join(error.messages)) from error
+        raise RefusedError(" ".join(error.messages), field="new") from error
 
 
 def _roles(roles: Sequence[str]) -> list[str]:
@@ -105,7 +109,7 @@ def add_user(
     except PersonRefusedError as error:
         raise RefusedError(str(error)) from error
     except IntegrityError as error:
-        raise RefusedError("This User Name Cannot Be Used") from error
+        raise RefusedError("This User Name Cannot Be Used", field="username") from error
 
 
 def set_roles(user: User, roles: Sequence[str]) -> None:
@@ -206,14 +210,18 @@ def change_password(
     it is not used up by a change that is refused for another reason.
     """
     if not check_password(current, user.password):
-        raise RefusedError("The Current Password Is Not Right")
+        raise RefusedError("The Current Password Is Not Right", field="current")
     if new != again:
-        raise RefusedError("The Two New Passwords Differ")
+        raise RefusedError("The Two New Passwords Differ", field="again")
     if new == current:
-        raise RefusedError("The New Password Is the Same as the Current One")
+        raise RefusedError("The New Password Is the Same as the Current One", field="new")
     _validated(new, user)
     if not just_signed_in and not sign_in.confirm_code(user, code, address):
-        raise CodeRefusedError("The Code From Your Authenticator Application Is Not Right")
+        message = (
+            totp.format_problem(totp.normalise(code))
+            or "The Code From Your Authenticator Application Is Not Right"
+        )
+        raise CodeRefusedError(message, field="code")
     user.set_password(new)
     user.password_must_change = False
     user.first_password_set_on = None

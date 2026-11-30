@@ -20,7 +20,8 @@ jobs:
   checks:
     name: Tests, Types, Lint, Dependencies, Secrets
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # The combined unit suite takes about 22 minutes before browser journeys start.
+    timeout-minutes: 90
     services:
       postgres:
         # Pinned to a digest, not a moving tag (threat TH-061). No password is

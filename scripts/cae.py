@@ -8,10 +8,7 @@ M = {'Exposition Text': None, 'Not Yet in Airworthiness+': None,
  'Stores': 'Stores.dc.html', 'Tools and Equipment': 'Tools.dc.html', 'Release to Service': 'ReleaseToService.dc.html', 'Defects': 'Defects.dc.html',
  'Maintenance Programmes': 'Programmes.dc.html', 'Aircraft Configuration': 'Components.dc.html', 'Manuals and Procedures': 'Manuals.dc.html', 'Maintenance Data': 'MaintenanceData.dc.html', 'Occurrence Reports': 'Occurrences.dc.html'}
 def where(names):
-    out = []
-    for n in names.split(', '):
-        out.append(n)
-    first = names.split(', ')[0]
+    first = names.partition(', ')[0]
     v = {'text': names}
     if M.get(first): v['href'] = M[first]
     if first == 'Not Yet in Airworthiness+': v['dot'] = 'o'; v['status'] = True

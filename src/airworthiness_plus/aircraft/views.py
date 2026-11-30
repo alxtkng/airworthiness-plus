@@ -17,6 +17,7 @@ from django.views.decorators.http import require_http_methods, require_POST
 
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.accounts.permissions import requires
+from airworthiness_plus.accounts.permissions import signed_in_user as _user
 from airworthiness_plus.accounts.roles import Action
 from airworthiness_plus.aircraft import services
 from airworthiness_plus.aircraft.forms import (
@@ -218,12 +219,6 @@ def _calendar_remaining(days: int) -> str:
     if days < 0:
         return f"{formatting.amount(Unit.CALENDAR, -days)} Overdue"
     return formatting.amount(Unit.CALENDAR, days)
-
-
-def _user(request: HttpRequest) -> User:
-    user = request.user
-    assert isinstance(user, User)  # noqa: S101  guaranteed by ``requires``
-    return user
 
 
 @never_cache

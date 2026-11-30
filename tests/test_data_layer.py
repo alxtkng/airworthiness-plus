@@ -189,6 +189,15 @@ def test_every_table_is_under_the_record_rules() -> None:
     assert {"organisations_organisation", "accounts_user", "aircraft_aircraft"} <= records
     usual = ["INSERT", "SELECT", "UPDATE"]
     privileges_expected = {
+        # Confidential intake is through the database function; updates are column-specific.
+        "management_system_safetyreport": ["SELECT"],
+        "management_system_safetysubmission": ["SELECT"],
+        "maintenance_data_maintenanceboardsample": ["INSERT", "SELECT"],
+        "maintenance_data_dataquery": ["INSERT", "SELECT"],
+        "maintenance_data_querycorrespondence": ["INSERT", "SELECT"],
+        "documentation_notice": ["INSERT", "SELECT"],
+        "documentation_reading": ["INSERT", "SELECT"],
+        "training_abilitychange": ["INSERT", "SELECT"],
         # The application cannot create an organisation (REQ-004).
         "organisations_organisation": ["SELECT", "UPDATE"],
         # An entry of hours and cycles is added and never changed (REQ-025).
@@ -220,6 +229,7 @@ def test_every_table_is_under_the_record_rules() -> None:
         "people_maintenanceauthorisationwithdrawal": ["INSERT", "SELECT"],
         "people_experienceevidence": ["INSERT", "SELECT"],
         "people_experiencewithdrawal": ["INSERT", "SELECT"],
+        "training_trainingrecord": ["INSERT", "SELECT"],
         "people_recurrenttraining": ["INSERT", "SELECT"],
         "planning_workcardattestation": ["INSERT", "SELECT"],
         "planning_workcardstepsignoff": ["INSERT", "SELECT"],
@@ -240,6 +250,41 @@ def test_every_table_is_under_the_record_rules() -> None:
         "logistics_stockappointmentwithdrawal": ["INSERT", "SELECT"],
         "logistics_stockallocation": ["INSERT", "SELECT"],
         "logistics_stocksubstitution": ["INSERT", "SELECT"],
+        # Maintenance check flights are added and never changed (REQ-484 to REQ-488).
+        "check_flights_checkflight": ["INSERT", "SELECT"],
+        "check_flights_checkflightresult": ["INSERT", "SELECT"],
+        # The technical log system and flight details are added and never changed (REQ-489).
+        "defects_technicallogsystem": ["INSERT", "SELECT"],
+        "defects_technicallogrelease": ["INSERT", "SELECT"],
+        "defects_flightdetail": ["INSERT", "SELECT"],
+        # Minimum equipment lists are added and never changed (REQ-479 to REQ-483).
+        "equipment_lists_equipmentlist": ["INSERT", "SELECT"],
+        "equipment_lists_listnotice": ["INSERT", "SELECT"],
+        "equipment_lists_equipmentitem": ["INSERT", "SELECT"],
+        "equipment_lists_listdeferral": ["INSERT", "SELECT"],
+        # Fabricated parts and their inspection are added and never changed (REQ-475 to REQ-478).
+        "fabrication_fabricationscope": ["INSERT", "SELECT"],
+        "fabrication_fabricatedpart": ["INSERT", "SELECT"],
+        "fabrication_fabricationinspection": ["INSERT", "SELECT"],
+        # Flight conditions and permits are added and never changed (REQ-468 to REQ-474).
+        "permits_flightconditions": ["INSERT", "SELECT"],
+        "permits_attestation": ["INSERT", "SELECT"],
+        "permits_permit": ["INSERT", "SELECT"],
+        "permits_permitnotice": ["INSERT", "SELECT"],
+        # Quarantine and Scrap is added to and never changed (REQ-460 to REQ-463).
+        "logistics_quarantineitem": ["INSERT", "SELECT"],
+        "logistics_quarantineresponsibility": ["INSERT", "SELECT"],
+        "logistics_quarantineresponsibilityend": ["INSERT", "SELECT"],
+        "logistics_quarantinedecision": ["INSERT", "SELECT"],
+        "logistics_quarantinecompletion": ["INSERT", "SELECT"],
+        # Phase 10 procedures are added and never changed (REQ-741 to REQ-779).
+        "approval_procedures_datainaccuracy": ["INSERT", "SELECT"],
+        "approval_procedures_engineeringdesign": ["INSERT", "SELECT"],
+        "approval_procedures_engineeringdesignstep": ["INSERT", "SELECT"],
+        "approval_procedures_concession": ["INSERT", "SELECT"],
+        "approval_procedures_concessionstep": ["INSERT", "SELECT"],
+        "approval_procedures_externalteam": ["INSERT", "SELECT"],
+        "approval_procedures_datainaccuracyfollowup": ["INSERT", "SELECT"],
         "tooling_workpackageapproval": ["INSERT", "SELECT"],
         "tooling_toolissue": ["INSERT", "SELECT"],
         "tooling_toolpreuseinspection": ["INSERT", "SELECT"],
@@ -266,6 +311,12 @@ def test_every_table_is_under_the_record_rules() -> None:
         "tooling_toolcontrolevent": ["INSERT", "SELECT"],
         "tooling_tooldelegation": ["INSERT", "SELECT"],
         "tooling_tooldelegationwithdrawal": ["INSERT", "SELECT"],
+        # Alternative tooling and tooling needs are added and never changed (REQ-464 to REQ-467).
+        "tooling_alternativetoolassessment": ["INSERT", "SELECT"],
+        "tooling_alternativetoolstep": ["INSERT", "SELECT"],
+        "tooling_alternativetooldecision": ["INSERT", "SELECT"],
+        "tooling_toolingevaluation": ["INSERT", "SELECT"],
+        "tooling_toolingneed": ["INSERT", "SELECT"],
         "staffing_review": ["INSERT", "SELECT"],
         "staffing_report": ["INSERT", "SELECT"],
         "staffing_absence": ["INSERT", "SELECT"],
@@ -281,8 +332,22 @@ def test_every_table_is_under_the_record_rules() -> None:
         "modifications_weightschedule": ["INSERT", "SELECT"],
     }
     # While a user name is being checked at sign-in, that one user can be read.
-    extra_policies = {"accounts_user": ["sign_in_lookup"]}
+    extra_policies = {
+        "accounts_user": ["sign_in_lookup"],
+        "management_system_safetyreport": ["safety_assessment_write"],
+        "management_system_safetysubmission": ["safety_feedback_write", "safety_original_read"],
+    }
     extra_triggers = {
+        "organisations_scopeline": {"scope_line_rules"},
+        "training_assessment": {"seal_signed_assessment"},
+        "commercial_directoryenquiry": {"outgoing_enquiry_guard"},
+        "commercial_invoice": {"invoice_guard"},
+        "commercial_invoiceline": {"invoiceline_guard"},
+        "commercial_invoicedrelease": {"invoicedrelease_guard"},
+        "commercial_payment": {"payment_guard"},
+        "commercial_enquiry": {"enquiry_rules"},
+        "commercial_quote": {"quote_rules"},
+        "commercial_quoteline": {"quoteline_rules"},
         "logistics_receipt": {"receipt_rules"},
         "logistics_receivingcheck": {"receiving_check_rules"},
         "logistics_receivingdisposition": {
@@ -319,6 +384,56 @@ def test_every_table_is_under_the_record_rules() -> None:
         "logistics_stockappointmentwithdrawal": {"history_refuse_update"},
         "logistics_stockallocation": {"history_refuse_update", "stores_allocation_rules"},
         "logistics_stocksubstitution": {"history_refuse_update", "stores_stock_substitution_rules"},
+        "defects_technicallogsystem": {"history_refuse_update"},
+        "defects_technicallogrelease": {"history_refuse_update"},
+        "defects_flightdetail": {"history_refuse_update"},
+        **{
+            f"check_flights_{name}": {"history_refuse_update", "check_flight_rules"}
+            for name in ("checkflight", "checkflightresult")
+        },
+        **{
+            f"equipment_lists_{name}": {"history_refuse_update", "equipment_list_rules"}
+            for name in ("equipmentlist", "listnotice", "equipmentitem", "listdeferral")
+        },
+        **{
+            f"fabrication_{name}": {"history_refuse_update", "fabrication_rules"}
+            for name in ("fabricationscope", "fabricatedpart", "fabricationinspection")
+        },
+        **{
+            f"permits_{name}": {"history_refuse_update", "permits_rules"}
+            for name in ("flightconditions", "attestation", "permit", "permitnotice")
+        },
+        **{
+            f"tooling_{name}": {"history_refuse_update", "tooling_assessment_rules"}
+            for name in (
+                "alternativetoolassessment",
+                "alternativetoolstep",
+                "alternativetooldecision",
+                "toolingevaluation",
+                "toolingneed",
+            )
+        },
+        **{
+            f"logistics_quarantine{name}": {"history_refuse_update", "quarantine_rules"}
+            for name in ("item", "responsibility", "responsibilityend", "decision", "completion")
+        },
+        **{
+            f"approval_procedures_{name}": {"history_refuse_update", "approval_procedures_rules"}
+            for name in ("datainaccuracy", "datainaccuracyfollowup")
+        },
+        "approval_procedures_externalteam": {"history_refuse_update", "procedure_header"},
+        "approval_procedures_concession": {"history_refuse_update", "procedure_header"},
+        "approval_procedures_concessionstep": {
+            "history_refuse_update",
+            "procedure_header",
+            "procedure_step_order",
+        },
+        "approval_procedures_engineeringdesign": {"history_refuse_update", "procedure_header"},
+        "approval_procedures_engineeringdesignstep": {
+            "history_refuse_update",
+            "procedure_header",
+            "procedure_step_order",
+        },
         "tooling_tool": {"history_refuse_update", "tooling_tool_a_check_evidence"},
         "tooling_toolserviceproviderauthorisation": {
             "history_refuse_update",
@@ -438,6 +553,10 @@ def test_every_table_is_under_the_record_rules() -> None:
         "programme_annualreview": {"annualreview_rules"},
         "directives_applicability": {"no_bulk_insert", "no_bulk_update"},
         "maintenance_data_revision": {"never_current_again"},
+        "documentation_reading": {"reading_source"},
+        "documentation_readingrecipient": {"own_acknowledgement"},
+        "documentation_controlleddocument": {"document_rules"},
+        "documentation_documentrevision": {"revision_rules"},
         "reviews_certificate": {
             "certificate_serial",
             "certificate_fixed",
@@ -448,6 +567,15 @@ def test_every_table_is_under_the_record_rules() -> None:
         "reviews_extension": {"extension_keeps", "extension_fixed"},
         "people_experienceevidence": {"experience_replacement"},
         "people_maintenanceauthorisation": {"maintenance_authorisation_replacement"},
+        "licensing_employmentperiod": {"licensing_employment_confirmation_kept"},
+        "licensing_examinationattempt": {"licensing_attempt_result_kept"},
+        "licensing_experienceentry": {"licensing_entry_kept"},
+        "licensing_finalassessment": {"licensing_never_changed"},
+        "licensing_taskprogramme": {"licensing_programme_kept"},
+        "licensing_taskrecord": {"licensing_entry_kept"},
+        "licensing_trainingdesignation": {"licensing_designation_kept"},
+        "licensing_typecourse": {"licensing_course_certificate_kept"},
+        "licensing_typeexamination": {"licensing_never_changed"},
         "reviews_reviewstaff": {"reviewstaff_fixed"},
         "reviews_review": {"review_fixed", "review_keeps_confirmed_authorisation_scope"},
         "reviews_reviewitem": {"reviewitem_fixed"},

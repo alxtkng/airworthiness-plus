@@ -10,11 +10,11 @@ no password, its people, two customers and two aircraft.
 Every name that is not real is in square brackets.
 """
 
-import getpass
 from typing import Any
 
 from django.core.management.base import BaseCommand, CommandError
 
+from airworthiness_plus.organisations.management import prompt_administrator_password
 from airworthiness_plus.organisations.models import Organisation
 from airworthiness_plus.sample import second
 
@@ -28,9 +28,7 @@ class Command(BaseCommand):
         """Ask for the Administrator's password, then build the sample."""
         if Organisation.objects.filter(approval_reference=second.APPROVAL_REFERENCE).exists():
             raise CommandError("The second sample organisation is already set up")
-        password = getpass.getpass("Administrator Password: ")
-        if password != getpass.getpass("Administrator Password Again: "):
-            raise CommandError("The two passwords differ")
+        password = prompt_administrator_password()
         organisation = second.seed(password)
         self.stdout.write(f"Organisation {organisation.id}")
         self.stdout.write(f"Administrator {second.ADMINISTRATOR}")

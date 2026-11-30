@@ -1,12 +1,18 @@
 """What can be done with customer records. Views check the role first."""
 
+from __future__ import annotations
+
 from dataclasses import dataclass
 from datetime import date
+from typing import TYPE_CHECKING
 
 from django.db import transaction
 
 from airworthiness_plus.customers.models import Customer, Kind
 from airworthiness_plus.organisations.models import Organisation
+
+if TYPE_CHECKING:
+    from airworthiness_plus.customers import accounts
 
 
 class RefusedError(ValueError):
@@ -88,11 +94,26 @@ class CustomerLine:
 
     customer: Customer
     registrations: tuple[str, ...]
+    contracts: tuple[str, ...]
+    account: accounts.Account
 
 
 def customer_lines() -> list[CustomerLine]:
     """Return every customer of the organisation with their aircraft (REQ-210)."""
+    from airworthiness_plus.customers import accounts
+
+    customers = list(Customer.objects.prefetch_related("aircraft", "contracts"))
+    statements = accounts.for_customers(customers)
     return [
-        CustomerLine(customer, tuple(aircraft.registration for aircraft in customer.aircraft.all()))
-        for customer in Customer.objects.prefetch_related("aircraft")
+        CustomerLine(
+            customer,
+            tuple(aircraft.registration for aircraft in customer.aircraft.all()),
+            tuple(
+                contract.tasks_text
+                for contract in customer.contracts.all()
+                if contract.ended_on is None
+            ),
+            statements[customer.pk],
+        )
+        for customer in customers
     ]

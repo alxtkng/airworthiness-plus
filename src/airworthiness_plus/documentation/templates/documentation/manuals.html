@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Manuals and Procedures{% endblock %}
+{% block content %}
+<h1 class="visually-hidden">Manuals and Procedures</h1>
+{% if may_record %}<p><a href="{% url 'add_document' %}">Add a Document</a></p>{% endif %}
+<p class="counts"><span><strong>{{ counts.documents }}</strong> Controlled Documents</span> <span><strong>{{ counts.in_progress }}</strong> Revisions in Progress</span> <span><strong>{{ counts.review_due }}</strong> Review Due in {{ counts.lead_days }} Days</span></p>
+<h2>Controlled Documents</h2>
+{% if lines %}
+<table>
+<thead>
+<tr><th scope="col">Document</th><th scope="col">Type</th><th scope="col">Revision</th><th scope="col">Effective</th><th scope="col">Owner</th><th scope="col">Next Review</th><th scope="col" data-detail>Status</th><th scope="col" data-detail>Revision in Progress</th></tr>
+</thead>
+<tbody>
+{% for line in lines %}
+<tr>
+<td><a href="{% url 'document' line.document.id %}">{{ line.document.title }}</a></td>
+<td>{{ line.document.kind }}</td>
+<td>{% if line.current %}{{ line.current.label }}{% else %}No Revision Issued{% endif %}</td>
+<td>{{ line.current.issued_on|long_date }}</td>
+<td>{{ line.document.owner.full_name }}</td>
+<td>{{ line.next_review }}</td>
+<td>{{ line.flag.value|status }}</td>
+<td>{% if line.in_progress %}{{ line.in_progress.label }}, {{ line.in_progress.stage }}{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p>No Controlled Documents Recorded</p>
+{% endif %}
+<h2>Combined Airworthiness Exposition</h2>
+<p><a href="{% url 'exposition' %}">The Chapters of the Exposition and What Does Each</a></p>
+{% endblock %}

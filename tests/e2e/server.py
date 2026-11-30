@@ -119,7 +119,24 @@ def seed_legacy_issued_package() -> None:
 def serve(address_file: Path) -> None:
     from django.core.wsgi import get_wsgi_application
 
+    from airworthiness_plus.commercial.directory import project
+
+    directory_sample = project(
+        {
+            "date": "12 November 2026",
+            "orgs": [
+                {
+                    "n": "[Sample Directory Workshop]",
+                    "r": "[Sample Approval]",
+                    "a": "Part-CAO",
+                    "st": "Approved",
+                    "rt": [["Aircraft", "Cessna 152 Series"]],
+                }
+            ],
+        }
+    )
     with (
+        patch("airworthiness_plus.commercial.directory.catalogue", return_value=directory_sample),
         # Local HTTP has no TLS terminator. Keep Django's production error pages.
         override_settings(
             SECURE_SSL_REDIRECT=False,

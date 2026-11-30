@@ -127,6 +127,10 @@ class MaintenanceAuthorisation(Record):
             return "Not Yet In Force"
         if self.valid_to is not None and self.valid_to < on:
             return "Ended"
+        from airworthiness_plus.training.competency import restriction
+
+        if limit := restriction(self.person_id, on, reviews=False):
+            return f"Competency Restriction: {limit}"
         return "Within Recorded Dates"
 
     @property

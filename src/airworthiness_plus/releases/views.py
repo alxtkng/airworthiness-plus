@@ -12,8 +12,8 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
-from airworthiness_plus.accounts.models import User
 from airworthiness_plus.accounts.permissions import requires
+from airworthiness_plus.accounts.permissions import signed_in_user as _user
 from airworthiness_plus.accounts.roles import Action
 from airworthiness_plus.aircraft import services as aircraft_services
 from airworthiness_plus.planning.pending import releases_waiting
@@ -22,12 +22,6 @@ from airworthiness_plus.releases import services
 from airworthiness_plus.releases.forms import CertificateForm, HistoricalReleaseEvidenceForm
 from airworthiness_plus.releases.models import HistoricalReleaseEvidence, Release
 from airworthiness_plus.tooling.verification_forms import take_verification
-
-
-def _user(request: HttpRequest) -> User:
-    user = request.user
-    assert isinstance(user, User)  # noqa: S101  guaranteed by ``requires``
-    return user
 
 
 @never_cache

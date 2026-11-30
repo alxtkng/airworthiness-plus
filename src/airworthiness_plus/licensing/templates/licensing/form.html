@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<p><a href="{% url back.0 %}">{{ back.1 }}</a></p>
+<h1>{{ title }}</h1>
+<form method="post">
+{% csrf_token %}
+{% error_summary form %}{% if form.non_field_errors %}<p role="alert">{{ form.non_field_errors|join:", " }}</p>{% endif %}
+{{ form.as_p }}
+<p><button type="submit">{{ button }}</button></p>
+</form>
+{% endblock %}

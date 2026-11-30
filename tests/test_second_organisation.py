@@ -335,6 +335,13 @@ def test_a_test_site_seeded_before_the_canvas_build_is_given_what_is_missing(
             "Tools of the Sample Added, 5 Tools",
             "Calibration Orders of the Sample Added, 2 Orders",
             "Affected-Work Claims of the Sample Added, 3 Claims",
+            # From 29 November 2026 the Phase 4.5 Logistics samples (REQ-460 to REQ-467).
+            "Quarantine and Scrap of the Sample Added, 5 Records",
+            "Alternative Tooling and Tooling Needs of the Sample Added, 4 Records",
+            "Fabricated Parts of the Sample Added, 1 Record",
+            "Documentation of the Sample Added, 5 Controlled Documents",
+            "Training of the Sample Added, 34 Records",
+            "Licence Training of the Sample Added, 63 Records",
             "Second Sample Organisation Set Up",
             f"Administrator {second.ADMINISTRATOR}",
         ]
@@ -342,6 +349,10 @@ def test_a_test_site_seeded_before_the_canvas_build_is_given_what_is_missing(
         # security does not hold, so each question names the organisation.
         with working_for(ours.id, administrator.id):
             people = Person.objects.filter(organisation=ours)
+            # No product audit is seeded without the aircraft it samples.
+            from airworthiness_plus.management_system.models import AuditCycle
+
+            assert not AuditCycle.objects.filter(organisation=ours).exists()
             assert people.count() == 15
             assert people.filter(user__isnull=True).count() == 10
             lucy = people.get(full_name="Lucy Grant")
@@ -392,5 +403,5 @@ def test_a_new_test_site_is_given_both_organisations(given: None) -> None:
             f"Administrator {second.ADMINISTRATOR}",
         ]
         assert Organisation.objects.count() == 2
-        assert Person.objects.count() == 16 + 5
+        assert Person.objects.count() == 17 + 5  # The primary sample includes a Safety Manager.
         assert Customer.objects.count() == 7 + 2

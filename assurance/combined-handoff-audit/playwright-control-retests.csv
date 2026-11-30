@@ -1,0 +1,145 @@
+Organisation,Role,Route pattern,Name,Type,Outcome
+second-organisation,Administrator,/organisation/oversight/,planned_month,month,edit and restore passed
+second-organisation,Administrator,/imports/,file,file,file selection passed
+second-organisation,Administrator,/account/password/,username,text,read-only
+second-organisation,Administrator,/account/password/,current,password,edit and restore passed
+second-organisation,Administrator,/account/password/,new,password,edit and restore passed
+second-organisation,Administrator,/account/password/,again,password,edit and restore passed
+second-organisation,Administrator,/safety-reports/report/,event_at,datetime-local,edit and restore passed
+second-organisation,Administrator,/staffing/roster/,Print Roster,button,print requested
+second-organisation,Administrator,/training/recurrent/book/,people,select-multiple,selection and restore passed
+second-organisation,Administrator,/required-reading/assign/,people,select-multiple,selection and restore passed
+second-organisation,Airworthiness Review Staff,/imports/,file,file,file selection passed
+second-organisation,Airworthiness Review Staff,/account/password/,username,text,read-only
+second-organisation,Airworthiness Review Staff,/account/password/,current,password,edit and restore passed
+second-organisation,Airworthiness Review Staff,/account/password/,new,password,edit and restore passed
+second-organisation,Airworthiness Review Staff,/account/password/,again,password,edit and restore passed
+second-organisation,Airworthiness Review Staff,/safety-reports/report/,event_at,datetime-local,edit and restore passed
+second-organisation,Airworthiness Review Staff,/occurrence-reports/add/,identified_at,datetime-local,edit and restore passed
+second-organisation,Airworthiness Review Staff,/occurrence-reports/add/,reporter_notified_at,datetime-local,edit and restore passed
+second-organisation,Airworthiness Review Staff,/staffing/roster/,Print Roster,button,print requested
+second-organisation,Compliance Monitoring,/imports/,file,file,file selection passed
+second-organisation,Compliance Monitoring,/account/password/,username,text,read-only
+second-organisation,Compliance Monitoring,/account/password/,current,password,edit and restore passed
+second-organisation,Compliance Monitoring,/account/password/,new,password,edit and restore passed
+second-organisation,Compliance Monitoring,/account/password/,again,password,edit and restore passed
+second-organisation,Compliance Monitoring,/safety-reports/report/,event_at,datetime-local,edit and restore passed
+second-organisation,Compliance Monitoring,/staffing/roster/,Print Roster,button,print requested
+second-organisation,Continuing Airworthiness Manager,/imports/,file,file,file selection passed
+second-organisation,Continuing Airworthiness Manager,/account/password/,username,text,read-only
+second-organisation,Continuing Airworthiness Manager,/account/password/,current,password,edit and restore passed
+second-organisation,Continuing Airworthiness Manager,/account/password/,new,password,edit and restore passed
+second-organisation,Continuing Airworthiness Manager,/account/password/,again,password,edit and restore passed
+second-organisation,Continuing Airworthiness Manager,/defects/record/,section,text,edit and restore passed
+second-organisation,Continuing Airworthiness Manager,/safety-reports/report/,event_at,datetime-local,edit and restore passed
+second-organisation,Continuing Airworthiness Manager,/occurrence-reports/add/,identified_at,datetime-local,edit and restore passed
+second-organisation,Continuing Airworthiness Manager,/occurrence-reports/add/,reporter_notified_at,datetime-local,edit and restore passed
+second-organisation,Continuing Airworthiness Manager,/staffing/roster/,Print Roster,button,print requested
+second-organisation,Continuing Airworthiness Manager,/training/recurrent/book/,people,select-multiple,selection and restore passed
+second-organisation,Continuing Airworthiness Manager,/required-reading/assign/,people,select-multiple,selection and restore passed
+second-organisation,Continuing Airworthiness Manager,/staffing/roster/add/,starts_at,datetime-local,edit and restore passed
+second-organisation,Continuing Airworthiness Manager,/staffing/roster/add/,ends_at,datetime-local,edit and restore passed
+second-organisation,Continuing Airworthiness Manager,/staffing/roster/add/,critical_at,datetime-local,edit and restore passed
+second-organisation,Continuing Airworthiness Manager,/staffing/handovers/add/,handed_at,datetime-local,edit and restore passed
+second-organisation,Planning and Records,/imports/,file,file,file selection passed
+second-organisation,Planning and Records,/account/password/,username,text,read-only
+second-organisation,Planning and Records,/account/password/,current,password,edit and restore passed
+second-organisation,Planning and Records,/account/password/,new,password,edit and restore passed
+second-organisation,Planning and Records,/account/password/,again,password,edit and restore passed
+second-organisation,Planning and Records,/defects/record/,section,text,edit and restore passed
+second-organisation,Planning and Records,/safety-reports/report/,event_at,datetime-local,edit and restore passed
+second-organisation,Planning and Records,/occurrence-reports/add/,identified_at,datetime-local,edit and restore passed
+second-organisation,Planning and Records,/occurrence-reports/add/,reporter_notified_at,datetime-local,edit and restore passed
+second-organisation,Planning and Records,/staffing/roster/,Print Roster,button,print requested
+second-organisation,Planning and Records,/training/recurrent/book/,people,select-multiple,selection and restore passed
+second-organisation,Planning and Records,/staffing/roster/add/,starts_at,datetime-local,edit and restore passed
+second-organisation,Planning and Records,/staffing/roster/add/,ends_at,datetime-local,edit and restore passed
+second-organisation,Planning and Records,/staffing/roster/add/,critical_at,datetime-local,edit and restore passed
+second-organisation,Planning and Records,/staffing/handovers/add/,handed_at,datetime-local,edit and restore passed
+second-organisation,Read Only,/imports/,file,file,file selection passed
+second-organisation,Read Only,/account/password/,username,text,read-only
+second-organisation,Read Only,/account/password/,current,password,edit and restore passed
+second-organisation,Read Only,/account/password/,new,password,edit and restore passed
+second-organisation,Read Only,/account/password/,again,password,edit and restore passed
+second-organisation,Read Only,/staffing/roster/,Print Roster,button,print requested
+second-organisation,Safety Manager,/imports/,file,file,file selection passed
+second-organisation,Safety Manager,/account/password/,username,text,read-only
+second-organisation,Safety Manager,/account/password/,current,password,edit and restore passed
+second-organisation,Safety Manager,/account/password/,new,password,edit and restore passed
+second-organisation,Safety Manager,/account/password/,again,password,edit and restore passed
+second-organisation,Safety Manager,/safety-reports/report/,event_at,datetime-local,edit and restore passed
+second-organisation,Safety Manager,/occurrence-reports/add/,identified_at,datetime-local,edit and restore passed
+second-organisation,Safety Manager,/occurrence-reports/add/,reporter_notified_at,datetime-local,edit and restore passed
+second-organisation,Safety Manager,/staffing/roster/,Print Roster,button,print requested
+your-organisation,Administrator,/organisation/oversight/,planned_month,month,edit and restore passed
+your-organisation,Administrator,/imports/,file,file,file selection passed
+your-organisation,Administrator,/account/password/,username,text,read-only
+your-organisation,Administrator,/account/password/,current,password,edit and restore passed
+your-organisation,Administrator,/account/password/,new,password,edit and restore passed
+your-organisation,Administrator,/account/password/,again,password,edit and restore passed
+your-organisation,Administrator,/safety-reports/report/,event_at,datetime-local,edit and restore passed
+your-organisation,Administrator,/staffing/roster/,Print Roster,button,print requested
+your-organisation,Administrator,/training/recurrent/book/,people,select-multiple,selection and restore passed
+your-organisation,Administrator,/required-reading/assign/,people,select-multiple,selection and restore passed
+your-organisation,Airworthiness Review Staff,/imports/,file,file,file selection passed
+your-organisation,Airworthiness Review Staff,/account/password/,username,text,read-only
+your-organisation,Airworthiness Review Staff,/account/password/,current,password,edit and restore passed
+your-organisation,Airworthiness Review Staff,/account/password/,new,password,edit and restore passed
+your-organisation,Airworthiness Review Staff,/account/password/,again,password,edit and restore passed
+your-organisation,Airworthiness Review Staff,/safety-reports/report/,event_at,datetime-local,edit and restore passed
+your-organisation,Airworthiness Review Staff,/occurrence-reports/add/,identified_at,datetime-local,edit and restore passed
+your-organisation,Airworthiness Review Staff,/occurrence-reports/add/,reporter_notified_at,datetime-local,edit and restore passed
+your-organisation,Airworthiness Review Staff,/staffing/roster/,Print Roster,button,print requested
+your-organisation,Compliance Monitoring,/imports/,file,file,file selection passed
+your-organisation,Compliance Monitoring,/account/password/,username,text,read-only
+your-organisation,Compliance Monitoring,/account/password/,current,password,edit and restore passed
+your-organisation,Compliance Monitoring,/account/password/,new,password,edit and restore passed
+your-organisation,Compliance Monitoring,/account/password/,again,password,edit and restore passed
+your-organisation,Compliance Monitoring,/safety-reports/report/,event_at,datetime-local,edit and restore passed
+your-organisation,Compliance Monitoring,/staffing/roster/,Print Roster,button,print requested
+your-organisation,Continuing Airworthiness Manager,/imports/,file,file,file selection passed
+your-organisation,Continuing Airworthiness Manager,/account/password/,username,text,read-only
+your-organisation,Continuing Airworthiness Manager,/account/password/,current,password,edit and restore passed
+your-organisation,Continuing Airworthiness Manager,/account/password/,new,password,edit and restore passed
+your-organisation,Continuing Airworthiness Manager,/account/password/,again,password,edit and restore passed
+your-organisation,Continuing Airworthiness Manager,/defects/record/,section,text,edit and restore passed
+your-organisation,Continuing Airworthiness Manager,/safety-reports/report/,event_at,datetime-local,edit and restore passed
+your-organisation,Continuing Airworthiness Manager,/occurrence-reports/add/,identified_at,datetime-local,edit and restore passed
+your-organisation,Continuing Airworthiness Manager,/occurrence-reports/add/,reporter_notified_at,datetime-local,edit and restore passed
+your-organisation,Continuing Airworthiness Manager,/staffing/roster/,Print Roster,button,print requested
+your-organisation,Continuing Airworthiness Manager,/training/recurrent/book/,people,select-multiple,selection and restore passed
+your-organisation,Continuing Airworthiness Manager,/required-reading/assign/,people,select-multiple,selection and restore passed
+your-organisation,Continuing Airworthiness Manager,/staffing/roster/add/,starts_at,datetime-local,edit and restore passed
+your-organisation,Continuing Airworthiness Manager,/staffing/roster/add/,ends_at,datetime-local,edit and restore passed
+your-organisation,Continuing Airworthiness Manager,/staffing/roster/add/,critical_at,datetime-local,edit and restore passed
+your-organisation,Continuing Airworthiness Manager,/staffing/handovers/add/,handed_at,datetime-local,edit and restore passed
+your-organisation,Planning and Records,/imports/,file,file,file selection passed
+your-organisation,Planning and Records,/account/password/,username,text,read-only
+your-organisation,Planning and Records,/account/password/,current,password,edit and restore passed
+your-organisation,Planning and Records,/account/password/,new,password,edit and restore passed
+your-organisation,Planning and Records,/account/password/,again,password,edit and restore passed
+your-organisation,Planning and Records,/defects/record/,section,text,edit and restore passed
+your-organisation,Planning and Records,/safety-reports/report/,event_at,datetime-local,edit and restore passed
+your-organisation,Planning and Records,/occurrence-reports/add/,identified_at,datetime-local,edit and restore passed
+your-organisation,Planning and Records,/occurrence-reports/add/,reporter_notified_at,datetime-local,edit and restore passed
+your-organisation,Planning and Records,/staffing/roster/,Print Roster,button,print requested
+your-organisation,Planning and Records,/training/recurrent/book/,people,select-multiple,selection and restore passed
+your-organisation,Planning and Records,/staffing/roster/add/,starts_at,datetime-local,edit and restore passed
+your-organisation,Planning and Records,/staffing/roster/add/,ends_at,datetime-local,edit and restore passed
+your-organisation,Planning and Records,/staffing/roster/add/,critical_at,datetime-local,edit and restore passed
+your-organisation,Planning and Records,/staffing/handovers/add/,handed_at,datetime-local,edit and restore passed
+your-organisation,Read Only,/imports/,file,file,file selection passed
+your-organisation,Read Only,/account/password/,username,text,read-only
+your-organisation,Read Only,/account/password/,current,password,edit and restore passed
+your-organisation,Read Only,/account/password/,new,password,edit and restore passed
+your-organisation,Read Only,/account/password/,again,password,edit and restore passed
+your-organisation,Read Only,/staffing/roster/,Print Roster,button,print requested
+your-organisation,Safety Manager,/imports/,file,file,file selection passed
+your-organisation,Safety Manager,/account/password/,username,text,read-only
+your-organisation,Safety Manager,/account/password/,current,password,edit and restore passed
+your-organisation,Safety Manager,/account/password/,new,password,edit and restore passed
+your-organisation,Safety Manager,/account/password/,again,password,edit and restore passed
+your-organisation,Safety Manager,/safety-reports/report/,event_at,datetime-local,edit and restore passed
+your-organisation,Safety Manager,/occurrence-reports/add/,identified_at,datetime-local,edit and restore passed
+your-organisation,Safety Manager,/occurrence-reports/add/,reporter_notified_at,datetime-local,edit and restore passed
+your-organisation,Safety Manager,/staffing/roster/,Print Roster,button,print requested

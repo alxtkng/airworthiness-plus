@@ -126,9 +126,9 @@ def test_the_administrator_adds_a_user_with_roles_and_a_first_password(
 @pytest.mark.parametrize(
     ("values", "message"),
     [
-        ({"username": "not an address"}, "Give a Full Name and a User Name That Is an Email"),
+        ({"username": "not an address"}, "Enter a valid email address."),
         ({"full_name": ""}, "Give a Full Name"),
-        ({"roles": "Owner"}, "Give a Full Name"),
+        ({"roles": "Owner"}, "Select a valid choice."),
         # Taken in this organisation, and taken in another: the same answer (TH-001).
         ({"username": "lucy.grant@your-organisation.example"}, "This User Name Cannot Be Used"),
         ({"username": "name@other-organisation.example"}, "This User Name Cannot Be Used"),
@@ -196,7 +196,7 @@ def test_a_first_password_is_changed_before_anything_else(
         ({"current": FIRST, "new": SECOND, "again": THIRD}, "The Two New Passwords Differ"),
         ({"current": FIRST, "new": FIRST, "again": FIRST}, "The New Password Is the Same"),
         ({"current": FIRST, "new": WEAK, "again": WEAK}, "This password is too short"),
-        ({"current": FIRST, "new": SECOND}, "Give the Current Password and the New Password"),
+        ({"current": FIRST, "new": SECOND}, "New Password Again, Not Given"),
     ]
     for values, message in refusals:
         assert message in post(client, "/account/password/", **values).content.decode()
@@ -271,11 +271,12 @@ def test_a_change_of_password_needs_a_code_unless_just_signed_in(
     clock.advance(minutes=6)
     assert 'name="code"' in page(client, "/account/password/")
     change = {"current": SECOND, "new": THIRD, "again": THIRD}
-    for code in ("", "000000"):
+    for code, message in (
+        ("", "Not Given"),
+        ("000000", "The Code From Your Authenticator Application Is Not Right"),
+    ):
         refused = post(client, "/account/password/", **change, code=code)
-        assert (
-            "The Code From Your Authenticator Application Is Not Right" in refused.content.decode()
-        )
+        assert message in refused.content.decode()
     assert ("Sign-In Failed", "Wrong Code at a Change of Password") in log_of(new_user)
     # A refusal for another reason does not use the code up.
     code = code_now(NEW, clock)

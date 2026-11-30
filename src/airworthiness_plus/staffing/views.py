@@ -10,8 +10,8 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
-from airworthiness_plus.accounts.models import User
 from airworthiness_plus.accounts.permissions import requires
+from airworthiness_plus.accounts.permissions import signed_in_user as _user
 from airworthiness_plus.accounts.roles import Action
 from airworthiness_plus.interface.forms import Form
 from airworthiness_plus.organisations import approvals
@@ -43,12 +43,6 @@ class ReviewLine:
         if self.latest is None:
             return None
         return rules.required_review_by(self.latest.reviewed_on, self.approval.approval)
-
-
-def _user(request: HttpRequest) -> User:
-    user = request.user
-    assert isinstance(user, User)  # noqa: S101
-    return user
 
 
 def _form(

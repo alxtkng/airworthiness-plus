@@ -103,6 +103,12 @@ def _evaluate(request: HttpRequest, supplier_id: UUID | None = None) -> HttpResp
     record = get_object_or_404(Supplier, pk=supplier_id) if supplier_id else None
     form_class = EvaluationForm if record else NewSupplierForm
     form = form_class(request.POST if request.method == "POST" else None)
+    if supplier_id is None and request.method == "GET" and "listing" in request.GET:
+        from airworthiness_plus.commercial import marketplace
+
+        marketplace.local_only(request)
+        entity = marketplace.find(request.GET["listing"])
+        form.initial["name"] = entity["name"]
     if request.method == "POST" and form.is_valid():
         try:
             evaluation = services.record_evaluation(

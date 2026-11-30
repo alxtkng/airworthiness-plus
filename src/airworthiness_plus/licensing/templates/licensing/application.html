@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Experience Logbook for a Licence Application{% endblock %}
+{% block content %}
+<p><a href="{% url 'experience_logbook' %}">Experience Logbook</a>{% if may_export %} <a href="{% url 'experience_logbook_csv' logbook.person.id %}" download>Download the Entries as a CSV File</a>{% endif %}</p>
+<h1>Experience Logbook for a Licence Application</h1>
+<p>{{ logbook.person.full_name }}, in the Order of CAP 741</p>
+{% if logbook.awaiting %}<p>{{ logbook.awaiting }} {% if logbook.awaiting == 1 %}Entry Awaiting Countersignature Is{% else %}Entries Awaiting Countersignature Are{% endif %} Not Included</p>{% endif %}
+<h2>Section 1.2, Record of Training</h2>
+{% if logbook.training %}
+<table>
+<thead><tr><th scope="col">Type of Training Completed</th><th scope="col">Training Organisation</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Result</th></tr></thead>
+<tbody>
+{% for line in logbook.training %}<tr><td>{{ line.training }}</td><td>{{ line.organisation }}</td><td>{{ line.first|long_date }}</td><td>{{ line.last|long_date }}</td><td>{{ line.result }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>No Training Recorded</p>{% endif %}
+<h2>Section 1.3, Employment Record</h2>
+{% if logbook.employment %}
+<table>
+<thead><tr><th scope="col">Employer</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Position in Company</th><th scope="col">Nature of Duties</th><th scope="col">Types of Aircraft</th><th scope="col">Confirmed By</th></tr></thead>
+<tbody>
+{% for period in logbook.employment %}<tr><td>{{ period.employer }}</td><td>{{ period.first_day|long_date }}</td><td>{% if period.last_day %}{{ period.last_day|long_date }}{% else %}Now{% endif %}</td><td>{{ period.position }}</td><td>{{ period.duties }}</td><td>{{ period.aircraft_types }}</td><td>{% if period.confirmed %}{{ period.confirmed_by }}, {{ period.confirmed_by_position }}, {{ period.confirmed_on|long_date }}{% else %}Awaiting Confirmation{% endif %}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>No Employment Recorded</p>{% endif %}
+<h2>Section 3.1, Signatories</h2>
+{% if logbook.signatories %}
+<table>
+<thead><tr><th scope="col">Signatory Name</th><th scope="col">Licence</th></tr></thead>
+<tbody>
+{% for one in logbook.signatories %}<tr><td>{{ one.name }}</td><td>{{ one.licence }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>No Countersigned Entries</p>{% endif %}
+<h2>Section 3.1, Maintenance Experience</h2>
+{% for page in logbook.pages %}
+<h3>ATA Chapter {{ page.chapter_text }}, {{ page.aircraft_type }}</h3>
+<table>
+<thead><tr><th scope="col">Activity Type</th><th scope="col">Date</th><th scope="col">Aircraft Registration</th><th scope="col">Job Number</th><th scope="col">Task Detail</th><th scope="col">Supervisor</th></tr></thead>
+<tbody>
+{% for entry in page.entries %}<tr><td>{{ entry.activity_type }}</td><td>{{ entry.done_on|long_date }}</td><td>{{ entry.aircraft_registration }}</td><td>{{ entry.job_number }}</td><td>{{ entry.task_detail }}</td><td>{{ entry.supervisor_name }}, Countersigned {{ entry.countersigned_on|long_date }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% empty %}
+<p>No Countersigned Entries</p>
+{% endfor %}
+{% endblock %}

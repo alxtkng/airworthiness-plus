@@ -1,0 +1,19 @@
+{% load writing %}<table>
+<thead>
+<tr>{% if with_document %}<th scope="col">Document</th>{% endif %}<th scope="col">Revision</th><th scope="col">Changes</th><th scope="col">Route</th><th scope="col">Status</th><th scope="col" data-detail>Started</th><th scope="col" data-detail>Approved by the Civil Aviation Authority</th><th scope="col" data-detail>Sent to the Civil Aviation Authority</th></tr>
+</thead>
+<tbody>
+{% for line in lines %}
+<tr>
+{% if with_document %}<td><a href="{% url 'document' line.revision.document_id %}">{{ line.revision.document.title }}</a></td>{% endif %}
+<td>{{ line.revision.label }}</td>
+<td>{{ line.changes }}</td>
+<td>{{ line.revision.route }}</td>
+<td>{{ line.status }}</td>
+<td>{{ line.revision.started_on|long_date }}</td>
+<td>{{ line.revision.authority_approved_on|long_date }}</td>
+<td>{% if line.revision.submitted_on %}{{ line.revision.submitted_on|long_date }}{% elif line.send_by %}By {{ line.send_by|long_date }} {{ line.send_flag.value|status }}{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>

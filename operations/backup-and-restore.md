@@ -25,6 +25,8 @@ Not in the backup, and kept by Alex King apart from it: the service's settings (
 
 The backup role can read every record and write nothing: `LOGIN`, `BYPASSRLS`, a member of `pg_read_all_data`, and no other right. It needs to bypass row-level security because a backup made under it would hold only the rows one organisation can see.
 
+The local backup directory must support hard links. The script publishes the checksum before the encrypted archive so that a newly visible archive is ready to verify. If two backups use the same timestamp, the second publisher exits with an error and preserves the existing files.
+
 ### Kept For How Long
 
 Proposed, for Alex King to confirm: every daily backup for 35 days, and the first of each month for 12 months. Backups are for recovering the service; they are not the retention of the records, which the database itself keeps for the periods in REQ-133.

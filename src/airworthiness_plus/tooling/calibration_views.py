@@ -12,6 +12,7 @@ from django.views.decorators.http import require_http_methods
 
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.accounts.permissions import requires
+from airworthiness_plus.accounts.permissions import signed_in_user as _user
 from airworthiness_plus.accounts.roles import Action
 from airworthiness_plus.aircraft import services as aircraft_services
 from airworthiness_plus.interface.forms import Form
@@ -42,7 +43,7 @@ from airworthiness_plus.tooling.calibration_status import (
     reinstatement_on,
 )
 from airworthiness_plus.tooling.models import Tool
-from airworthiness_plus.tooling.views import _read_access, _user
+from airworthiness_plus.tooling.views import _read_access
 
 CALIBRATION = Action.RECORD_TOOL_CALIBRATION
 PROVIDER = Action.RECORD_TOOL_PROVIDER

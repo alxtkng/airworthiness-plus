@@ -1,0 +1,2061 @@
+Organisation,Role,Route pattern,HTTP status
+second-organisation,Administrator,/dashboard/,200
+second-organisation,Administrator,/,200
+second-organisation,Administrator,/engineering/designs/,200
+second-organisation,Administrator,/defects/,200
+second-organisation,Administrator,/programmes/,200
+second-organisation,Administrator,/components/,200
+second-organisation,Administrator,/release-to-service/,200
+second-organisation,Administrator,/contracts/,200
+second-organisation,Administrator,/management/concessions/,200
+second-organisation,Administrator,/hazard-log/,200
+second-organisation,Administrator,/safety-reports/,200
+second-organisation,Administrator,/occurrence-reports/,200
+second-organisation,Administrator,/compliance-monitoring/,200
+second-organisation,Administrator,/actions/,200
+second-organisation,Administrator,/planning/external-teams/,200
+second-organisation,Administrator,/work-packages/,200
+second-organisation,Administrator,/staffing/,200
+second-organisation,Administrator,/goods-in/,200
+second-organisation,Administrator,/stores/,200
+second-organisation,Administrator,/tools/,200
+second-organisation,Administrator,/suppliers/,200
+second-organisation,Administrator,/staff/,200
+second-organisation,Administrator,/review-staff/,200
+second-organisation,Administrator,/training/recurrent/,200
+second-organisation,Administrator,/training/licence/,200
+second-organisation,Administrator,/training/competency/,200
+second-organisation,Administrator,/documents/,200
+second-organisation,Administrator,/documentation/procedures-by-approval/,200
+second-organisation,Administrator,/maintenance-data/,200
+second-organisation,Administrator,/revisions/,200
+second-organisation,Administrator,/required-reading/,200
+second-organisation,Administrator,/notices/,200
+second-organisation,Administrator,/maintenance-data/inaccuracies/,200
+second-organisation,Administrator,/organisation/,200
+second-organisation,Administrator,/organisation/changes/,200
+second-organisation,Administrator,/organisation/oversight/,200
+second-organisation,Administrator,/imports/,200
+second-organisation,Administrator,/users/,200
+second-organisation,Administrator,/marketplace/,200
+second-organisation,Administrator,/enquiries/,200
+second-organisation,Administrator,/customers/,200
+second-organisation,Administrator,/invoices/,200
+second-organisation,Administrator,/settings/,200
+second-organisation,Administrator,/help/,200
+second-organisation,Administrator,/account/password/,200
+second-organisation,Administrator,/account/passkeys/,200
+second-organisation,Administrator,/account/display/,200
+second-organisation,Administrator,/aircraft/{id}/review/,200
+second-organisation,Administrator,/aircraft/{id}/programme/,200
+second-organisation,Administrator,/aircraft/{id}/maintenance-data/,200
+second-organisation,Administrator,/maintenance-data/{id}/,200
+second-organisation,Administrator,/reviews/,200
+second-organisation,Administrator,/transfers/,200
+second-organisation,Administrator,/permits/,200
+second-organisation,Administrator,/check-flights/,200
+second-organisation,Administrator,/?show,200
+second-organisation,Administrator,/aircraft/{id}/,200
+second-organisation,Administrator,/engineering/designs/{id}/,200
+second-organisation,Administrator,/defects/repeat/,200
+second-organisation,Administrator,/defects/equipment-lists/,200
+second-organisation,Administrator,/directives/,200
+second-organisation,Administrator,/modifications/,200
+second-organisation,Administrator,/weight-and-balance/,200
+second-organisation,Administrator,/management/concessions/{id}/,200
+second-organisation,Administrator,/safety-reports/report/,200
+second-organisation,Administrator,/safety-reports/?show,200
+second-organisation,Administrator,/compliance-monitoring/?,200
+second-organisation,Administrator,/compliance-monitoring/?show,200
+second-organisation,Administrator,/planning/external-teams/{id}/,200
+second-organisation,Administrator,/maintenance-history/,200
+second-organisation,Administrator,/staffing/capacity/,200
+second-organisation,Administrator,/staffing/roster/,200
+second-organisation,Administrator,/staffing/dispatch/,200
+second-organisation,Administrator,/stores/quarantine/,200
+second-organisation,Administrator,/stores/fabricated/,200
+second-organisation,Administrator,/stores/lookup-exercise/,200
+second-organisation,Administrator,/stores/locations/,200
+second-organisation,Administrator,/tools/providers/,200
+second-organisation,Administrator,/tools/alternatives/,200
+second-organisation,Administrator,/tools/needs/,200
+second-organisation,Administrator,/tools/delegations/,200
+second-organisation,Administrator,/staff/organisation-chart/,200
+second-organisation,Administrator,/staff/add/,200
+second-organisation,Administrator,/staff/{id}/,200
+second-organisation,Administrator,/review-staff/recency/,200
+second-organisation,Administrator,/staff/{id}/maintenance-authorisation/,200
+second-organisation,Administrator,/training/recurrent/book/,200
+second-organisation,Administrator,/training/recurrent/record/,200
+second-organisation,Administrator,/training/recurrent/not-required/,200
+second-organisation,Administrator,/training/cycles/human_factors/,200
+second-organisation,Administrator,/training/cycles/ewis/,200
+second-organisation,Administrator,/training/cycles/fuel_tank_safety/,200
+second-organisation,Administrator,/training/cycles/continuation/,200
+second-organisation,Administrator,/training/licence/logbook/,200
+second-organisation,Administrator,/training/licence/type-training/,200
+second-organisation,Administrator,/training/licence/on-the-job-training/,200
+second-organisation,Administrator,/training/licence/examinations/add/,200
+second-organisation,Administrator,/training/licence/aims/add/,200
+second-organisation,Administrator,/training/licence/categories-held/add/,200
+second-organisation,Administrator,/training/competency/standard/,200
+second-organisation,Administrator,/documents/add/,200
+second-organisation,Administrator,/documents/exposition/,200
+second-organisation,Administrator,/maintenance-data/inaccuracies/{id}/,200
+second-organisation,Administrator,/required-reading/assign/,200
+second-organisation,Administrator,/notices/issue/,200
+second-organisation,Administrator,/records-export/,200
+second-organisation,Administrator,/problem-log/,200
+second-organisation,Administrator,/users/access-log/,200
+second-organisation,Administrator,/marketplace/{id}/,200
+second-organisation,Administrator,/quotes/,200
+second-organisation,Administrator,/enquiries/?closed,200
+second-organisation,Administrator,/customers/{id}/,200
+second-organisation,Administrator,/settings/planning/,200
+second-organisation,Administrator,/settings/commercial/,200
+second-organisation,Administrator,/aircraft/{id}/maintenance-history/,200
+second-organisation,Administrator,/aircraft/{id}/forecast/,200
+second-organisation,Administrator,/aircraft/{id}/directives/,200
+second-organisation,Administrator,/aircraft/{id}/configuration/,200
+second-organisation,Administrator,/aircraft/{id}/damage/,200
+second-organisation,Administrator,/aircraft/{id}/technical-log/,200
+second-organisation,Administrator,/staffing/dispatch/?day,200
+second-organisation,Administrator,/staffing/roster/?week,200
+second-organisation,Administrator,/staffing/capacity/?week,200
+second-organisation,Administrator,/stores/appointments/,200
+second-organisation,Administrator,/tools/delegations/add/,200
+second-organisation,Administrator,/staff/{id}/recurrent-training/,200
+second-organisation,Administrator,/training/licence/logbook/entries/add/,200
+second-organisation,Administrator,/training/licence/logbook/employment/add/,200
+second-organisation,Administrator,/training/licence/type-training/courses/add/,200
+second-organisation,Administrator,/training/licence/type-training/examinations/add/,200
+second-organisation,Administrator,/training/licence/on-the-job-training/programmes/add/,200
+second-organisation,Administrator,/training/licence/on-the-job-training/designations/add/,200
+second-organisation,Administrator,/settings/planning/change/,200
+second-organisation,Administrator,/settings/planning/minimum/,200
+second-organisation,Administrator,/settings/planning/pattern/,200
+second-organisation,Administrator,/settings/planning/holiday/,200
+second-organisation,Administrator,/settings/commercial/change/,200
+second-organisation,Administrator,/aircraft/{id}/set-up-configuration/,200
+second-organisation,Airworthiness Review Staff,/dashboard/,200
+second-organisation,Airworthiness Review Staff,/,200
+second-organisation,Airworthiness Review Staff,/engineering/designs/,200
+second-organisation,Airworthiness Review Staff,/defects/,200
+second-organisation,Airworthiness Review Staff,/programmes/,200
+second-organisation,Airworthiness Review Staff,/components/,200
+second-organisation,Airworthiness Review Staff,/release-to-service/,200
+second-organisation,Airworthiness Review Staff,/contracts/,200
+second-organisation,Airworthiness Review Staff,/management/concessions/,200
+second-organisation,Airworthiness Review Staff,/hazard-log/,200
+second-organisation,Airworthiness Review Staff,/safety-reports/,200
+second-organisation,Airworthiness Review Staff,/occurrence-reports/,200
+second-organisation,Airworthiness Review Staff,/compliance-monitoring/,200
+second-organisation,Airworthiness Review Staff,/actions/,200
+second-organisation,Airworthiness Review Staff,/planning/external-teams/,200
+second-organisation,Airworthiness Review Staff,/work-packages/,200
+second-organisation,Airworthiness Review Staff,/staffing/,200
+second-organisation,Airworthiness Review Staff,/goods-in/,200
+second-organisation,Airworthiness Review Staff,/stores/,200
+second-organisation,Airworthiness Review Staff,/tools/,200
+second-organisation,Airworthiness Review Staff,/suppliers/,200
+second-organisation,Airworthiness Review Staff,/staff/,200
+second-organisation,Airworthiness Review Staff,/review-staff/,200
+second-organisation,Airworthiness Review Staff,/training/recurrent/,200
+second-organisation,Airworthiness Review Staff,/training/licence/,200
+second-organisation,Airworthiness Review Staff,/training/competency/,200
+second-organisation,Airworthiness Review Staff,/documents/,200
+second-organisation,Airworthiness Review Staff,/documentation/procedures-by-approval/,200
+second-organisation,Airworthiness Review Staff,/maintenance-data/,200
+second-organisation,Airworthiness Review Staff,/revisions/,200
+second-organisation,Airworthiness Review Staff,/required-reading/,200
+second-organisation,Airworthiness Review Staff,/notices/,200
+second-organisation,Airworthiness Review Staff,/maintenance-data/inaccuracies/,200
+second-organisation,Airworthiness Review Staff,/organisation/,200
+second-organisation,Airworthiness Review Staff,/organisation/changes/,200
+second-organisation,Airworthiness Review Staff,/organisation/oversight/,200
+second-organisation,Airworthiness Review Staff,/imports/,200
+second-organisation,Airworthiness Review Staff,/marketplace/,200
+second-organisation,Airworthiness Review Staff,/enquiries/,200
+second-organisation,Airworthiness Review Staff,/customers/,200
+second-organisation,Airworthiness Review Staff,/invoices/,200
+second-organisation,Airworthiness Review Staff,/settings/,200
+second-organisation,Airworthiness Review Staff,/help/,200
+second-organisation,Airworthiness Review Staff,/account/password/,200
+second-organisation,Airworthiness Review Staff,/account/passkeys/,200
+second-organisation,Airworthiness Review Staff,/account/display/,200
+second-organisation,Airworthiness Review Staff,/aircraft/{id}/review/,200
+second-organisation,Airworthiness Review Staff,/aircraft/{id}/programme/,200
+second-organisation,Airworthiness Review Staff,/aircraft/{id}/maintenance-data/,200
+second-organisation,Airworthiness Review Staff,/maintenance-data/{id}/,200
+second-organisation,Airworthiness Review Staff,/reviews/,200
+second-organisation,Airworthiness Review Staff,/transfers/,200
+second-organisation,Airworthiness Review Staff,/permits/,200
+second-organisation,Airworthiness Review Staff,/check-flights/,200
+second-organisation,Airworthiness Review Staff,/?show,200
+second-organisation,Airworthiness Review Staff,/aircraft/{id}/,200
+second-organisation,Airworthiness Review Staff,/engineering/designs/{id}/,200
+second-organisation,Airworthiness Review Staff,/defects/repeat/,200
+second-organisation,Airworthiness Review Staff,/defects/equipment-lists/,200
+second-organisation,Airworthiness Review Staff,/directives/,200
+second-organisation,Airworthiness Review Staff,/modifications/,200
+second-organisation,Airworthiness Review Staff,/weight-and-balance/,200
+second-organisation,Airworthiness Review Staff,/management/concessions/{id}/,200
+second-organisation,Airworthiness Review Staff,/hazard-log/add/,200
+second-organisation,Airworthiness Review Staff,/safety-reports/report/,200
+second-organisation,Airworthiness Review Staff,/safety-reports/?show,200
+second-organisation,Airworthiness Review Staff,/occurrence-reports/add/,200
+second-organisation,Airworthiness Review Staff,/compliance-monitoring/?,200
+second-organisation,Airworthiness Review Staff,/compliance-monitoring/?show,200
+second-organisation,Airworthiness Review Staff,/planning/external-teams/{id}/,200
+second-organisation,Airworthiness Review Staff,/maintenance-history/,200
+second-organisation,Airworthiness Review Staff,/staffing/capacity/,200
+second-organisation,Airworthiness Review Staff,/staffing/roster/,200
+second-organisation,Airworthiness Review Staff,/staffing/dispatch/,200
+second-organisation,Airworthiness Review Staff,/stores/quarantine/,200
+second-organisation,Airworthiness Review Staff,/stores/fabricated/,200
+second-organisation,Airworthiness Review Staff,/stores/lookup-exercise/,200
+second-organisation,Airworthiness Review Staff,/stores/locations/,200
+second-organisation,Airworthiness Review Staff,/tools/providers/,200
+second-organisation,Airworthiness Review Staff,/tools/alternatives/,200
+second-organisation,Airworthiness Review Staff,/tools/needs/,200
+second-organisation,Airworthiness Review Staff,/staff/organisation-chart/,200
+second-organisation,Airworthiness Review Staff,/staff/{id}/,200
+second-organisation,Airworthiness Review Staff,/review-staff/recency/,200
+second-organisation,Airworthiness Review Staff,/training/licence/logbook/,200
+second-organisation,Airworthiness Review Staff,/training/licence/type-training/,200
+second-organisation,Airworthiness Review Staff,/training/licence/on-the-job-training/,200
+second-organisation,Airworthiness Review Staff,/documents/exposition/,200
+second-organisation,Airworthiness Review Staff,/maintenance-data/inaccuracies/{id}/,200
+second-organisation,Airworthiness Review Staff,/maintenance-data/inaccuracies/report/,200
+second-organisation,Airworthiness Review Staff,/records-export/,200
+second-organisation,Airworthiness Review Staff,/problem-log/,200
+second-organisation,Airworthiness Review Staff,/marketplace/{id}/,200
+second-organisation,Airworthiness Review Staff,/quotes/,200
+second-organisation,Airworthiness Review Staff,/enquiries/?closed,200
+second-organisation,Airworthiness Review Staff,/customers/{id}/,200
+second-organisation,Airworthiness Review Staff,/settings/planning/,200
+second-organisation,Airworthiness Review Staff,/settings/commercial/,200
+second-organisation,Airworthiness Review Staff,/aircraft/{id}/maintenance-history/,200
+second-organisation,Airworthiness Review Staff,/aircraft/{id}/forecast/,200
+second-organisation,Airworthiness Review Staff,/aircraft/{id}/directives/,200
+second-organisation,Airworthiness Review Staff,/aircraft/{id}/configuration/,200
+second-organisation,Airworthiness Review Staff,/aircraft/{id}/damage/,200
+second-organisation,Airworthiness Review Staff,/aircraft/{id}/technical-log/,200
+second-organisation,Airworthiness Review Staff,/staffing/dispatch/?day,200
+second-organisation,Airworthiness Review Staff,/staffing/roster/?week,200
+second-organisation,Airworthiness Review Staff,/staffing/capacity/?week,200
+second-organisation,Airworthiness Review Staff,/stores/appointments/,200
+second-organisation,Airworthiness Review Staff,/aircraft/{id}/set-up-configuration/,200
+second-organisation,Compliance Monitoring,/dashboard/,200
+second-organisation,Compliance Monitoring,/,200
+second-organisation,Compliance Monitoring,/engineering/designs/,200
+second-organisation,Compliance Monitoring,/defects/,200
+second-organisation,Compliance Monitoring,/programmes/,200
+second-organisation,Compliance Monitoring,/components/,200
+second-organisation,Compliance Monitoring,/release-to-service/,200
+second-organisation,Compliance Monitoring,/contracts/,200
+second-organisation,Compliance Monitoring,/management/concessions/,200
+second-organisation,Compliance Monitoring,/hazard-log/,200
+second-organisation,Compliance Monitoring,/safety-reports/,200
+second-organisation,Compliance Monitoring,/occurrence-reports/,200
+second-organisation,Compliance Monitoring,/compliance-monitoring/,200
+second-organisation,Compliance Monitoring,/actions/,200
+second-organisation,Compliance Monitoring,/planning/external-teams/,200
+second-organisation,Compliance Monitoring,/work-packages/,200
+second-organisation,Compliance Monitoring,/staffing/,200
+second-organisation,Compliance Monitoring,/goods-in/,200
+second-organisation,Compliance Monitoring,/stores/,200
+second-organisation,Compliance Monitoring,/tools/,200
+second-organisation,Compliance Monitoring,/suppliers/,200
+second-organisation,Compliance Monitoring,/staff/,200
+second-organisation,Compliance Monitoring,/review-staff/,200
+second-organisation,Compliance Monitoring,/training/recurrent/,200
+second-organisation,Compliance Monitoring,/training/licence/,200
+second-organisation,Compliance Monitoring,/training/competency/,200
+second-organisation,Compliance Monitoring,/documents/,200
+second-organisation,Compliance Monitoring,/documentation/procedures-by-approval/,200
+second-organisation,Compliance Monitoring,/maintenance-data/,200
+second-organisation,Compliance Monitoring,/revisions/,200
+second-organisation,Compliance Monitoring,/required-reading/,200
+second-organisation,Compliance Monitoring,/notices/,200
+second-organisation,Compliance Monitoring,/maintenance-data/inaccuracies/,200
+second-organisation,Compliance Monitoring,/organisation/,200
+second-organisation,Compliance Monitoring,/organisation/changes/,200
+second-organisation,Compliance Monitoring,/organisation/oversight/,200
+second-organisation,Compliance Monitoring,/imports/,200
+second-organisation,Compliance Monitoring,/marketplace/,200
+second-organisation,Compliance Monitoring,/enquiries/,200
+second-organisation,Compliance Monitoring,/customers/,200
+second-organisation,Compliance Monitoring,/invoices/,200
+second-organisation,Compliance Monitoring,/settings/,200
+second-organisation,Compliance Monitoring,/help/,200
+second-organisation,Compliance Monitoring,/account/password/,200
+second-organisation,Compliance Monitoring,/account/passkeys/,200
+second-organisation,Compliance Monitoring,/account/display/,200
+second-organisation,Compliance Monitoring,/aircraft/{id}/review/,200
+second-organisation,Compliance Monitoring,/aircraft/{id}/programme/,200
+second-organisation,Compliance Monitoring,/aircraft/{id}/maintenance-data/,200
+second-organisation,Compliance Monitoring,/maintenance-data/{id}/,200
+second-organisation,Compliance Monitoring,/reviews/,200
+second-organisation,Compliance Monitoring,/transfers/,200
+second-organisation,Compliance Monitoring,/permits/,200
+second-organisation,Compliance Monitoring,/check-flights/,200
+second-organisation,Compliance Monitoring,/?show,200
+second-organisation,Compliance Monitoring,/aircraft/{id}/,200
+second-organisation,Compliance Monitoring,/engineering/designs/{id}/,200
+second-organisation,Compliance Monitoring,/defects/repeat/,200
+second-organisation,Compliance Monitoring,/defects/equipment-lists/,200
+second-organisation,Compliance Monitoring,/directives/,200
+second-organisation,Compliance Monitoring,/modifications/,200
+second-organisation,Compliance Monitoring,/weight-and-balance/,200
+second-organisation,Compliance Monitoring,/management/concessions/{id}/,200
+second-organisation,Compliance Monitoring,/safety-reports/report/,200
+second-organisation,Compliance Monitoring,/safety-reports/?show,200
+second-organisation,Compliance Monitoring,/compliance-monitoring/?,200
+second-organisation,Compliance Monitoring,/compliance-monitoring/?show,200
+second-organisation,Compliance Monitoring,/planning/external-teams/{id}/,200
+second-organisation,Compliance Monitoring,/maintenance-history/,200
+second-organisation,Compliance Monitoring,/staffing/capacity/,200
+second-organisation,Compliance Monitoring,/staffing/roster/,200
+second-organisation,Compliance Monitoring,/staffing/dispatch/,200
+second-organisation,Compliance Monitoring,/stores/quarantine/,200
+second-organisation,Compliance Monitoring,/stores/fabricated/,200
+second-organisation,Compliance Monitoring,/stores/lookup-exercise/,200
+second-organisation,Compliance Monitoring,/stores/locations/,200
+second-organisation,Compliance Monitoring,/tools/providers/,200
+second-organisation,Compliance Monitoring,/tools/alternatives/,200
+second-organisation,Compliance Monitoring,/tools/needs/,200
+second-organisation,Compliance Monitoring,/staff/organisation-chart/,200
+second-organisation,Compliance Monitoring,/staff/{id}/,200
+second-organisation,Compliance Monitoring,/review-staff/recency/,200
+second-organisation,Compliance Monitoring,/training/licence/logbook/,200
+second-organisation,Compliance Monitoring,/training/licence/type-training/,200
+second-organisation,Compliance Monitoring,/training/licence/on-the-job-training/,200
+second-organisation,Compliance Monitoring,/documents/exposition/,200
+second-organisation,Compliance Monitoring,/maintenance-data/inaccuracies/{id}/,200
+second-organisation,Compliance Monitoring,/records-export/,200
+second-organisation,Compliance Monitoring,/problem-log/,200
+second-organisation,Compliance Monitoring,/marketplace/{id}/,200
+second-organisation,Compliance Monitoring,/quotes/,200
+second-organisation,Compliance Monitoring,/enquiries/?closed,200
+second-organisation,Compliance Monitoring,/customers/{id}/,200
+second-organisation,Compliance Monitoring,/settings/planning/,200
+second-organisation,Compliance Monitoring,/settings/commercial/,200
+second-organisation,Compliance Monitoring,/aircraft/{id}/maintenance-history/,200
+second-organisation,Compliance Monitoring,/aircraft/{id}/forecast/,200
+second-organisation,Compliance Monitoring,/aircraft/{id}/directives/,200
+second-organisation,Compliance Monitoring,/aircraft/{id}/configuration/,200
+second-organisation,Compliance Monitoring,/aircraft/{id}/damage/,200
+second-organisation,Compliance Monitoring,/aircraft/{id}/technical-log/,200
+second-organisation,Compliance Monitoring,/staffing/dispatch/?day,200
+second-organisation,Compliance Monitoring,/staffing/roster/?week,200
+second-organisation,Compliance Monitoring,/staffing/capacity/?week,200
+second-organisation,Compliance Monitoring,/stores/appointments/,200
+second-organisation,Compliance Monitoring,/aircraft/{id}/set-up-configuration/,200
+second-organisation,Continuing Airworthiness Manager,/dashboard/,200
+second-organisation,Continuing Airworthiness Manager,/,200
+second-organisation,Continuing Airworthiness Manager,/engineering/designs/,200
+second-organisation,Continuing Airworthiness Manager,/defects/,200
+second-organisation,Continuing Airworthiness Manager,/programmes/,200
+second-organisation,Continuing Airworthiness Manager,/components/,200
+second-organisation,Continuing Airworthiness Manager,/release-to-service/,200
+second-organisation,Continuing Airworthiness Manager,/contracts/,200
+second-organisation,Continuing Airworthiness Manager,/management/concessions/,200
+second-organisation,Continuing Airworthiness Manager,/hazard-log/,200
+second-organisation,Continuing Airworthiness Manager,/safety-reports/,200
+second-organisation,Continuing Airworthiness Manager,/occurrence-reports/,200
+second-organisation,Continuing Airworthiness Manager,/compliance-monitoring/,200
+second-organisation,Continuing Airworthiness Manager,/actions/,200
+second-organisation,Continuing Airworthiness Manager,/planning/external-teams/,200
+second-organisation,Continuing Airworthiness Manager,/work-packages/,200
+second-organisation,Continuing Airworthiness Manager,/staffing/,200
+second-organisation,Continuing Airworthiness Manager,/goods-in/,200
+second-organisation,Continuing Airworthiness Manager,/stores/,200
+second-organisation,Continuing Airworthiness Manager,/tools/,200
+second-organisation,Continuing Airworthiness Manager,/suppliers/,200
+second-organisation,Continuing Airworthiness Manager,/staff/,200
+second-organisation,Continuing Airworthiness Manager,/review-staff/,200
+second-organisation,Continuing Airworthiness Manager,/training/recurrent/,200
+second-organisation,Continuing Airworthiness Manager,/training/licence/,200
+second-organisation,Continuing Airworthiness Manager,/training/competency/,200
+second-organisation,Continuing Airworthiness Manager,/documents/,200
+second-organisation,Continuing Airworthiness Manager,/documentation/procedures-by-approval/,200
+second-organisation,Continuing Airworthiness Manager,/maintenance-data/,200
+second-organisation,Continuing Airworthiness Manager,/revisions/,200
+second-organisation,Continuing Airworthiness Manager,/required-reading/,200
+second-organisation,Continuing Airworthiness Manager,/notices/,200
+second-organisation,Continuing Airworthiness Manager,/maintenance-data/inaccuracies/,200
+second-organisation,Continuing Airworthiness Manager,/organisation/,200
+second-organisation,Continuing Airworthiness Manager,/organisation/changes/,200
+second-organisation,Continuing Airworthiness Manager,/organisation/oversight/,200
+second-organisation,Continuing Airworthiness Manager,/imports/,200
+second-organisation,Continuing Airworthiness Manager,/marketplace/,200
+second-organisation,Continuing Airworthiness Manager,/enquiries/,200
+second-organisation,Continuing Airworthiness Manager,/customers/,200
+second-organisation,Continuing Airworthiness Manager,/invoices/,200
+second-organisation,Continuing Airworthiness Manager,/settings/,200
+second-organisation,Continuing Airworthiness Manager,/help/,200
+second-organisation,Continuing Airworthiness Manager,/account/password/,200
+second-organisation,Continuing Airworthiness Manager,/account/passkeys/,200
+second-organisation,Continuing Airworthiness Manager,/account/display/,200
+second-organisation,Continuing Airworthiness Manager,/aircraft/{id}/review/,200
+second-organisation,Continuing Airworthiness Manager,/aircraft/{id}/programme/,200
+second-organisation,Continuing Airworthiness Manager,/aircraft/{id}/maintenance-data/,200
+second-organisation,Continuing Airworthiness Manager,/maintenance-data/{id}/,200
+second-organisation,Continuing Airworthiness Manager,/reviews/,200
+second-organisation,Continuing Airworthiness Manager,/transfers/,200
+second-organisation,Continuing Airworthiness Manager,/permits/,200
+second-organisation,Continuing Airworthiness Manager,/check-flights/,200
+second-organisation,Continuing Airworthiness Manager,/aircraft/add/,200
+second-organisation,Continuing Airworthiness Manager,/?show,200
+second-organisation,Continuing Airworthiness Manager,/aircraft/{id}/,200
+second-organisation,Continuing Airworthiness Manager,/engineering/designs/record/,200
+second-organisation,Continuing Airworthiness Manager,/engineering/designs/{id}/,200
+second-organisation,Continuing Airworthiness Manager,/defects/repeat/,200
+second-organisation,Continuing Airworthiness Manager,/defects/equipment-lists/,200
+second-organisation,Continuing Airworthiness Manager,/defects/record/,200
+second-organisation,Continuing Airworthiness Manager,/directives/,200
+second-organisation,Continuing Airworthiness Manager,/modifications/,200
+second-organisation,Continuing Airworthiness Manager,/weight-and-balance/,200
+second-organisation,Continuing Airworthiness Manager,/components/add/,200
+second-organisation,Continuing Airworthiness Manager,/contracts/draw-up/,200
+second-organisation,Continuing Airworthiness Manager,/contracts/work-orders/add/,200
+second-organisation,Continuing Airworthiness Manager,/management/concessions/record/,200
+second-organisation,Continuing Airworthiness Manager,/management/concessions/{id}/,200
+second-organisation,Continuing Airworthiness Manager,/hazard-log/add/,200
+second-organisation,Continuing Airworthiness Manager,/safety-reports/report/,200
+second-organisation,Continuing Airworthiness Manager,/safety-reports/?show,200
+second-organisation,Continuing Airworthiness Manager,/occurrence-reports/add/,200
+second-organisation,Continuing Airworthiness Manager,/compliance-monitoring/?,200
+second-organisation,Continuing Airworthiness Manager,/compliance-monitoring/?show,200
+second-organisation,Continuing Airworthiness Manager,/planning/external-teams/record/,200
+second-organisation,Continuing Airworthiness Manager,/planning/external-teams/{id}/,200
+second-organisation,Continuing Airworthiness Manager,/maintenance-history/,200
+second-organisation,Continuing Airworthiness Manager,/work-packages/build/,200
+second-organisation,Continuing Airworthiness Manager,/staffing/capacity/,200
+second-organisation,Continuing Airworthiness Manager,/staffing/roster/,200
+second-organisation,Continuing Airworthiness Manager,/staffing/dispatch/,200
+second-organisation,Continuing Airworthiness Manager,/staffing/hours/,200
+second-organisation,Continuing Airworthiness Manager,/staffing/review/,200
+second-organisation,Continuing Airworthiness Manager,/staffing/absence/,200
+second-organisation,Continuing Airworthiness Manager,/goods-in/receive/,200
+second-organisation,Continuing Airworthiness Manager,/stores/quarantine/,200
+second-organisation,Continuing Airworthiness Manager,/stores/fabricated/,200
+second-organisation,Continuing Airworthiness Manager,/stores/lookup-exercise/,200
+second-organisation,Continuing Airworthiness Manager,/stores/locations/,200
+second-organisation,Continuing Airworthiness Manager,/tools/providers/,200
+second-organisation,Continuing Airworthiness Manager,/tools/alternatives/,200
+second-organisation,Continuing Airworthiness Manager,/tools/needs/,200
+second-organisation,Continuing Airworthiness Manager,/tools/add/?approval,200
+second-organisation,Continuing Airworthiness Manager,/suppliers/evaluate/,200
+second-organisation,Continuing Airworthiness Manager,/staff/organisation-chart/,200
+second-organisation,Continuing Airworthiness Manager,/staff/{id}/,200
+second-organisation,Continuing Airworthiness Manager,/review-staff/recency/,200
+second-organisation,Continuing Airworthiness Manager,/training/recurrent/book/,200
+second-organisation,Continuing Airworthiness Manager,/training/licence/logbook/,200
+second-organisation,Continuing Airworthiness Manager,/training/licence/type-training/,200
+second-organisation,Continuing Airworthiness Manager,/training/licence/on-the-job-training/,200
+second-organisation,Continuing Airworthiness Manager,/training/competency/start/,200
+second-organisation,Continuing Airworthiness Manager,/training/competency/ability/,200
+second-organisation,Continuing Airworthiness Manager,/documents/add/,200
+second-organisation,Continuing Airworthiness Manager,/documents/exposition/,200
+second-organisation,Continuing Airworthiness Manager,/maintenance-data/add/,200
+second-organisation,Continuing Airworthiness Manager,/maintenance-data/inaccuracies/{id}/,200
+second-organisation,Continuing Airworthiness Manager,/required-reading/assign/,200
+second-organisation,Continuing Airworthiness Manager,/notices/issue/,200
+second-organisation,Continuing Airworthiness Manager,/maintenance-data/inaccuracies/report/,200
+second-organisation,Continuing Airworthiness Manager,/records-export/,200
+second-organisation,Continuing Airworthiness Manager,/problem-log/,200
+second-organisation,Continuing Airworthiness Manager,/marketplace/{id}/,200
+second-organisation,Continuing Airworthiness Manager,/quotes/,200
+second-organisation,Continuing Airworthiness Manager,/enquiries/record/,200
+second-organisation,Continuing Airworthiness Manager,/enquiries/?closed,200
+second-organisation,Continuing Airworthiness Manager,/customers/add/,200
+second-organisation,Continuing Airworthiness Manager,/customers/{id}/,200
+second-organisation,Continuing Airworthiness Manager,/invoices/raise/,200
+second-organisation,Continuing Airworthiness Manager,/settings/planning/,200
+second-organisation,Continuing Airworthiness Manager,/settings/commercial/,200
+second-organisation,Continuing Airworthiness Manager,/aircraft/{id}/maintenance-history/,200
+second-organisation,Continuing Airworthiness Manager,/aircraft/{id}/forecast/,200
+second-organisation,Continuing Airworthiness Manager,/aircraft/{id}/directives/,200
+second-organisation,Continuing Airworthiness Manager,/aircraft/{id}/configuration/,200
+second-organisation,Continuing Airworthiness Manager,/aircraft/{id}/damage/,200
+second-organisation,Continuing Airworthiness Manager,/aircraft/{id}/technical-log/,200
+second-organisation,Continuing Airworthiness Manager,/aircraft/{id}/programme/set-up/,200
+second-organisation,Continuing Airworthiness Manager,/aircraft/{id}/work/add/,200
+second-organisation,Continuing Airworthiness Manager,/check-flights/plan/,200
+second-organisation,Continuing Airworthiness Manager,/aircraft/{id}/hours-and-cycles/,200
+second-organisation,Continuing Airworthiness Manager,/aircraft/{id}/counters/,200
+second-organisation,Continuing Airworthiness Manager,/aircraft/{id}/unserviceable/,200
+second-organisation,Continuing Airworthiness Manager,/defects/record/?aircraft,200
+second-organisation,Continuing Airworthiness Manager,/engineering/designs/{id}/progress/,200
+second-organisation,Continuing Airworthiness Manager,/defects/equipment-lists/add/,200
+second-organisation,Continuing Airworthiness Manager,/directives/add/,200
+second-organisation,Continuing Airworthiness Manager,/directives/sources/add/,200
+second-organisation,Continuing Airworthiness Manager,/modifications/record/,200
+second-organisation,Continuing Airworthiness Manager,/modifications/service-bulletins/record/,200
+second-organisation,Continuing Airworthiness Manager,/weight-and-balance/weighings/record/,200
+second-organisation,Continuing Airworthiness Manager,/weight-and-balance/schedules/record/,200
+second-organisation,Continuing Airworthiness Manager,/management/concessions/{id}/progress/,200
+second-organisation,Continuing Airworthiness Manager,/staffing/dispatch/?day,200
+second-organisation,Continuing Airworthiness Manager,/staffing/roster/add/,200
+second-organisation,Continuing Airworthiness Manager,/staffing/roster/publish/?week,200
+second-organisation,Continuing Airworthiness Manager,/staffing/handovers/add/,200
+second-organisation,Continuing Airworthiness Manager,/staffing/roster/?week,200
+second-organisation,Continuing Airworthiness Manager,/staffing/capacity/?week,200
+second-organisation,Continuing Airworthiness Manager,/staffing/dispatch/assign/?day,200
+second-organisation,Continuing Airworthiness Manager,/staffing/dispatch/break/?day,200
+second-organisation,Continuing Airworthiness Manager,/staffing/dispatch/turnaround/?day,200
+second-organisation,Continuing Airworthiness Manager,/staffing/handovers/add/?from,200
+second-organisation,Continuing Airworthiness Manager,/stores/quarantine/add/,200
+second-organisation,Continuing Airworthiness Manager,/stores/quarantine/responsibilities/add/,200
+second-organisation,Continuing Airworthiness Manager,/stores/fabricated/add/,200
+second-organisation,Continuing Airworthiness Manager,/stores/fabricated/scope/,200
+second-organisation,Continuing Airworthiness Manager,/stores/appointments/,200
+second-organisation,Continuing Airworthiness Manager,/stores/locations/add/,200
+second-organisation,Continuing Airworthiness Manager,/tools/providers/authorise/,200
+second-organisation,Continuing Airworthiness Manager,/tools/alternatives/start/,200
+second-organisation,Continuing Airworthiness Manager,/tools/needs/start/,200
+second-organisation,Continuing Airworthiness Manager,/maintenance-data/inaccuracies/{id}/follow-up/,200
+second-organisation,Continuing Airworthiness Manager,/marketplace/{id}/enquire/,200
+second-organisation,Continuing Airworthiness Manager,/suppliers/evaluate/?listing,200
+second-organisation,Continuing Airworthiness Manager,/quotes/write/,200
+second-organisation,Continuing Airworthiness Manager,/aircraft/{id}/set-up-configuration/,200
+second-organisation,Continuing Airworthiness Manager,/aircraft/{id}/damage/drawings/add/,200
+second-organisation,Continuing Airworthiness Manager,/aircraft/{id}/technical-log/flights/add/,200
+second-organisation,Continuing Airworthiness Manager,/aircraft/{id}/technical-log/system/,200
+second-organisation,Continuing Airworthiness Manager,/aircraft/{id}/technical-log/current-release/,200
+second-organisation,Continuing Airworthiness Manager,/stores/appointments/add/,200
+second-organisation,Planning and Records,/dashboard/,200
+second-organisation,Planning and Records,/,200
+second-organisation,Planning and Records,/engineering/designs/,200
+second-organisation,Planning and Records,/defects/,200
+second-organisation,Planning and Records,/programmes/,200
+second-organisation,Planning and Records,/components/,200
+second-organisation,Planning and Records,/release-to-service/,200
+second-organisation,Planning and Records,/contracts/,200
+second-organisation,Planning and Records,/management/concessions/,200
+second-organisation,Planning and Records,/hazard-log/,200
+second-organisation,Planning and Records,/safety-reports/,200
+second-organisation,Planning and Records,/occurrence-reports/,200
+second-organisation,Planning and Records,/compliance-monitoring/,200
+second-organisation,Planning and Records,/actions/,200
+second-organisation,Planning and Records,/planning/external-teams/,200
+second-organisation,Planning and Records,/work-packages/,200
+second-organisation,Planning and Records,/staffing/,200
+second-organisation,Planning and Records,/goods-in/,200
+second-organisation,Planning and Records,/stores/,200
+second-organisation,Planning and Records,/tools/,200
+second-organisation,Planning and Records,/suppliers/,200
+second-organisation,Planning and Records,/staff/,200
+second-organisation,Planning and Records,/review-staff/,200
+second-organisation,Planning and Records,/training/recurrent/,200
+second-organisation,Planning and Records,/training/licence/,200
+second-organisation,Planning and Records,/training/competency/,200
+second-organisation,Planning and Records,/documents/,200
+second-organisation,Planning and Records,/documentation/procedures-by-approval/,200
+second-organisation,Planning and Records,/maintenance-data/,200
+second-organisation,Planning and Records,/revisions/,200
+second-organisation,Planning and Records,/required-reading/,200
+second-organisation,Planning and Records,/notices/,200
+second-organisation,Planning and Records,/maintenance-data/inaccuracies/,200
+second-organisation,Planning and Records,/organisation/,200
+second-organisation,Planning and Records,/organisation/changes/,200
+second-organisation,Planning and Records,/organisation/oversight/,200
+second-organisation,Planning and Records,/imports/,200
+second-organisation,Planning and Records,/marketplace/,200
+second-organisation,Planning and Records,/enquiries/,200
+second-organisation,Planning and Records,/customers/,200
+second-organisation,Planning and Records,/invoices/,200
+second-organisation,Planning and Records,/settings/,200
+second-organisation,Planning and Records,/help/,200
+second-organisation,Planning and Records,/account/password/,200
+second-organisation,Planning and Records,/account/passkeys/,200
+second-organisation,Planning and Records,/account/display/,200
+second-organisation,Planning and Records,/aircraft/{id}/review/,200
+second-organisation,Planning and Records,/aircraft/{id}/programme/,200
+second-organisation,Planning and Records,/aircraft/{id}/maintenance-data/,200
+second-organisation,Planning and Records,/maintenance-data/{id}/,200
+second-organisation,Planning and Records,/reviews/,200
+second-organisation,Planning and Records,/transfers/,200
+second-organisation,Planning and Records,/permits/,200
+second-organisation,Planning and Records,/check-flights/,200
+second-organisation,Planning and Records,/aircraft/add/,200
+second-organisation,Planning and Records,/?show,200
+second-organisation,Planning and Records,/aircraft/{id}/,200
+second-organisation,Planning and Records,/engineering/designs/record/,200
+second-organisation,Planning and Records,/engineering/designs/{id}/,200
+second-organisation,Planning and Records,/defects/repeat/,200
+second-organisation,Planning and Records,/defects/equipment-lists/,200
+second-organisation,Planning and Records,/defects/record/,200
+second-organisation,Planning and Records,/directives/,200
+second-organisation,Planning and Records,/modifications/,200
+second-organisation,Planning and Records,/weight-and-balance/,200
+second-organisation,Planning and Records,/components/add/,200
+second-organisation,Planning and Records,/contracts/work-orders/add/,200
+second-organisation,Planning and Records,/management/concessions/record/,200
+second-organisation,Planning and Records,/management/concessions/{id}/,200
+second-organisation,Planning and Records,/hazard-log/add/,200
+second-organisation,Planning and Records,/safety-reports/report/,200
+second-organisation,Planning and Records,/safety-reports/?show,200
+second-organisation,Planning and Records,/occurrence-reports/add/,200
+second-organisation,Planning and Records,/compliance-monitoring/?,200
+second-organisation,Planning and Records,/compliance-monitoring/?show,200
+second-organisation,Planning and Records,/planning/external-teams/record/,200
+second-organisation,Planning and Records,/planning/external-teams/{id}/,200
+second-organisation,Planning and Records,/maintenance-history/,200
+second-organisation,Planning and Records,/work-packages/build/,200
+second-organisation,Planning and Records,/staffing/capacity/,200
+second-organisation,Planning and Records,/staffing/roster/,200
+second-organisation,Planning and Records,/staffing/dispatch/,200
+second-organisation,Planning and Records,/staffing/hours/,200
+second-organisation,Planning and Records,/staffing/review/,200
+second-organisation,Planning and Records,/staffing/absence/,200
+second-organisation,Planning and Records,/goods-in/receive/,200
+second-organisation,Planning and Records,/stores/quarantine/,200
+second-organisation,Planning and Records,/stores/fabricated/,200
+second-organisation,Planning and Records,/stores/lookup-exercise/,200
+second-organisation,Planning and Records,/stores/locations/,200
+second-organisation,Planning and Records,/tools/providers/,200
+second-organisation,Planning and Records,/tools/alternatives/,200
+second-organisation,Planning and Records,/tools/needs/,200
+second-organisation,Planning and Records,/tools/add/?approval,200
+second-organisation,Planning and Records,/staff/organisation-chart/,200
+second-organisation,Planning and Records,/staff/{id}/,200
+second-organisation,Planning and Records,/review-staff/recency/,200
+second-organisation,Planning and Records,/training/recurrent/book/,200
+second-organisation,Planning and Records,/training/licence/logbook/,200
+second-organisation,Planning and Records,/training/licence/type-training/,200
+second-organisation,Planning and Records,/training/licence/on-the-job-training/,200
+second-organisation,Planning and Records,/training/licence/examinations/add/,200
+second-organisation,Planning and Records,/training/licence/aims/add/,200
+second-organisation,Planning and Records,/training/licence/categories-held/add/,200
+second-organisation,Planning and Records,/documents/exposition/,200
+second-organisation,Planning and Records,/maintenance-data/add/,200
+second-organisation,Planning and Records,/maintenance-data/inaccuracies/{id}/,200
+second-organisation,Planning and Records,/maintenance-data/inaccuracies/report/,200
+second-organisation,Planning and Records,/records-export/,200
+second-organisation,Planning and Records,/problem-log/,200
+second-organisation,Planning and Records,/marketplace/{id}/,200
+second-organisation,Planning and Records,/quotes/,200
+second-organisation,Planning and Records,/enquiries/record/,200
+second-organisation,Planning and Records,/enquiries/?closed,200
+second-organisation,Planning and Records,/customers/add/,200
+second-organisation,Planning and Records,/customers/{id}/,200
+second-organisation,Planning and Records,/invoices/raise/,200
+second-organisation,Planning and Records,/settings/planning/,200
+second-organisation,Planning and Records,/settings/commercial/,200
+second-organisation,Planning and Records,/aircraft/{id}/maintenance-history/,200
+second-organisation,Planning and Records,/aircraft/{id}/forecast/,200
+second-organisation,Planning and Records,/aircraft/{id}/directives/,200
+second-organisation,Planning and Records,/aircraft/{id}/configuration/,200
+second-organisation,Planning and Records,/aircraft/{id}/damage/,200
+second-organisation,Planning and Records,/aircraft/{id}/technical-log/,200
+second-organisation,Planning and Records,/aircraft/{id}/work/add/,200
+second-organisation,Planning and Records,/check-flights/plan/,200
+second-organisation,Planning and Records,/aircraft/{id}/hours-and-cycles/,200
+second-organisation,Planning and Records,/aircraft/{id}/counters/,200
+second-organisation,Planning and Records,/aircraft/{id}/unserviceable/,200
+second-organisation,Planning and Records,/defects/record/?aircraft,200
+second-organisation,Planning and Records,/directives/add/,200
+second-organisation,Planning and Records,/directives/sources/add/,200
+second-organisation,Planning and Records,/modifications/record/,200
+second-organisation,Planning and Records,/modifications/service-bulletins/record/,200
+second-organisation,Planning and Records,/weight-and-balance/weighings/record/,200
+second-organisation,Planning and Records,/weight-and-balance/schedules/record/,200
+second-organisation,Planning and Records,/staffing/dispatch/?day,200
+second-organisation,Planning and Records,/staffing/roster/add/,200
+second-organisation,Planning and Records,/staffing/roster/publish/?week,200
+second-organisation,Planning and Records,/staffing/handovers/add/,200
+second-organisation,Planning and Records,/staffing/roster/?week,200
+second-organisation,Planning and Records,/staffing/capacity/?week,200
+second-organisation,Planning and Records,/staffing/dispatch/assign/?day,200
+second-organisation,Planning and Records,/staffing/dispatch/break/?day,200
+second-organisation,Planning and Records,/staffing/dispatch/turnaround/?day,200
+second-organisation,Planning and Records,/staffing/handovers/add/?from,200
+second-organisation,Planning and Records,/stores/quarantine/add/,200
+second-organisation,Planning and Records,/stores/fabricated/add/,200
+second-organisation,Planning and Records,/stores/appointments/,200
+second-organisation,Planning and Records,/tools/providers/authorise/,200
+second-organisation,Planning and Records,/tools/alternatives/start/,200
+second-organisation,Planning and Records,/tools/needs/start/,200
+second-organisation,Planning and Records,/training/licence/logbook/entries/add/,200
+second-organisation,Planning and Records,/training/licence/logbook/employment/add/,200
+second-organisation,Planning and Records,/training/licence/type-training/courses/add/,200
+second-organisation,Planning and Records,/training/licence/type-training/examinations/add/,200
+second-organisation,Planning and Records,/training/licence/on-the-job-training/programmes/add/,200
+second-organisation,Planning and Records,/maintenance-data/inaccuracies/{id}/follow-up/,200
+second-organisation,Planning and Records,/marketplace/{id}/enquire/,200
+second-organisation,Planning and Records,/quotes/write/,200
+second-organisation,Planning and Records,/aircraft/{id}/set-up-configuration/,200
+second-organisation,Planning and Records,/aircraft/{id}/damage/drawings/add/,200
+second-organisation,Planning and Records,/aircraft/{id}/technical-log/flights/add/,200
+second-organisation,Read Only,/dashboard/,200
+second-organisation,Read Only,/,200
+second-organisation,Read Only,/engineering/designs/,200
+second-organisation,Read Only,/defects/,200
+second-organisation,Read Only,/programmes/,200
+second-organisation,Read Only,/components/,200
+second-organisation,Read Only,/release-to-service/,200
+second-organisation,Read Only,/contracts/,200
+second-organisation,Read Only,/management/concessions/,200
+second-organisation,Read Only,/hazard-log/,200
+second-organisation,Read Only,/safety-reports/,200
+second-organisation,Read Only,/occurrence-reports/,200
+second-organisation,Read Only,/compliance-monitoring/,200
+second-organisation,Read Only,/actions/,200
+second-organisation,Read Only,/planning/external-teams/,200
+second-organisation,Read Only,/work-packages/,200
+second-organisation,Read Only,/staffing/,200
+second-organisation,Read Only,/goods-in/,200
+second-organisation,Read Only,/stores/,200
+second-organisation,Read Only,/tools/,200
+second-organisation,Read Only,/suppliers/,200
+second-organisation,Read Only,/staff/,200
+second-organisation,Read Only,/review-staff/,200
+second-organisation,Read Only,/training/recurrent/,200
+second-organisation,Read Only,/training/licence/,200
+second-organisation,Read Only,/training/competency/,200
+second-organisation,Read Only,/documents/,200
+second-organisation,Read Only,/documentation/procedures-by-approval/,200
+second-organisation,Read Only,/maintenance-data/,200
+second-organisation,Read Only,/revisions/,200
+second-organisation,Read Only,/required-reading/,200
+second-organisation,Read Only,/notices/,200
+second-organisation,Read Only,/maintenance-data/inaccuracies/,200
+second-organisation,Read Only,/organisation/,200
+second-organisation,Read Only,/organisation/changes/,200
+second-organisation,Read Only,/organisation/oversight/,200
+second-organisation,Read Only,/imports/,200
+second-organisation,Read Only,/marketplace/,200
+second-organisation,Read Only,/enquiries/,200
+second-organisation,Read Only,/customers/,200
+second-organisation,Read Only,/invoices/,200
+second-organisation,Read Only,/settings/,200
+second-organisation,Read Only,/help/,200
+second-organisation,Read Only,/account/password/,200
+second-organisation,Read Only,/account/passkeys/,200
+second-organisation,Read Only,/account/display/,200
+second-organisation,Read Only,/aircraft/{id}/review/,200
+second-organisation,Read Only,/aircraft/{id}/programme/,200
+second-organisation,Read Only,/aircraft/{id}/maintenance-data/,200
+second-organisation,Read Only,/maintenance-data/{id}/,200
+second-organisation,Read Only,/reviews/,200
+second-organisation,Read Only,/transfers/,200
+second-organisation,Read Only,/permits/,200
+second-organisation,Read Only,/check-flights/,200
+second-organisation,Read Only,/?show,200
+second-organisation,Read Only,/aircraft/{id}/,200
+second-organisation,Read Only,/engineering/designs/{id}/,200
+second-organisation,Read Only,/defects/repeat/,200
+second-organisation,Read Only,/defects/equipment-lists/,200
+second-organisation,Read Only,/directives/,200
+second-organisation,Read Only,/modifications/,200
+second-organisation,Read Only,/weight-and-balance/,200
+second-organisation,Read Only,/management/concessions/{id}/,200
+second-organisation,Read Only,/safety-reports/?show,200
+second-organisation,Read Only,/compliance-monitoring/?,200
+second-organisation,Read Only,/compliance-monitoring/?show,200
+second-organisation,Read Only,/planning/external-teams/{id}/,200
+second-organisation,Read Only,/maintenance-history/,200
+second-organisation,Read Only,/staffing/capacity/,200
+second-organisation,Read Only,/staffing/roster/,200
+second-organisation,Read Only,/staffing/dispatch/,200
+second-organisation,Read Only,/stores/quarantine/,200
+second-organisation,Read Only,/stores/fabricated/,200
+second-organisation,Read Only,/stores/lookup-exercise/,200
+second-organisation,Read Only,/stores/locations/,200
+second-organisation,Read Only,/tools/providers/,200
+second-organisation,Read Only,/tools/alternatives/,200
+second-organisation,Read Only,/tools/needs/,200
+second-organisation,Read Only,/staff/organisation-chart/,200
+second-organisation,Read Only,/staff/{id}/,200
+second-organisation,Read Only,/review-staff/recency/,200
+second-organisation,Read Only,/training/licence/logbook/,200
+second-organisation,Read Only,/training/licence/type-training/,200
+second-organisation,Read Only,/training/licence/on-the-job-training/,200
+second-organisation,Read Only,/documents/exposition/,200
+second-organisation,Read Only,/maintenance-data/inaccuracies/{id}/,200
+second-organisation,Read Only,/problem-log/,200
+second-organisation,Read Only,/marketplace/{id}/,200
+second-organisation,Read Only,/quotes/,200
+second-organisation,Read Only,/enquiries/?closed,200
+second-organisation,Read Only,/customers/{id}/,200
+second-organisation,Read Only,/settings/planning/,200
+second-organisation,Read Only,/settings/commercial/,200
+second-organisation,Read Only,/aircraft/{id}/maintenance-history/,200
+second-organisation,Read Only,/aircraft/{id}/forecast/,200
+second-organisation,Read Only,/aircraft/{id}/directives/,200
+second-organisation,Read Only,/aircraft/{id}/configuration/,200
+second-organisation,Read Only,/aircraft/{id}/damage/,200
+second-organisation,Read Only,/aircraft/{id}/technical-log/,200
+second-organisation,Read Only,/staffing/dispatch/?day,200
+second-organisation,Read Only,/staffing/roster/?week,200
+second-organisation,Read Only,/staffing/capacity/?week,200
+second-organisation,Read Only,/stores/appointments/,200
+second-organisation,Read Only,/aircraft/{id}/set-up-configuration/,200
+second-organisation,Safety Manager,/dashboard/,200
+second-organisation,Safety Manager,/,200
+second-organisation,Safety Manager,/engineering/designs/,200
+second-organisation,Safety Manager,/defects/,200
+second-organisation,Safety Manager,/programmes/,200
+second-organisation,Safety Manager,/components/,200
+second-organisation,Safety Manager,/release-to-service/,200
+second-organisation,Safety Manager,/contracts/,200
+second-organisation,Safety Manager,/management/concessions/,200
+second-organisation,Safety Manager,/hazard-log/,200
+second-organisation,Safety Manager,/safety-reports/,200
+second-organisation,Safety Manager,/occurrence-reports/,200
+second-organisation,Safety Manager,/compliance-monitoring/,200
+second-organisation,Safety Manager,/actions/,200
+second-organisation,Safety Manager,/planning/external-teams/,200
+second-organisation,Safety Manager,/work-packages/,200
+second-organisation,Safety Manager,/staffing/,200
+second-organisation,Safety Manager,/goods-in/,200
+second-organisation,Safety Manager,/stores/,200
+second-organisation,Safety Manager,/tools/,200
+second-organisation,Safety Manager,/suppliers/,200
+second-organisation,Safety Manager,/staff/,200
+second-organisation,Safety Manager,/review-staff/,200
+second-organisation,Safety Manager,/training/recurrent/,200
+second-organisation,Safety Manager,/training/licence/,200
+second-organisation,Safety Manager,/training/competency/,200
+second-organisation,Safety Manager,/documents/,200
+second-organisation,Safety Manager,/documentation/procedures-by-approval/,200
+second-organisation,Safety Manager,/maintenance-data/,200
+second-organisation,Safety Manager,/revisions/,200
+second-organisation,Safety Manager,/required-reading/,200
+second-organisation,Safety Manager,/notices/,200
+second-organisation,Safety Manager,/maintenance-data/inaccuracies/,200
+second-organisation,Safety Manager,/organisation/,200
+second-organisation,Safety Manager,/organisation/changes/,200
+second-organisation,Safety Manager,/organisation/oversight/,200
+second-organisation,Safety Manager,/imports/,200
+second-organisation,Safety Manager,/marketplace/,200
+second-organisation,Safety Manager,/enquiries/,200
+second-organisation,Safety Manager,/customers/,200
+second-organisation,Safety Manager,/invoices/,200
+second-organisation,Safety Manager,/settings/,200
+second-organisation,Safety Manager,/help/,200
+second-organisation,Safety Manager,/account/password/,200
+second-organisation,Safety Manager,/account/passkeys/,200
+second-organisation,Safety Manager,/account/display/,200
+second-organisation,Safety Manager,/aircraft/{id}/review/,200
+second-organisation,Safety Manager,/aircraft/{id}/programme/,200
+second-organisation,Safety Manager,/aircraft/{id}/maintenance-data/,200
+second-organisation,Safety Manager,/maintenance-data/{id}/,200
+second-organisation,Safety Manager,/reviews/,200
+second-organisation,Safety Manager,/transfers/,200
+second-organisation,Safety Manager,/permits/,200
+second-organisation,Safety Manager,/check-flights/,200
+second-organisation,Safety Manager,/?show,200
+second-organisation,Safety Manager,/aircraft/{id}/,200
+second-organisation,Safety Manager,/engineering/designs/{id}/,200
+second-organisation,Safety Manager,/defects/repeat/,200
+second-organisation,Safety Manager,/defects/equipment-lists/,200
+second-organisation,Safety Manager,/directives/,200
+second-organisation,Safety Manager,/modifications/,200
+second-organisation,Safety Manager,/weight-and-balance/,200
+second-organisation,Safety Manager,/management/concessions/{id}/,200
+second-organisation,Safety Manager,/hazard-log/add/,200
+second-organisation,Safety Manager,/safety-reports/report/,200
+second-organisation,Safety Manager,/safety-reports/?show,200
+second-organisation,Safety Manager,/occurrence-reports/add/,200
+second-organisation,Safety Manager,/compliance-monitoring/?,200
+second-organisation,Safety Manager,/compliance-monitoring/?show,200
+second-organisation,Safety Manager,/planning/external-teams/{id}/,200
+second-organisation,Safety Manager,/maintenance-history/,200
+second-organisation,Safety Manager,/staffing/capacity/,200
+second-organisation,Safety Manager,/staffing/roster/,200
+second-organisation,Safety Manager,/staffing/dispatch/,200
+second-organisation,Safety Manager,/stores/quarantine/,200
+second-organisation,Safety Manager,/stores/fabricated/,200
+second-organisation,Safety Manager,/stores/lookup-exercise/,200
+second-organisation,Safety Manager,/stores/locations/,200
+second-organisation,Safety Manager,/tools/providers/,200
+second-organisation,Safety Manager,/tools/alternatives/,200
+second-organisation,Safety Manager,/tools/needs/,200
+second-organisation,Safety Manager,/staff/organisation-chart/,200
+second-organisation,Safety Manager,/staff/{id}/,200
+second-organisation,Safety Manager,/review-staff/recency/,200
+second-organisation,Safety Manager,/training/licence/logbook/,200
+second-organisation,Safety Manager,/training/licence/type-training/,200
+second-organisation,Safety Manager,/training/licence/on-the-job-training/,200
+second-organisation,Safety Manager,/documents/exposition/,200
+second-organisation,Safety Manager,/maintenance-data/inaccuracies/{id}/,200
+second-organisation,Safety Manager,/records-export/,200
+second-organisation,Safety Manager,/problem-log/,200
+second-organisation,Safety Manager,/marketplace/{id}/,200
+second-organisation,Safety Manager,/quotes/,200
+second-organisation,Safety Manager,/enquiries/?closed,200
+second-organisation,Safety Manager,/customers/{id}/,200
+second-organisation,Safety Manager,/settings/planning/,200
+second-organisation,Safety Manager,/settings/commercial/,200
+second-organisation,Safety Manager,/aircraft/{id}/maintenance-history/,200
+second-organisation,Safety Manager,/aircraft/{id}/forecast/,200
+second-organisation,Safety Manager,/aircraft/{id}/directives/,200
+second-organisation,Safety Manager,/aircraft/{id}/configuration/,200
+second-organisation,Safety Manager,/aircraft/{id}/damage/,200
+second-organisation,Safety Manager,/aircraft/{id}/technical-log/,200
+second-organisation,Safety Manager,/staffing/dispatch/?day,200
+second-organisation,Safety Manager,/staffing/roster/?week,200
+second-organisation,Safety Manager,/staffing/capacity/?week,200
+second-organisation,Safety Manager,/stores/appointments/,200
+second-organisation,Safety Manager,/aircraft/{id}/set-up-configuration/,200
+your-organisation,Administrator,/dashboard/,200
+your-organisation,Administrator,/,200
+your-organisation,Administrator,/defects/,200
+your-organisation,Administrator,/programmes/,200
+your-organisation,Administrator,/components/,200
+your-organisation,Administrator,/release-to-service/,200
+your-organisation,Administrator,/contracts/,200
+your-organisation,Administrator,/hazard-log/,200
+your-organisation,Administrator,/safety-reports/,200
+your-organisation,Administrator,/occurrence-reports/,200
+your-organisation,Administrator,/compliance-monitoring/,200
+your-organisation,Administrator,/actions/,200
+your-organisation,Administrator,/work-packages/,200
+your-organisation,Administrator,/staffing/,200
+your-organisation,Administrator,/goods-in/,200
+your-organisation,Administrator,/stores/,200
+your-organisation,Administrator,/tools/,200
+your-organisation,Administrator,/suppliers/,200
+your-organisation,Administrator,/staff/,200
+your-organisation,Administrator,/review-staff/,200
+your-organisation,Administrator,/training/recurrent/,200
+your-organisation,Administrator,/training/licence/,200
+your-organisation,Administrator,/training/competency/,200
+your-organisation,Administrator,/documents/,200
+your-organisation,Administrator,/maintenance-data/,200
+your-organisation,Administrator,/revisions/,200
+your-organisation,Administrator,/required-reading/,200
+your-organisation,Administrator,/notices/,200
+your-organisation,Administrator,/organisation/,200
+your-organisation,Administrator,/organisation/changes/,200
+your-organisation,Administrator,/organisation/oversight/,200
+your-organisation,Administrator,/imports/,200
+your-organisation,Administrator,/users/,200
+your-organisation,Administrator,/marketplace/,200
+your-organisation,Administrator,/enquiries/,200
+your-organisation,Administrator,/customers/,200
+your-organisation,Administrator,/invoices/,200
+your-organisation,Administrator,/settings/,200
+your-organisation,Administrator,/help/,200
+your-organisation,Administrator,/account/password/,200
+your-organisation,Administrator,/account/passkeys/,200
+your-organisation,Administrator,/account/display/,200
+your-organisation,Administrator,/aircraft/{id}/,200
+your-organisation,Administrator,/defects/{id}/,200
+your-organisation,Administrator,/maintenance-data/{id}/,200
+your-organisation,Administrator,/aircraft/{id}/review/,200
+your-organisation,Administrator,/modifications/,200
+your-organisation,Administrator,/components/{id}/,200
+your-organisation,Administrator,/directives/,200
+your-organisation,Administrator,/aircraft/{id}/programme/,200
+your-organisation,Administrator,/aircraft/{id}/directives/,200
+your-organisation,Administrator,/weight-and-balance/,200
+your-organisation,Administrator,/staffing/capacity/,200
+your-organisation,Administrator,/transfers/,200
+your-organisation,Administrator,/reviews/,200
+your-organisation,Administrator,/permits/,200
+your-organisation,Administrator,/check-flights/,200
+your-organisation,Administrator,/?show,200
+your-organisation,Administrator,/defects/repeat/,200
+your-organisation,Administrator,/defects/equipment-lists/,200
+your-organisation,Administrator,/release-to-service/certificates/{id}/,200
+your-organisation,Administrator,/contracts/{id}/,200
+your-organisation,Administrator,/work-packages/{id}/,200
+your-organisation,Administrator,/hazard-log/{id}/,200
+your-organisation,Administrator,/safety-reports/report/,200
+your-organisation,Administrator,/safety-reports/?show,200
+your-organisation,Administrator,/safety-reports/{id}/,200
+your-organisation,Administrator,/occurrence-reports/{id}/,200
+your-organisation,Administrator,/compliance-monitoring/?,200
+your-organisation,Administrator,/compliance-monitoring/?show,200
+your-organisation,Administrator,/compliance-monitoring/findings/{id}/,200
+your-organisation,Administrator,/compliance-monitoring/audits/{id}/,200
+your-organisation,Administrator,/actions/{id}/,200
+your-organisation,Administrator,/maintenance-history/,200
+your-organisation,Administrator,/staffing/roster/,200
+your-organisation,Administrator,/staffing/dispatch/,200
+your-organisation,Administrator,/goods-in/{id}/,200
+your-organisation,Administrator,/stores/quarantine/,200
+your-organisation,Administrator,/stores/fabricated/,200
+your-organisation,Administrator,/stores/lookup-exercise/,200
+your-organisation,Administrator,/stores/locations/,200
+your-organisation,Administrator,/stores/{id}/,200
+your-organisation,Administrator,/stores/dispositions/{id}/,200
+your-organisation,Administrator,/tools/providers/,200
+your-organisation,Administrator,/tools/alternatives/,200
+your-organisation,Administrator,/tools/needs/,200
+your-organisation,Administrator,/tools/delegations/,200
+your-organisation,Administrator,/tools/{id}/?approval,200
+your-organisation,Administrator,/suppliers/{id}/,200
+your-organisation,Administrator,/staff/organisation-chart/,200
+your-organisation,Administrator,/staff/add/,200
+your-organisation,Administrator,/staff/{id}/,200
+your-organisation,Administrator,/review-staff/recency/,200
+your-organisation,Administrator,/staff/{id}/maintenance-authorisation/,200
+your-organisation,Administrator,/review-staff/{id}/authorisation/,200
+your-organisation,Administrator,/training/recurrent/book/,200
+your-organisation,Administrator,/training/recurrent/record/,200
+your-organisation,Administrator,/training/recurrent/not-required/,200
+your-organisation,Administrator,/training/cycles/human_factors/,200
+your-organisation,Administrator,/training/cycles/ewis/,200
+your-organisation,Administrator,/training/cycles/fuel_tank_safety/,200
+your-organisation,Administrator,/training/cycles/continuation/,200
+your-organisation,Administrator,/training/licence/logbook/,200
+your-organisation,Administrator,/training/licence/type-training/,200
+your-organisation,Administrator,/training/licence/on-the-job-training/,200
+your-organisation,Administrator,/training/licence/examinations/add/,200
+your-organisation,Administrator,/training/licence/aims/add/,200
+your-organisation,Administrator,/training/licence/categories-held/add/,200
+your-organisation,Administrator,/training/competency/standard/,200
+your-organisation,Administrator,/documents/add/,200
+your-organisation,Administrator,/documents/{id}/,200
+your-organisation,Administrator,/documents/exposition/,200
+your-organisation,Administrator,/maintenance-data/queries/{id}/,200
+your-organisation,Administrator,/required-reading/assign/,200
+your-organisation,Administrator,/notices/issue/,200
+your-organisation,Administrator,/records-export/,200
+your-organisation,Administrator,/problem-log/,200
+your-organisation,Administrator,/users/access-log/,200
+your-organisation,Administrator,/marketplace/{id}/,200
+your-organisation,Administrator,/quotes/,200
+your-organisation,Administrator,/enquiries/{id}/,200
+your-organisation,Administrator,/customers/{id}/,200
+your-organisation,Administrator,/enquiries/?closed,200
+your-organisation,Administrator,/invoices/{id}/,200
+your-organisation,Administrator,/settings/planning/,200
+your-organisation,Administrator,/settings/commercial/,200
+your-organisation,Administrator,/aircraft/{id}/maintenance-history/,200
+your-organisation,Administrator,/aircraft/{id}/forecast/,200
+your-organisation,Administrator,/aircraft/{id}/configuration/,200
+your-organisation,Administrator,/aircraft/{id}/maintenance-data/,200
+your-organisation,Administrator,/aircraft/{id}/damage/,200
+your-organisation,Administrator,/aircraft/{id}/technical-log/,200
+your-organisation,Administrator,/certificates/{id}/,200
+your-organisation,Administrator,/staffing/dispatch/?day,200
+your-organisation,Administrator,/aircraft/{id}/set-up-configuration/,200
+your-organisation,Administrator,/permits/{id}/,200
+your-organisation,Administrator,/permits/conditions/{id}/,200
+your-organisation,Administrator,/defects/equipment-lists/{id}/,200
+your-organisation,Administrator,/staffing/roster/?week,200
+your-organisation,Administrator,/staffing/capacity/?week,200
+your-organisation,Administrator,/stores/quarantine/{id}/,200
+your-organisation,Administrator,/stores/fabricated/{id}/,200
+your-organisation,Administrator,/stores/appointments/,200
+your-organisation,Administrator,/tools/orders/{id}/,200
+your-organisation,Administrator,/tools/providers/{id}/,200
+your-organisation,Administrator,/tools/alternatives/{id}/,200
+your-organisation,Administrator,/tools/needs/{id}/,200
+your-organisation,Administrator,/tools/delegations/add/,200
+your-organisation,Administrator,/tools/delegations/{id}/withdraw/,200
+your-organisation,Administrator,/tools/?approval,200
+your-organisation,Administrator,/staff/{id}/recurrent-training/,200
+your-organisation,Administrator,/training/licence/logbook/entries/add/,200
+your-organisation,Administrator,/training/licence/logbook/employment/add/,200
+your-organisation,Administrator,/training/licence/logbook/{id}/application/,200
+your-organisation,Administrator,/training/licence/type-training/courses/add/,200
+your-organisation,Administrator,/training/licence/type-training/examinations/add/,200
+your-organisation,Administrator,/training/licence/type-training/courses/{id}/results/,200
+your-organisation,Administrator,/training/licence/on-the-job-training/programmes/add/,200
+your-organisation,Administrator,/training/licence/on-the-job-training/programmes/{id}/tasks/add/,200
+your-organisation,Administrator,/training/licence/on-the-job-training/programmes/{id}/assessment/,200
+your-organisation,Administrator,/training/licence/on-the-job-training/designations/add/,200
+your-organisation,Administrator,/quotes/{id}/,200
+your-organisation,Administrator,/settings/planning/change/,200
+your-organisation,Administrator,/settings/planning/minimum/,200
+your-organisation,Administrator,/settings/planning/pattern/,200
+your-organisation,Administrator,/settings/planning/holiday/,200
+your-organisation,Administrator,/settings/commercial/change/,200
+your-organisation,Administrator,/tools/{id}/,200
+your-organisation,Administrator,/tools/orders/{id}/certificates/{id}/,200
+your-organisation,Airworthiness Review Staff,/dashboard/,200
+your-organisation,Airworthiness Review Staff,/,200
+your-organisation,Airworthiness Review Staff,/defects/,200
+your-organisation,Airworthiness Review Staff,/programmes/,200
+your-organisation,Airworthiness Review Staff,/components/,200
+your-organisation,Airworthiness Review Staff,/release-to-service/,200
+your-organisation,Airworthiness Review Staff,/contracts/,200
+your-organisation,Airworthiness Review Staff,/hazard-log/,200
+your-organisation,Airworthiness Review Staff,/safety-reports/,200
+your-organisation,Airworthiness Review Staff,/occurrence-reports/,200
+your-organisation,Airworthiness Review Staff,/compliance-monitoring/,200
+your-organisation,Airworthiness Review Staff,/actions/,200
+your-organisation,Airworthiness Review Staff,/work-packages/,200
+your-organisation,Airworthiness Review Staff,/staffing/,200
+your-organisation,Airworthiness Review Staff,/goods-in/,200
+your-organisation,Airworthiness Review Staff,/stores/,200
+your-organisation,Airworthiness Review Staff,/tools/,200
+your-organisation,Airworthiness Review Staff,/suppliers/,200
+your-organisation,Airworthiness Review Staff,/staff/,200
+your-organisation,Airworthiness Review Staff,/review-staff/,200
+your-organisation,Airworthiness Review Staff,/training/recurrent/,200
+your-organisation,Airworthiness Review Staff,/training/licence/,200
+your-organisation,Airworthiness Review Staff,/training/competency/,200
+your-organisation,Airworthiness Review Staff,/documents/,200
+your-organisation,Airworthiness Review Staff,/maintenance-data/,200
+your-organisation,Airworthiness Review Staff,/revisions/,200
+your-organisation,Airworthiness Review Staff,/required-reading/,200
+your-organisation,Airworthiness Review Staff,/notices/,200
+your-organisation,Airworthiness Review Staff,/organisation/,200
+your-organisation,Airworthiness Review Staff,/organisation/changes/,200
+your-organisation,Airworthiness Review Staff,/organisation/oversight/,200
+your-organisation,Airworthiness Review Staff,/imports/,200
+your-organisation,Airworthiness Review Staff,/marketplace/,200
+your-organisation,Airworthiness Review Staff,/enquiries/,200
+your-organisation,Airworthiness Review Staff,/customers/,200
+your-organisation,Airworthiness Review Staff,/invoices/,200
+your-organisation,Airworthiness Review Staff,/settings/,200
+your-organisation,Airworthiness Review Staff,/help/,200
+your-organisation,Airworthiness Review Staff,/account/password/,200
+your-organisation,Airworthiness Review Staff,/account/passkeys/,200
+your-organisation,Airworthiness Review Staff,/account/display/,200
+your-organisation,Airworthiness Review Staff,/aircraft/{id}/,200
+your-organisation,Airworthiness Review Staff,/defects/{id}/,200
+your-organisation,Airworthiness Review Staff,/maintenance-data/{id}/,200
+your-organisation,Airworthiness Review Staff,/aircraft/{id}/review/,200
+your-organisation,Airworthiness Review Staff,/modifications/,200
+your-organisation,Airworthiness Review Staff,/components/{id}/,200
+your-organisation,Airworthiness Review Staff,/directives/,200
+your-organisation,Airworthiness Review Staff,/aircraft/{id}/programme/,200
+your-organisation,Airworthiness Review Staff,/aircraft/{id}/directives/,200
+your-organisation,Airworthiness Review Staff,/weight-and-balance/,200
+your-organisation,Airworthiness Review Staff,/staffing/capacity/,200
+your-organisation,Airworthiness Review Staff,/transfers/,200
+your-organisation,Airworthiness Review Staff,/reviews/,200
+your-organisation,Airworthiness Review Staff,/permits/,200
+your-organisation,Airworthiness Review Staff,/check-flights/,200
+your-organisation,Airworthiness Review Staff,/?show,200
+your-organisation,Airworthiness Review Staff,/defects/repeat/,200
+your-organisation,Airworthiness Review Staff,/defects/equipment-lists/,200
+your-organisation,Airworthiness Review Staff,/release-to-service/certificates/{id}/,200
+your-organisation,Airworthiness Review Staff,/contracts/{id}/,200
+your-organisation,Airworthiness Review Staff,/work-packages/{id}/,200
+your-organisation,Airworthiness Review Staff,/hazard-log/add/,200
+your-organisation,Airworthiness Review Staff,/hazard-log/{id}/,200
+your-organisation,Airworthiness Review Staff,/safety-reports/report/,200
+your-organisation,Airworthiness Review Staff,/safety-reports/?show,200
+your-organisation,Airworthiness Review Staff,/safety-reports/{id}/,200
+your-organisation,Airworthiness Review Staff,/occurrence-reports/add/,200
+your-organisation,Airworthiness Review Staff,/occurrence-reports/{id}/,200
+your-organisation,Airworthiness Review Staff,/compliance-monitoring/?,200
+your-organisation,Airworthiness Review Staff,/compliance-monitoring/?show,200
+your-organisation,Airworthiness Review Staff,/compliance-monitoring/findings/{id}/,200
+your-organisation,Airworthiness Review Staff,/compliance-monitoring/audits/{id}/,200
+your-organisation,Airworthiness Review Staff,/actions/{id}/,200
+your-organisation,Airworthiness Review Staff,/maintenance-history/,200
+your-organisation,Airworthiness Review Staff,/staffing/roster/,200
+your-organisation,Airworthiness Review Staff,/staffing/dispatch/,200
+your-organisation,Airworthiness Review Staff,/goods-in/{id}/,200
+your-organisation,Airworthiness Review Staff,/stores/quarantine/,200
+your-organisation,Airworthiness Review Staff,/stores/fabricated/,200
+your-organisation,Airworthiness Review Staff,/stores/lookup-exercise/,200
+your-organisation,Airworthiness Review Staff,/stores/locations/,200
+your-organisation,Airworthiness Review Staff,/stores/{id}/,200
+your-organisation,Airworthiness Review Staff,/stores/dispositions/{id}/,200
+your-organisation,Airworthiness Review Staff,/tools/providers/,200
+your-organisation,Airworthiness Review Staff,/tools/alternatives/,200
+your-organisation,Airworthiness Review Staff,/tools/needs/,200
+your-organisation,Airworthiness Review Staff,/tools/{id}/?approval,200
+your-organisation,Airworthiness Review Staff,/suppliers/{id}/,200
+your-organisation,Airworthiness Review Staff,/staff/organisation-chart/,200
+your-organisation,Airworthiness Review Staff,/staff/{id}/,200
+your-organisation,Airworthiness Review Staff,/review-staff/recency/,200
+your-organisation,Airworthiness Review Staff,/training/licence/logbook/,200
+your-organisation,Airworthiness Review Staff,/training/licence/type-training/,200
+your-organisation,Airworthiness Review Staff,/training/licence/on-the-job-training/,200
+your-organisation,Airworthiness Review Staff,/training/competency/{id}/,200
+your-organisation,Airworthiness Review Staff,/documents/{id}/,200
+your-organisation,Airworthiness Review Staff,/documents/exposition/,200
+your-organisation,Airworthiness Review Staff,/maintenance-data/queries/{id}/,200
+your-organisation,Airworthiness Review Staff,/records-export/,200
+your-organisation,Airworthiness Review Staff,/problem-log/,200
+your-organisation,Airworthiness Review Staff,/marketplace/{id}/,200
+your-organisation,Airworthiness Review Staff,/quotes/,200
+your-organisation,Airworthiness Review Staff,/enquiries/{id}/,200
+your-organisation,Airworthiness Review Staff,/customers/{id}/,200
+your-organisation,Airworthiness Review Staff,/enquiries/?closed,200
+your-organisation,Airworthiness Review Staff,/invoices/{id}/,200
+your-organisation,Airworthiness Review Staff,/settings/planning/,200
+your-organisation,Airworthiness Review Staff,/settings/commercial/,200
+your-organisation,Airworthiness Review Staff,/aircraft/{id}/maintenance-history/,200
+your-organisation,Airworthiness Review Staff,/aircraft/{id}/forecast/,200
+your-organisation,Airworthiness Review Staff,/aircraft/{id}/configuration/,200
+your-organisation,Airworthiness Review Staff,/aircraft/{id}/maintenance-data/,200
+your-organisation,Airworthiness Review Staff,/aircraft/{id}/damage/,200
+your-organisation,Airworthiness Review Staff,/aircraft/{id}/technical-log/,200
+your-organisation,Airworthiness Review Staff,/certificates/{id}/,200
+your-organisation,Airworthiness Review Staff,/staffing/dispatch/?day,200
+your-organisation,Airworthiness Review Staff,/aircraft/{id}/set-up-configuration/,200
+your-organisation,Airworthiness Review Staff,/permits/conditions/add/,200
+your-organisation,Airworthiness Review Staff,/permits/{id}/,200
+your-organisation,Airworthiness Review Staff,/permits/conditions/{id}/,200
+your-organisation,Airworthiness Review Staff,/defects/equipment-lists/{id}/,200
+your-organisation,Airworthiness Review Staff,/staffing/roster/?week,200
+your-organisation,Airworthiness Review Staff,/staffing/capacity/?week,200
+your-organisation,Airworthiness Review Staff,/stores/quarantine/{id}/,200
+your-organisation,Airworthiness Review Staff,/stores/fabricated/{id}/,200
+your-organisation,Airworthiness Review Staff,/stores/appointments/,200
+your-organisation,Airworthiness Review Staff,/tools/orders/{id}/,200
+your-organisation,Airworthiness Review Staff,/tools/providers/{id}/,200
+your-organisation,Airworthiness Review Staff,/tools/alternatives/{id}/,200
+your-organisation,Airworthiness Review Staff,/tools/needs/{id}/,200
+your-organisation,Airworthiness Review Staff,/tools/?approval,200
+your-organisation,Airworthiness Review Staff,/training/licence/logbook/{id}/application/,200
+your-organisation,Airworthiness Review Staff,/quotes/{id}/,200
+your-organisation,Airworthiness Review Staff,/permits/{id}/notice/,200
+your-organisation,Airworthiness Review Staff,/permits/conditions/{id}/attest/,200
+your-organisation,Airworthiness Review Staff,/tools/{id}/,200
+your-organisation,Airworthiness Review Staff,/tools/orders/{id}/certificates/{id}/,200
+your-organisation,Compliance Monitoring,/dashboard/,200
+your-organisation,Compliance Monitoring,/,200
+your-organisation,Compliance Monitoring,/defects/,200
+your-organisation,Compliance Monitoring,/programmes/,200
+your-organisation,Compliance Monitoring,/components/,200
+your-organisation,Compliance Monitoring,/release-to-service/,200
+your-organisation,Compliance Monitoring,/contracts/,200
+your-organisation,Compliance Monitoring,/hazard-log/,200
+your-organisation,Compliance Monitoring,/safety-reports/,200
+your-organisation,Compliance Monitoring,/occurrence-reports/,200
+your-organisation,Compliance Monitoring,/compliance-monitoring/,200
+your-organisation,Compliance Monitoring,/actions/,200
+your-organisation,Compliance Monitoring,/work-packages/,200
+your-organisation,Compliance Monitoring,/staffing/,200
+your-organisation,Compliance Monitoring,/goods-in/,200
+your-organisation,Compliance Monitoring,/stores/,200
+your-organisation,Compliance Monitoring,/tools/,200
+your-organisation,Compliance Monitoring,/suppliers/,200
+your-organisation,Compliance Monitoring,/staff/,200
+your-organisation,Compliance Monitoring,/review-staff/,200
+your-organisation,Compliance Monitoring,/training/recurrent/,200
+your-organisation,Compliance Monitoring,/training/licence/,200
+your-organisation,Compliance Monitoring,/training/competency/,200
+your-organisation,Compliance Monitoring,/documents/,200
+your-organisation,Compliance Monitoring,/maintenance-data/,200
+your-organisation,Compliance Monitoring,/revisions/,200
+your-organisation,Compliance Monitoring,/required-reading/,200
+your-organisation,Compliance Monitoring,/notices/,200
+your-organisation,Compliance Monitoring,/organisation/,200
+your-organisation,Compliance Monitoring,/organisation/changes/,200
+your-organisation,Compliance Monitoring,/organisation/oversight/,200
+your-organisation,Compliance Monitoring,/imports/,200
+your-organisation,Compliance Monitoring,/marketplace/,200
+your-organisation,Compliance Monitoring,/enquiries/,200
+your-organisation,Compliance Monitoring,/customers/,200
+your-organisation,Compliance Monitoring,/invoices/,200
+your-organisation,Compliance Monitoring,/settings/,200
+your-organisation,Compliance Monitoring,/help/,200
+your-organisation,Compliance Monitoring,/account/password/,200
+your-organisation,Compliance Monitoring,/account/passkeys/,200
+your-organisation,Compliance Monitoring,/account/display/,200
+your-organisation,Compliance Monitoring,/aircraft/{id}/,200
+your-organisation,Compliance Monitoring,/defects/{id}/,200
+your-organisation,Compliance Monitoring,/maintenance-data/{id}/,200
+your-organisation,Compliance Monitoring,/aircraft/{id}/review/,200
+your-organisation,Compliance Monitoring,/modifications/,200
+your-organisation,Compliance Monitoring,/components/{id}/,200
+your-organisation,Compliance Monitoring,/directives/,200
+your-organisation,Compliance Monitoring,/aircraft/{id}/programme/,200
+your-organisation,Compliance Monitoring,/aircraft/{id}/directives/,200
+your-organisation,Compliance Monitoring,/weight-and-balance/,200
+your-organisation,Compliance Monitoring,/staffing/capacity/,200
+your-organisation,Compliance Monitoring,/transfers/,200
+your-organisation,Compliance Monitoring,/reviews/,200
+your-organisation,Compliance Monitoring,/permits/,200
+your-organisation,Compliance Monitoring,/check-flights/,200
+your-organisation,Compliance Monitoring,/?show,200
+your-organisation,Compliance Monitoring,/defects/repeat/,200
+your-organisation,Compliance Monitoring,/defects/equipment-lists/,200
+your-organisation,Compliance Monitoring,/release-to-service/certificates/{id}/,200
+your-organisation,Compliance Monitoring,/contracts/{id}/,200
+your-organisation,Compliance Monitoring,/work-packages/{id}/,200
+your-organisation,Compliance Monitoring,/hazard-log/{id}/,200
+your-organisation,Compliance Monitoring,/safety-reports/report/,200
+your-organisation,Compliance Monitoring,/safety-reports/?show,200
+your-organisation,Compliance Monitoring,/safety-reports/{id}/,200
+your-organisation,Compliance Monitoring,/occurrence-reports/{id}/,200
+your-organisation,Compliance Monitoring,/compliance-monitoring/?,200
+your-organisation,Compliance Monitoring,/compliance-monitoring/?show,200
+your-organisation,Compliance Monitoring,/compliance-monitoring/findings/{id}/,200
+your-organisation,Compliance Monitoring,/compliance-monitoring/audits/{id}/,200
+your-organisation,Compliance Monitoring,/actions/{id}/,200
+your-organisation,Compliance Monitoring,/maintenance-history/,200
+your-organisation,Compliance Monitoring,/staffing/roster/,200
+your-organisation,Compliance Monitoring,/staffing/dispatch/,200
+your-organisation,Compliance Monitoring,/goods-in/{id}/,200
+your-organisation,Compliance Monitoring,/stores/quarantine/,200
+your-organisation,Compliance Monitoring,/stores/fabricated/,200
+your-organisation,Compliance Monitoring,/stores/lookup-exercise/,200
+your-organisation,Compliance Monitoring,/stores/locations/,200
+your-organisation,Compliance Monitoring,/stores/{id}/,200
+your-organisation,Compliance Monitoring,/stores/dispositions/{id}/,200
+your-organisation,Compliance Monitoring,/tools/providers/,200
+your-organisation,Compliance Monitoring,/tools/alternatives/,200
+your-organisation,Compliance Monitoring,/tools/needs/,200
+your-organisation,Compliance Monitoring,/tools/{id}/?approval,200
+your-organisation,Compliance Monitoring,/suppliers/{id}/,200
+your-organisation,Compliance Monitoring,/staff/organisation-chart/,200
+your-organisation,Compliance Monitoring,/staff/{id}/,200
+your-organisation,Compliance Monitoring,/review-staff/recency/,200
+your-organisation,Compliance Monitoring,/training/licence/logbook/,200
+your-organisation,Compliance Monitoring,/training/licence/type-training/,200
+your-organisation,Compliance Monitoring,/training/licence/on-the-job-training/,200
+your-organisation,Compliance Monitoring,/documents/{id}/,200
+your-organisation,Compliance Monitoring,/documents/exposition/,200
+your-organisation,Compliance Monitoring,/maintenance-data/queries/{id}/,200
+your-organisation,Compliance Monitoring,/records-export/,200
+your-organisation,Compliance Monitoring,/problem-log/,200
+your-organisation,Compliance Monitoring,/marketplace/{id}/,200
+your-organisation,Compliance Monitoring,/quotes/,200
+your-organisation,Compliance Monitoring,/enquiries/{id}/,200
+your-organisation,Compliance Monitoring,/customers/{id}/,200
+your-organisation,Compliance Monitoring,/enquiries/?closed,200
+your-organisation,Compliance Monitoring,/invoices/{id}/,200
+your-organisation,Compliance Monitoring,/settings/planning/,200
+your-organisation,Compliance Monitoring,/settings/commercial/,200
+your-organisation,Compliance Monitoring,/aircraft/{id}/maintenance-history/,200
+your-organisation,Compliance Monitoring,/aircraft/{id}/forecast/,200
+your-organisation,Compliance Monitoring,/aircraft/{id}/configuration/,200
+your-organisation,Compliance Monitoring,/aircraft/{id}/maintenance-data/,200
+your-organisation,Compliance Monitoring,/aircraft/{id}/damage/,200
+your-organisation,Compliance Monitoring,/aircraft/{id}/technical-log/,200
+your-organisation,Compliance Monitoring,/certificates/{id}/,200
+your-organisation,Compliance Monitoring,/staffing/dispatch/?day,200
+your-organisation,Compliance Monitoring,/aircraft/{id}/set-up-configuration/,200
+your-organisation,Compliance Monitoring,/permits/{id}/,200
+your-organisation,Compliance Monitoring,/permits/conditions/{id}/,200
+your-organisation,Compliance Monitoring,/defects/equipment-lists/{id}/,200
+your-organisation,Compliance Monitoring,/staffing/roster/?week,200
+your-organisation,Compliance Monitoring,/staffing/capacity/?week,200
+your-organisation,Compliance Monitoring,/stores/quarantine/{id}/,200
+your-organisation,Compliance Monitoring,/stores/fabricated/{id}/,200
+your-organisation,Compliance Monitoring,/stores/appointments/,200
+your-organisation,Compliance Monitoring,/tools/orders/{id}/,200
+your-organisation,Compliance Monitoring,/tools/providers/{id}/,200
+your-organisation,Compliance Monitoring,/tools/alternatives/{id}/,200
+your-organisation,Compliance Monitoring,/tools/needs/{id}/,200
+your-organisation,Compliance Monitoring,/tools/?approval,200
+your-organisation,Compliance Monitoring,/training/licence/logbook/{id}/application/,200
+your-organisation,Compliance Monitoring,/quotes/{id}/,200
+your-organisation,Compliance Monitoring,/tools/{id}/,200
+your-organisation,Compliance Monitoring,/tools/orders/{id}/certificates/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/dashboard/,200
+your-organisation,Continuing Airworthiness Manager,/,200
+your-organisation,Continuing Airworthiness Manager,/defects/,200
+your-organisation,Continuing Airworthiness Manager,/programmes/,200
+your-organisation,Continuing Airworthiness Manager,/components/,200
+your-organisation,Continuing Airworthiness Manager,/release-to-service/,200
+your-organisation,Continuing Airworthiness Manager,/contracts/,200
+your-organisation,Continuing Airworthiness Manager,/hazard-log/,200
+your-organisation,Continuing Airworthiness Manager,/safety-reports/,200
+your-organisation,Continuing Airworthiness Manager,/occurrence-reports/,200
+your-organisation,Continuing Airworthiness Manager,/compliance-monitoring/,200
+your-organisation,Continuing Airworthiness Manager,/actions/,200
+your-organisation,Continuing Airworthiness Manager,/work-packages/,200
+your-organisation,Continuing Airworthiness Manager,/staffing/,200
+your-organisation,Continuing Airworthiness Manager,/goods-in/,200
+your-organisation,Continuing Airworthiness Manager,/stores/,200
+your-organisation,Continuing Airworthiness Manager,/tools/,200
+your-organisation,Continuing Airworthiness Manager,/suppliers/,200
+your-organisation,Continuing Airworthiness Manager,/staff/,200
+your-organisation,Continuing Airworthiness Manager,/review-staff/,200
+your-organisation,Continuing Airworthiness Manager,/training/recurrent/,200
+your-organisation,Continuing Airworthiness Manager,/training/licence/,200
+your-organisation,Continuing Airworthiness Manager,/training/competency/,200
+your-organisation,Continuing Airworthiness Manager,/documents/,200
+your-organisation,Continuing Airworthiness Manager,/maintenance-data/,200
+your-organisation,Continuing Airworthiness Manager,/revisions/,200
+your-organisation,Continuing Airworthiness Manager,/required-reading/,200
+your-organisation,Continuing Airworthiness Manager,/notices/,200
+your-organisation,Continuing Airworthiness Manager,/organisation/,200
+your-organisation,Continuing Airworthiness Manager,/organisation/changes/,200
+your-organisation,Continuing Airworthiness Manager,/organisation/oversight/,200
+your-organisation,Continuing Airworthiness Manager,/imports/,200
+your-organisation,Continuing Airworthiness Manager,/marketplace/,200
+your-organisation,Continuing Airworthiness Manager,/enquiries/,200
+your-organisation,Continuing Airworthiness Manager,/customers/,200
+your-organisation,Continuing Airworthiness Manager,/invoices/,200
+your-organisation,Continuing Airworthiness Manager,/settings/,200
+your-organisation,Continuing Airworthiness Manager,/help/,200
+your-organisation,Continuing Airworthiness Manager,/account/password/,200
+your-organisation,Continuing Airworthiness Manager,/account/passkeys/,200
+your-organisation,Continuing Airworthiness Manager,/account/display/,200
+your-organisation,Continuing Airworthiness Manager,/aircraft/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/defects/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/maintenance-data/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/aircraft/{id}/review/,200
+your-organisation,Continuing Airworthiness Manager,/modifications/,200
+your-organisation,Continuing Airworthiness Manager,/components/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/directives/,200
+your-organisation,Continuing Airworthiness Manager,/aircraft/{id}/programme/,200
+your-organisation,Continuing Airworthiness Manager,/aircraft/{id}/directives/,200
+your-organisation,Continuing Airworthiness Manager,/weight-and-balance/,200
+your-organisation,Continuing Airworthiness Manager,/staffing/capacity/,200
+your-organisation,Continuing Airworthiness Manager,/transfers/,200
+your-organisation,Continuing Airworthiness Manager,/reviews/,200
+your-organisation,Continuing Airworthiness Manager,/permits/,200
+your-organisation,Continuing Airworthiness Manager,/check-flights/,200
+your-organisation,Continuing Airworthiness Manager,/aircraft/add/,200
+your-organisation,Continuing Airworthiness Manager,/?show,200
+your-organisation,Continuing Airworthiness Manager,/defects/repeat/,200
+your-organisation,Continuing Airworthiness Manager,/defects/equipment-lists/,200
+your-organisation,Continuing Airworthiness Manager,/defects/record/,200
+your-organisation,Continuing Airworthiness Manager,/components/add/,200
+your-organisation,Continuing Airworthiness Manager,/release-to-service/{id}/record/,200
+your-organisation,Continuing Airworthiness Manager,/release-to-service/certificates/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/contracts/draw-up/,200
+your-organisation,Continuing Airworthiness Manager,/contracts/work-orders/add/,200
+your-organisation,Continuing Airworthiness Manager,/contracts/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/work-packages/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/contracts/work-orders/{id}/close/,200
+your-organisation,Continuing Airworthiness Manager,/hazard-log/add/,200
+your-organisation,Continuing Airworthiness Manager,/hazard-log/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/safety-reports/report/,200
+your-organisation,Continuing Airworthiness Manager,/safety-reports/?show,200
+your-organisation,Continuing Airworthiness Manager,/safety-reports/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/occurrence-reports/add/,200
+your-organisation,Continuing Airworthiness Manager,/occurrence-reports/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/compliance-monitoring/?,200
+your-organisation,Continuing Airworthiness Manager,/compliance-monitoring/?show,200
+your-organisation,Continuing Airworthiness Manager,/compliance-monitoring/findings/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/compliance-monitoring/audits/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/actions/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/maintenance-history/,200
+your-organisation,Continuing Airworthiness Manager,/work-packages/build/,200
+your-organisation,Continuing Airworthiness Manager,/staffing/roster/,200
+your-organisation,Continuing Airworthiness Manager,/staffing/dispatch/,200
+your-organisation,Continuing Airworthiness Manager,/staffing/hours/,200
+your-organisation,Continuing Airworthiness Manager,/staffing/review/,200
+your-organisation,Continuing Airworthiness Manager,/staffing/absence/,200
+your-organisation,Continuing Airworthiness Manager,/goods-in/receive/,200
+your-organisation,Continuing Airworthiness Manager,/goods-in/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/stores/quarantine/,200
+your-organisation,Continuing Airworthiness Manager,/stores/fabricated/,200
+your-organisation,Continuing Airworthiness Manager,/stores/lookup-exercise/,200
+your-organisation,Continuing Airworthiness Manager,/stores/locations/,200
+your-organisation,Continuing Airworthiness Manager,/stores/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/stores/dispositions/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/tools/providers/,200
+your-organisation,Continuing Airworthiness Manager,/tools/alternatives/,200
+your-organisation,Continuing Airworthiness Manager,/tools/needs/,200
+your-organisation,Continuing Airworthiness Manager,/tools/add/?approval,200
+your-organisation,Continuing Airworthiness Manager,/tools/{id}/?approval,200
+your-organisation,Continuing Airworthiness Manager,/suppliers/evaluate/,200
+your-organisation,Continuing Airworthiness Manager,/suppliers/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/staff/organisation-chart/,200
+your-organisation,Continuing Airworthiness Manager,/staff/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/review-staff/recency/,200
+your-organisation,Continuing Airworthiness Manager,/training/recurrent/book/,200
+your-organisation,Continuing Airworthiness Manager,/training/licence/logbook/,200
+your-organisation,Continuing Airworthiness Manager,/training/licence/type-training/,200
+your-organisation,Continuing Airworthiness Manager,/training/licence/on-the-job-training/,200
+your-organisation,Continuing Airworthiness Manager,/training/competency/start/,200
+your-organisation,Continuing Airworthiness Manager,/training/competency/ability/,200
+your-organisation,Continuing Airworthiness Manager,/training/competency/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/training/competency/support/{id}/progress/,200
+your-organisation,Continuing Airworthiness Manager,/documents/add/,200
+your-organisation,Continuing Airworthiness Manager,/documents/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/documents/exposition/,200
+your-organisation,Continuing Airworthiness Manager,/maintenance-data/add/,200
+your-organisation,Continuing Airworthiness Manager,/maintenance-data/queries/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/required-reading/assign/,200
+your-organisation,Continuing Airworthiness Manager,/notices/issue/,200
+your-organisation,Continuing Airworthiness Manager,/records-export/,200
+your-organisation,Continuing Airworthiness Manager,/problem-log/,200
+your-organisation,Continuing Airworthiness Manager,/marketplace/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/quotes/,200
+your-organisation,Continuing Airworthiness Manager,/enquiries/record/,200
+your-organisation,Continuing Airworthiness Manager,/enquiries/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/customers/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/enquiries/?closed,200
+your-organisation,Continuing Airworthiness Manager,/customers/add/,200
+your-organisation,Continuing Airworthiness Manager,/invoices/raise/,200
+your-organisation,Continuing Airworthiness Manager,/invoices/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/settings/planning/,200
+your-organisation,Continuing Airworthiness Manager,/settings/commercial/,200
+your-organisation,Continuing Airworthiness Manager,/aircraft/{id}/maintenance-history/,200
+your-organisation,Continuing Airworthiness Manager,/aircraft/{id}/forecast/,200
+your-organisation,Continuing Airworthiness Manager,/aircraft/{id}/configuration/,200
+your-organisation,Continuing Airworthiness Manager,/aircraft/{id}/maintenance-data/,200
+your-organisation,Continuing Airworthiness Manager,/aircraft/{id}/damage/,200
+your-organisation,Continuing Airworthiness Manager,/aircraft/{id}/technical-log/,200
+your-organisation,Continuing Airworthiness Manager,/aircraft/{id}/hours-and-cycles/,200
+your-organisation,Continuing Airworthiness Manager,/aircraft/{id}/counters/,200
+your-organisation,Continuing Airworthiness Manager,/defects/record/?aircraft,200
+your-organisation,Continuing Airworthiness Manager,/maintenance-data/{id}/queries/add/,200
+your-organisation,Continuing Airworthiness Manager,/certificates/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/modifications/record/,200
+your-organisation,Continuing Airworthiness Manager,/modifications/service-bulletins/record/,200
+your-organisation,Continuing Airworthiness Manager,/modifications/service-bulletins/{id}/decide/,200
+your-organisation,Continuing Airworthiness Manager,/modifications/{id}/embodied/,200
+your-organisation,Continuing Airworthiness Manager,/directives/add/,200
+your-organisation,Continuing Airworthiness Manager,/directives/sources/add/,200
+your-organisation,Continuing Airworthiness Manager,/directives/sources/{id}/check/,200
+your-organisation,Continuing Airworthiness Manager,/aircraft/{id}/programme/set-up/,200
+your-organisation,Continuing Airworthiness Manager,/aircraft/{id}/programme/tasks/add/,200
+your-organisation,Continuing Airworthiness Manager,/aircraft/{id}/work/add/,200
+your-organisation,Continuing Airworthiness Manager,/aircraft/{id}/programme/departures/add/,200
+your-organisation,Continuing Airworthiness Manager,/aircraft/{id}/directives/{id}/decide/,200
+your-organisation,Continuing Airworthiness Manager,/directive-decisions/{id}/comply/,200
+your-organisation,Continuing Airworthiness Manager,/directive-decisions/{id}/terminate/,200
+your-organisation,Continuing Airworthiness Manager,/weight-and-balance/weighings/record/,200
+your-organisation,Continuing Airworthiness Manager,/weight-and-balance/schedules/record/,200
+your-organisation,Continuing Airworthiness Manager,/staffing/dispatch/?day,200
+your-organisation,Continuing Airworthiness Manager,/aircraft/{id}/set-up-configuration/,200
+your-organisation,Continuing Airworthiness Manager,/permits/conditions/add/,200
+your-organisation,Continuing Airworthiness Manager,/permits/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/permits/conditions/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/check-flights/plan/,200
+your-organisation,Continuing Airworthiness Manager,/defects/equipment-lists/add/,200
+your-organisation,Continuing Airworthiness Manager,/defects/equipment-lists/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/release-to-service/{id}/historical-evidence/,200
+your-organisation,Continuing Airworthiness Manager,/work-packages/{id}/approval/,200
+your-organisation,Continuing Airworthiness Manager,/work-packages/{id}/release/,200
+your-organisation,Continuing Airworthiness Manager,/work-packages/{id}/cards/{id}/completion/,200
+your-organisation,Continuing Airworthiness Manager,/staffing/roster/add/,200
+your-organisation,Continuing Airworthiness Manager,/staffing/roster/publish/?week,200
+your-organisation,Continuing Airworthiness Manager,/staffing/handovers/add/,200
+your-organisation,Continuing Airworthiness Manager,/staffing/roster/?week,200
+your-organisation,Continuing Airworthiness Manager,/staffing/capacity/?week,200
+your-organisation,Continuing Airworthiness Manager,/staffing/dispatch/assign/?day,200
+your-organisation,Continuing Airworthiness Manager,/staffing/dispatch/break/?day,200
+your-organisation,Continuing Airworthiness Manager,/staffing/dispatch/turnaround/?day,200
+your-organisation,Continuing Airworthiness Manager,/staffing/handovers/add/?from,200
+your-organisation,Continuing Airworthiness Manager,/goods-in/{id}/check/,200
+your-organisation,Continuing Airworthiness Manager,/goods-in/{id}/dispose/,200
+your-organisation,Continuing Airworthiness Manager,/stores/quarantine/add/,200
+your-organisation,Continuing Airworthiness Manager,/stores/quarantine/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/stores/quarantine/responsibilities/add/,200
+your-organisation,Continuing Airworthiness Manager,/stores/quarantine/responsibilities/{id}/end/,200
+your-organisation,Continuing Airworthiness Manager,/stores/fabricated/add/,200
+your-organisation,Continuing Airworthiness Manager,/stores/fabricated/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/stores/fabricated/scope/,200
+your-organisation,Continuing Airworthiness Manager,/stores/appointments/,200
+your-organisation,Continuing Airworthiness Manager,/stores/locations/add/,200
+your-organisation,Continuing Airworthiness Manager,/tools/providers/authorise/,200
+your-organisation,Continuing Airworthiness Manager,/tools/orders/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/tools/providers/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/tools/alternatives/start/,200
+your-organisation,Continuing Airworthiness Manager,/tools/alternatives/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/tools/needs/start/,200
+your-organisation,Continuing Airworthiness Manager,/tools/needs/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/tools/?approval,200
+your-organisation,Continuing Airworthiness Manager,/tools/{id}/calibration/,200
+your-organisation,Continuing Airworthiness Manager,/tools/{id}/control/?approval,200
+your-organisation,Continuing Airworthiness Manager,/tools/{id}/event/?approval,200
+your-organisation,Continuing Airworthiness Manager,/tools/{id}/issue/,200
+your-organisation,Continuing Airworthiness Manager,/tools/{id}/claim/,200
+your-organisation,Continuing Airworthiness Manager,/suppliers/{id}/evaluate/,200
+your-organisation,Continuing Airworthiness Manager,/suppliers/{id}/subcontracting/,200
+your-organisation,Continuing Airworthiness Manager,/training/licence/logbook/{id}/application/,200
+your-organisation,Continuing Airworthiness Manager,/training/competency/{id}/support/,200
+your-organisation,Continuing Airworthiness Manager,/marketplace/{id}/enquire/,200
+your-organisation,Continuing Airworthiness Manager,/suppliers/evaluate/?listing,200
+your-organisation,Continuing Airworthiness Manager,/quotes/write/,200
+your-organisation,Continuing Airworthiness Manager,/quotes/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/quotes/write/?enquiry,200
+your-organisation,Continuing Airworthiness Manager,/invoices/{id}/payment/,200
+your-organisation,Continuing Airworthiness Manager,/invoices/{id}/void/,200
+your-organisation,Continuing Airworthiness Manager,/aircraft/{id}/damage/drawings/add/,200
+your-organisation,Continuing Airworthiness Manager,/aircraft/{id}/technical-log/flights/add/,200
+your-organisation,Continuing Airworthiness Manager,/aircraft/{id}/technical-log/system/,200
+your-organisation,Continuing Airworthiness Manager,/aircraft/{id}/technical-log/current-release/,200
+your-organisation,Continuing Airworthiness Manager,/permits/{id}/notice/,200
+your-organisation,Continuing Airworthiness Manager,/defects/equipment-lists/{id}/items/,200
+your-organisation,Continuing Airworthiness Manager,/defects/equipment-lists/{id}/deferrals/,200
+your-organisation,Continuing Airworthiness Manager,/stores/quarantine/{id}/decide/,200
+your-organisation,Continuing Airworthiness Manager,/stores/quarantine/{id}/complete/,200
+your-organisation,Continuing Airworthiness Manager,/stores/appointments/add/,200
+your-organisation,Continuing Airworthiness Manager,/stores/appointments/{id}/withdraw/,200
+your-organisation,Continuing Airworthiness Manager,/tools/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/tools/orders/{id}/certificate/,200
+your-organisation,Continuing Airworthiness Manager,/tools/orders/{id}/certificates/{id}/,200
+your-organisation,Continuing Airworthiness Manager,/tools/alternatives/{id}/step/,200
+your-organisation,Continuing Airworthiness Manager,/tools/alternatives/{id}/decision/,200
+your-organisation,Continuing Airworthiness Manager,/tools/needs/{id}/add/,200
+your-organisation,Continuing Airworthiness Manager,/tools/needs/start/?type_rating,200
+your-organisation,Continuing Airworthiness Manager,/tools/orders/{id}/certificates/{id}/decision/,200
+your-organisation,Planning and Records,/dashboard/,200
+your-organisation,Planning and Records,/,200
+your-organisation,Planning and Records,/defects/,200
+your-organisation,Planning and Records,/programmes/,200
+your-organisation,Planning and Records,/components/,200
+your-organisation,Planning and Records,/release-to-service/,200
+your-organisation,Planning and Records,/contracts/,200
+your-organisation,Planning and Records,/hazard-log/,200
+your-organisation,Planning and Records,/safety-reports/,200
+your-organisation,Planning and Records,/occurrence-reports/,200
+your-organisation,Planning and Records,/compliance-monitoring/,200
+your-organisation,Planning and Records,/actions/,200
+your-organisation,Planning and Records,/work-packages/,200
+your-organisation,Planning and Records,/staffing/,200
+your-organisation,Planning and Records,/goods-in/,200
+your-organisation,Planning and Records,/stores/,200
+your-organisation,Planning and Records,/tools/,200
+your-organisation,Planning and Records,/suppliers/,200
+your-organisation,Planning and Records,/staff/,200
+your-organisation,Planning and Records,/review-staff/,200
+your-organisation,Planning and Records,/training/recurrent/,200
+your-organisation,Planning and Records,/training/licence/,200
+your-organisation,Planning and Records,/training/competency/,200
+your-organisation,Planning and Records,/documents/,200
+your-organisation,Planning and Records,/maintenance-data/,200
+your-organisation,Planning and Records,/revisions/,200
+your-organisation,Planning and Records,/required-reading/,200
+your-organisation,Planning and Records,/notices/,200
+your-organisation,Planning and Records,/organisation/,200
+your-organisation,Planning and Records,/organisation/changes/,200
+your-organisation,Planning and Records,/organisation/oversight/,200
+your-organisation,Planning and Records,/imports/,200
+your-organisation,Planning and Records,/marketplace/,200
+your-organisation,Planning and Records,/enquiries/,200
+your-organisation,Planning and Records,/customers/,200
+your-organisation,Planning and Records,/invoices/,200
+your-organisation,Planning and Records,/settings/,200
+your-organisation,Planning and Records,/help/,200
+your-organisation,Planning and Records,/account/password/,200
+your-organisation,Planning and Records,/account/passkeys/,200
+your-organisation,Planning and Records,/account/display/,200
+your-organisation,Planning and Records,/aircraft/{id}/,200
+your-organisation,Planning and Records,/defects/{id}/,200
+your-organisation,Planning and Records,/maintenance-data/{id}/,200
+your-organisation,Planning and Records,/aircraft/{id}/review/,200
+your-organisation,Planning and Records,/modifications/,200
+your-organisation,Planning and Records,/components/{id}/,200
+your-organisation,Planning and Records,/directives/,200
+your-organisation,Planning and Records,/aircraft/{id}/programme/,200
+your-organisation,Planning and Records,/aircraft/{id}/directives/,200
+your-organisation,Planning and Records,/weight-and-balance/,200
+your-organisation,Planning and Records,/staffing/capacity/,200
+your-organisation,Planning and Records,/transfers/,200
+your-organisation,Planning and Records,/reviews/,200
+your-organisation,Planning and Records,/permits/,200
+your-organisation,Planning and Records,/check-flights/,200
+your-organisation,Planning and Records,/aircraft/add/,200
+your-organisation,Planning and Records,/?show,200
+your-organisation,Planning and Records,/defects/repeat/,200
+your-organisation,Planning and Records,/defects/equipment-lists/,200
+your-organisation,Planning and Records,/defects/record/,200
+your-organisation,Planning and Records,/components/add/,200
+your-organisation,Planning and Records,/release-to-service/{id}/record/,200
+your-organisation,Planning and Records,/release-to-service/certificates/{id}/,200
+your-organisation,Planning and Records,/contracts/work-orders/add/,200
+your-organisation,Planning and Records,/contracts/{id}/,200
+your-organisation,Planning and Records,/work-packages/{id}/,200
+your-organisation,Planning and Records,/contracts/work-orders/{id}/close/,200
+your-organisation,Planning and Records,/hazard-log/add/,200
+your-organisation,Planning and Records,/hazard-log/{id}/,200
+your-organisation,Planning and Records,/safety-reports/report/,200
+your-organisation,Planning and Records,/safety-reports/?show,200
+your-organisation,Planning and Records,/safety-reports/{id}/,200
+your-organisation,Planning and Records,/occurrence-reports/add/,200
+your-organisation,Planning and Records,/occurrence-reports/{id}/,200
+your-organisation,Planning and Records,/compliance-monitoring/?,200
+your-organisation,Planning and Records,/compliance-monitoring/?show,200
+your-organisation,Planning and Records,/compliance-monitoring/findings/{id}/,200
+your-organisation,Planning and Records,/compliance-monitoring/audits/{id}/,200
+your-organisation,Planning and Records,/actions/{id}/,200
+your-organisation,Planning and Records,/maintenance-history/,200
+your-organisation,Planning and Records,/work-packages/build/,200
+your-organisation,Planning and Records,/staffing/roster/,200
+your-organisation,Planning and Records,/staffing/dispatch/,200
+your-organisation,Planning and Records,/staffing/hours/,200
+your-organisation,Planning and Records,/staffing/review/,200
+your-organisation,Planning and Records,/staffing/absence/,200
+your-organisation,Planning and Records,/goods-in/receive/,200
+your-organisation,Planning and Records,/goods-in/{id}/,200
+your-organisation,Planning and Records,/stores/quarantine/,200
+your-organisation,Planning and Records,/stores/fabricated/,200
+your-organisation,Planning and Records,/stores/lookup-exercise/,200
+your-organisation,Planning and Records,/stores/locations/,200
+your-organisation,Planning and Records,/stores/{id}/,200
+your-organisation,Planning and Records,/stores/dispositions/{id}/,200
+your-organisation,Planning and Records,/tools/providers/,200
+your-organisation,Planning and Records,/tools/alternatives/,200
+your-organisation,Planning and Records,/tools/needs/,200
+your-organisation,Planning and Records,/tools/add/?approval,200
+your-organisation,Planning and Records,/tools/{id}/?approval,200
+your-organisation,Planning and Records,/suppliers/{id}/,200
+your-organisation,Planning and Records,/staff/organisation-chart/,200
+your-organisation,Planning and Records,/staff/{id}/,200
+your-organisation,Planning and Records,/review-staff/recency/,200
+your-organisation,Planning and Records,/training/recurrent/book/,200
+your-organisation,Planning and Records,/training/licence/logbook/,200
+your-organisation,Planning and Records,/training/licence/type-training/,200
+your-organisation,Planning and Records,/training/licence/on-the-job-training/,200
+your-organisation,Planning and Records,/training/licence/examinations/add/,200
+your-organisation,Planning and Records,/training/licence/aims/add/,200
+your-organisation,Planning and Records,/training/licence/categories-held/add/,200
+your-organisation,Planning and Records,/training/competency/{id}/,200
+your-organisation,Planning and Records,/documents/{id}/,200
+your-organisation,Planning and Records,/documents/exposition/,200
+your-organisation,Planning and Records,/maintenance-data/add/,200
+your-organisation,Planning and Records,/maintenance-data/queries/{id}/,200
+your-organisation,Planning and Records,/records-export/,200
+your-organisation,Planning and Records,/problem-log/,200
+your-organisation,Planning and Records,/marketplace/{id}/,200
+your-organisation,Planning and Records,/quotes/,200
+your-organisation,Planning and Records,/enquiries/record/,200
+your-organisation,Planning and Records,/enquiries/{id}/,200
+your-organisation,Planning and Records,/customers/{id}/,200
+your-organisation,Planning and Records,/enquiries/?closed,200
+your-organisation,Planning and Records,/customers/add/,200
+your-organisation,Planning and Records,/invoices/raise/,200
+your-organisation,Planning and Records,/invoices/{id}/,200
+your-organisation,Planning and Records,/settings/planning/,200
+your-organisation,Planning and Records,/settings/commercial/,200
+your-organisation,Planning and Records,/aircraft/{id}/maintenance-history/,200
+your-organisation,Planning and Records,/aircraft/{id}/forecast/,200
+your-organisation,Planning and Records,/aircraft/{id}/configuration/,200
+your-organisation,Planning and Records,/aircraft/{id}/maintenance-data/,200
+your-organisation,Planning and Records,/aircraft/{id}/damage/,200
+your-organisation,Planning and Records,/aircraft/{id}/technical-log/,200
+your-organisation,Planning and Records,/aircraft/{id}/hours-and-cycles/,200
+your-organisation,Planning and Records,/aircraft/{id}/counters/,200
+your-organisation,Planning and Records,/defects/record/?aircraft,200
+your-organisation,Planning and Records,/maintenance-data/{id}/queries/add/,200
+your-organisation,Planning and Records,/certificates/{id}/,200
+your-organisation,Planning and Records,/modifications/record/,200
+your-organisation,Planning and Records,/modifications/service-bulletins/record/,200
+your-organisation,Planning and Records,/modifications/service-bulletins/{id}/decide/,200
+your-organisation,Planning and Records,/modifications/{id}/embodied/,200
+your-organisation,Planning and Records,/directives/add/,200
+your-organisation,Planning and Records,/directives/sources/add/,200
+your-organisation,Planning and Records,/directives/sources/{id}/check/,200
+your-organisation,Planning and Records,/aircraft/{id}/work/add/,200
+your-organisation,Planning and Records,/directive-decisions/{id}/comply/,200
+your-organisation,Planning and Records,/weight-and-balance/weighings/record/,200
+your-organisation,Planning and Records,/weight-and-balance/schedules/record/,200
+your-organisation,Planning and Records,/staffing/dispatch/?day,200
+your-organisation,Planning and Records,/aircraft/{id}/set-up-configuration/,200
+your-organisation,Planning and Records,/permits/{id}/,200
+your-organisation,Planning and Records,/permits/conditions/{id}/,200
+your-organisation,Planning and Records,/check-flights/plan/,200
+your-organisation,Planning and Records,/defects/equipment-lists/{id}/,200
+your-organisation,Planning and Records,/release-to-service/{id}/historical-evidence/,200
+your-organisation,Planning and Records,/work-packages/{id}/approval/,200
+your-organisation,Planning and Records,/work-packages/{id}/release/,200
+your-organisation,Planning and Records,/work-packages/{id}/cards/{id}/completion/,200
+your-organisation,Planning and Records,/staffing/roster/add/,200
+your-organisation,Planning and Records,/staffing/roster/publish/?week,200
+your-organisation,Planning and Records,/staffing/handovers/add/,200
+your-organisation,Planning and Records,/staffing/roster/?week,200
+your-organisation,Planning and Records,/staffing/capacity/?week,200
+your-organisation,Planning and Records,/staffing/dispatch/assign/?day,200
+your-organisation,Planning and Records,/staffing/dispatch/break/?day,200
+your-organisation,Planning and Records,/staffing/dispatch/turnaround/?day,200
+your-organisation,Planning and Records,/staffing/handovers/add/?from,200
+your-organisation,Planning and Records,/goods-in/{id}/check/,200
+your-organisation,Planning and Records,/goods-in/{id}/dispose/,200
+your-organisation,Planning and Records,/stores/quarantine/add/,200
+your-organisation,Planning and Records,/stores/quarantine/{id}/,200
+your-organisation,Planning and Records,/stores/fabricated/add/,200
+your-organisation,Planning and Records,/stores/fabricated/{id}/,200
+your-organisation,Planning and Records,/stores/appointments/,200
+your-organisation,Planning and Records,/tools/providers/authorise/,200
+your-organisation,Planning and Records,/tools/orders/{id}/,200
+your-organisation,Planning and Records,/tools/providers/{id}/,200
+your-organisation,Planning and Records,/tools/alternatives/start/,200
+your-organisation,Planning and Records,/tools/alternatives/{id}/,200
+your-organisation,Planning and Records,/tools/needs/start/,200
+your-organisation,Planning and Records,/tools/needs/{id}/,200
+your-organisation,Planning and Records,/tools/?approval,200
+your-organisation,Planning and Records,/tools/{id}/calibration/,200
+your-organisation,Planning and Records,/tools/{id}/control/?approval,200
+your-organisation,Planning and Records,/tools/{id}/event/?approval,200
+your-organisation,Planning and Records,/tools/{id}/issue/,200
+your-organisation,Planning and Records,/tools/{id}/claim/,200
+your-organisation,Planning and Records,/training/licence/logbook/entries/add/,200
+your-organisation,Planning and Records,/training/licence/logbook/employment/add/,200
+your-organisation,Planning and Records,/training/licence/logbook/{id}/application/,200
+your-organisation,Planning and Records,/training/licence/type-training/courses/add/,200
+your-organisation,Planning and Records,/training/licence/type-training/examinations/add/,200
+your-organisation,Planning and Records,/training/licence/type-training/courses/{id}/results/,200
+your-organisation,Planning and Records,/training/licence/on-the-job-training/programmes/add/,200
+your-organisation,Planning and Records,/training/licence/on-the-job-training/programmes/{id}/tasks/add/,200
+your-organisation,Planning and Records,/training/licence/on-the-job-training/programmes/{id}/assessment/,200
+your-organisation,Planning and Records,/marketplace/{id}/enquire/,200
+your-organisation,Planning and Records,/quotes/write/,200
+your-organisation,Planning and Records,/quotes/{id}/,200
+your-organisation,Planning and Records,/quotes/write/?enquiry,200
+your-organisation,Planning and Records,/invoices/{id}/payment/,200
+your-organisation,Planning and Records,/invoices/{id}/void/,200
+your-organisation,Planning and Records,/aircraft/{id}/damage/drawings/add/,200
+your-organisation,Planning and Records,/aircraft/{id}/technical-log/flights/add/,200
+your-organisation,Planning and Records,/defects/equipment-lists/{id}/deferrals/,200
+your-organisation,Planning and Records,/stores/quarantine/{id}/decide/,200
+your-organisation,Planning and Records,/stores/quarantine/{id}/complete/,200
+your-organisation,Planning and Records,/tools/{id}/,200
+your-organisation,Planning and Records,/tools/orders/{id}/certificate/,200
+your-organisation,Planning and Records,/tools/orders/{id}/certificates/{id}/,200
+your-organisation,Planning and Records,/tools/alternatives/{id}/step/,200
+your-organisation,Planning and Records,/tools/alternatives/{id}/decision/,200
+your-organisation,Planning and Records,/tools/needs/{id}/add/,200
+your-organisation,Planning and Records,/tools/needs/start/?type_rating,200
+your-organisation,Planning and Records,/tools/orders/{id}/certificates/{id}/decision/,200
+your-organisation,Read Only,/dashboard/,200
+your-organisation,Read Only,/,200
+your-organisation,Read Only,/defects/,200
+your-organisation,Read Only,/programmes/,200
+your-organisation,Read Only,/components/,200
+your-organisation,Read Only,/release-to-service/,200
+your-organisation,Read Only,/contracts/,200
+your-organisation,Read Only,/hazard-log/,200
+your-organisation,Read Only,/safety-reports/,200
+your-organisation,Read Only,/occurrence-reports/,200
+your-organisation,Read Only,/compliance-monitoring/,200
+your-organisation,Read Only,/actions/,200
+your-organisation,Read Only,/work-packages/,200
+your-organisation,Read Only,/staffing/,200
+your-organisation,Read Only,/goods-in/,200
+your-organisation,Read Only,/stores/,200
+your-organisation,Read Only,/tools/,200
+your-organisation,Read Only,/suppliers/,200
+your-organisation,Read Only,/staff/,200
+your-organisation,Read Only,/review-staff/,200
+your-organisation,Read Only,/training/recurrent/,200
+your-organisation,Read Only,/training/licence/,200
+your-organisation,Read Only,/training/competency/,200
+your-organisation,Read Only,/documents/,200
+your-organisation,Read Only,/maintenance-data/,200
+your-organisation,Read Only,/revisions/,200
+your-organisation,Read Only,/required-reading/,200
+your-organisation,Read Only,/notices/,200
+your-organisation,Read Only,/organisation/,200
+your-organisation,Read Only,/organisation/changes/,200
+your-organisation,Read Only,/organisation/oversight/,200
+your-organisation,Read Only,/imports/,200
+your-organisation,Read Only,/marketplace/,200
+your-organisation,Read Only,/enquiries/,200
+your-organisation,Read Only,/customers/,200
+your-organisation,Read Only,/invoices/,200
+your-organisation,Read Only,/settings/,200
+your-organisation,Read Only,/help/,200
+your-organisation,Read Only,/account/password/,200
+your-organisation,Read Only,/account/passkeys/,200
+your-organisation,Read Only,/account/display/,200
+your-organisation,Read Only,/aircraft/{id}/,200
+your-organisation,Read Only,/defects/{id}/,200
+your-organisation,Read Only,/maintenance-data/{id}/,200
+your-organisation,Read Only,/aircraft/{id}/review/,200
+your-organisation,Read Only,/modifications/,200
+your-organisation,Read Only,/components/{id}/,200
+your-organisation,Read Only,/directives/,200
+your-organisation,Read Only,/aircraft/{id}/programme/,200
+your-organisation,Read Only,/aircraft/{id}/directives/,200
+your-organisation,Read Only,/weight-and-balance/,200
+your-organisation,Read Only,/staffing/capacity/,200
+your-organisation,Read Only,/transfers/,200
+your-organisation,Read Only,/reviews/,200
+your-organisation,Read Only,/permits/,200
+your-organisation,Read Only,/check-flights/,200
+your-organisation,Read Only,/?show,200
+your-organisation,Read Only,/defects/repeat/,200
+your-organisation,Read Only,/defects/equipment-lists/,200
+your-organisation,Read Only,/release-to-service/certificates/{id}/,200
+your-organisation,Read Only,/contracts/{id}/,200
+your-organisation,Read Only,/work-packages/{id}/,200
+your-organisation,Read Only,/hazard-log/{id}/,200
+your-organisation,Read Only,/safety-reports/?show,200
+your-organisation,Read Only,/safety-reports/{id}/,200
+your-organisation,Read Only,/occurrence-reports/{id}/,200
+your-organisation,Read Only,/compliance-monitoring/?,200
+your-organisation,Read Only,/compliance-monitoring/?show,200
+your-organisation,Read Only,/compliance-monitoring/findings/{id}/,200
+your-organisation,Read Only,/compliance-monitoring/audits/{id}/,200
+your-organisation,Read Only,/actions/{id}/,200
+your-organisation,Read Only,/maintenance-history/,200
+your-organisation,Read Only,/staffing/roster/,200
+your-organisation,Read Only,/staffing/dispatch/,200
+your-organisation,Read Only,/goods-in/{id}/,200
+your-organisation,Read Only,/stores/quarantine/,200
+your-organisation,Read Only,/stores/fabricated/,200
+your-organisation,Read Only,/stores/lookup-exercise/,200
+your-organisation,Read Only,/stores/locations/,200
+your-organisation,Read Only,/stores/{id}/,200
+your-organisation,Read Only,/stores/dispositions/{id}/,200
+your-organisation,Read Only,/tools/providers/,200
+your-organisation,Read Only,/tools/alternatives/,200
+your-organisation,Read Only,/tools/needs/,200
+your-organisation,Read Only,/tools/{id}/?approval,200
+your-organisation,Read Only,/suppliers/{id}/,200
+your-organisation,Read Only,/staff/organisation-chart/,200
+your-organisation,Read Only,/staff/{id}/,200
+your-organisation,Read Only,/review-staff/recency/,200
+your-organisation,Read Only,/training/licence/logbook/,200
+your-organisation,Read Only,/training/licence/type-training/,200
+your-organisation,Read Only,/training/licence/on-the-job-training/,200
+your-organisation,Read Only,/documents/{id}/,200
+your-organisation,Read Only,/documents/exposition/,200
+your-organisation,Read Only,/maintenance-data/queries/{id}/,200
+your-organisation,Read Only,/problem-log/,200
+your-organisation,Read Only,/marketplace/{id}/,200
+your-organisation,Read Only,/quotes/,200
+your-organisation,Read Only,/enquiries/{id}/,200
+your-organisation,Read Only,/customers/{id}/,200
+your-organisation,Read Only,/enquiries/?closed,200
+your-organisation,Read Only,/invoices/{id}/,200
+your-organisation,Read Only,/settings/planning/,200
+your-organisation,Read Only,/settings/commercial/,200
+your-organisation,Read Only,/aircraft/{id}/maintenance-history/,200
+your-organisation,Read Only,/aircraft/{id}/forecast/,200
+your-organisation,Read Only,/aircraft/{id}/configuration/,200
+your-organisation,Read Only,/aircraft/{id}/maintenance-data/,200
+your-organisation,Read Only,/aircraft/{id}/damage/,200
+your-organisation,Read Only,/aircraft/{id}/technical-log/,200
+your-organisation,Read Only,/certificates/{id}/,200
+your-organisation,Read Only,/staffing/dispatch/?day,200
+your-organisation,Read Only,/aircraft/{id}/set-up-configuration/,200
+your-organisation,Read Only,/permits/{id}/,200
+your-organisation,Read Only,/permits/conditions/{id}/,200
+your-organisation,Read Only,/defects/equipment-lists/{id}/,200
+your-organisation,Read Only,/staffing/roster/?week,200
+your-organisation,Read Only,/staffing/capacity/?week,200
+your-organisation,Read Only,/stores/quarantine/{id}/,200
+your-organisation,Read Only,/stores/fabricated/{id}/,200
+your-organisation,Read Only,/stores/appointments/,200
+your-organisation,Read Only,/tools/orders/{id}/,200
+your-organisation,Read Only,/tools/providers/{id}/,200
+your-organisation,Read Only,/tools/alternatives/{id}/,200
+your-organisation,Read Only,/tools/needs/{id}/,200
+your-organisation,Read Only,/tools/?approval,200
+your-organisation,Read Only,/training/licence/logbook/{id}/application/,200
+your-organisation,Read Only,/quotes/{id}/,200
+your-organisation,Read Only,/tools/{id}/,200
+your-organisation,Read Only,/tools/orders/{id}/certificates/{id}/,200
+your-organisation,Safety Manager,/dashboard/,200
+your-organisation,Safety Manager,/,200
+your-organisation,Safety Manager,/defects/,200
+your-organisation,Safety Manager,/programmes/,200
+your-organisation,Safety Manager,/components/,200
+your-organisation,Safety Manager,/release-to-service/,200
+your-organisation,Safety Manager,/contracts/,200
+your-organisation,Safety Manager,/hazard-log/,200
+your-organisation,Safety Manager,/safety-reports/,200
+your-organisation,Safety Manager,/occurrence-reports/,200
+your-organisation,Safety Manager,/compliance-monitoring/,200
+your-organisation,Safety Manager,/actions/,200
+your-organisation,Safety Manager,/work-packages/,200
+your-organisation,Safety Manager,/staffing/,200
+your-organisation,Safety Manager,/goods-in/,200
+your-organisation,Safety Manager,/stores/,200
+your-organisation,Safety Manager,/tools/,200
+your-organisation,Safety Manager,/suppliers/,200
+your-organisation,Safety Manager,/staff/,200
+your-organisation,Safety Manager,/review-staff/,200
+your-organisation,Safety Manager,/training/recurrent/,200
+your-organisation,Safety Manager,/training/licence/,200
+your-organisation,Safety Manager,/training/competency/,200
+your-organisation,Safety Manager,/documents/,200
+your-organisation,Safety Manager,/maintenance-data/,200
+your-organisation,Safety Manager,/revisions/,200
+your-organisation,Safety Manager,/required-reading/,200
+your-organisation,Safety Manager,/notices/,200
+your-organisation,Safety Manager,/organisation/,200
+your-organisation,Safety Manager,/organisation/changes/,200
+your-organisation,Safety Manager,/organisation/oversight/,200
+your-organisation,Safety Manager,/imports/,200
+your-organisation,Safety Manager,/marketplace/,200
+your-organisation,Safety Manager,/enquiries/,200
+your-organisation,Safety Manager,/customers/,200
+your-organisation,Safety Manager,/invoices/,200
+your-organisation,Safety Manager,/settings/,200
+your-organisation,Safety Manager,/help/,200
+your-organisation,Safety Manager,/account/password/,200
+your-organisation,Safety Manager,/account/passkeys/,200
+your-organisation,Safety Manager,/account/display/,200
+your-organisation,Safety Manager,/aircraft/{id}/,200
+your-organisation,Safety Manager,/defects/{id}/,200
+your-organisation,Safety Manager,/maintenance-data/{id}/,200
+your-organisation,Safety Manager,/aircraft/{id}/review/,200
+your-organisation,Safety Manager,/modifications/,200
+your-organisation,Safety Manager,/components/{id}/,200
+your-organisation,Safety Manager,/directives/,200
+your-organisation,Safety Manager,/aircraft/{id}/programme/,200
+your-organisation,Safety Manager,/aircraft/{id}/directives/,200
+your-organisation,Safety Manager,/weight-and-balance/,200
+your-organisation,Safety Manager,/staffing/capacity/,200
+your-organisation,Safety Manager,/transfers/,200
+your-organisation,Safety Manager,/reviews/,200
+your-organisation,Safety Manager,/permits/,200
+your-organisation,Safety Manager,/check-flights/,200
+your-organisation,Safety Manager,/?show,200
+your-organisation,Safety Manager,/defects/repeat/,200
+your-organisation,Safety Manager,/defects/equipment-lists/,200
+your-organisation,Safety Manager,/release-to-service/certificates/{id}/,200
+your-organisation,Safety Manager,/contracts/{id}/,200
+your-organisation,Safety Manager,/work-packages/{id}/,200
+your-organisation,Safety Manager,/hazard-log/add/,200
+your-organisation,Safety Manager,/hazard-log/{id}/,200
+your-organisation,Safety Manager,/safety-reports/report/,200
+your-organisation,Safety Manager,/safety-reports/?show,200
+your-organisation,Safety Manager,/safety-reports/{id}/,200
+your-organisation,Safety Manager,/occurrence-reports/add/,200
+your-organisation,Safety Manager,/occurrence-reports/{id}/,200
+your-organisation,Safety Manager,/compliance-monitoring/?,200
+your-organisation,Safety Manager,/compliance-monitoring/?show,200
+your-organisation,Safety Manager,/compliance-monitoring/findings/{id}/,200
+your-organisation,Safety Manager,/compliance-monitoring/audits/{id}/,200
+your-organisation,Safety Manager,/actions/{id}/,200
+your-organisation,Safety Manager,/maintenance-history/,200
+your-organisation,Safety Manager,/staffing/roster/,200
+your-organisation,Safety Manager,/staffing/dispatch/,200
+your-organisation,Safety Manager,/goods-in/{id}/,200
+your-organisation,Safety Manager,/stores/quarantine/,200
+your-organisation,Safety Manager,/stores/fabricated/,200
+your-organisation,Safety Manager,/stores/lookup-exercise/,200
+your-organisation,Safety Manager,/stores/locations/,200
+your-organisation,Safety Manager,/stores/{id}/,200
+your-organisation,Safety Manager,/stores/dispositions/{id}/,200
+your-organisation,Safety Manager,/tools/providers/,200
+your-organisation,Safety Manager,/tools/alternatives/,200
+your-organisation,Safety Manager,/tools/needs/,200
+your-organisation,Safety Manager,/tools/{id}/?approval,200
+your-organisation,Safety Manager,/suppliers/{id}/,200
+your-organisation,Safety Manager,/staff/organisation-chart/,200
+your-organisation,Safety Manager,/staff/{id}/,200
+your-organisation,Safety Manager,/review-staff/recency/,200
+your-organisation,Safety Manager,/training/licence/logbook/,200
+your-organisation,Safety Manager,/training/licence/type-training/,200
+your-organisation,Safety Manager,/training/licence/on-the-job-training/,200
+your-organisation,Safety Manager,/documents/{id}/,200
+your-organisation,Safety Manager,/documents/exposition/,200
+your-organisation,Safety Manager,/maintenance-data/queries/{id}/,200
+your-organisation,Safety Manager,/records-export/,200
+your-organisation,Safety Manager,/problem-log/,200
+your-organisation,Safety Manager,/marketplace/{id}/,200
+your-organisation,Safety Manager,/quotes/,200
+your-organisation,Safety Manager,/enquiries/{id}/,200
+your-organisation,Safety Manager,/customers/{id}/,200
+your-organisation,Safety Manager,/enquiries/?closed,200
+your-organisation,Safety Manager,/invoices/{id}/,200
+your-organisation,Safety Manager,/settings/planning/,200
+your-organisation,Safety Manager,/settings/commercial/,200
+your-organisation,Safety Manager,/aircraft/{id}/maintenance-history/,200
+your-organisation,Safety Manager,/aircraft/{id}/forecast/,200
+your-organisation,Safety Manager,/aircraft/{id}/configuration/,200
+your-organisation,Safety Manager,/aircraft/{id}/maintenance-data/,200
+your-organisation,Safety Manager,/aircraft/{id}/damage/,200
+your-organisation,Safety Manager,/aircraft/{id}/technical-log/,200
+your-organisation,Safety Manager,/certificates/{id}/,200
+your-organisation,Safety Manager,/staffing/dispatch/?day,200
+your-organisation,Safety Manager,/aircraft/{id}/set-up-configuration/,200
+your-organisation,Safety Manager,/permits/{id}/,200
+your-organisation,Safety Manager,/permits/conditions/{id}/,200
+your-organisation,Safety Manager,/defects/equipment-lists/{id}/,200
+your-organisation,Safety Manager,/staffing/roster/?week,200
+your-organisation,Safety Manager,/staffing/capacity/?week,200
+your-organisation,Safety Manager,/stores/quarantine/{id}/,200
+your-organisation,Safety Manager,/stores/fabricated/{id}/,200
+your-organisation,Safety Manager,/stores/appointments/,200
+your-organisation,Safety Manager,/tools/orders/{id}/,200
+your-organisation,Safety Manager,/tools/providers/{id}/,200
+your-organisation,Safety Manager,/tools/alternatives/{id}/,200
+your-organisation,Safety Manager,/tools/needs/{id}/,200
+your-organisation,Safety Manager,/tools/?approval,200
+your-organisation,Safety Manager,/training/licence/logbook/{id}/application/,200
+your-organisation,Safety Manager,/quotes/{id}/,200
+your-organisation,Safety Manager,/tools/{id}/,200
+your-organisation,Safety Manager,/tools/orders/{id}/certificates/{id}/,200

@@ -23,10 +23,10 @@
 <td>{% if line.to_assess %}{{ "To Assess"|status }}{% else %}{{ line.flag.value|status }}{% endif %}</td>
 <td>{% for item in line.limits %}{% include "interface/working.html" with title=item.title rule=item.rule inputs=item.inputs source=item.source %}{% endfor %}</td>
 <td>
-{% if not line.directive_superseded %}<a href="{% url 'decide_directive' aircraft.id line.directive.id %}">{% if line.applicability %}Change Decision{% else %}Decide Applicability{% endif %}</a>{% endif %}
+{% if may_decide and not line.directive_superseded %}<a href="{% url 'decide_directive' aircraft.id line.directive.id %}">{% if line.applicability %}Change Decision{% else %}Decide Applicability{% endif %}</a>{% endif %}
 {% if line.applicability.decision == "Applicable" %}
-<a href="{% url 'comply_directive' line.applicability.id %}">Record Compliance</a>
-{% if not line.applicability.terminated_on %}<a href="{% url 'terminate_directive' line.applicability.id %}">Record Terminating Action</a>{% endif %}
+{% if may_comply %}<a href="{% url 'comply_directive' line.applicability.id %}">Record Compliance</a>{% endif %}
+{% if may_decide and not line.applicability.terminated_on %}<a href="{% url 'terminate_directive' line.applicability.id %}">Record Terminating Action</a>{% endif %}
 {% endif %}
 </td>
 </tr>

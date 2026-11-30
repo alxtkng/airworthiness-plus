@@ -10,12 +10,12 @@ from django.views.decorators.http import require_http_methods
 
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.accounts.permissions import requires
+from airworthiness_plus.accounts.permissions import signed_in_user as _user
 from airworthiness_plus.accounts.roles import Action
 from airworthiness_plus.tooling import impact, impact_forms
 from airworthiness_plus.tooling.calibration_models import ToolImpactCase
 from airworthiness_plus.tooling.calibration_views import _form
 from airworthiness_plus.tooling.impact_models import ImpactCandidate, ImpactFollowUp, TransitionKind
-from airworthiness_plus.tooling.views import _user
 
 
 def _case(request: HttpRequest, case_id: UUID) -> ToolImpactCase:

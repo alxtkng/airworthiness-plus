@@ -262,3 +262,53 @@ The canvas build, Phase 1 (`prompts/canvas-build.md`): Continuing Airworthiness,
 - Email (password reset, notifications): no email flow is designed yet. It is modelled when it is added.
 - File attachments (scanned certificates, supporting documents for REQ-112): upload handling and malware scanning are modelled when attachments are designed.
 - Corrected 20 November 2026: this said the Coolify server runs other projects. There is no existing server. The diagram above no longer names Coolify, and the hosting account is, for now, the Render account of the test site. Corrected 29 November 2026: the Render account no longer holds the test site, which runs on Alex King's own computer (ADR-0016). If a rented server is shared with anything else, isolation between that and this application is checked at first deployment (`operations/deployment.md`); the build session could not reach the server.
+
+## Added on 29 November 2026, Phase 5 Management System
+
+The canvas build, Phase 5 (`prompts/canvas-build.md`): Occurrence Reports, Compliance Monitoring, Actions, Hazard Log, Safety Reports and Report a Safety Issue (REQ-500 to REQ-533; Decisions.md, Phase 5 Management System).
+
+| Threat | Description | How It Is Met |
+|---|---|---|
+| TH-500 | Someone in the organisation reads who made a confidential safety report: by a page that shows more than it should, a query with a missing filter, or an Administrator giving themselves the Safety Manager role | The reporter's name, section and sign-in and their own words are a separate table with a restrictive row-level security policy: a row is read only by the reporter or a user whose roles include Safety Manager, as the database reads them from the user record, whatever the application asks. The intake function inserts the original. The application's only update grant on its table is for the feedback column, and the update policy requires a Safety Manager. Giving a role is a change to the user record and is in its history, which the organisation can read; that is the remaining control on an Administrator, and it is stated in Decisions.md |
+| TH-501 | The reporter is named by the history or an export: the history names who made each change, and an export carries the history | The report and its confidential row are written by a database function that runs as the owner of the tables, so their history entries name the database role and not the reporter. The confidential values are kept out of the history, so no export, by anyone, carries them. The de-identified report is exported like any record |
+| TH-502 | The confidential row is written or changed to name someone else as reporter, or a report is planted as if from another user | The function takes the user from the session setting the application sets for the signed-in user, checks the user is active in the organisation of the session, and writes nothing else. The intake function creates both rows. Column grants and update policies allow a Safety Manager to update the public assessment and feedback date, and to write feedback on the confidential row. Reporter identity and the submitted account are immutable through the application |
+| TH-503 | A finding, an action or a hazard is closed by the person it holds to account | The verifier is a person other than the owner, checked by the service and by a constraint in the database; verification needs the Compliance Monitoring or Safety Manager role |
+
+Residual risk: the time a report was received and the aircraft it names may point to its reporter in a small organisation. The Safety Manager decides what the de-identified title and summary say.
+
+### Safety report submission, assessment and exports
+
+The application can submit original details only through the database function that checks the current organisation and signed-in user's reporting role. The public receipt and the confidential submission have different read policies. The latter requires the reporter or an active Safety Manager. The database omits the original columns from hashed history, which is also the source for exports. The historical seed function is callable only by the table owner. Assessment and feedback updates require a Safety Manager at the database and the route. REQ-506 to REQ-509, TH-500.
+## Added on 29 November 2026
+
+The canvas build, Phase 8 (`prompts/canvas-build.md`): Commercial.
+
+| What Was Added | Threat | How It Is Met |
+|---|---|---|
+| Enquiries, which hold the names of customers and of people who are not yet customers, and the commercial settings | TH-008, TH-020, TH-021 | Records like any other: row-level security, history, no delete, and each refers only to a customer, an aircraft and a contract of its own organisation, by trigger. What an enquiry says is fixed by the database once recorded; the reply and the outcome are each recorded once. Recording is a POST with the forgery token, checked against the role matrix on the server (Record Enquiry); the settings are the Administrator's (`tests/test_enquiries.py`) |
+| Quotes and their lines, with the customer's name, and the work order an accepted quote makes | TH-008, TH-020, TH-021 | Records like any other, each held to an enquiry, an aircraft, a customer and a work order of its own organisation by trigger. What a quote and its lines say is fixed by the database; acceptance and decline are each recorded once, and no line is added once a quote is decided. Amounts are whole pence, bounded by the form, the service and the database. Writing, accepting and declining are POSTs checked against the role matrix (Record Quote; `tests/test_quotes.py`) |
+
+### Commercial Invoice Integrity
+
+The invoice register takes its customer from the contract or release evidence, locks the issuing organisation for numbering and seals its lines before commit. Receipt changes lock the invoice and a database guard enforces the available balance. Repeated form submissions share a reference. The database retains the initial receipt and subsequent withdrawal. Scope, history and whole-pence arithmetic are exercised by the export, data-layer and invoice checks (REQ-632 to REQ-638).
+
+### Marketplace Exposure
+
+The directory requires a signed-in local test-site request. Its build projection drops source addresses and emails. Each outgoing enquiry is organisation-scoped, immutable apart from its sent reference, protected by database history, and included in export. Preparing correspondence leaves the external recipient for the sender to verify. REQ-640 to REQ-644 cover these controls.
+## Help
+
+A signed-in reader could receive another organisation's alert settings if the page accepted a tenant identifier or shared a cached response. The view takes the organisation from the authenticated session, reads through the existing database scope and disables response caching. The two-organisation case in `tests/test_help.py` sets different lead times and checks each response (REQ-667).
+## Added on 29 November 2026, Phase 10
+
+The canvas build, Phase 10: the Part-CAMO and Part-145 procedures beyond Part-CAO.
+
+| What Was Added | Threat | How It Is Met |
+|---|---|---|
+| Data inaccuracy reports and their follow-up | TH-008, TH-020, TH-021 | Records like any other: row-level security, history, no delete and no update, each refers only to data, a work package, a person and an approval of its own organisation, by trigger. Writes are POSTs with the forgery token, checked against the role matrix on the server (Report Maintenance Data Inaccuracy, Record Data Inaccuracy Follow-Up) |
+| A page of one approval reached by an organisation that does not hold it | TH-008 | The sidebar hides the item, and every page of the procedure refuses an organisation without the approval on the server, with the refusal in the access log. The database refuses a record under any other approval, or under one not held on the record's day, and writes the approval's reference itself (`tests/test_data_inaccuracies.py`) |
+
+External working team agreements (REQ-746). The application enforces its action and current approval at each address. The database enforces tenant references, historic approval and operator attribution, immutable history and the release-basis constraint.
+
+Concessions (REQ-747). Enforce named operators, historical approval, row-level security, immutable records, chronological progress and a single decision at each stage in PostgreSQL.
+
+Engineering designs (REQ-748). The tenant and Part-CAMO checks apply to reads and writes. Historical approval and person, aircraft ownership and the ordered decisions are checked at database level. Separate acceptance, submission and authority outcome prevent ambiguous states.

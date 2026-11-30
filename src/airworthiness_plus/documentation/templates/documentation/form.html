@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+<form method="post">
+{% csrf_token %}
+{% include "documentation/fields.html" with form=form only %}
+<p><button type="submit">{{ button }}</button></p>
+</form>
+{% endblock %}

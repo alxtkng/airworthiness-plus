@@ -19,7 +19,7 @@ defect on one type in 12 months (design-system/Decisions.md).
 from datetime import date
 
 from airworthiness_rules.dates import add_days, add_months, days_between
-from airworthiness_rules.programme import Flag
+from airworthiness_rules.programme import Flag, calendar_flag
 
 MOST_DAYS = 365
 """Ours: the most days a default limit may be, as the settings hold (REQ-214)."""
@@ -58,17 +58,8 @@ def deferral_limit(identified_on: date, default_days: int | None, data_limit: da
 
 
 def deferral_flag(today: date, limit: date, lead_days: int) -> Flag:
-    """Return the flag for a deferred defect (REQ-223).
-
-    Overdue once the limit has passed, Due on its last day, and Due Soon
-    from the organisation's lead time in days.
-    """
-    remaining = days_between(today, limit)
-    if remaining < 0:
-        return Flag.OVERDUE
-    if remaining == 0:
-        return Flag.DUE
-    return Flag.DUE_SOON if remaining <= lead_days else Flag.NONE
+    """Return the flag for a deferred defect (REQ-223)."""
+    return calendar_flag(days_between(today, limit), lead_days)
 
 
 def counted_from(today: date) -> date:

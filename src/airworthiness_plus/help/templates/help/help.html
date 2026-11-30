@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Help{% endblock %}
+{% block content %}
+<h1 class="visually-hidden">Help</h1>
+<nav aria-label="On This Page">
+<ul>
+<li><a href="#sidebar-items">Sidebar Items</a></li>
+<li><a href="#status-marks">Status Marks</a></li>
+<li><a href="#time-limits">Time Limits Used in Alerts</a></li>
+<li><a href="#competency-assessment-scale">Competency Assessment Scale</a></li>
+</ul>
+</nav>
+<h2 id="sidebar-items">Sidebar Items</h2>
+<p>Your Organisation Holds {{ held|default:"No Approval" }}. Approvals Held Are Recorded in {% if 'settings' in sidebar_addresses %}<a href="{% url 'settings' %}">Settings</a>{% else %}Settings{% endif %}. Search the Table to Find an Item</p>
+<table data-search="always">
+<thead><tr><th scope="col">Item</th><th scope="col">Section</th><th scope="col">Holds</th><th scope="col">Shown For</th><th scope="col">Point</th><th scope="col">Status</th><th scope="col" data-detail>Roles</th><th scope="col" data-detail>Views</th><th scope="col" data-detail>Comes With</th><th scope="col" data-detail>Corrected From the Board</th></tr></thead>
+<tbody>
+{% for line in items %}
+<tr><td id="{{ line.anchor }}">{% if line.address in sidebar_addresses %}<a href="{% url line.address %}">{{ line.item }}</a>{% else %}{{ line.item }}{% endif %}</td><td>{{ line.section }}</td><td>{{ line.holds }}</td><td>{{ line.shown_for }}</td><td>{{ line.point }}</td><td>{% if line.not_yet_built %}Not Yet Built{% else %}Built{% endif %}</td><td>{{ line.roles }}</td><td>{{ line.views }}</td><td>{{ line.comes_with }}</td><td>{% for fix in line.corrections %}{% if not forloop.first %}; {% endif %}The Board Gives {{ fix.board }}. {{ fix.record }}{% endfor %}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+<h2 id="status-marks">Status Marks</h2>
+<table>
+<thead><tr><th scope="col">Status</th><th scope="col">Words</th><th scope="col">Means</th><th scope="col">Where</th></tr></thead>
+<tbody>
+{% for line in marks %}
+<tr><td>{% if line.css %}<span class="status status-{{ line.css }}">{{ line.mark }}</span>{% else %}{{ line.mark }}{% endif %}</td><td>{{ line.words|join:", " }}</td><td>{{ line.means }}</td><td>{{ line.where }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+<h2 id="time-limits">Time Limits Used in Alerts</h2>
+<h3>Alert Lead Times in Settings</h3>
+<p>Your Organisation's Own Settings, Changed in {% if 'settings' in sidebar_addresses %}<a href="{% url 'settings' %}">Settings</a>{% else %}Settings{% endif %}</p>
+<table>
+<thead><tr><th scope="col">Rule</th><th scope="col">Limit</th><th scope="col">Point</th><th scope="col" data-detail>Where It Comes From</th><th scope="col" data-detail>Corrected From the Board</th></tr></thead>
+<tbody>
+{% for line in settings %}
+<tr><td>{{ line.rule }}</td><td>{{ line.limit }}</td><td>{{ line.point }}</td><td>{{ line.source }}</td><td>{% for fix in line.corrections %}{% if not forloop.first %}; {% endif %}The Board Gives {{ fix.board }}. {{ fix.record }}{% endfor %}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+<h3>Limits Held in Airworthiness+</h3>
+<p>Each Limit Is Read From the Rule the System Applies. A Limit Not Yet in Airworthiness+ Is To Be Confirmed When the Phase That Builds It Lands</p>
+<table data-search="always">
+<thead><tr><th scope="col">Rule</th><th scope="col">Limit</th><th scope="col">Point</th><th scope="col">Where It Comes From</th><th scope="col" data-detail>Corrected From the Board</th></tr></thead>
+<tbody>
+{% for line in limits %}
+<tr><td>{{ line.rule }}</td><td>{{ line.limit }}</td><td>{{ line.point }}</td><td>{{ line.source }}</td><td>{% for fix in line.corrections %}{% if not forloop.first %}; {% endif %}The Board Gives {{ fix.board }}. {{ fix.record }}{% endfor %}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+<h2 id="competency-assessment-scale">Competency Assessment Scale</h2>
+<p>Assessors Score Each Answer From 1 to 10. The Minimum Score Set by Your Organisation Is {{ minimum_score }}</p>
+<table>
+<thead><tr><th scope="col">Score</th><th scope="col">Meaning</th><th scope="col">Then</th></tr></thead>
+<tbody>
+{% for row in scale %}
+<tr><td>{{ row.where }}</td><td>{{ row.meaning }}</td><td>{{ row.then }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+<h3>Assessment Stages</h3>
+<table>
+<thead><tr><th scope="col">Stage</th><th scope="col">Checks</th></tr></thead>
+<tbody>
+{% for stage in stages %}
+<tr><td>{{ stage.name }}</td><td>{{ stage.checks }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+<h3>Behaviours and Attitudes</h3>
+<table>
+<thead><tr><th scope="col">Factor</th><th scope="col">Name</th><th scope="col">What to Look For</th></tr></thead>
+<tbody>
+{% for factor in behaviours %}
+<tr><td>{{ factor.number }}</td><td>{{ factor.name }}</td><td>{{ factor.look_for }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

@@ -43,6 +43,7 @@ class Tab:
     label: str
     address: str | None = None
     ours: bool = False
+    action: Action = Action.VIEW_RECORDS
 
 
 @dataclass(frozen=True)
@@ -90,15 +91,35 @@ BOARD: tuple[Group, ...] = (
         "Continuing Airworthiness",
         (
             Item(
+                "Modification and Repair Designs",
+                "designs",
+                shown_for=frozenset({str(CAMO)}),
+                inside=frozenset({"design", "record_design", "progress_design"}),
+                ours=True,
+            ),
+            Item(
                 "Aircraft",
                 "home",
                 tabs=(
                     Tab("All Aircraft", "home"),
                     Tab("Airworthiness Reviews", "review_schedule"),
                     Tab("Transfers", "transfers"),
+                    # Ours: the Part-CAO exposition's B.11 and B.12 (Procedures.md).
+                    Tab("Permits to Fly", "permits", ours=True),
+                    # Ours: the Part-CAO exposition's D.13 (Procedures.md).
+                    Tab("Maintenance Check Flights", "check_flights", ours=True),
                 ),
                 inside=frozenset(
                     {
+                        "plan_check_flight",
+                        "check_flight",
+                        "record_check_flight_result",
+                        "add_flight_conditions",
+                        "flight_conditions",
+                        "attest_conformity",
+                        "issue_permit",
+                        "permit",
+                        "permit_notice",
                         "add_aircraft",
                         "aircraft",
                         "aircraft_details",
@@ -125,6 +146,9 @@ BOARD: tuple[Group, ...] = (
                         "transcribe_technical_log_report",
                         "technical_log_report",
                         "link_technical_log_release",
+                        "record_technical_log_system",
+                        "record_technical_log_current_release",
+                        "record_technical_log_flight_detail",
                         "aircraft_maintenance_history",
                         "aircraft_configuration",
                         "add_position",
@@ -172,9 +196,18 @@ BOARD: tuple[Group, ...] = (
                 tabs=(
                     Tab("Open and Deferred", "defects"),
                     Tab("Repeat Defects", "repeat_defects"),
+                    # Ours: the Part-CAO exposition's D.2 (Procedures.md).
+                    Tab("Minimum Equipment Lists", "equipment_lists", ours=True),
                 ),
                 inside=frozenset(
                     {"record_defect", "defect", "close_defect", "record_repeat_action"}
+                    | {
+                        "add_equipment_list",
+                        "equipment_list",
+                        "notify_equipment_list",
+                        "add_equipment_item",
+                        "link_list_deferral",
+                    }
                 ),
             ),
             Item("Maintenance Programmes", "programmes"),
@@ -239,18 +272,88 @@ BOARD: tuple[Group, ...] = (
     Group(
         "Management System",
         (
+            Item(
+                "Concessions",
+                "concessions",
+                shown_for=frozenset({str(P145)}),
+                inside=frozenset({"concession", "record_concession", "progress_concession"}),
+                ours=True,
+            ),
             # The board shows these two to Part-CAMO and Part-145. Decisions.md, Canvas
             # Build, decision 5, shows them to Part-CAO as well.
-            Item("Hazard Log"),
-            Item("Safety Reports"),
-            Item("Occurrence Reports"),
-            Item("Compliance Monitoring"),
-            Item("Actions"),
+            Item(
+                "Hazard Log",
+                "hazard_log",
+                inside=frozenset(
+                    {
+                        "add_hazard",
+                        "hazard",
+                        "hazard_second_assessment",
+                        "endorse_hazard",
+                        "review_hazard",
+                        "add_hazard_action",
+                    }
+                ),
+            ),
+            Item(
+                "Safety Reports",
+                "safety_reports",
+                inside=frozenset(
+                    {
+                        "safety_report",
+                        "report_safety_issue",
+                        "assess_safety_report",
+                        "safety_feedback",
+                    }
+                ),
+            ),
+            Item(
+                "Occurrence Reports",
+                "occurrences",
+                inside=frozenset(
+                    {
+                        "occurrence",
+                        "add_occurrence",
+                        "add_occurrence_sending",
+                        "occurrence_follow_up",
+                    }
+                ),
+            ),
+            Item(
+                "Compliance Monitoring",
+                "compliance_monitoring",
+                inside=frozenset(
+                    {
+                        "add_audit_cycle",
+                        "plan_audit",
+                        "audit",
+                        "complete_audit",
+                        "raise_finding",
+                        "finding",
+                        "finding_response",
+                        "accept_finding_plan",
+                        "verify_finding",
+                        "add_finding_action",
+                    }
+                ),
+            ),
+            Item(
+                "Actions",
+                "actions",
+                inside=frozenset({"action", "action_done", "verify_action"}),
+            ),
         ),
     ),
     Group(
         "Planning",
         (
+            Item(
+                "External Working Teams",
+                "external_teams",
+                shown_for=frozenset({str(P145)}),
+                inside=frozenset({"external_team", "record_external_team"}),
+                ours=True,
+            ),
             Item(
                 "Work Packages",
                 "work_packages",
@@ -322,9 +425,24 @@ BOARD: tuple[Group, ...] = (
                 "Stores",
                 "stores_stock",
                 shown_for=MAINTAINS,
-                tabs=(Tab("Stock", "stores_stock"), *_tabs("Quarantine and Scrap")),
+                tabs=(
+                    Tab("Stock", "stores_stock"),
+                    Tab("Quarantine and Scrap", "quarantine_register"),
+                    # Ours: the Part-CAO exposition's C.8 (Procedures.md).
+                    Tab("Fabricated Parts", "fabricated_parts", ours=True),
+                ),
                 inside=frozenset(
                     {
+                        "list_fabrication_scope",
+                        "record_fabrication",
+                        "fabricated_part",
+                        "inspect_fabricated_part",
+                        "quarantine_add",
+                        "quarantine_item",
+                        "quarantine_decide",
+                        "quarantine_complete",
+                        "quarantine_name",
+                        "quarantine_end",
                         "stock_entry",
                         "stores_lookup_exercise",
                         "store_locations",
@@ -354,10 +472,18 @@ BOARD: tuple[Group, ...] = (
                 tabs=(
                     Tab("Register", "tool_register"),
                     Tab("Service Providers", "tool_providers"),
-                    *_tabs("Alternative Tooling", "Tooling Need Evaluations"),
+                    Tab("Alternative Tooling", "alternative_tooling"),
+                    Tab("Tooling Need Evaluations", "tooling_needs"),
                 ),
                 inside=frozenset(
                     {
+                        "start_alternative",
+                        "alternative_tool",
+                        "alternative_step",
+                        "alternative_decision",
+                        "start_evaluation",
+                        "tooling_evaluation",
+                        "add_tooling_need",
                         "tool_record",
                         "tool_issue",
                         "issue_tool",
@@ -437,23 +563,98 @@ BOARD: tuple[Group, ...] = (
     Group(
         "Training",
         (
-            Item("Recurrent Training"),
             Item(
-                "Aircraft Maintenance Licence",
-                tabs=_tabs(
-                    "Basic Examinations",
-                    "Experience Logbook",
-                    "Type Training",
-                    "On the Job Training",
+                "Recurrent Training",
+                "recurrent_training",
+                inside=frozenset(
+                    {
+                        "record_training",
+                        "book_training",
+                        "record_not_required",
+                        "end_not_required",
+                        "change_training_cycle",
+                    }
                 ),
             ),
-            Item("Competency Assessments"),
+            Item(
+                "Aircraft Maintenance Licence",
+                "basic_examinations",
+                tabs=(
+                    Tab("Basic Examinations", "basic_examinations"),
+                    Tab("Experience Logbook", "experience_logbook"),
+                    Tab("Type Training", "type_training"),
+                    Tab("On the Job Training", "on_the_job_training"),
+                ),
+                inside=frozenset(
+                    {
+                        "record_licence_aim",
+                        "record_category_held",
+                        "record_examination",
+                        "record_examination_result",
+                        "record_employment",
+                        "confirm_employment",
+                        "end_employment",
+                        "record_experience_entry",
+                        "countersign_experience_entry",
+                        "experience_logbook_application",
+                        "experience_logbook_csv",
+                        "record_type_course",
+                        "record_course_results",
+                        "record_type_examination",
+                        "designate_training_staff",
+                        "end_designation",
+                        "start_task_programme",
+                        "record_task",
+                        "countersign_task",
+                        "record_recommendation",
+                        "record_final_assessment",
+                        "set_training_rules",
+                    }
+                ),
+            ),
+            Item(
+                "Competency Assessments",
+                "competency_assessments",
+                inside=frozenset(
+                    [
+                        "start_assessment",
+                        "assessment_standard",
+                        "competency_form",
+                        "assessment_checks",
+                        "assessment_question",
+                        "assessment_observation",
+                        "assessment_verdict",
+                        "assessment_candidate",
+                        "assessment_support",
+                        "assessment_progress",
+                        "assessment_ability",
+                    ]
+                ),
+            ),
         ),
     ),
     Group(
         "Documentation",
         (
-            Item("Manuals and Procedures"),
+            Item(
+                "Manuals and Procedures",
+                "manuals",
+                inside=frozenset(
+                    {
+                        "add_document",
+                        "document",
+                        "change_document",
+                        "start_revision",
+                        "exposition",
+                    }
+                ),
+            ),
+            Item(
+                "Procedures by Approval",
+                "procedures_by_approval",
+                shown_for=frozenset({str(CAMO), str(P145)}),
+                ours=True,
+            ),
             Item(
                 "Maintenance Data",
                 "maintenance_data",
@@ -462,15 +663,46 @@ BOARD: tuple[Group, ...] = (
                         "add_data",
                         "data_set",
                         "add_revision",
+                        "holding_basis",
+                        "add_data_query",
+                        "data_query",
+                        "follow_up_query",
                         "record_check",
                         "customer_status",
                         "end_holding",
                     }
                 ),
             ),
-            Item("Revisions"),
-            Item("Required Reading"),
-            Item("Notices"),
+            Item(
+                "Revisions",
+                "revisions",
+                inside=frozenset(
+                    {
+                        "put_revision_in_review",
+                        "return_revision_to_draft",
+                        "record_revision_approval",
+                        "issue_revision",
+                        "withdraw_revision",
+                        "record_revision_sent",
+                    }
+                ),
+            ),
+            Item(
+                "Required Reading",
+                "required_reading",
+                inside=frozenset({"assign_reading", "acknowledge_reading"}),
+            ),
+            Item("Notices", "notices", inside=frozenset({"issue_notice", "notice"})),
+            # Ours: the Part-145 exposition's 2.27, 145.A.45(c) (Procedures.md, Phase 10).
+            Item(
+                "Data Inaccuracy Reports",
+                "data_inaccuracies",
+                shown_for=frozenset({str(P145)}),
+                inside=frozenset(
+                    {"report_data_inaccuracy", "data_inaccuracy", "follow_up_data_inaccuracy"}
+                ),
+                ours=True,
+            ),
         ),
     ),
     Group(
@@ -479,10 +711,33 @@ BOARD: tuple[Group, ...] = (
             Item(
                 "Approval and Scope",
                 "organisation",
-                inside=frozenset({"record_records_approval", "record_parallel_run"}),
+                inside=frozenset(
+                    {
+                        "record_records_approval",
+                        "record_parallel_run",
+                        "set_approval_privileges",
+                        "add_scope_line",
+                        "remove_scope_line",
+                    }
+                ),
             ),
-            Item("Changes"),
-            Item("Oversight"),
+            Item(
+                "Changes",
+                "organisation_changes",
+                inside=frozenset({"add_organisation_change", "record_change_evidence"}),
+            ),
+            Item(
+                "Oversight",
+                "authority_oversight",
+                inside=frozenset(
+                    {
+                        "add_authority_audit",
+                        "record_audit_evidence",
+                        "raise_authority_finding",
+                        "record_authority_response",
+                    }
+                ),
+            ),
             # Records and Users are ours: the acceptance records of CAP 562 C-90
             # and the accounts of REQ-005 (Decisions.md, Interface).
             Item(
@@ -490,7 +745,9 @@ BOARD: tuple[Group, ...] = (
                 "imports",
                 tabs=(
                     Tab("Import", "imports", ours=True),
-                    Tab("Records Export", "records_export", ours=True),
+                    Tab(
+                        "Records Export", "records_export", ours=True, action=Action.EXPORT_RECORDS
+                    ),
                     Tab("Problem Log", "problem_log", ours=True),
                 ),
                 inside=frozenset(
@@ -530,14 +787,53 @@ BOARD: tuple[Group, ...] = (
     Group(
         "Commercial",
         (
-            Item("Marketplace"),
-            Item("Enquiries and Quotes", tabs=_tabs("Enquiries", "Quotes")),
+            Item(
+                "Marketplace",
+                "marketplace",
+                inside=frozenset(
+                    {
+                        "marketplace_listing",
+                        "prepare_outgoing_enquiry",
+                        "outgoing_enquiry",
+                        "mark_enquiry_sent",
+                    }
+                ),
+            ),
+            Item(
+                "Enquiries and Quotes",
+                "enquiries",
+                tabs=(Tab("Enquiries", "enquiries"), Tab("Quotes", "quotes")),
+                inside=frozenset(
+                    {
+                        "record_enquiry",
+                        "enquiry",
+                        "reply_enquiry",
+                        "close_enquiry",
+                        "write_quote",
+                        "quote",
+                        "accept_quote",
+                        "decline_quote",
+                    }
+                ),
+            ),
             Item(
                 "Customers",
                 "customers",
                 inside=frozenset({"add_customer", "customer", "change_customer"}),
             ),
-            Item("Invoices"),
+            Item(
+                "Invoices",
+                "invoices",
+                inside=frozenset(
+                    {
+                        "invoice",
+                        "raise_invoice",
+                        "record_payment",
+                        "void_invoice",
+                        "withdraw_payment",
+                    }
+                ),
+            ),
         ),
     ),
     Group(
@@ -559,10 +855,12 @@ BOARD: tuple[Group, ...] = (
                         "set_lead_times",
                         "set_reweigh_threshold",
                         "set_deferral_limits",
+                        "commercial_settings",
+                        "change_commercial_settings",
                     }
                 ),
             ),
-            Item("Help"),
+            Item("Help", "help"),
         ),
     ),
 )
@@ -632,6 +930,8 @@ def shown(
 
 def navigation(request: HttpRequest) -> dict[str, object]:
     """Give every page its sidebar, its breadcrumb and its section tabs."""
+    from airworthiness_plus.commercial.marketplace import available
+
     user = request.user
     if not isinstance(user, User):
         return {"page_title": "Sign In", "display": []}
@@ -657,6 +957,7 @@ def navigation(request: HttpRequest) -> dict[str, object]:
                     icon(item.label),
                 )
                 for item in items
+                if item.address != "marketplace" or available(request)
             ],
         )
         for label, items in shown(
@@ -672,8 +973,9 @@ def navigation(request: HttpRequest) -> dict[str, object]:
     ]
     tabs: list[tuple[Tab, bool]] = []
     # One tab is no choice of views, so it is not shown.
-    if found and len(found[1].tabs) > 1 and address in {tab.address for tab in found[1].tabs}:
-        tabs = [(tab, tab.address == address) for tab in found[1].tabs]
+    available_tabs = [tab for tab in found[1].tabs if user.may(tab.action)] if found else []
+    if len(available_tabs) > 1 and address in {tab.address for tab in available_tabs}:
+        tabs = [(tab, tab.address == address) for tab in available_tabs]
     # The title of a page that names none of its own: its view, or its section
     # (WCAG 2.2 SC 2.4.2, REQ-393). A page with its own title block overrides it.
     current = [tab.label for tab, chosen in tabs if chosen]
@@ -681,6 +983,10 @@ def navigation(request: HttpRequest) -> dict[str, object]:
     return {
         "sidebar": entries,
         "sidebar_foot": sidebar_foot,
+        "sidebar_addresses": {
+            item.address for _, items in entries for item, _, _ in items if item.address
+        }
+        | {item.address for item, _, _ in sidebar_foot if item.address},
         "place": found,
         "section_tabs": tabs,
         "page_title": title,

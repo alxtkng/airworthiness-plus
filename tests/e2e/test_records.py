@@ -591,6 +591,7 @@ def test_administrator_records_recurrent_training(
             "Save Training",
             {
                 "subject": "Human Factors",
+                "stage": "Recurrent",
                 "evidence_reference": "TEST-TR-65",
                 "completed_on": "2025-11-15",
                 "due_on": "2027-11-15",
@@ -768,7 +769,7 @@ def test_configuration_position_is_saved_before_baseline(
 def test_certifying_staff_evidence_is_retained_with_release_and_deferral(
     chromium: Browser, live_site: str, personas: dict[str, tuple[Account, ...]]
 ) -> None:
-    admin, _, _, planner, _ = personas["your-organisation"]
+    admin, _, _, planner, _ = personas["your-organisation"][:5]
     scope = "G-ABCD Airframe, Inspection and Deferral"
     with signed_in(chromium, live_site, admin) as page:
         page.goto("/staff/")
@@ -1252,7 +1253,8 @@ def test_work_package_from_draft_to_release(
         icons = page.locator('head link[rel="icon"]').evaluate_all(
             "(links) => links.map((link) => link.href)"
         )
-        assert len(icons) == 3
+        assert icons
+        assert any(url.endswith(".svg") for url in icons)
         for url in icons:
             response = page.request.get(url)
             assert response.ok

@@ -63,6 +63,7 @@ from airworthiness_plus.imports.layouts import CERTIFICATES
 from airworthiness_plus.imports.models import LoadKind
 from airworthiness_plus.logistics import services as logistics_services
 from airworthiness_plus.logistics.models import SubcontractorOutcome, Supplier
+from airworthiness_plus.maintenance_data import queries as data_queries
 from airworthiness_plus.maintenance_data import services as data_services
 from airworthiness_plus.maintenance_data.models import Kind
 from airworthiness_plus.organisations.models import Approval, ApprovalType
@@ -71,7 +72,7 @@ from airworthiness_plus.planning import services as planning_services
 from airworthiness_plus.programme import services as programme_services
 from airworthiness_plus.programme.models import Basis
 from airworthiness_plus.releases import services as release_services
-from airworthiness_plus.releases.models import IssuedBy
+from airworthiness_plus.releases.models import IssuedBy, Release
 from airworthiness_plus.reviews import services as review_services
 from airworthiness_plus.sample import goods_in, phase1, suppliers, tools
 from airworthiness_plus.staffing import dispatch, roster
@@ -123,7 +124,10 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
     """The sample fleet with at least one record of every type."""
     from airworthiness_plus.people import services as people_services
     from airworthiness_plus.people.models import StaffGroup
+    from airworthiness_plus.sample import documentation, reading
 
+    documentation.add(sample.ours, sample.administrator)
+    reading.add(sample.ours, sample.administrator)
     with working_for(sample.ours.id, sample.administrator.id):
         engineer = people_services.add_person(
             organisation=sample.ours,
@@ -282,6 +286,12 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
             revision="[Revision 1]",
             revision_date=date(2025, 1, 1),
         )
+        query = data_queries.add_query(
+            data, safety_reference="SR-2026-042", subject="Sample data query", raised_on=TODAY
+        )
+        data_queries.follow_up(
+            query, kind="Author Notified", dated=TODAY, evidence="Synthetic letter"
+        )
         data_services.add_revision(data, revision="[Revision 2]", revision_date=date(2026, 1, 1))
         data_services.record_check(
             data,
@@ -383,7 +393,7 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
             critical=True,
         )
     with working_for(sample.ours.id, sample.administrator.id):
-        from airworthiness_plus.organisations import approvals
+        from airworthiness_plus.organisations import approvals, scope
 
         approvals.record(
             sample.ours,
@@ -391,6 +401,44 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
             reference="[Part-145 Reference]",
         )
         approval = Approval.objects.get(approval=ApprovalType.PART_145)
+        from airworthiness_plus.organisations.models import ChangeCategory, OrganisationChange
+        from airworthiness_plus.oversight.models import AuthorityAudit, AuthorityFinding
+
+        audit = AuthorityAudit.objects.create(
+            organisation=sample.ours,
+            approval=approval,
+            title="Sample Audit",
+            audited_on=date(2026, 11, 2),
+            report_reference="Sample CAA Report",
+        )
+        AuthorityFinding.objects.create(
+            organisation=sample.ours,
+            audit=audit,
+            reference="Sample-F1",
+            title="Sample Finding",
+            level="Level 2",
+            raised_on=date(2026, 11, 2),
+            due_on=date(2026, 12, 2),
+            owner=sample.lucy.person,
+        )
+
+        OrganisationChange.objects.create(
+            organisation=sample.ours,
+            approval=approval,
+            title="Exposition Revision",
+            category=ChangeCategory.OWN,
+            basis="Exposition Change Procedure",
+            made_on=date(2026, 11, 9),
+            procedure_due_on=date(2026, 11, 23),
+        )
+        scope.add_line(
+            approval,
+            scope_class="Aircraft",
+            rating="Piper PA-28 Series (Lycoming)",
+            maintenance=scope.YES,
+            management=scope.NOT_APPLICABLE,
+            review=scope.NO,
+        )
         demand = staffing_services.record_demand(
             actor=sample.planner,
             approval=approval,
@@ -476,7 +524,161 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
             stage="Cable to Inspect",
             parts="Cable Checked In",
         )
+    with working_for(sample.ours.id, sample.planner.id):
+        # Phase 10 (REQ-741, REQ-742): a data inaccuracy report under the Part-145 approval.
+        from airworthiness_plus.approval_procedures import services as procedures
+
+        procedures.record_external_team(
+            sample.ours,
+            team="[Inspection Team]",
+            facility="[Hangar]",
+            scope="[Inspection Work Order]",
+            engaged_by="Host Organisation",
+            release_basis="Host Organisation Approval",
+            hazards="[Concurrent Work Hazard]",
+            controls="[Briefing and Configuration Control]",
+            arrangements="[Host Release Procedure]",
+            dated=date(2026, 11, 16),
+            by=Person.objects.get(full_name="Sam Patel"),
+        )
+        inaccuracy = procedures.report_inaccuracy(
+            sample.ours,
+            data_set=data_set,
+            revision="[Revision]",
+            location="Chapter 27",
+            problem="Ambiguous",
+            description="Two tensions for one temperature band",
+            effect="Task held",
+            found_on=date(2026, 11, 16),
+            found_by=Person.objects.get(full_name="Sam Patel"),
+            safety_report="SR-2026-015",
+        )
+        procedures.follow_up_inaccuracy(
+            inaccuracy,
+            kind="Notified to the Author",
+            dated=date(2026, 11, 17),
+            by=Person.objects.get(full_name="Sam Patel"),
+            detail="Technical query to the author",
+        )
+        concession = procedures.record_concession(
+            sample.ours,
+            title="[Record Control]",
+            procedure="[Exposition Procedure]",
+            justification="[Building Work]",
+            conditions="[Access Control]",
+            compliance="[Compliance Review]",
+            dated=date(2026, 11, 14),
+            valid_from=date(2026, 11, 15),
+            valid_to=date(2026, 11, 19),
+            by=Person.objects.get(full_name="Sam Patel"),
+        )
+        procedures.progress_concession(
+            concession,
+            kind="Internally Validated",
+            dated=date(2026, 11, 15),
+            by=Person.objects.get(full_name="Sam Patel"),
+            evidence="[Validation Reference]",
+        )
+        approvals.record(
+            sample.ours, approval=ApprovalType.PART_CAMO, reference="[Part-CAMO Reference]"
+        )
+        design = procedures.record_design(
+            sample.ours,
+            title="[Repair Design]",
+            category="Repair",
+            revision="[Drawing Issue 1]",
+            applicability=ejkl.registration,
+            aircraft=ejkl,
+            documents="[Design Analysis]",
+            dated=date(2026, 11, 14),
+            by=Person.objects.get(full_name="Sam Patel"),
+        )
+        procedures.progress_design(
+            design,
+            kind="Accepted for Submission",
+            dated=date(2026, 11, 15),
+            by=Person.objects.get(full_name="Sam Patel"),
+            evidence="[Acceptance Reference]",
+        )
     baseline_for_the_export(sample, fleet)
+    # Phase 4.5 Logistics (REQ-460 to REQ-467): the board samples, with a quarantine store.
+    from airworthiness_plus.logistics import stores as stores_service
+    from airworthiness_plus.sample import logistics_close_out
+
+    with working_for(sample.ours.id, sample.lucy.id):
+        stores_service.add_location(
+            sample.ours,
+            name="[Secure Quarantine Store]",
+            kind="Quarantine",
+            holds_components=True,
+            holds_standard_parts=False,
+            holds_materials=False,
+            secure=True,
+        )
+    assert logistics_close_out.add_quarantine(sample.ours, sample.administrator) == 5
+    assert logistics_close_out.add_tooling(sample.ours, sample.administrator) == 4
+    from airworthiness_plus.logistics import quarantine
+    from airworthiness_plus.logistics.quarantine_models import QuarantineResponsibility
+
+    with working_for(sample.ours.id, sample.lucy.id):
+        access = QuarantineResponsibility.objects.filter(person_name="Sam Patel").get()
+        quarantine.end_responsibility(access, ends_on=TODAY, reason="[Handover to Line]")
+    # Phase 4.5 procedures: a permit to fly and what followed it (REQ-468 to REQ-474).
+    from airworthiness_plus.sample import procedures as sample_procedures
+
+    assert sample_procedures.add_permits(sample.ours, sample.administrator) == 1
+    assert sample_procedures.add_fabrication(sample.ours, sample.administrator) == 1
+    assert sample_procedures.add_equipment_lists(sample.ours, sample.administrator) == 1
+    from airworthiness_plus.defects import services as defect_services
+    from airworthiness_plus.equipment_lists import services as list_services
+    from airworthiness_plus.equipment_lists.models import EquipmentItem
+
+    with working_for(sample.ours.id, sample.lucy.id):
+        deferred = defect_services.record_defect(
+            fleet["G-BXYZ"],
+            title="[Export Landing Light]",
+            found_on=date(2026, 11, 10),
+            chapter=33,
+            system="Lights",
+            decision="Deferred",
+            decided_on=date(2026, 11, 10),
+            basis="Pilot-in-Command, Minimum Equipment List",
+            data_limit_on=date(2026, 11, 20),
+        )
+        list_services.link_deferral(
+            deferred, item=EquipmentItem.objects.get(chapter=33), evidence="[Technical Log Page]"
+        )
+    # A maintenance check flight and its result (REQ-484 to REQ-488).
+    from airworthiness_plus.check_flights import services as flight_services
+    from tests.test_check_flights import incomplete
+
+    with working_for(sample.ours.id, sample.lucy.id):
+        cdef = Aircraft.objects.get(pk=fleet["G-CDEF"].pk)
+        check = flight_services.plan(
+            sample.ours,
+            aircraft=cdef,
+            scenario="Maintenance Data Requires a Flight Before Completion",
+            reason="[Export Trim Check]",
+            data_reference="[Reference]",
+            limitations="Day Only",
+            after_flight="Complete and Release",
+            planned_on=date(2026, 11, 14),
+            release=incomplete(cdef),
+        )
+        flight_services.record_result(
+            check, flown_on=date(2026, 11, 14), outcome="Not Satisfactory", findings="Trim Heavy"
+        )
+    # The technical log system and the details of a flight (REQ-489 to REQ-494).
+    from airworthiness_plus.defects.technical_log import record_current_release
+    from airworthiness_plus.sample import procedures as sample_procedures
+
+    with working_for(sample.ours.id, sample.lucy.id):
+        sample_procedures.add_technical_log(sample.ours, sample.lucy)
+        release = Release.objects.filter(work__aircraft=cdef).order_by("issued_on", "pk").first()
+        assert release is not None
+        record_current_release(
+            cdef, release=release, source_reference="[Sample Technical Log Section 2]"
+        )
     return fleet
 
 
@@ -538,10 +740,93 @@ def test_every_type_of_record_is_in_the_export() -> None:
     assert set(exported) == with_history
 
 
+def exercise_licence_records(sample: Sample) -> None:
+    from airworthiness_plus.licensing import services
+    from airworthiness_plus.licensing.models import (
+        AircraftGroup,
+        DesignationRole,
+        Examiner,
+        ProgrammeKind,
+    )
+    from airworthiness_plus.people.models import Person
+    from airworthiness_plus.sample import licensing
+
+    assert licensing.add(sample.ours, sample.administrator) > 0
+    with working_for(sample.ours.id, sample.administrator.id):
+        trainee = Person.objects.get(full_name="Ellie Ward")
+        mentor = Person.objects.get(full_name="Chris Moore")
+        assessor = Person.objects.get(full_name="Sam Patel")
+        rating = "Sample group 3 aeroplane"
+        on = date(2026, 11, 12)
+        services.record_type_course(
+            trainee,
+            type_rating=rating,
+            category="B1.2",
+            aircraft_group=AircraftGroup.GROUP_3,
+            provider="Sample training organisation",
+            theory_starts_on=on,
+            theory_ends_on=on,
+        )
+        services.record_type_examination(
+            trainee,
+            type_rating="Another sample aeroplane",
+            category="B1.2",
+            aircraft_group=AircraftGroup.GROUP_3,
+            sat_on=on,
+            examiner=Examiner.AUTHORITY,
+            examining_organisation="",
+            examiner_independent=True,
+            passed=True,
+            report_reference="Sample report",
+        )
+        services.set_training_rules(sample.ours.id)
+        for person, role in [
+            (mentor, DesignationRole.MENTOR),
+            (assessor, DesignationRole.ASSESSOR),
+        ]:
+            services.designate(person, role=role, designated_on=on, reference="Sample exposition")
+        programme = services.start_programme(
+            trainee,
+            kind=ProgrammeKind.ON_THE_JOB,
+            type_rating=rating,
+            category="B1.2",
+            reference="Sample programme",
+            tasks_required=1,
+            location="Sample hangar",
+            mentor=mentor,
+            assessor=assessor,
+        )
+        task = services.record_task(
+            programme,
+            done_on=on,
+            aircraft_registration="G-EJKL",
+            task="Wheel check",
+            job_card="Sample card",
+            supervisor=mentor,
+        )
+        services.countersign_task(task, countersigned_on=on, supervision_confirmed=True)
+        services.recommend(programme, recommended_on=on)
+        services.record_final_assessment(
+            programme, assessed_on=on, passed=True, diversity_confirmed=True, candidate_signed=True
+        )
+
+
 def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
     sample: Sample, fleet: dict[str, Aircraft], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """REQ-135. Every type of record, compared with the database, with its whole history."""
+    from uuid import uuid4
+
+    from airworthiness_plus.commercial import marketplace
+    from airworthiness_plus.commercial import services as commercial_services
+    from airworthiness_plus.commercial.invoices import raise_invoice, record_payment
+    from airworthiness_plus.commercial.models import InvoiceKind, Method, Source
+    from airworthiness_plus.commercial.quotes import Line, write_quote
+    from airworthiness_plus.people.models import RecurrentTraining
+    from airworthiness_plus.releases.models import Release
+    from airworthiness_plus.sample import competency, training
+    from airworthiness_plus.training import services as training_services
+    from airworthiness_plus.training.models import AssessmentStandard, Subject
     from tests.test_calibration import (
         certificate,
         complete_results,
@@ -552,6 +837,77 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
     )
     from tests.test_tool_custody import exercise_custody, exercise_release, grant, make_job
     from tests.test_tool_impact import search_fields
+
+    training.add(sample.ours, sample.administrator)
+    competency.add(sample.ours, sample.administrator)
+    with working_for(sample.ours.id, sample.administrator.id):
+        AssessmentStandard.objects.create(organisation=sample.ours, minimum=6)
+        RecurrentTraining.objects.create(
+            organisation=sample.ours,
+            person=sample.planner.person,
+            subject="Earlier Workshop Course",
+            completed_on=date(2025, 3, 1),
+            evidence_reference="TEST-ARCHIVE",
+        )
+        training_services.set_cycle(
+            sample.ours,
+            subject=Subject.HUMAN_FACTORS,
+            first_due_months=6,
+            interval_months=24,
+            required_for=[],
+        )
+    exercise_licence_records(sample)
+    with working_for(sample.ours.id, sample.lucy.id):
+        marketplace.prepare(
+            sample.ours,
+            {
+                "key": str(uuid4()),
+                "name": "[Sample Directory Organisation]",
+                "website": "",
+                "company": "",
+                "approvals": [],
+            },
+            subject="Sample Enquiry",
+            message="Please quote for a check.",
+            aircraft=fleet["G-EJKL"],
+            submission=uuid4(),
+        )
+        commercial_services.change_settings(
+            sample.ours,
+            reply_working_days=3,
+            quote_valid_days=30,
+            payment_terms_days=30,
+            value_added_tax_rate=2000,
+            invoice_on_release=True,
+        )
+        commercial_services.record_enquiry(
+            sample.ours,
+            asked_for="Sample inspection",
+            name="[Prospective Customer]",
+            source=Source.REFERRAL,
+            received_on=date(2026, 11, 17),
+        )
+
+        write_quote(
+            fleet["G-EJKL"],
+            work="Sample inspection",
+            sent_on=date(2026, 11, 17),
+            lines=[Line("Labour", 12_500)],
+        )
+
+        release = Release.objects.filter(work__aircraft__customer__isnull=False).first()
+        assert release is not None
+        invoice = raise_invoice(
+            sample.ours,
+            kind=InvoiceKind.RELEASED_WORK,
+            release=release,
+            work=release.maintenance,
+            raised_on=release.issued_on,
+            lines=[Line("Sample labour", 12500)],
+        )
+        record_payment(
+            invoice, received_on=invoice.raised_on, amount=15000, method=Method.BANK_TRANSFER
+        )
 
     card, user = make_job(sample, monkeypatch, fleet["G-EJKL"])
     exercise_custody(sample, card, user)
@@ -602,6 +958,12 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
         evidence="Acknowledged in writing",
     )
     submitted(writer, case + "close/", evidence="Reviewed the source and signed follow-up")
+    from airworthiness_plus.sample import management_system, occurrences, safety
+
+    management_system.top_up(sample.ours, sample.administrator)
+    occurrences.top_up(sample.ours, sample.administrator)
+    with as_owner():
+        safety.top_up(sample.ours, sample.administrator)
     with working_for(sample.ours.id, sample.lucy.id):
         export = build(sample.ours, by=sample.lucy)
     files = opened(export.content)
@@ -614,9 +976,17 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
         omitted = (
             ["password", "second_factor_secret", "passkeys"] if one.table == "accounts_user" else []
         )
-        held = rows(one.table, column, sample.ours.id, omitted)
+        if one.table == "management_system_safetysubmission":
+            # All confidential content is withheld even from an organisation-wide export.
+            held = [
+                {"id": row["id"], "organisation_id": row["organisation_id"]}
+                for row in rows(one.table, column, sample.ours.id, [])
+            ]
+        else:
+            held = rows(one.table, column, sample.ours.id, omitted)
         # Individually seeded workflows have their own populated export tests.
         if one.table not in {
+            "maintenance_data_maintenanceboardsample",
             "logistics_stockallocation",
             "logistics_stockappointment",
             "logistics_stockappointmentwithdrawal",
@@ -1941,6 +2311,11 @@ def test_the_export_pages_follow_the_role_matrix(
     """REQ-006, threat TH-008, planned test T-SEC-011. Refusals are logged."""
     user = sample.by_role()[role]
     client = signed_in(user)
+    records_page = get(client, "/imports/")
+    assert records_page.status_code == 200
+    assert (b'href="/records-export/"' in records_page.content) == permitted(
+        user.roles, Action.EXPORT_RECORDS
+    )
     refusals = 0
     for method, path, action in addresses(fleet):
         status = call(client, method, path).status_code

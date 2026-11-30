@@ -1,5 +1,3 @@
-"""Addresses of the application."""
-
 from django.urls import URLPattern, URLResolver, path
 
 from airworthiness_plus.acceptance import views as acceptance
@@ -7,6 +5,10 @@ from airworthiness_plus.accounts import passkey_views
 from airworthiness_plus.accounts import user_views as users
 from airworthiness_plus.accounts import views as accounts
 from airworthiness_plus.aircraft import views as aircraft
+from airworthiness_plus.approval_procedures.urls import urlpatterns as approval_procedures
+from airworthiness_plus.check_flights import views as check_flights
+from airworthiness_plus.commercial import invoice_views, marketplace_views
+from airworthiness_plus.commercial import views as commercial
 from airworthiness_plus.components import views as components
 from airworthiness_plus.configuration import views as configuration
 from airworthiness_plus.contracts import views as contracts
@@ -15,16 +17,27 @@ from airworthiness_plus.dashboard import views as dashboard
 from airworthiness_plus.defects import aircraft_records, maintenance_history
 from airworthiness_plus.defects import views as defects
 from airworthiness_plus.directives import views as directives
+from airworthiness_plus.documentation import views as documentation
+from airworthiness_plus.equipment_lists import views as equipment_lists
 from airworthiness_plus.exports import views as exports
+from airworthiness_plus.fabrication import views as fabrication
+from airworthiness_plus.help import views as help_views
 from airworthiness_plus.imports import views as imports
+from airworthiness_plus.licensing.urls import urlpatterns as licensing_urls
 from airworthiness_plus.logistics import allocation_views
+from airworthiness_plus.logistics import quarantine_views as quarantine
 from airworthiness_plus.logistics import stores_views as stores
 from airworthiness_plus.logistics import views as logistics
 from airworthiness_plus.logistics.models import AllocationKind
 from airworthiness_plus.maintenance_data import views as data
+from airworthiness_plus.management_system import occurrence_views, safety_views
+from airworthiness_plus.management_system import views as management
 from airworthiness_plus.modifications import views as modifications
+from airworthiness_plus.organisations import change_views, scope_views
 from airworthiness_plus.organisations import views as settings
+from airworthiness_plus.oversight import views as oversight
 from airworthiness_plus.people import views as people
+from airworthiness_plus.permits import views as permits
 from airworthiness_plus.planning import views as planning
 from airworthiness_plus.programme import views as programme
 from airworthiness_plus.releases import views as releases
@@ -32,10 +45,13 @@ from airworthiness_plus.reviews import views as reviews
 from airworthiness_plus.staffing import dispatch_views as dispatch
 from airworthiness_plus.staffing import roster_views as roster
 from airworthiness_plus.staffing import views as staffing
+from airworthiness_plus.tooling import assessment_views as assessments
 from airworthiness_plus.tooling import calibration_views as calibration
 from airworthiness_plus.tooling import custody_views as custody
 from airworthiness_plus.tooling import impact_views as impact
 from airworthiness_plus.tooling import views as tooling
+from airworthiness_plus.training import competency_views
+from airworthiness_plus.training import views as training
 
 urlpatterns: list[URLPattern | URLResolver] = [
     path("goods-in/", logistics.goods_in, name="goods_in"),
@@ -787,4 +803,439 @@ urlpatterns: list[URLPattern | URLResolver] = [
     path("sign-in/code/", accounts.code_page, name="code"),
     path("sign-in/set-up/", accounts.set_up_page, name="set_up"),
     path("sign-out/", accounts.sign_out, name="sign_out"),
+    path("check-flights/", check_flights.check_flights, name="check_flights"),
+    path("check-flights/plan/", check_flights.plan_check_flight, name="plan_check_flight"),
+    path("check-flights/<uuid:flight_id>/", check_flights.check_flight, name="check_flight"),
+    path(
+        "check-flights/<uuid:flight_id>/result/",
+        check_flights.record_check_flight_result,
+        name="record_check_flight_result",
+    ),
+    path("permits/", permits.permits, name="permits"),
+    path("permits/conditions/add/", permits.add_flight_conditions, name="add_flight_conditions"),
+    path(
+        "permits/conditions/<uuid:conditions_id>/",
+        permits.flight_conditions,
+        name="flight_conditions",
+    ),
+    path(
+        "permits/conditions/<uuid:conditions_id>/attest/",
+        permits.attest_conformity,
+        name="attest_conformity",
+    ),
+    path(
+        "permits/attestations/<uuid:attestation_id>/issue/",
+        permits.issue_permit,
+        name="issue_permit",
+    ),
+    path("permits/<uuid:permit_id>/", permits.permit, name="permit"),
+    path("permits/<uuid:permit_id>/notice/", permits.permit_notice, name="permit_notice"),
+    path("stores/fabricated/", fabrication.fabricated_parts, name="fabricated_parts"),
+    path(
+        "stores/fabricated/scope/",
+        fabrication.list_fabrication_scope,
+        name="list_fabrication_scope",
+    ),
+    path("stores/fabricated/add/", fabrication.record_fabrication, name="record_fabrication"),
+    path("stores/fabricated/<uuid:part_id>/", fabrication.fabricated_part, name="fabricated_part"),
+    path(
+        "stores/fabricated/<uuid:part_id>/inspect/",
+        fabrication.inspect_fabricated_part,
+        name="inspect_fabricated_part",
+    ),
+    path("stores/quarantine/", quarantine.quarantine_register, name="quarantine_register"),
+    path("stores/quarantine/add/", quarantine.quarantine_add, name="quarantine_add"),
+    path("stores/quarantine/<uuid:item_id>/", quarantine.quarantine_item, name="quarantine_item"),
+    path(
+        "stores/quarantine/<uuid:item_id>/decide/",
+        quarantine.quarantine_decide,
+        name="quarantine_decide",
+    ),
+    path(
+        "stores/quarantine/<uuid:item_id>/complete/",
+        quarantine.quarantine_complete,
+        name="quarantine_complete",
+    ),
+    path(
+        "stores/quarantine/responsibilities/add/",
+        quarantine.quarantine_name,
+        name="quarantine_name",
+    ),
+    path(
+        "stores/quarantine/responsibilities/<uuid:responsibility_id>/end/",
+        quarantine.quarantine_end,
+        name="quarantine_end",
+    ),
+    path("tools/alternatives/", assessments.alternative_tooling, name="alternative_tooling"),
+    path("tools/alternatives/start/", assessments.start_alternative, name="start_alternative"),
+    path(
+        "tools/alternatives/<uuid:assessment_id>/",
+        assessments.alternative_tool,
+        name="alternative_tool",
+    ),
+    path(
+        "tools/alternatives/<uuid:assessment_id>/step/",
+        assessments.alternative_step,
+        name="alternative_step",
+    ),
+    path(
+        "tools/alternatives/<uuid:assessment_id>/decision/",
+        assessments.alternative_decision,
+        name="alternative_decision",
+    ),
+    path("tools/needs/", assessments.tooling_needs, name="tooling_needs"),
+    path("tools/needs/start/", assessments.start_evaluation, name="start_evaluation"),
+    path(
+        "tools/needs/<uuid:evaluation_id>/",
+        assessments.tooling_evaluation,
+        name="tooling_evaluation",
+    ),
+    path(
+        "tools/needs/<uuid:evaluation_id>/add/",
+        assessments.add_tooling_need,
+        name="add_tooling_need",
+    ),
+    path("defects/equipment-lists/", equipment_lists.equipment_lists, name="equipment_lists"),
+    path(
+        "defects/equipment-lists/add/",
+        equipment_lists.add_equipment_list,
+        name="add_equipment_list",
+    ),
+    path(
+        "defects/equipment-lists/<uuid:list_id>/",
+        equipment_lists.equipment_list,
+        name="equipment_list",
+    ),
+    path(
+        "defects/equipment-lists/<uuid:list_id>/notice/",
+        equipment_lists.notify_equipment_list,
+        name="notify_equipment_list",
+    ),
+    path(
+        "defects/equipment-lists/<uuid:list_id>/items/",
+        equipment_lists.add_equipment_item,
+        name="add_equipment_item",
+    ),
+    path(
+        "defects/equipment-lists/<uuid:list_id>/deferrals/",
+        equipment_lists.link_list_deferral,
+        name="link_list_deferral",
+    ),
+    path(
+        "aircraft/<uuid:aircraft_id>/technical-log/system/",
+        aircraft_records.record_technical_log_system,
+        name="record_technical_log_system",
+    ),
+    path(
+        "aircraft/<uuid:aircraft_id>/technical-log/current-release/",
+        aircraft_records.record_current_release,
+        name="record_technical_log_current_release",
+    ),
+    path(
+        "aircraft/<uuid:aircraft_id>/technical-log/flights/<uuid:flight_id>/details/",
+        aircraft_records.record_flight_detail,
+        name="record_technical_log_flight_detail",
+    ),
+    path("safety-reports/", safety_views.register, name="safety_reports"),
+    path("safety-reports/report/", safety_views.report_issue, name="report_safety_issue"),
+    path("safety-reports/<uuid:report_id>/", safety_views.detail, name="safety_report"),
+    path(
+        "safety-reports/<uuid:report_id>/assess/", safety_views.assess, name="assess_safety_report"
+    ),
+    path(
+        "safety-reports/<uuid:report_id>/feedback/",
+        safety_views.give_feedback,
+        name="safety_feedback",
+    ),
+    path("occurrence-reports/", occurrence_views.register, name="occurrences"),
+    path("occurrence-reports/add/", occurrence_views.add, name="add_occurrence"),
+    path("occurrence-reports/<uuid:report_id>/", occurrence_views.detail, name="occurrence"),
+    path(
+        "occurrence-reports/<uuid:report_id>/sendings/add/",
+        occurrence_views.add_sending,
+        name="add_occurrence_sending",
+    ),
+    path(
+        "occurrence-reports/<uuid:report_id>/follow-up/",
+        occurrence_views.follow_up,
+        name="occurrence_follow_up",
+    ),
+    path("hazard-log/", management.hazard_log, name="hazard_log"),
+    path("hazard-log/add/", management.add_hazard, name="add_hazard"),
+    path("hazard-log/<uuid:hazard_id>/", management.hazard_page, name="hazard"),
+    path(
+        "hazard-log/<uuid:hazard_id>/second-assessment/",
+        management.second_assessment,
+        name="hazard_second_assessment",
+    ),
+    path("hazard-log/<uuid:hazard_id>/endorse/", management.endorse_hazard, name="endorse_hazard"),
+    path("hazard-log/<uuid:hazard_id>/review/", management.review_hazard, name="review_hazard"),
+    path(
+        "hazard-log/<uuid:hazard_id>/actions/add/",
+        management.add_hazard_action,
+        name="add_hazard_action",
+    ),
+    path("actions/", management.actions_page, name="actions"),
+    path("actions/<uuid:action_id>/", management.action_page, name="action"),
+    path("actions/<uuid:action_id>/done/", management.action_done, name="action_done"),
+    path("actions/<uuid:action_id>/verify/", management.verify_action, name="verify_action"),
+    path("compliance-monitoring/", management.compliance_monitoring, name="compliance_monitoring"),
+    path("compliance-monitoring/cycles/add/", management.add_audit_cycle, name="add_audit_cycle"),
+    path(
+        "compliance-monitoring/cycles/<uuid:cycle_id>/audits/add/",
+        management.plan_audit,
+        name="plan_audit",
+    ),
+    path("compliance-monitoring/audits/<uuid:audit_id>/", management.audit_page, name="audit"),
+    path(
+        "compliance-monitoring/audits/<uuid:audit_id>/complete/",
+        management.complete_audit,
+        name="complete_audit",
+    ),
+    path(
+        "compliance-monitoring/audits/<uuid:audit_id>/findings/add/",
+        management.raise_finding,
+        name="raise_finding",
+    ),
+    path(
+        "compliance-monitoring/findings/<uuid:finding_id>/",
+        management.finding_page,
+        name="finding",
+    ),
+    path(
+        "compliance-monitoring/findings/<uuid:finding_id>/response/",
+        management.finding_response,
+        name="finding_response",
+    ),
+    path(
+        "compliance-monitoring/findings/<uuid:finding_id>/accept/",
+        management.accept_finding_plan,
+        name="accept_finding_plan",
+    ),
+    path(
+        "compliance-monitoring/findings/<uuid:finding_id>/verify/",
+        management.verify_finding,
+        name="verify_finding",
+    ),
+    path(
+        "compliance-monitoring/findings/<uuid:finding_id>/actions/add/",
+        management.add_finding_action,
+        name="add_finding_action",
+    ),
+    path("organisation/oversight/", oversight.oversight, name="authority_oversight"),
+    path(
+        "organisation/oversight/audits/", oversight.add_authority_audit, name="add_authority_audit"
+    ),
+    path(
+        "organisation/oversight/audits/<uuid:audit_id>/record/",
+        oversight.record_audit_evidence,
+        name="record_audit_evidence",
+    ),
+    path(
+        "organisation/oversight/audits/<uuid:audit_id>/findings/",
+        oversight.raise_authority_finding,
+        name="raise_authority_finding",
+    ),
+    path(
+        "organisation/oversight/findings/<uuid:finding_id>/response/",
+        oversight.record_authority_response,
+        name="record_authority_response",
+    ),
+    path("organisation/changes/", change_views.changes_page, name="organisation_changes"),
+    path("organisation/changes/add/", change_views.add_change, name="add_organisation_change"),
+    path(
+        "organisation/changes/<uuid:change_id>/evidence/",
+        change_views.record_change_evidence,
+        name="record_change_evidence",
+    ),
+    path(
+        "organisation/approvals/<uuid:approval_id>/privileges/",
+        scope_views.set_privileges,
+        name="set_approval_privileges",
+    ),
+    path("organisation/scope/add/", scope_views.add_line, name="add_scope_line"),
+    path(
+        "organisation/scope/<uuid:line_id>/remove/",
+        scope_views.remove_line,
+        name="remove_scope_line",
+    ),
+    path(
+        "maintenance-data/<uuid:data_set_id>/holding-basis/",
+        data.holding_basis,
+        name="holding_basis",
+    ),
+    path(
+        "maintenance-data/<uuid:data_set_id>/queries/add/",
+        data.add_data_query,
+        name="add_data_query",
+    ),
+    path("maintenance-data/queries/<uuid:query_id>/", data.data_query, name="data_query"),
+    path(
+        "maintenance-data/queries/<uuid:query_id>/follow-up/",
+        data.follow_up_query,
+        name="follow_up_query",
+    ),
+    path("notices/", documentation.notices_page, name="notices"),
+    path("notices/issue/", documentation.issue_notice, name="issue_notice"),
+    path("notices/<uuid:notice_id>/", documentation.notice_page, name="notice"),
+    path("required-reading/", documentation.required_reading, name="required_reading"),
+    path("required-reading/assign/", documentation.assign_reading, name="assign_reading"),
+    path(
+        "required-reading/<uuid:recipient_id>/acknowledge/",
+        documentation.acknowledge_reading,
+        name="acknowledge_reading",
+    ),
+    path("documents/", documentation.manuals_page, name="manuals"),
+    path("documents/add/", documentation.add_document, name="add_document"),
+    path("documents/exposition/", documentation.exposition_page, name="exposition"),
+    path("documents/<uuid:document_id>/", documentation.document_page, name="document"),
+    path(
+        "documents/<uuid:document_id>/change/",
+        documentation.change_document,
+        name="change_document",
+    ),
+    path(
+        "documents/<uuid:document_id>/revise/",
+        documentation.start_revision,
+        name="start_revision",
+    ),
+    path("revisions/", documentation.revisions_page, name="revisions"),
+    path(
+        "revisions/<uuid:revision_id>/review/",
+        documentation.put_revision_in_review,
+        name="put_revision_in_review",
+    ),
+    path(
+        "revisions/<uuid:revision_id>/draft/",
+        documentation.return_revision_to_draft,
+        name="return_revision_to_draft",
+    ),
+    path(
+        "revisions/<uuid:revision_id>/approval/",
+        documentation.record_revision_approval,
+        name="record_revision_approval",
+    ),
+    path(
+        "revisions/<uuid:revision_id>/issue/",
+        documentation.issue_revision,
+        name="issue_revision",
+    ),
+    path(
+        "revisions/<uuid:revision_id>/withdraw/",
+        documentation.withdraw_revision,
+        name="withdraw_revision",
+    ),
+    path(
+        "revisions/<uuid:revision_id>/sent/",
+        documentation.record_revision_sent,
+        name="record_revision_sent",
+    ),
+    path("training/competency/", competency_views.register, name="competency_assessments"),
+    path("training/competency/start/", competency_views.start, name="start_assessment"),
+    path("training/competency/standard/", competency_views.standard, name="assessment_standard"),
+    path(
+        "training/competency/<uuid:assessment_id>/", competency_views.detail, name="competency_form"
+    ),
+    path(
+        "training/competency/<uuid:assessment_id>/checks/",
+        competency_views.checks,
+        name="assessment_checks",
+    ),
+    path(
+        "training/competency/<uuid:assessment_id>/questions/<str:key>/",
+        competency_views.question,
+        name="assessment_question",
+    ),
+    path(
+        "training/competency/<uuid:assessment_id>/observation/",
+        competency_views.observation,
+        name="assessment_observation",
+    ),
+    path(
+        "training/competency/<uuid:assessment_id>/verdict/",
+        competency_views.verdict,
+        name="assessment_verdict",
+    ),
+    path(
+        "training/competency/<uuid:assessment_id>/candidate/",
+        competency_views.candidate,
+        name="assessment_candidate",
+    ),
+    path(
+        "training/competency/<uuid:assessment_id>/support/",
+        competency_views.measure,
+        name="assessment_support",
+    ),
+    path(
+        "training/competency/support/<uuid:measure_id>/progress/",
+        competency_views.progress,
+        name="assessment_progress",
+    ),
+    path("training/competency/ability/", competency_views.ability, name="assessment_ability"),
+    path("training/recurrent/", training.recurrent_training, name="recurrent_training"),
+    path("training/recurrent/record/", training.record_training, name="record_training"),
+    path("training/recurrent/book/", training.book_training, name="book_training"),
+    path(
+        "training/recurrent/not-required/",
+        training.record_not_required,
+        name="record_not_required",
+    ),
+    path(
+        "training/recurrent/not-required/<uuid:exemption_id>/end/",
+        training.end_not_required,
+        name="end_not_required",
+    ),
+    path(
+        "training/cycles/<str:subject>/",
+        training.change_training_cycle,
+        name="change_training_cycle",
+    ),
+    path("marketplace/", marketplace_views.marketplace_page, name="marketplace"),
+    path("marketplace/<uuid:entity_id>/", marketplace_views.listing, name="marketplace_listing"),
+    path(
+        "marketplace/<uuid:entity_id>/enquire/",
+        marketplace_views.prepare_enquiry,
+        name="prepare_outgoing_enquiry",
+    ),
+    path(
+        "marketplace/outgoing/<uuid:enquiry_id>/",
+        marketplace_views.outgoing_enquiry,
+        name="outgoing_enquiry",
+    ),
+    path(
+        "marketplace/outgoing/<uuid:enquiry_id>/sent/",
+        marketplace_views.mark_enquiry_sent,
+        name="mark_enquiry_sent",
+    ),
+    path("invoices/", invoice_views.invoice_register, name="invoices"),
+    path("invoices/raise/", invoice_views.raise_invoice, name="raise_invoice"),
+    path("invoices/<uuid:invoice_id>/", invoice_views.invoice_page, name="invoice"),
+    path(
+        "invoices/<uuid:invoice_id>/payment/", invoice_views.record_payment, name="record_payment"
+    ),
+    path("invoices/<uuid:invoice_id>/void/", invoice_views.void_invoice, name="void_invoice"),
+    path(
+        "invoices/<uuid:invoice_id>/payment/<uuid:payment_id>/withdraw/",
+        invoice_views.withdraw_payment,
+        name="withdraw_payment",
+    ),
+    path("enquiries/", commercial.enquiries_page, name="enquiries"),
+    path("enquiries/record/", commercial.record_enquiry, name="record_enquiry"),
+    path("enquiries/<uuid:enquiry_id>/", commercial.enquiry_page, name="enquiry"),
+    path("enquiries/<uuid:enquiry_id>/reply/", commercial.reply_enquiry, name="reply_enquiry"),
+    path("enquiries/<uuid:enquiry_id>/close/", commercial.close_enquiry, name="close_enquiry"),
+    path("quotes/", commercial.quotes_page, name="quotes"),
+    path("quotes/write/", commercial.write_quote, name="write_quote"),
+    path("quotes/<uuid:quote_id>/", commercial.quote_page, name="quote"),
+    path("quotes/<uuid:quote_id>/accept/", commercial.accept_quote, name="accept_quote"),
+    path("quotes/<uuid:quote_id>/decline/", commercial.decline_quote, name="decline_quote"),
+    path("settings/commercial/", commercial.commercial_settings, name="commercial_settings"),
+    path(
+        "settings/commercial/change/",
+        commercial.change_commercial_settings,
+        name="change_commercial_settings",
+    ),
+    path("help/", help_views.help_page, name="help"),
+    *approval_procedures,
 ]
+urlpatterns += licensing_urls

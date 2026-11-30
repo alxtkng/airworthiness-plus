@@ -1,10 +1,51 @@
 {% extends "base.html" %}
+{% load writing %}
 {% block title %}Technical Log · {{ aircraft.registration }}{% endblock %}
 {% block content %}
 <h1>{{ aircraft.registration }}</h1>
 <p>{{ aircraft.type_rating }}</p>
 {% include "interface/aircraft_tabs.html" with active="Technical Log" %}
 {% if may_record %}<p><a href="{% url 'record_technical_log_flight' aircraft.id %}">Record a Flight</a></p>{% endif %}
+<h2>Operator and Technical Log System</h2>
+{% if log.system %}
+<dl>
+<dt>Operator Name and Address</dt><dd>{{ log.system.operator }}</dd>
+<dt>Why There Is a Technical Log</dt><dd>{{ log.system.basis }}</dd>
+<dt>Technical Log System Reference</dt><dd>{{ log.system.reference }}</dd>
+<dt>Effective From</dt><dd>{{ log.system.effective_on|long_date }}</dd>
+{% if log.approval_needed %}
+<dt>Civil Aviation Authority Approval of the Initial Issue</dt><dd>{{ log.system.approval_reference }}, {{ log.system.approved_on|long_date }}</dd>
+<dt>Exposition Procedure for Amendments</dt><dd>{{ log.system.amendment_procedure }}</dd>
+{% endif %}
+</dl>
+{% else %}
+<p>No Technical Log System Recorded</p>
+{% endif %}
+{% if may_record_system %}<p><a href="{% url 'record_technical_log_system' aircraft.id %}">Record the Technical Log System</a></p>{% endif %}
+<h2>Current Certificate of Release to Service</h2>
+{% if log.release %}
+<p>{{ log.release.release.reference }}, issued {{ log.release.release.issued_on|long_date }}{% if log.release.release.incomplete %}. Limitations: {{ log.release.release.limitations }}{% endif %}</p>
+<p>Technical Log Source Reference · {{ log.release.source_reference }}</p>
+{% else %}
+<p>No Current Aircraft Certificate Identified in the Technical Log</p>
+{% endif %}
+{% if may_record_system %}<p><a href="{% url 'record_technical_log_current_release' aircraft.id %}">Record the Current Aircraft Certificate</a></p>{% endif %}
+<h2>Next Scheduled Maintenance</h2>
+<ul>
+{% for line in log.next_due %}
+<li><a href="{{ line.url }}">{{ line.item }}</a> · {{ line.due }} · {{ line.remaining }}</li>
+{% empty %}<li>Nothing Falls Due</li>
+{% endfor %}
+</ul>
+<h2>Outstanding Deferred Defects</h2>
+<ul>
+{% for defect in log.deferred %}
+<li><a href="{% url 'defect' defect.id %}">{{ defect.title }}</a> · Limit {{ defect.limit_on|long_date }}</li>
+{% empty %}<li>No Deferred Defects</li>
+{% endfor %}
+</ul>
+<h2>Maintenance Support Information</h2>
+<p>{% if log.system %}{{ log.system.support }}{% else %}No Technical Log System Recorded{% endif %}</p>
 <h2>Flights</h2>
 <ul>
 {% for flight in flights %}

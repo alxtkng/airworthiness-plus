@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}{{ flight.reason }}{% endblock %}
+{% block content %}
+<h1>{{ flight.reason }}</h1>
+<p>{{ flight.aircraft.registration }}, Maintenance Check Flight</p>
+<dl>
+<dt>Scenario</dt><dd>{{ flight.scenario }}, {{ flight.point }}</dd>
+<dt>Maintenance Data Reference</dt><dd>{{ flight.data_reference }}</dd>
+<dt>Aircraft Limitations and Effects</dt><dd>{{ flight.limitations }}</dd>
+<dt>Maintenance Actions After the Flight</dt><dd>{{ flight.after_flight }}</dd>
+{% if flight.release %}<dt>Certificate of Release to Service Before the Flight</dt><dd>{{ flight.release.reference }}, {{ flight.release.issued_on|long_date }}{% if flight.release.incomplete %}, Maintenance Not Completed{% endif %}</dd>{% endif %}
+{% if flight.permit %}<dt>Permit to Fly</dt><dd><a href="{% url 'permit' flight.permit.id %}">{{ flight.permit.reference }}</a></dd>{% endif %}
+<dt>Crew Appointed and Briefed</dt><dd>{{ flight.crew|default:"None Appointed" }}</dd>
+<dt>Planned For</dt><dd>{{ flight.planned_on|long_date }}</dd>
+<dt>Status</dt><dd>{{ status }}</dd>
+</dl>
+{% if may_record %}<p><a class="button" href="{% url 'record_check_flight_result' flight.id %}">Record the Result</a></p>{% endif %}
+<h2>Result</h2>
+{% if result %}
+<dl>
+<dt>Flown On</dt><dd>{{ result.flown_on|long_date }}</dd>
+<dt>Outcome</dt><dd>{{ result.outcome }}</dd>
+<dt>Findings and Data Obtained</dt><dd>{{ result.findings }}</dd>
+{% if result.final_release %}<dt>Certificate of Release to Service After the Flight</dt><dd>{{ result.final_release.reference }}, {{ result.final_release.issued_on|long_date }}</dd>{% endif %}
+{% if result.defect %}<dt>Defect Found</dt><dd><a href="{% url 'defect' result.defect.id %}">{{ result.defect.title }}</a></dd>{% endif %}
+</dl>
+{% else %}<p>Not Yet Flown</p>{% endif %}
+{% endblock %}

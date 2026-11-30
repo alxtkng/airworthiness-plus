@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Procedures by Approval{% endblock %}
+{% block content %}
+<h1>Procedures by Approval</h1>
+{% for approval, chapters in sections %}
+<h2>{{ approval }}</h2>
+<table aria-label="{{ approval }} Exposition Chapters">
+<thead><tr><th scope="col">Chapter</th><th scope="col">Procedure</th><th scope="col">Where Recorded</th><th scope="col">Scope and Source</th></tr></thead><tbody>
+{% for chapter in chapters %}
+<tr><td>{{ chapter.number }}</td>
+<td>{% if chapter.address %}<a href="{% url chapter.address %}">{{ chapter.title }}</a>{% else %}{{ chapter.title }}{% endif %}</td>
+<td>{{ chapter.done_by }}</td><td>{{ chapter.note }}</td></tr>
+{% endfor %}
+</tbody></table>
+{% endfor %}
+{% endblock %}

@@ -200,6 +200,11 @@ def test_the_sidebar_the_breadcrumb_and_the_tabs_say_where_a_page_is(
         "Aircraft Configuration",
         "Release to Service",
         "Contracts",
+        "Hazard Log",
+        "Safety Reports",
+        "Occurrence Reports",
+        "Compliance Monitoring",
+        "Actions",
         "Work Packages",
         "Staffing and Capacity",
         "Goods In",
@@ -208,10 +213,21 @@ def test_the_sidebar_the_breadcrumb_and_the_tabs_say_where_a_page_is(
         "Suppliers",
         "Staff",
         "Authorisations",
+        "Recurrent Training",
+        "Aircraft Maintenance Licence",
+        "Competency Assessments",
+        "Manuals and Procedures",
         "Maintenance Data",
+        "Revisions",
+        "Required Reading",
+        "Notices",
         "Approval and Scope",
+        "Changes",
+        "Oversight",
         "Records",
+        "Enquiries and Quotes",
         "Customers",
+        "Invoices",
     ]
     assert '<a href="/" aria-current="page">Aircraft</a>' in sidebar
     assert sidebar.count("aria-current") == 1
@@ -223,6 +239,9 @@ def test_the_sidebar_the_breadcrumb_and_the_tabs_say_where_a_page_is(
         "All Aircraft",
         "Airworthiness Reviews",
         "Transfers",
+        # Ours, after the board's (Decisions.md, Phase 4.5).
+        "Permits to Fly",
+        "Maintenance Check Flights",
     ]
     assert '<a href="/reviews/" aria-current="page">Airworthiness Reviews</a>' in tabs
     # A section page keeps its heading for screen readers and does not show it.

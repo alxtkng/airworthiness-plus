@@ -26,6 +26,13 @@ class Role(models.TextChoices):
     AIRWORTHINESS_REVIEW_STAFF = "Airworthiness Review Staff", "Airworthiness Review Staff"
     PLANNING_AND_RECORDS = "Planning and Records", "Planning and Records"
     READ_ONLY = "Read Only", "Read Only"
+    # The roles of the Management System (REQ-500; Decisions.md, Phase 5 Management
+    # System). Safety Manager: the persons designated to handle safety reports
+    # independently (Regulation (EU) No 376/2014 Article 6(1)). Compliance
+    # Monitoring: the Quality Manager of a Part-CAO (CAO.A.100(a)) or the Compliance
+    # Monitoring Manager of a Part-CAMO or Part-145 (CAMO.A.305(a)(4), 145.A.30(b)(2)).
+    SAFETY_MANAGER = "Safety Manager", "Safety Manager"
+    COMPLIANCE_MONITORING = "Compliance Monitoring", "Compliance Monitoring"
 
 
 class Action(Enum):
@@ -63,6 +70,19 @@ class Action(Enum):
     MOVE_STOCK = "Move Stock"
     COUNT_STOCK = "Count Stock"
     ADJUST_STOCK = "Adjust Stock From a Count"
+    RECORD_QUARANTINE = "Record Quarantine and Scrap"
+    NAME_QUARANTINE_RESPONSIBILITIES = "Name Quarantine Responsibilities"
+    RECORD_TOOLING_ASSESSMENT = "Record Tooling Assessments"
+    RECORD_FLIGHT_CONDITIONS = "Record Flight Conditions"
+    ATTEST_FLIGHT_CONDITIONS = "Attest Conformity with Flight Conditions"
+    ISSUE_PERMIT_TO_FLY = "Issue Permit to Fly"
+    RECORD_PERMIT_NOTICE = "Record Permit to Fly Notices"
+    CHANGE_FABRICATION_SCOPE = "Change Fabrication Scope"
+    RECORD_FABRICATION = "Record Fabrication"
+    RECORD_EQUIPMENT_LIST = "Record Minimum Equipment List"
+    LINK_LIST_DEFERRAL = "Link a Deferral to the Minimum Equipment List"
+    RECORD_CHECK_FLIGHT = "Record Maintenance Check Flight"
+    RECORD_TECHNICAL_LOG_SYSTEM = "Record Technical Log System"
     PLAN_WORK_PACKAGE = "Plan Work Package"
     RECORD_WORK_CARD = "Record Work Card Evidence"
     RECORD_WORK_ORDER = "Record Work Order"
@@ -74,6 +94,16 @@ class Action(Enum):
     RECORD_DIRECTIVE_COMPLIANCE = "Record Directive Compliance"
     RECORD_MAINTENANCE_DATA = "Record Maintenance Data"
     RECORD_AMENDMENT_CHECK = "Record Amendment Check"
+    MANAGE_READING = "Issue Notices and Assign Reading"
+    ACKNOWLEDGE_READING = "Acknowledge Own Reading"
+    RECORD_CONTROLLED_DOCUMENT = "Record Controlled Documents and Revisions"
+    RECORD_EXTERNAL_TEAM = "Record External Working Team"
+    PROGRESS_CONCESSION = "Record Concession Progress"
+    RECORD_CONCESSION = "Record Concession Request"
+    PROGRESS_DESIGN = "Record Design Progress"
+    RECORD_DESIGN = "Record Modification or Repair Design"
+    REPORT_DATA_INACCURACY = "Report Maintenance Data Inaccuracy"
+    FOLLOW_UP_DATA_INACCURACY = "Record Data Inaccuracy Follow-Up"
     CARRY_OUT_AIRWORTHINESS_REVIEW = "Carry Out Airworthiness Review"
     ISSUE_AIRWORTHINESS_REVIEW_CERTIFICATE = "Issue Airworthiness Review Certificate"
     EXTEND_AIRWORTHINESS_REVIEW_CERTIFICATE = "Extend Airworthiness Review Certificate"
@@ -81,6 +111,25 @@ class Action(Enum):
     ADD_TO_PROBLEM_LOG = "Add to Problem Log"
     IMPORT_RECORDS = "Import Records"
     CHECK_IMPORTED_RECORDS = "Check Imported Records"
+    RECORD_OCCURRENCE_REPORT = "Record Occurrence Report"
+    REPORT_SAFETY_ISSUE = "Report a Safety Issue"
+    ASSESS_SAFETY_REPORT = "Assess Safety Report"
+    RECORD_HAZARD = "Record Hazard"
+    RECORD_ACTION = "Record Action"
+    VERIFY_ACTION = "Verify Action"
+    RECORD_AUDIT_PROGRAMME = "Record Audit Programme"
+    RAISE_OR_VERIFY_FINDING = "Raise or Verify Finding"
+    RECORD_FINDING_RESPONSE = "Record Finding Response"
+    RECORD_TRAINING = "Record Training"
+    BOOK_TRAINING = "Book Training"
+    MANAGE_ASSESSMENTS = "Manage Competency Assessments"
+    CONDUCT_ASSESSMENT = "Conduct Assigned Assessment"
+    SET_TRAINING_CYCLES = "Set Training Cycles"
+    RECORD_LICENCE_TRAINING = "Record Licence Training Evidence"
+    DESIGNATE_TRAINING_STAFF = "Designate Mentors and Assessors"
+    RECORD_ENQUIRY = "Record Enquiry"
+    RECORD_QUOTE = "Record Quote"
+    RECORD_INVOICE = "Record Invoice"
 
 
 _ADMINISTRATOR = Role.ADMINISTRATOR
@@ -122,6 +171,19 @@ MATRIX: dict[Action, frozenset[Role]] = {
     Action.MOVE_STOCK: frozenset({_MANAGER, _RECORDS}),
     Action.COUNT_STOCK: frozenset({_MANAGER, _RECORDS}),
     Action.ADJUST_STOCK: frozenset({_MANAGER}),
+    Action.RECORD_QUARANTINE: frozenset({_MANAGER, _RECORDS}),
+    Action.NAME_QUARANTINE_RESPONSIBILITIES: frozenset({_MANAGER}),
+    Action.RECORD_TOOLING_ASSESSMENT: frozenset({_MANAGER, _RECORDS}),
+    Action.RECORD_FLIGHT_CONDITIONS: frozenset({_MANAGER, _REVIEW}),
+    Action.ATTEST_FLIGHT_CONDITIONS: frozenset({_REVIEW}),
+    Action.ISSUE_PERMIT_TO_FLY: frozenset({_REVIEW}),
+    Action.RECORD_PERMIT_NOTICE: frozenset({_MANAGER, _REVIEW}),
+    Action.CHANGE_FABRICATION_SCOPE: frozenset({_MANAGER}),
+    Action.RECORD_FABRICATION: frozenset({_MANAGER, _RECORDS}),
+    Action.RECORD_EQUIPMENT_LIST: frozenset({_MANAGER}),
+    Action.LINK_LIST_DEFERRAL: frozenset({_MANAGER, _RECORDS}),
+    Action.RECORD_CHECK_FLIGHT: frozenset({_MANAGER, _RECORDS}),
+    Action.RECORD_TECHNICAL_LOG_SYSTEM: frozenset({_MANAGER}),
     Action.PLAN_WORK_PACKAGE: frozenset({_MANAGER, _RECORDS}),
     Action.RECORD_WORK_CARD: frozenset({_MANAGER, _RECORDS}),
     Action.RECORD_WORK_ORDER: frozenset({_MANAGER, _RECORDS}),
@@ -133,6 +195,18 @@ MATRIX: dict[Action, frozenset[Role]] = {
     Action.RECORD_DIRECTIVE_COMPLIANCE: frozenset({_MANAGER, _RECORDS}),
     Action.RECORD_MAINTENANCE_DATA: frozenset({_MANAGER, _RECORDS}),
     Action.RECORD_AMENDMENT_CHECK: frozenset({_MANAGER, _RECORDS}),
+    Action.MANAGE_READING: frozenset({_ADMINISTRATOR, _MANAGER}),
+    Action.ACKNOWLEDGE_READING: frozenset(
+        {_ADMINISTRATOR, _MANAGER, _REVIEW, _RECORDS, _READ_ONLY}
+    ),
+    Action.RECORD_CONTROLLED_DOCUMENT: frozenset({_ADMINISTRATOR, _MANAGER}),
+    Action.RECORD_EXTERNAL_TEAM: frozenset({_MANAGER, _RECORDS}),
+    Action.PROGRESS_CONCESSION: frozenset({_MANAGER}),
+    Action.RECORD_CONCESSION: frozenset({_MANAGER, _RECORDS}),
+    Action.PROGRESS_DESIGN: frozenset({_MANAGER}),
+    Action.RECORD_DESIGN: frozenset({_MANAGER, _RECORDS}),
+    Action.REPORT_DATA_INACCURACY: frozenset({_MANAGER, _REVIEW, _RECORDS}),
+    Action.FOLLOW_UP_DATA_INACCURACY: frozenset({_MANAGER, _RECORDS}),
     Action.CARRY_OUT_AIRWORTHINESS_REVIEW: frozenset({_REVIEW}),
     Action.ISSUE_AIRWORTHINESS_REVIEW_CERTIFICATE: frozenset({_REVIEW}),
     Action.EXTEND_AIRWORTHINESS_REVIEW_CERTIFICATE: frozenset({_MANAGER, _REVIEW}),
@@ -140,7 +214,40 @@ MATRIX: dict[Action, frozenset[Role]] = {
     Action.ADD_TO_PROBLEM_LOG: frozenset({_ADMINISTRATOR, _MANAGER, _REVIEW, _RECORDS}),
     Action.IMPORT_RECORDS: frozenset({_MANAGER}),
     Action.CHECK_IMPORTED_RECORDS: frozenset({_MANAGER, _REVIEW, _RECORDS}),
+    Action.RECORD_TRAINING: frozenset({_ADMINISTRATOR}),
+    Action.BOOK_TRAINING: frozenset({_ADMINISTRATOR, _MANAGER, _RECORDS}),
+    Action.MANAGE_ASSESSMENTS: frozenset({_MANAGER}),
+    Action.CONDUCT_ASSESSMENT: frozenset({_MANAGER, _REVIEW}),
+    Action.SET_TRAINING_CYCLES: frozenset({_ADMINISTRATOR}),
+    Action.RECORD_LICENCE_TRAINING: frozenset({_ADMINISTRATOR, _RECORDS}),
+    Action.DESIGNATE_TRAINING_STAFF: frozenset({_ADMINISTRATOR}),
+    Action.RECORD_ENQUIRY: frozenset({_MANAGER, _RECORDS}),
+    Action.RECORD_QUOTE: frozenset({_MANAGER, _RECORDS}),
+    Action.RECORD_INVOICE: frozenset({_MANAGER, _RECORDS}),
 }
+
+# The Management System (REQ-500). Its two roles are given their own table in
+# Decisions.md, Roles and Permissions, so the lines below add to the matrix and
+# change none of it.
+_SAFETY = Role.SAFETY_MANAGER
+_COMPLIANCE = Role.COMPLIANCE_MONITORING
+MATRIX[Action.VIEW_RECORDS] = MATRIX[Action.VIEW_RECORDS] | {_SAFETY, _COMPLIANCE}
+MATRIX[Action.EXPORT_RECORDS] = MATRIX[Action.EXPORT_RECORDS] | {_SAFETY, _COMPLIANCE}
+MATRIX.update(
+    {
+        Action.RECORD_OCCURRENCE_REPORT: frozenset({_MANAGER, _REVIEW, _RECORDS, _SAFETY}),
+        Action.REPORT_SAFETY_ISSUE: frozenset(set(Role) - {_READ_ONLY}),
+        Action.ASSESS_SAFETY_REPORT: frozenset({_SAFETY}),
+        Action.RECORD_HAZARD: frozenset({_MANAGER, _REVIEW, _RECORDS, _SAFETY}),
+        Action.RECORD_ACTION: frozenset({_MANAGER, _REVIEW, _RECORDS, _SAFETY, _COMPLIANCE}),
+        Action.VERIFY_ACTION: frozenset({_SAFETY, _COMPLIANCE}),
+        Action.RECORD_AUDIT_PROGRAMME: frozenset({_COMPLIANCE}),
+        Action.RAISE_OR_VERIFY_FINDING: frozenset({_COMPLIANCE}),
+        Action.RECORD_FINDING_RESPONSE: frozenset(
+            {_MANAGER, _REVIEW, _RECORDS, _SAFETY, _COMPLIANCE}
+        ),
+    }
+)
 
 
 def permitted(roles: Iterable[str], action: Action) -> bool:

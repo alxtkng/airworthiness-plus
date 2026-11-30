@@ -12,18 +12,12 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST
 
-from airworthiness_plus.accounts.models import User
 from airworthiness_plus.accounts.permissions import requires
+from airworthiness_plus.accounts.permissions import signed_in_user as _user
 from airworthiness_plus.accounts.roles import Action
-from airworthiness_plus.customers import services
+from airworthiness_plus.customers import accounts, services
 from airworthiness_plus.customers.forms import CustomerForm
 from airworthiness_plus.customers.models import Customer
-
-
-def _user(request: HttpRequest) -> User:
-    user = request.user
-    assert isinstance(user, User)  # noqa: S101  guaranteed by ``requires``
-    return user
 
 
 @never_cache
@@ -57,6 +51,7 @@ def _customer_page(request: HttpRequest, customer: Customer, form: CustomerForm)
         "customers/customer.html",
         {
             "customer": customer,
+            "account": accounts.for_customers([customer])[customer.pk],
             "aircraft": customer.aircraft.all(),
             "contracts": Contract.objects.filter(customer=customer),
             "form": form,

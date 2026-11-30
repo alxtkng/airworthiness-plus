@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+{% if conditions %}<p>{{ conditions.aircraft.registration }}, Flight Conditions {{ conditions.approval_reference }}</p>{% endif %}
+{% if permit %}<p>{{ permit.reference }}, {{ permit.registration }}</p>{% endif %}
+<form method="post">
+{% csrf_token %}
+{% include "interface/form_fields.html" with form=form show_help=True only %}
+<p><button type="submit">{{ title }}</button></p>
+</form>
+{% endblock %}

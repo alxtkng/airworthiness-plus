@@ -13,8 +13,8 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
-from airworthiness_plus.accounts.models import User
 from airworthiness_plus.accounts.permissions import requires
+from airworthiness_plus.accounts.permissions import signed_in_user as _user
 from airworthiness_plus.accounts.roles import Action
 from airworthiness_plus.aircraft import services as aircraft_services
 from airworthiness_plus.aircraft.models import Aircraft
@@ -30,12 +30,6 @@ from airworthiness_plus.directives.forms import (
 )
 from airworthiness_plus.directives.models import Applicability, Decision, Directive, Source
 from airworthiness_rules.intervals import Interval, Reading
-
-
-def _user(request: HttpRequest) -> User:
-    user = request.user
-    assert isinstance(user, User)  # noqa: S101  guaranteed by ``requires``
-    return user
 
 
 def _interval(data: dict[str, object], prefix: str) -> Interval | None:
@@ -94,7 +88,17 @@ def status_page(request: HttpRequest, aircraft_id: uuid.UUID) -> HttpResponse:
     """The directive status of one aircraft (REQ-067)."""
     aircraft = get_object_or_404(Aircraft, pk=aircraft_id)
     lines = services.status(aircraft, aircraft_services.today())
-    return render(request, "directives/status.html", {"aircraft": aircraft, "lines": lines})
+    user = _user(request)
+    return render(
+        request,
+        "directives/status.html",
+        {
+            "aircraft": aircraft,
+            "lines": lines,
+            "may_decide": user.may(Action.DECIDE_DIRECTIVE_APPLICABILITY),
+            "may_comply": user.may(Action.RECORD_DIRECTIVE_COMPLIANCE),
+        },
+    )
 
 
 @never_cache

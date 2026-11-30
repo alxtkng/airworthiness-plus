@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Tooling Need Evaluations{% endblock %}
+{% block content %}
+<h1>Tooling Need Evaluations</h1>
+{% if may_record %}<p><a class="button" href="{% url 'start_evaluation' %}">Start an Evaluation</a></p>{% endif %}
+<h2>Evaluations by Type Rating</h2>
+<table>
+<caption>Tool Availability on {{ availability_on|long_date }}</caption>
+<thead><tr><th scope="col">Type Rating</th><th scope="col">Last Evaluated</th><th scope="col">Tasks</th><th scope="col">Held</th><th scope="col">Access Procedure</th><th scope="col">Not Yet Available</th><th scope="col">Status</th><th scope="col" data-detail>Not Yet Available</th></tr></thead>
+<tbody>
+{% for line in types %}
+<tr><td>{% if line.evaluation %}<a href="{% url 'tooling_evaluation' line.evaluation.id %}">{{ line.type_rating }}</a>{% else %}{{ line.type_rating }}{% endif %}</td>
+<td>{% if line.evaluation %}{{ line.evaluation.evaluated_on|long_date }}{% else %}Not Evaluated{% endif %}</td>
+<td>{% if line.evaluation %}{{ line.tasks }}{% endif %}</td><td>{% if line.evaluation %}{{ line.held }}{% endif %}</td><td>{% if line.evaluation %}{{ line.access }}{% endif %}</td><td>{% if line.evaluation %}{{ line.not_yet }}{% endif %}</td>
+<td>{{ line.status }}</td><td>{{ line.gaps }}</td></tr>
+{% empty %}
+<tr><td>No Type Ratings Recorded</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+{% endfor %}
+</tbody>
+</table>
+<p>Tools for day-to-day maintenance are held up to the annual or 100-hour inspection; tools used only occasionally are obtained through the access procedure (CAO.A.050(a), AMC1 CAO.A.050(a)).</p>
+{% endblock %}

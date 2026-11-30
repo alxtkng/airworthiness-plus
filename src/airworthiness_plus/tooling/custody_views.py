@@ -10,13 +10,13 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
 from airworthiness_plus.accounts.permissions import requires
+from airworthiness_plus.accounts.permissions import signed_in_user as _user
 from airworthiness_plus.accounts.roles import Action
 from airworthiness_plus.interface.forms import Form
 from airworthiness_plus.planning.models import WorkPackage
 from airworthiness_plus.tooling import custody, custody_forms
 from airworthiness_plus.tooling.custody_models import ToolIssue
 from airworthiness_plus.tooling.models import Tool
-from airworthiness_plus.tooling.views import _user
 
 
 def _tool(request: HttpRequest, tool_id: UUID) -> Tool:

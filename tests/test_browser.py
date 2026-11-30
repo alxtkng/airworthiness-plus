@@ -531,6 +531,24 @@ def searching_page() -> str:
 </main></body></html>"""
 
 
+def test_wide_tables_contain_hidden_labels_and_space_record_links() -> None:
+    """A narrow viewport keeps complete link names and separate touch targets."""
+    body = searching_page().replace(
+        "<td>Short 1</td><td>Alpha</td>",
+        '<td>Records</td><td><a href="#work">Work package</a><br>'
+        '<a href="#order">Order<span class="visually-hidden"> reference</span></a></td>',
+    )
+
+    def check(page: Page) -> None:
+        page.goto(f"{ORIGIN}/records/")
+        assert page.evaluate("document.documentElement.scrollWidth") == 320
+        for name in ("Work package", "Order reference"):
+            bounds = page.get_by_role("link", name=name).bounding_box()
+            assert bounds and bounds["height"] >= 24
+
+    in_browser({"/records/": HttpResponse(body)}, check, width=320)
+
+
 def test_a_short_table_that_asks_for_it_is_searched() -> None:
     """REQ-282. The Fleet board shows its search always. A table of 4 rows that
     asks for it has the search and the count, and is searched as a long one is."""

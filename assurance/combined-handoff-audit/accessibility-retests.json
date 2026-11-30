@@ -1,0 +1,32 @@
+[
+  {
+    "route": "/aircraft/e5609ea7-2959-44bc-ac54-4d2f5b2693aa/maintenance-history/",
+    "width_css_px": 320,
+    "original_findings": [
+      "target-size: ['td:nth-child(8) > a:nth-child(1)'] Fix any of the following:\n  Target has insufficient size (92.1px by 18px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 22px instead of at least 24px.",
+      "target-size: ['td:nth-child(8) > a:nth-child(3)'] Fix any of the following:\n  Target has insufficient size (217.3px by 18px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16.2px instead of at least 24px.",
+      "target-size: ['td:nth-child(6) > a:nth-child(1)'] Fix any of the following:\n  Target has insufficient size (239.3px by 18px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 21.6px instead of at least 24px.",
+      "target-size: ['td:nth-child(6) > a:nth-child(3)'] Fix any of the following:\n  Target has insufficient size (217.3px by 18px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 21.6px instead of at least 24px."
+    ],
+    "retest_findings": []
+  },
+  {
+    "route": "/maintenance-history/",
+    "width_css_px": 320,
+    "original_findings": [
+      "target-size: ['td:nth-child(8) > a:nth-child(1)'] Fix any of the following:\n  Target has insufficient size (92.1px by 18px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 22px instead of at least 24px.",
+      "target-size: ['td:nth-child(8) > a:nth-child(3)'] Fix any of the following:\n  Target has insufficient size (217.3px by 18px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 16.2px instead of at least 24px.",
+      "target-size: ['td:nth-child(6) > a:nth-child(1)'] Fix any of the following:\n  Target has insufficient size (239.3px by 18px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 21.6px instead of at least 24px.",
+      "target-size: ['td:nth-child(6) > a:nth-child(3)'] Fix any of the following:\n  Target has insufficient size (217.3px by 18px, should be at least 24px by 24px)\n  Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 21.6px instead of at least 24px."
+    ],
+    "retest_findings": []
+  },
+  {
+    "route": "/training/recurrent/",
+    "width_css_px": 320,
+    "original_findings": [
+      "horizontal overflow"
+    ],
+    "retest_findings": []
+  }
+]

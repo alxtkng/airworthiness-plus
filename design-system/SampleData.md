@@ -29,7 +29,8 @@ No maintenance programme, directive, maintenance data or review certificate is r
 - Controlled documents: Combined Airworthiness Exposition Revision 7 (Revision 8 in draft); Safety Policy and Objectives Issue 3, 1 June 2026, [Accountable Manager]; Company Forms Issue 12, 30 October 2026 (Issue 13 in review, Receiving Inspection Record); Human Factors Training Syllabus Issue 2, 6 January 2026; Hangar Rules and Fire Precautions Issue 4, 12 March 2026, review due 12 December 2026.
 - Required Reading, 12 staff: Exposition Revision 7 due 13 November 2026, 11 of 12, the Part-66 L2 [Name] outstanding (5 days overdue); N-2026-004 due 25 November 2026, 7 of 12; [Contract Engineer] new starter exposition reading before authorisation is issued.
 - Maintenance data: manufacturers' maintenance manuals for every type in scope, checked 2 November 2026; Grob G 115 manual amendment to check by 20 November 2026 (G-FMNO); Piper PA-38 Series manual not held, needed for G-HKLM; Lycoming and Continental service information, airworthiness directives and CAP 747 checked 16 November 2026; data query SR-2026-015 (torque value on the work card differed from the manual), to assess; G-BXYZ owner-provided supplementary type certificate instructions, confirmed current in writing 2 June 2026.
-- Notices: N-2026-004 Safety Notice, trim cable inspection from OR-2026-002, 18 November 2026; N-2026-003 Quality Notice, suspected unapproved parts from OR-2026-003, 8 November; N-2026-002 Quality Notice, engine oil batch rejected, 29 October; N-2026-001 Safety Notice, fuel drain checks from OR-2026-001, 3 March 2026.
+- Notices: N-2026-004 Safety Notice, trim cable inspection from OR-2026-002, 18 November 2026; N-2026-003 Quality Notice, suspected unapproved parts from OR-2026-003, 8 November; N-2026-002 Quality Notice, engine oil batch rejected, 29 October; N-2026-001 Safety Notice, fuel drain checks, 3 March 2026 (Notices board). The Occurrence Reports board records OR-2026-001 on 3 June 2026. The related-document attribution remains unverified.
+- Notices: N-2026-004 Safety Notice, trim cable inspection from OR-2026-002, 18 November 2026; N-2026-003 Quality Notice, suspected unapproved parts from OR-2026-003, 8 November; N-2026-002 Quality Notice, engine oil batch rejected, 29 October; N-2026-001 Safety Notice, fuel drain checks, 3 March 2026. The Notices board attributes the notice to OR-2026-001, identified on 3 June 2026. Both dates are retained. Source attribution is unverified.
 
 ## Fleet
 
@@ -244,6 +245,17 @@ Added on 27 November 2026 for the Transfers and Set Up Configuration boards. Eve
 - Actions: 9 (7 from hazards, 3 from findings, F03 also closes hazard 2026-0006).
 - Placeholders: [Contracted Maintenance Organisation], [Independent Auditor].
 
+Added on 29 November 2026 for Phase 5 (Decisions.md, Phase 5 Management System), from the Occurrence Reports, Compliance Monitoring, Actions, Hazard Log and Safety Reports boards. Values the boards do not give are made up for the sample and are to be confirmed by Alex King.
+
+- The organisation holds Part-CAO, so its compliance monitoring post is the Quality Manager (CAO.A.100(a)). The person written [Compliance Monitoring Manager] above is the sample's [Quality Manager], and the boards' Compliance Monitoring Manager is read as Quality Manager wherever they speak of this organisation. The Staff board's role and placeholder are corrected to Quality Manager and [Quality Manager]. [Independent Auditor] reports to the Quality Manager.
+- A [Safety Manager]: Management, reports to the Accountable Manager, Employed, the person designated under Regulation (EU) No 376/2014 Article 6(1). The boards name the post and no person. The person is added with the Management System part of the sample, not with the people above, so that the Staff board's 14 stay as they are. The tests give the [Safety Manager] and the [Quality Manager] sign-ins with the roles Safety Manager and Compliance Monitoring.
+- Occurrence reports, with the times the boards do not give: OR-2026-001 G-BXYZ fuel contamination found on the water drain check, identified 3 June 2026 at 09:40, sent to the Civil Aviation Authority and the owner on 4 June 2026 at 11:15, follow-up sent 1 July 2026, closed. OR-2026-003 G-FMNO suspected unapproved part, owner-supplied alternator, identified 6 November 2026 at 15:20, sent to the Civil Aviation Authority and the owner on 7 November 2026 at 10:05 (as Stores says), item quarantined, follow-up sent 18 November 2026, closed. OR-2026-002 G-DGHI stabilator trim cable frayed at the pulley, identified 14 November 2026 at 10:30, sent to the Civil Aviation Authority, the type certificate holder and the owner on 15 November 2026 at 09:00; follow-up due 14 December 2026 (30 days), Follow-Up Due.
+- Safety reports, as the Safety Reports board gives them: SR-2026-011 torque wrench without its calibration label, Near Miss, received 9 September 2026, assessed 10 September, reporter told 11 September, closed; SR-2026-012 poor hangar lighting over the inspection bay, Concern, 29 September, assessed 1 October, told 6 October, closed; SR-2026-013 fuel sample cup left in the cabin, Near Miss, G-BXYZ, 14 October, assessed 15 October, told 16 October, closed; SR-2026-014 logbook hours did not match the technical log, Hazard, 2 November, assessed 4 November into hazard 2026-0007, told 4 November; SR-2026-015 torque value on the work card differed from the maintenance manual, Error, 17 November, to assess. SR-2026-011 and SR-2026-014 were reported by [Planning and Records Name], as the Report a Safety Issue board's Your Reports shows; the others by [Certifying Staff Name], Sam Patel and Chris Moore. The reporter is seen by the Safety Manager only.
+- Hazards: the seven of the Hazard Log board, 2026-0001 to 2026-0007, with their risk now and after (severity, likelihood): 0007 (3, 4) to (3, 2); 0003 (4, 2) to (4, 1); 0005 (3, 3) to (3, 1); 0006 (2, 4) to (2, 2); 0002 (3, 2) to (3, 1); 0004 (2, 3) to (2, 1); 0001 (2, 2) to (2, 1). The board's owner Safety Manager is [Safety Manager] and Compliance Monitoring Manager is [Quality Manager]. Second assessments as the board gives them; 0007 and 0006 are not yet verified. 0002's second assessment is by [Accountable Manager].
+- Audit cycle 1 December 2025 to 30 November 2026, the ten audits of the board; the auditor of each is [Quality Manager], except the audit of the Compliance Monitoring System, by [Independent Auditor], so that the Quality Manager does not audit their own area. The person responsible for each area is taken as the Continuing Airworthiness Manager for the airworthiness areas, the Maintenance Manager for contracted maintenance, the Safety Manager for safety risk management, the Accountable Manager for staff, training and authorisations, and the Quality Manager for the compliance monitoring system.
+- Findings 2026-F01 to 2026-F05 as the board gives them, all Level 2, each due 3 months from when it was raised. F04's action was recorded done on 14 November 2026, so F04 is Awaiting Verification. F01 was verified 3 May 2026 and F02 28 July 2026, both by [Quality Manager].
+- Actions: one for each open hazard's further mitigation (7) and one for each open finding's plan (3), the action of F03 being the action of hazard 2026-0006 as well: 9 actions. Each is owned and due as its hazard or finding.
+
 ## People
 
 | Name | Role | Licence | Notes |
@@ -257,7 +269,7 @@ Added on 27 November 2026 for the Transfers and Set Up Configuration boards. Eve
 
 | [Name] | Nominated Person, Continuing Airworthiness Manager | | |
 | [Name] | Nominated Person, Maintenance Manager | | |
-| [Name] | Support Staff, Planning and Records | | Joined 1 September 2026; initial safety training due 1 March 2027 |
+| [Name] | Support Staff, Planning and Records | | Joined 1 September 2026; initial Human Factors training due 1 March 2027, booked 14 January 2027; reassessment 18 January 2027 (corrected 29 November 2026, Recurrent Training below) |
 | [Name] | Former Airworthiness Review Staff | | Left 30 June 2025 |
 
 Reporting lines: the three managers report to the Accountable Manager. Continuing Airworthiness Manager: Lucy Grant and the review [Name]. Maintenance Manager: Chris Moore, Sam Patel, the L2 [Name], [Contract Engineer] (contracted B1.2, authorisation not yet issued, cover from December 2026), Ellie Ward and the planning and records [Name]. Compliance Monitoring Manager: [Independent Auditor] (contracted). The three managers are written as role placeholders: [Continuing Airworthiness Manager], [Maintenance Manager], [Compliance Monitoring Manager].
@@ -278,6 +290,26 @@ Recency figures: experience in the last 2 years is Chris Moore 214 days, Sam Pat
 
 Training: Sam Patel completed Human Factors on 6 December 2024 and renewal is due 6 December 2026, as shown on the Recurrent Training board. The seed uses [Training Certificate] as the evidence reference; the review [Name] has Human Factors overdue. Placeholders: [Part-147 Organisation], [Training Provider], [Previous Employer], [Base], [Job Card].
 
+### Recurrent Training
+
+Added on 29 November 2026 for the Recurrent Training board (Phase 7 of the canvas build). Each completion has the evidence reference [Training Certificate] and was delivered by [Training Provider]. Today is 18 November 2026; the calendar lead time is 30 days.
+
+| Name | Human Factors | Electrical Wiring Interconnection System | Fuel Tank Safety | Continuation Training |
+|---|---|---|---|---|
+| Sam Patel | Last 6 December 2024, due 6 December 2026 | Last 22 May 2025, due 22 May 2027 | Phase 2 last 22 May 2025, due 22 May 2027 | Last 6 December 2024, due 6 December 2026 |
+| [Review Name] | Last 30 October 2024, due 30 October 2026, overdue | Not Required for Role | Not Required for Role | Not Required for Role |
+| Chris Moore | Last 14 August 2025, due 14 August 2027 | Last 14 August 2025, due 14 August 2027 | Phase 2 last 14 August 2025, due 14 August 2027 | Last 14 August 2025, due 14 August 2027 |
+| Ellie Ward | Initial 14 February 2025, due 14 February 2027 | Initial 3 March 2025, due 3 March 2027 | Phase 1 3 March 2025, Phase 2 10 November 2025, due 10 November 2027 | Not Required for Role, not certifying staff |
+| Lucy Grant | Last 9 June 2025, due 9 June 2027 | Not Required for Role | Not Required for Role | Not Required for Role |
+| [Certifying Staff Name] | Last 2 May 2025, due 2 May 2027 | Last 2 May 2025, due 2 May 2027 | Not Required for Role, ELA1 Aeroplanes, Wooden Structure | Last 2 May 2025, due 2 May 2027 |
+| [Planning and Records Name] | None yet; first due 1 March 2027, 6 months after joining on 1 September 2026 | Not Required for Role, Planning and Records | Not Required for Role, Planning and Records | Not Required for Role |
+
+- Booked: 1 December 2026, Continuation Training and Human Factors, Sam Patel; 2 December 2026, Human Factors, [Review Name]; 14 January 2027, Human Factors, [Planning and Records Name]. Each with [Training Provider].
+- Who each subject is required for, by default: Human Factors, everyone; Electrical Wiring Interconnection System and Fuel Tank Safety, Certifying Staff and Other Staff; Continuation Training, Certifying Staff. A person of another group shows Not Required for Role; a person of a required group shows it only where it is recorded, with the reason.
+- The other people of the sample have no training recorded and show Not Recorded, or the date 6 months from joining where a day of joining is recorded.
+- Corrected 29 November 2026, Chris Moore's Fuel Tank Safety: the board gave Phase 2 last 20 March 2025, due 20 March 2027, while his other training and the Authorisations board's recurrent training due date are 14 August 2027. Taken as 14 August 2025, due 14 August 2027, so that the Authorisations board holds.
+- Corrected 29 November 2026, the planner's dates: the People table gave "initial safety training due 1 March 2027"; the Assessment board books the initial Human Factors course for 14 January 2027 and reassesses on 18 January 2027; the Competency Assessments board gives the support measure no date ("Until Reassessed"). Taken: Human Factors first due 1 March 2027 (AMC4 145.A.30(e), 6 months from joining), course booked 14 January 2027, reassessment 18 January 2027, after the course, and the support measure Working Under Supervision runs until that day. The Recurrent Training board does not list the planner; the system lists everyone.
+
 Roles are written in full: Continuing Airworthiness Manager, Compliance Monitoring Manager, Safety Manager, Maintenance Manager.
 
 Added on 24 November 2026 for the person records, from the Staff board:
@@ -287,7 +319,7 @@ Added on 24 November 2026 for the person records, from the Staff board:
 | [Accountable Manager] | Accountable Manager | Management | | Employed | | Administrator |
 | [Continuing Airworthiness Manager] | Continuing Airworthiness Manager | Management | Accountable Manager | Employed | | None |
 | [Maintenance Manager] | Maintenance Manager | Management | Accountable Manager | Employed | | None |
-| [Compliance Monitoring Manager] | Compliance Monitoring Manager | Management | Accountable Manager | Employed | | None |
+| [Quality Manager] | Quality Manager | Management | Accountable Manager | Employed | | None |
 | Lucy Grant | Airworthiness Review Staff | Airworthiness Review Staff | Continuing Airworthiness Manager | Employed | | Airworthiness Review Staff, Continuing Airworthiness Manager |
 | [Review Name] | Airworthiness Review Staff | Airworthiness Review Staff | Continuing Airworthiness Manager | Employed | | Airworthiness Review Staff |
 | [Planning and Records Name] | Planning and Records | Other Staff | Maintenance Manager | Employed | | Planning and Records |
@@ -296,7 +328,7 @@ Added on 24 November 2026 for the person records, from the Staff board:
 | [Certifying Staff Name] | Certifying Staff | Certifying Staff | Maintenance Manager | Contracted | Part-66 L2 | None |
 | [Contract Engineer] | Certifying Staff | Certifying Staff | Maintenance Manager | Contracted | Part-66 B1.2 | None |
 | Ellie Ward | Mechanic, Trainee | Other Staff | Maintenance Manager | Employed | Working Toward Part-66 B1.2 | None |
-| [Independent Auditor] | Auditor | Other Staff | Compliance Monitoring Manager | Contracted | | None |
+| [Independent Auditor] | Auditor | Other Staff | Quality Manager | Contracted | | None |
 | [Read Only Name] | | Other Staff | | Employed | | Read Only |
 | [Former Review Name] | Airworthiness Review Staff | Airworthiness Review Staff | | Employed | | None |
 
@@ -337,3 +369,123 @@ Service Providers shows C07 despatched with an expected return of 28 November an
 For a fictitious custody journey, issue a before-use adapter to a named person on an issued test package with a pinned approval. Record an inspection, its single use and a return to quarantine. Attach signed clearance and reconciliation evidence to the test release. The earlier 0142 chronology and the balancing kit conditions remain sourced as recorded.
 
 The marked sample also retains the reported 0142 work claims for G-FMNO (14 May), G-BXYZ (2 August) and G-ABCD (disputed 12 September), with their sources and gaps. These entries require review before technical disposition. A report of a recheck or re-torque needs its own signed evidence and any required logbook, release or notification links.
+
+## Quarantine and Scrap
+
+Added on 29 November 2026 for the Quarantine and Scrap board (Phase 4.5). Every day marked on the board is the board's; the identities are placeholders.
+
+| Item | Class | Reason | Since | Decision | Decided By | Status |
+|---|---|---|---|---|---|---|
+| Alternator, owner supplied for G-FMNO (RX-004) | Unserviceable | No Information to Determine Status or Eligibility (ML.A.504(a)(3)): Suspected Unapproved Part, CAA Form 1 Does Not Match | 6 November 2026 | Store, Held for the Civil Aviation Authority, 7 November 2026 | Chris Moore | Held in Secure Area |
+| Magneto, found in Bay A at the stock check | Unserviceable | No Information to Determine Status or Eligibility: No Release Document | 9 November 2026 | Maintain, To [Engine Overhaul Organisation] for Inspection and CAA Form 1, 10 November 2026 | Chris Moore | Awaiting Despatch |
+| Stabilator Trim Cable, removed from G-DGHI, WP-2026-046 | Unsalvageable | Non-Repairable Defect or Malfunction: Frayed at Pulley | 15 November 2026 | Store, Retained for OR-2026-002 Follow-Up, 16 November 2026 | Chris Moore | Held in Secure Area |
+| Propeller Spinner, removed from G-CDEF, WP-2026-043 | Unsalvageable | Non-Repairable Defect or Malfunction: Cracked | 2 November 2026 | Mutilate, 2 November 2026; Cut Into Several Pieces, 6 November 2026 | Chris Moore | Mutilated |
+| Main Tyre, removed from G-ABCD, pilot-owner maintenance | Unsalvageable | Non-Repairable Defect or Malfunction: Worn Beyond Limit | 22 October 2026 | Mutilate, Owner Agreed, 23 October 2026; Bead and Sidewall Cut Through, 23 October 2026 | Chris Moore | Mutilated |
+
+- Responsibilities, each from 1 January 2026 (made up), under Exposition C.3: Chris Moore for the decision on unserviceable components, for unsalvageable components and their final disposal, and for access to the quarantine store; Sam Patel for access to the quarantine store. Every item is in [Secure Quarantine Store].
+- Corrected on 29 November 2026: the board has Sam Patel decide the spinner's mutilation. The board names Chris Moore as the person for unsalvageable disposal, as this file's Stores roles do, so the sample has Chris Moore decide it.
+- Returned to Supplier is read from Goods In: the first trim cable assembly (15 November 2026) and the engine oil (29 October 2026). The board's Replaced and Credited are not recorded.
+
+## Alternative Tooling and Tooling Need Evaluations
+
+Added on 29 November 2026 for the Alternative Tooling and Tooling Need Evaluations boards (Phase 4.5).
+
+- Assessments, each by Chris Moore under Part-CAO: 2026-A01 Brake Lining Riveting Tool 0302, Rejected at Validation, Named Tool Bought Instead; 2026-A02 Wheel Bearing Puller 0303, Released; 2026-A03 Magneto Timing Indicator 0304, In Progress, Validation, Technical Specification 2026-TS-03, bought from [Parts Distributor] on 3 November 2026.
+- Corrected on 29 November 2026: the board's 2025-A01 is 2026-A01, and its acceptance and release days (June 2026, 10 November 2026) are 18 November 2026. The tool register's sample delegations start on 18 November 2026, so no tool can be registered, and so accepted, before that day. The three tools 0302, 0303 and 0304 are added to the register on that day. 2026-A02 was listed in the exposition on 18 November 2026, so the Civil Aviation Authority is told by 3 December 2026 (CAO.A.105(b), 15 days).
+- Evaluation: Piper PA-28 Series (Lycoming), 10 November 2026, by Chris Moore. The six tasks whose tools the register's sample holds: Fastener Torque (0142, Held), Jacking with the adapter (0301, Held), Jacking with the jack (0210, segregated, so Held, Unserviceable), Main Wheel Bearing Removal (2026-A02, Alternative Tool), Magneto Timing (2026-A03, Not Yet Available), Propeller Dynamic Balance (Access Procedure, Loan From [Propeller Organisation]). By hand: 6 tasks, 3 held, 1 by access, 2 not yet available, Gap. The board's compression tester, cable tensiometer and tyre pressure gauge (0170, 0175, 0151) are not in the register's sample, and the board's other type ratings are not evaluated in the sample, so they show Not Evaluated.
+
+## Permits to Fly
+
+Added on 29 November 2026 (Phase 4.5, exposition B.11 and B.12). No board shows a permit to fly; this sample is ours, to be confirmed by Alex King.
+
+- G-DGHI, grounded by its trim cable, is to be flown to [Maintenance Base]. Flight conditions [Form 18b Approval Reference G-DGHI], approved by the Civil Aviation Authority on 16 November 2026 (made up), valid to 30 November 2026, not related to the safety of the design: Stabilator Trim Cable Secured, Trim Fixed Neutral; Day, Visual Conditions, Flight Crew Only, Direct to [Maintenance Base]; Placard and Logbook Entry; substantiation [Substantiation Reference G-DGHI]. Purpose: flying to a location for maintenance, 21.A.701(a)(11).
+- Lucy Grant attests conformity and issues UK.CAO.[Number]-PTF-0001 on 18 November 2026, valid to 30 November 2026. The copy goes to the Civil Aviation Authority by 21 November 2026 (21.A.711(f), 3 days) and is recorded as sent on 18 November 2026.
+
+## Fabricated Parts
+
+Added on 29 November 2026 (Phase 4.5, exposition C.8). No board shows fabrication; this sample is ours, from the example exposition's C.8, to be confirmed by Alex King.
+
+- Listed in Combined Airworthiness Exposition Revision 7, C.8, on 30 October 2026 under Part-CAO: Bushes and Sleeves; Control Cables.
+- [Bush Part Number] Stabilator Pulley Bush, 2 made by Sam Patel on 16 November 2026 to the Structural Repair Manual, Figure [Number], Revision [Revision] (Type Certificate Holder), [Bronze Specification], Batch [Batch Number], machining and dimensional inspection, marked [Bush Part Number] UK.CAO.[Number], record [Fabrication Record 2026-001]. Inspected by Chris Moore on 17 November 2026: conforms. Held for future work.
+
+## Minimum Equipment Lists
+
+Added on 29 November 2026 (Phase 4.5, exposition D.2). No board shows a minimum equipment list; this sample is ours, to be confirmed by Alex King.
+
+- G-BXYZ, [MEL Reference G-BXYZ], Revision 2, based on [Master List Reference], Revision [Revision], effective 1 October 2026 after a master list change effective 1 September 2026, notified to the Civil Aviation Authority on 2 October 2026, within the 90 days to 30 November 2026.
+- Items: 33-1 Landing Light, 2 installed, 1 required, Category C, 10 days, operational procedure Day Only; 23-2 Very High Frequency Radio, 2 installed, 1 required, Category C, 10 days, maintenance procedure Radio Isolated and Placarded.
+- No defect of the sample is deferred under the list: G-BXYZ's cabin entry step was deferred by certifying staff.
+
+## Maintenance Check Flights
+
+Added on 29 November 2026 (Phase 4.5, exposition D.13). The sample has none: no board shows one. Tests use G-CDEF with a made-up certificate after incomplete maintenance, Elevator Trim Rigging, Flight Check Outstanding, 12 November 2026.
+## Organisation Section
+
+Added 29 November 2026 for the Organisation half of Phase 5 (Approval and Scope, Changes, Oversight), from the boards. To be confirmed by Alex King.
+
+- Approval and Scope, first organisation: the board's five lines of the scope of work, each with no limitation and no day it came into scope recorded. Aircraft, Aeroplanes, 2,730 Kilograms Maximum Take-Off Mass or Less: Maintenance Yes, Management Yes, Review Yes. Aircraft, Sailplanes and Powered Sailplanes: No, Yes, Yes. Engines, Piston Engines, Lycoming and Continental: Yes, Not Applicable, Not Applicable. Components, C14 Landing Gear and C16 Propellers: Yes, Not Applicable, Not Applicable. The board's Engines and Components show a dash for management and review; the system writes Not Applicable.
+- Approval and Scope, second organisation (made up): Part-CAMO, Aircraft, Aeroplanes, 2,730 Kilograms Maximum Take-Off Mass or Less, Management Yes, Review No. Part-145, Aircraft, A2 Aeroplanes of 5,700 Kilograms Maximum Take-Off Mass and Below, limitation Piper PA-28 Series (Lycoming); Cessna/Reims-Cessna 172/F172 Series (Lycoming); Base, Maintenance Yes, Review No. Neither approval holds the privileges that need specific approval: Part-CAMO 3 of 6 privileges held, Part-145 5 of 6.
+- Changes, first organisation, as at 18 November 2026. The nominated person application was sent on 2 November. The Piper PA-38 scope change was made on 9 November and is due for submission on 24 November. Exposition Revision 7 was made on 30 October and submitted on 5 November. The submission reference is a sample placeholder.
+
+### Oversight
+
+The first organisation's authority audit on 14 March 2025 has two Level 2 findings, closed on 9 June 2025. The product audit of G-CDEF on 2 October 2025 has no findings. The next organisation audit is planned for March 2027. These dates and counts come from the Oversight board. The example finding text, report references, initial deadlines, plan and submission dates are synthetic. The product audit is entered as closed on the day of the audit for this sample. The example owner is another person in the sample organisation and the sample Administrator records verification.
+### Competency Assessments
+
+On 18 November 2026 the planner's initial assessment has two scores of 4, on Mandatory Requirements and Maintenance Programmes. Eight of nine applicable Continuing Airworthiness questions have been scored. Their total is 45 and their average is 5.6 to one decimal place. Working Under Supervision runs until 18 January 2027, after Human Factors training on 14 January. The L2 engineer has an assessment booked on 25 November and review staff on 2 December. The latter has two support measures, mentoring and Human Factors training. The earlier periodic records report averages of 6.8 for Ellie Ward, 7.4 for Lucy Grant, 7.9 for Sam Patel and 8.2 for Chris Moore. The source board supplies their summaries and does not provide the earlier item-level scores.
+## Licence Training
+
+Added on 29 November 2026 for Phase 7, the Part-66 licence route (REQ-700 to REQ-739), from the Basic Examinations, Experience Logbook, Type Training and On the Job Training boards. Values marked (Made Up) are not on any board and are for Alex King to confirm.
+
+- **Ellie Ward**, Mechanic, Trainee, works toward Part-66 B1.2 with no previous relevant technical training, so 3 years of practical maintenance experience on operating aircraft are needed (66.A.30(a)1(i)). The skilled worker route is not offered by the Civil Aviation Authority at present (its Engineer Experience Requirements page, read 29 November 2026).
+- **Licence categories held** (Made Up): Chris Moore B1.2 from 2 June 2014, Sam Patel B1.2 from 9 September 2019, [Certifying Staff Name] L2 from 3 May 2021. Each licence number is UK.66.[Number]. The modules each of them passed were used for the licence issued, so they have no time limit (Appendix II to Part-66, 1.12).
+- **Basic examinations**, Ellie Ward, B1.2, examined by [Part-147 Organisation], UK.147.[Number], except Module 10 by the Civil Aviation Authority. Each certificate of recognition is [Reference]. Multi-choice marks as the board: 1 Mathematics 12 October 2023 88%; 2 Physics 7 December 2023 81%; 3 Electrical Fundamentals 15 March 2024 79%; 4 Electronic Fundamentals 20 May 2024 84%; 5 Digital Techniques and Electronic Instrument Systems 9 September 2024 77%; 6 Materials and Hardware 18 November 2024 82%; 7A Maintenance Practices 3 March 2025 86%; 8 Basic Aerodynamics 12 June 2025 90%; 9A Human Factors 8 September 2025 85%; 10 Aviation Legislation 1 December 2025 80%; 16 Piston Engine 14 May 2026 83%. Essay marks (Made Up): 7A 80%, 9A 78%, 10 82%, each at the same sitting. 11B Piston Aeroplane Aerodynamics, Structures and Systems failed 14 October 2026, multi-choice 71%, the first attempt of its set; the retake is booked for 25 November 2026 after retraining by the Part-147 organisation in the failed subjects. 17A Propeller is booked for 9 December 2026. 11 of 13 modules are passed.
+- Corrected from the boards: Module 11B is Piston Aeroplane Aerodynamics, Structures and Systems, as Appendix I names it (the board left out Piston). The board's "At Most 3 in 12 Months" is corrected to three consecutive attempts, with a year between sets (Appendix II, 1.13).
+- **Employment** (CAP 741 Section 1.3), Ellie Ward: [Previous Employer], 1 April 2024 to 31 December 2024 (the board gives the months; the days are Made Up), Mechanic, Light Aircraft Maintenance, on piston aeroplanes, confirmed by [Previous Employer Manager], Chief Engineer, on 31 December 2024 (Made Up); [Your Organisation] from 6 January 2025, the day she joined, Mechanic, Scheduled Checks and Defect Rectification, on piston aeroplanes, confirmed by [Maintenance Manager] on 3 November 2026 (Made Up). That is 9 and 22 complete months on 18 November 2026: 31 of 36. If she carries on, the 36 are met on 6 April 2027.
+- The board's Recent Experience of 22 Months counted the current employer only. The light aircraft maintenance of the previous employer is taken as on piston aeroplanes too, so recent experience is 31 months, 12 of them in the last 12 (66.A.30(d), AMC 66.A.30(d)).
+- **Maintenance experience** (CAP 741 Section 3.1), Ellie Ward, as the board, with the activity types of CAP 741 (Made Up where the board gave Perform): 17 November 2026, G-DGHI, Piper PA-28 Series (Lycoming), Chapter 27, Stabilator Trim Cable Replaced, WP-2026-046, Removal or Installation, supervised by Sam Patel, not yet countersigned; 4 November 2026, G-CDEF, Robin DR 400 series (Lycoming), Chapter 61, Propeller Spinner Replaced, WP-2026-043, Removal or Installation, Chris Moore; 2 November 2026, G-CDEF, Chapter 05, 100-Hour Check, WP-2026-043, Functional or Operational Test, Chris Moore (the board's 2 to 4 November is entered on its first day); 3 June 2026, G-BXYZ, Cessna/Reims-Cessna 172/F172 Series (Lycoming), Chapter 28, Fuel Contamination, Water Drain Check and Tank Flush, [Job Card], Service and Ground Handling, Sam Patel; 12 May 2026, G-BXYZ, Chapter 32, Main Wheel Brake Linings Replaced, Brakes Bled, [Job Card], Removal or Installation, Sam Patel; 21 April 2026, G-ABCD, Piper PA-28 Series (Lycoming), Chapter 85, Cylinder Compression Check, [Job Card], Functional or Operational Test, Chris Moore; 9 March 2026, G-EJKL, Cessna/Reims-Cessna 152/F152 Series (Lycoming), Chapter 74, Magneto Timing Check, [Job Card], Functional or Operational Test, Chris Moore. Each countersigned entry is countersigned on the day of the task (Made Up). The board's Line or Base and Duration columns are not in CAP 741 and are not kept.
+- The trim cable entry agrees with the Phase 3 sample: Sam Patel installed the trim cable and signed for it; Ellie Ward did the work under his supervision.
+- **Type training**: Ellie Ward, Cessna/Reims-Cessna 172/F172 Series (Lycoming), B1.2, Group 3, at [Part-147 Organisation]: theory 9 to 20 March 2026, attendance 100%, examination passed 20 March 2026 at 86%; practical 13 to 24 April 2026, assessed on 24 April 2026 by [Designated Assessor]; certificate of recognition [Reference] issued 24 April 2026. Apply by 9 March 2029. Chris Moore, Grob G115/120 Series (Lycoming), B1.2, Group 3, booked at [Part-147 Organisation]: theory 18 to 22 January 2027, practical 25 to 29 January 2027.
+- **On the job training**: Sam Patel is designated as a mentor and Chris Moore as an assessor from 2 March 2026 (Made Up), under [Exposition Reference]. Ellie Ward's programme is On the Job Training Programme, Issue 1, for Cessna/Reims-Cessna 172/F172 Series (Lycoming), B1.2, 40 tasks, at [Your Organisation], [Base], mentor Sam Patel, assessor Chris Moore. 31 tasks are recorded, every one countersigned by Sam Patel on its day: the six of the board on G-BXYZ (7 April, 16 June, 10, 11, 12 and 13 November 2026, each [Job Card]) and 25 more on G-BXYZ from 30 March to 9 November 2026 (Made Up), the first on 30 March 2026. None is before the theory started on 9 March 2026. No mentor recommendation or final assessment is recorded yet.
+## Commercial, Enquiries, Quotes and Invoices
+
+Added on 29 November 2026 for the Commercial boards (Phase 8 of the canvas build). The board gives what is in the Commercial section above; the days it does not give are made up here.
+
+| Reference | From | Aircraft Registration | Asked For | Received | Source | Replied | Outcome |
+|---|---|---|---|---|---|---|---|
+| E-2026-036 | [Prospective Customer] | [Registration] | Annual Check, Robin DR 400 series (Lycoming), Wooden Structure | 17 November 2026 | Marketplace | | Open, Reply by 19 November 2026 |
+| E-2026-035 | [Owner Name G-EJKL] | G-EJKL | Annual Check and Right Headset Socket | 10 November 2026 | Existing Customer | 11 November 2026 | Open |
+| E-2026-034 | [Owner Name G-FMNO] | G-FMNO | 50-Hour Check | 13 November 2026 | Existing Customer | 16 November 2026 | Open |
+| E-2026-033 | [Flying Club Name] | G-DGHI | Stabilator Trim Cable Rectification | 14 November 2026 | Existing Customer | 14 November 2026 | Accepted |
+| E-2026-032 | [Owner Name G-ABCD] | G-ABCD | Landing Light Replacement | 11 November 2026 | Existing Customer | 12 November 2026 | Accepted |
+| E-2026-031 | [Owner Name G-HKLM] | G-HKLM | Continuing Airworthiness Management | 2 November 2026 | Referral | 3 November 2026 | Contract Signed 9 November 2026 |
+| E-2026-029 | [Prospective Customer] | [Registration] | Engine Overhaul, Turbine | 27 October 2026 | Marketplace | 28 October 2026 | Declined 28 October 2026, Outside Scope of Approval |
+
+- E-2026-030 is not in the sample: its number is unused.
+- The commercial settings are the defaults: reply within 2 working days, quotes valid 30 days, payment terms 30 days, Value Added Tax at 20%, released work invoiced when the certificate is issued.
+
+| Reference | Aircraft Registration | Enquiry | Work | Sent | Valid To | Accepted | Work Order | Lines |
+|---|---|---|---|---|---|---|---|---|
+| Q-2026-023 | G-EJKL | E-2026-035 | Annual Check and Right Headset Socket | 17 November 2026 | 17 December 2026 | | | £1,280.00, £120.00, £310.00, £150.00, as the board gives them |
+| Q-2026-022 | G-FMNO | E-2026-034 | 50-Hour Check | 16 November 2026 | 16 December 2026 | 16 November 2026 | 50-Hour Check, 16 November 2026 | 50-Hour Check 4 Hours £320.00; Parts and Materials £100.00 |
+| Q-2026-021 | G-DGHI | E-2026-033 | Stabilator Trim Cable Rectification | 14 November 2026 | 14 December 2026 | 14 November 2026 | Stabilator Trim Cable Rectification, 14 November 2026 | Rectification 9 Hours £720.00; Parts and Materials £260.00 |
+| Q-2026-020 | G-ABCD | E-2026-032 | Landing Light Replacement, Engine Oil and Filter Change | 12 November 2026 | 12 December 2026 | 12 November 2026 | Landing Light Replacement, 12 November 2026 | Landing Light 1.5 Hours £120.00; Oil and Filter 1 Hour £80.00; Parts and Materials £115.00 |
+| Q-2026-019 | G-CDEF | None | 100-Hour Check and Propeller Spinner | 20 October 2026 | 19 November 2026 | 21 October 2026 | Made by the acceptance, completed 4 November 2026 with the 100-hour check | 100-Hour Check 20 Hours £1,600.00; Spinner 2 Hours £160.00; Parts and Materials £380.00 |
+
+- The lines other than Q-2026-023's, the days Q-2026-019 was sent and accepted, and its work order are made up to the board's totals.
+
+### Phase 8 Sample Invoices
+
+The Invoices board excludes tax from its figures. The sample uses its 20% rate and 30-day terms. INV-2026-0137 records G-FMNO's receiving inspection on 5 October for £185 net, £222 outstanding. INV-2026-0139 and 0140 record the 1 October £360 net quarterly fees for G-DGHI and G-BXYZ. Bank receipts of £432 settled them on 30 and 28 October. INV-2026-0141 records the accepted £2,140 net G-CDEF quote on 5 November, with its 4 November release and a gross balance of £2,568. On 18 November £2,790 is outstanding, including £222 overdue. Payment methods and the issue dates derived from the board’s due dates are ours.
+## Second Organisation, Phase 10
+
+Added on 29 November 2026 for the procedures only a Part-CAMO or a Part-145 holds (Procedures.md, Part-CAMO and Part 145 Procedures). Every value is made up and is to be confirmed by Alex King. The second organisation's maintenance data was none before; it now holds one manual.
+
+- Maintenance data: Piper PA-28 Series Maintenance Manual, by [Type Certificate Holder], Instructions for Continued Airworthiness, for Piper PA-28 Series (Lycoming), [Revision Number] of 1 June 2026. No amendment check is recorded yet, and the Dashboard says so.
+- Data inaccuracy report DI-2026-001: the Chapter 27 Stabilator Trim Cable Tension Table gives two tensions for the same temperature band (Ambiguous), found on 10 November 2026 by [Second Certifying Staff Name], internal safety report SR-2026-003; the task held at the rigging check until the author replies. Notified to the author on 11 November 2026 by [Second Continuing Airworthiness Manager], technical query to [Type Certificate Holder], [Query Reference]. Awaiting the Author.
+
+The second organisation recorded an agreement on 12 November 2026 with [Second Inspection Team] for [Inspection Work Order] in [Second Hangar]. The external team releases under UK.145.[External Team]. [Second Maintenance Manager] recorded the configuration hazard, separate work areas and the briefing agreed for both teams.
+
+The second organisation requested [Temporary Records Location] on 14 November 2026 for 18–30 November. [Second Maintenance Manager] recorded continued control of access and inventory during refurbishment. It awaits internal validation.
+
+The second organisation recorded [Repair Design Package] Issue 1 for G-JNOP on 10 November 2026. [Second Continuing Airworthiness Manager] accepted it on 11 November, evidenced by [Design Acceptance Reference] Issue 1. The sample awaits submission.

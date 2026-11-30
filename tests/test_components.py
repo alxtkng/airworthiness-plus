@@ -932,6 +932,8 @@ def test_aircraft_configuration_is_in_the_sidebar_with_directives_as_its_view(
         "All Aircraft",
         "Airworthiness Reviews",
         "Transfers",
+        "Permits to Fly",
+        "Maintenance Check Flights",
     ]
 
 

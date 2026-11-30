@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}{{ item.item }}{% endblock %}
+{% block content %}
+<h1>{{ item.item }}</h1>
+<p>{{ item.classification }}</p>
+<dl>
+<dt>Part Number, Serial or Batch</dt><dd>{{ item.identity }}</dd>
+<dt>Reason</dt><dd>{{ item.reason }}, {{ item.point }}</dd>
+<dt>What Was Found</dt><dd>{{ item.detail }}</dd>
+<dt>Where It Came From</dt><dd>{{ item.source }}</dd>
+{% if item.aircraft %}<dt>Removed From Aircraft</dt><dd>{{ item.aircraft.registration }}</dd>{% endif %}
+{% if item.receipt %}<dt>Receipt at Goods In</dt><dd><a href="{% url 'goods_receipt' item.receipt.id %}">{{ item.receipt.delivery_reference }}</a></dd>{% endif %}
+<dt>In Quarantine Since</dt><dd>{{ item.quarantined_on|long_date }}</dd>
+<dt>Location</dt><dd>{{ item.location_name }}</dd>
+<dt>Tag or Label Evidence</dt><dd>{{ item.tag }}</dd>
+<dt>Status</dt><dd>{{ status }}</dd>
+</dl>
+{% if may_record %}<p><a class="button" href="{% url 'quarantine_decide' item.id %}">Record a Decision</a>{% if may_complete %} <a class="button" href="{% url 'quarantine_complete' item.id %}">Record What Was Done</a>{% endif %}</p>{% endif %}
+<h2>Decisions</h2>
+{% if decisions %}
+<table>
+<thead><tr><th scope="col">Decided On</th><th scope="col">Decision</th><th scope="col">Decided By</th><th scope="col">Reason for the Decision</th><th scope="col" data-detail>Point</th><th scope="col" data-detail>Extended Life Limit or Approved Repair</th></tr></thead>
+<tbody>
+{% for decision in decisions %}
+<tr><td>{{ decision.decided_on|long_date }}</td><td>{{ decision.decision }}{% if decision == current %} (Stands){% endif %}</td><td>{{ decision.decided_by_text }}</td><td>{{ decision.basis }}</td><td>{{ decision.point }}</td><td>{{ decision.reentry_basis }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>No Decision Recorded</p>{% endif %}
+<h2>What Was Done</h2>
+{% if completion %}
+<dl>
+<dt>Done On</dt><dd>{{ completion.completed_on|long_date }}</dd>
+<dt>What Was Done</dt><dd>{{ completion.done }}</dd>
+{% if completion.recipient %}<dt>Sent or Transferred To</dt><dd>{{ completion.recipient }}</dd>{% endif %}
+{% if completion.record_reference %}<dt>Entry in the Aircraft Continuing Airworthiness Records</dt><dd>{{ completion.record_reference }}</dd>{% endif %}
+<dt>Evidence</dt><dd>{{ completion.evidence }}</dd>
+</dl>
+{% else %}<p>Not Yet Done</p>{% endif %}
+{% endblock %}

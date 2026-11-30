@@ -32,6 +32,7 @@ Details of the company that are not in the repository are placeholders in square
 | Customer records: the name of each owner or operator, the kind of owner, the number of members of a syndicate, the day they became a customer. Added 24 November 2026, in place of the owner typed on each aircraft | Owners, who may be private people | The continuing airworthiness record of the aircraft names its owner (ML.A.305, CAO.A.090) | The organisation | Personal where the owner is a person |
 | Aircraft records: names written in free text such as who assisted at a survey or who provided data | Owners, who may be private people; others named | The continuing airworthiness record of the aircraft (ML.A.305, CAO.A.090) | The organisation | Personal where the owner is a person |
 | Airworthiness records themselves: hours, tasks, directives, certificates | The aircraft | The purpose of the system | The organisation | Safety records. Not personal, but their integrity matters more than their secrecy |
+| Enquiries: the name of whoever asked for work, a customer or someone not yet one, the registration of their aircraft and what they asked for. Added 29 November 2026 | Owners and prospective customers, who may be private people | To answer a request for work and to keep what became of it; not required by the regulation | The organisation | Personal where the person asking is a person |
 | Sessions | Each signed-in user | To keep a user signed in | The service | Secret while live |
 
 No special category data is asked for. Nothing is used for marketing, profiling or automated decisions about people. No data is sent to any third party by the application.
@@ -67,3 +68,5 @@ For an organisation's records, the basis is the organisation's to determine as c
 4. **Sub-processors.** The hosting provider and the backup storage provider, once chosen.
 5. **Registration** with the Information Commissioner's Office, and whether a data protection impact assessment is needed.
 6. **Failed sign-ins with an unknown user name** are logged with the name that was typed, which could be anything, including someone's password typed in the wrong box. Whether to keep the typed name is a question.
+
+The Marketplace directory and outgoing correspondence have a separate pre-release review record in [Marketplace Review Before External Access](marketplace-review.md). The directory projection excludes email addresses. An organisation may record who it approached and retain the correspondence reference in its protected records.

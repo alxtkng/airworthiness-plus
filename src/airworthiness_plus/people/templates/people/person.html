@@ -16,27 +16,39 @@
 <dt>Sign-In</dt><dd>{% if person.user %}{% if may_manage_users %}{{ person.user.username }}{% else %}Has a Sign-In{% endif %}{% if not person.user.is_active %}, Inactive{% endif %}{% else %}None{% endif %}</dd>
 <dt>Reporting to {{ person.full_name }}</dt><dd>{% for one in reports %}<a href="{% url 'person' one.id %}">{{ one.full_name }}</a>{% if not forloop.last %}, {% endif %}{% empty %}None{% endfor %}</dd>
 </dl>
+<h2>Competency Assessments</h2>
+{% for assessment in assessments %}
+<p>{% if assessment_manager or request.user.pk == person.user_id or request.user.pk == assessment.assessor.user_id %}<a href="{% url 'competency_form' assessment.pk %}">{{ assessment.reason }}</a>{% else %}{{ assessment.reason }}{% endif %} · {{ assessment.scheduled_on|long_date }} · {{ assessment.scope }}{% if assessment.effect %} · {{ assessment.effect }}{% endif %}</p>
+{% empty %}<p>No Assessments Recorded</p>{% endfor %}
 <h2>Recurrent Training</h2>
 <table>
-<thead><tr><th scope="col">Subject</th><th scope="col">Completed On</th><th scope="col">Renewal Due On</th><th scope="col">Evidence Reference</th></tr></thead>
+<thead><tr><th scope="col">Subject</th><th scope="col">Stage</th><th scope="col">Completed On</th><th scope="col">Renewal Due On</th><th scope="col">Evidence Reference</th></tr></thead>
 <tbody>
 {% for course in training_records %}
-<tr><td>{{ course.subject }}</td><td>{{ course.completed_on|long_date }}</td><td>{{ course.due_on|long_date }}</td><td>{{ course.evidence_reference }}</td></tr>
+<tr><td>{{ course.get_subject_display }}</td><td>{{ course.stage }}</td><td>{{ course.completed_on|long_date }}</td><td>{{ course.due_on|long_date }}</td><td>{{ course.evidence_reference }}</td></tr>
 {% empty %}
-<tr><td colspan="4">No Training Recorded</td></tr>
+<tr><td colspan="5">No Training Recorded</td></tr>
 {% endfor %}
 </tbody>
 </table>
+{% if earlier_training %}
+<h3>Earlier Training Evidence</h3>
+<table>
+<thead><tr><th scope="col">Subject</th><th scope="col">Completed On</th><th scope="col">Renewal Due On</th><th scope="col">Evidence Reference</th></tr></thead>
+<tbody>
+{% for course in earlier_training %}
+<tr><td>{{ course.subject }}</td><td>{{ course.completed_on|long_date }}</td><td>{{ course.due_on|long_date }}</td><td>{{ course.evidence_reference }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% endif %}
+{% if may_record_training %}<p><a href="{% url 'add_recurrent_training' person.id %}">Record Recurrent Training</a></p>{% endif %}
 {% if may_change %}
-<p><a href="{% url 'add_recurrent_training' person.id %}">Record Recurrent Training</a></p>
 {% if certifying_staff %}<p><a href="{% url 'add_maintenance_authorisation' person.id %}">Record Maintenance Authorisation</a></p>{% endif %}
 <h2>Change the Record of {{ person.full_name }}</h2>
 <form method="post" action="{% url 'change_person' person.id %}">
 {% csrf_token %}
-{% error_summary form %}{% if form.non_field_errors %}<p role="alert">{{ form.non_field_errors|join:", " }}</p>{% endif %}
-{% for field in form %}
-<p>{{ field.label_tag }}<br>{{ field }}{% if field.errors %} <span class="field-error" id="{{ field.auto_id }}_error"><span class="visually-hidden">Error, </span>{{ field.errors|join:", " }}</span>{% endif %}</p>
-{% endfor %}
+{% include "interface/form_fields.html" with form=form only %}
 <p><button type="submit">Save the Record of {{ person.full_name }}</button></p>
 </form>
 {% endif %}

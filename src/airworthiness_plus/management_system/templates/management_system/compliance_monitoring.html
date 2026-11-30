@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Compliance Monitoring{% endblock %}
+{% block content %}
+{% if message %}<p role="alert">{{ message }}</p>{% endif %}
+<h1 class="visually-hidden">Compliance Monitoring</h1>
+<dl class="figures">
+<dt>Audit Cycle</dt><dd>{% if cycle %}{{ cycle.starts_on|long_date }} to {{ cycle.ends_on|long_date }}{% else %}Not Recorded{% endif %}</dd>
+<dt>Audits Complete</dt><dd>{{ complete }} of {{ audits|length }}</dd>
+<dt>Findings Open</dt><dd>{{ open }}</dd>
+<dt>Level 1 Findings</dt><dd>{{ level_1 }}</dd>
+</dl>
+<h2>Findings</h2>
+<nav aria-label="Findings Shown"><ul class="filters">
+{% for key, word, count in filters %}<li><a href="?show={{ key }}"{% if key == show %} aria-current="page"{% endif %}>{{ word }} {{ count }}</a></li>{% endfor %}
+</ul></nav>
+{% if lines %}
+<table>
+<thead><tr><th scope="col">Reference</th><th scope="col">Finding</th><th scope="col">Level</th><th scope="col">Raised</th><th scope="col">Corrective Action Due</th><th scope="col">Owner</th><th scope="col">Status</th><th scope="col" data-detail>Audit</th><th scope="col" data-detail>Root Cause</th><th scope="col" data-detail>Corrective Action Plan</th></tr></thead>
+<tbody>
+{% for line in lines %}
+<tr>
+<td><a href="{% url 'finding' line.finding.id %}">{{ line.finding.reference }}</a></td>
+<td>{{ line.finding.title }}</td>
+<td>{{ line.finding.level }}</td>
+<td>{{ line.finding.raised_on|long_date }}</td>
+<td>{{ line.finding.due_on|long_date }}</td>
+<td>{{ line.finding.owner.full_name }}</td>
+<td>{% if line.status.overdue %}{{ "Overdue"|status }}{% else %}{{ line.status.word }}{% endif %}</td>
+<td>{{ line.finding.audit.area }}</td>
+<td>{{ line.finding.root_cause }}</td>
+<td>{{ line.finding.corrective_action_plan }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>No Findings</p>{% endif %}
+<h2>Audit Programme</h2>
+{% if audits %}
+<table>
+<thead><tr><th scope="col">Area</th><th scope="col">Planned</th><th scope="col">Audit Type</th><th scope="col">Completed</th><th scope="col">Findings</th><th scope="col">Next Due</th><th scope="col">Status</th><th scope="col" data-detail>Auditor</th><th scope="col" data-detail>Responsible for the Area</th></tr></thead>
+<tbody>
+{% for line in audits %}
+<tr>
+<td><a href="{% url 'audit' line.audit.id %}">{{ line.audit.area }}</a></td>
+<td>{{ line.audit.planned_on|long_date }}</td>
+<td>{{ line.audit.kind }}</td>
+<td>{% if line.audit.completed_on %}{{ line.audit.completed_on|long_date }}{% else %}Not Yet Done{% endif %}</td>
+<td>{% if line.audit.completed_on %}{{ line.findings }}{% endif %}</td>
+<td>{% if line.next_due %}{{ line.next_due|long_date }}{% else %}Within 12 Months of Completion{% endif %}</td>
+<td>{{ line.status|status }}</td>
+<td>{{ line.audit.auditor.full_name }}</td>
+<td>{{ line.audit.responsible.full_name }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>No Audits Planned</p>{% endif %}
+{% if record_audit_programme %}
+{% if cycle %}<h2>Plan an Audit</h2>
+{% url 'plan_audit' cycle.id as address %}{% include "management_system/form.html" with form=audit_form address=address button="Plan Audit" %}{% endif %}
+<h2>Plan the Next Cycle</h2>
+{% url 'add_audit_cycle' as address %}{% include "management_system/form.html" with form=cycle_form address=address button="Record Cycle" %}
+{% endif %}
+<h2>Finding Levels</h2>
+<table>
+<thead><tr><th scope="col">Level</th><th scope="col">Meaning</th><th scope="col">Response</th><th scope="col">Point</th></tr></thead>
+<tbody>
+{% for level, meaning, response, point in levels %}<tr><td>{{ level }}</td><td>{{ meaning }}</td><td>{{ response }}</td><td>{{ point }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+<p>Findings Are Verified by the {{ post }}</p>
+{% endblock %}
