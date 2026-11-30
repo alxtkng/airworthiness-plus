@@ -441,6 +441,15 @@ Every page meets WCAG 2.2 at Level AA (ISO/IEC 40500:2025), in the application a
 |---|---|---|---|---|
 | REQ-411 | Every page, in the application and on the canvas, is set in Open Sans, with Open Sans Bold (700) for headings and titles. Geist Mono stays for references and codes. The fonts are served by the application itself | Alex King, 29 November 2026; Decisions.md, Visual Language | Must | Test |
 
+## Test Site in Docker, Locked Down
+
+Added 29 November 2026, after ADR-0016 moved the test site to Docker on Alex King's computer. `operations/test-site.md`.
+
+| ID | Requirement | Source | Priority | Verification |
+|---|---|---|---|---|
+| REQ-440 | The test site's service and proxy cannot write to their own images, hold no Linux capability except the one Caddy needs to start, and cannot gain a privilege. The service is limited to 512 megabytes, as on Render's free plan | NCSC Software Security Code of Practice, principle 1 (least privilege), To Be Checked against its text; ADR-0016 | Should | Test, Demonstration |
+| REQ-441 | The proxy starts only once the service answers its health check | ADR-0016 | Should | Test |
+
 ### Navigation, Sidebar
 
 Decided 28 November 2026 by Alex King: the sidebar shows every page of the board, with the board's icons, and Settings and Help stay in view at its foot when the window allows.
