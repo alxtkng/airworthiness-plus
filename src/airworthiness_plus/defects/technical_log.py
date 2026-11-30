@@ -12,6 +12,7 @@ from datetime import date, time
 from decimal import Decimal
 
 from django.db import transaction
+from django.db.models import Q
 
 from airworthiness_plus.aircraft import services as aircraft_services
 from airworthiness_plus.aircraft.models import Aircraft
@@ -26,8 +27,7 @@ from airworthiness_plus.defects.models import (
 )
 from airworthiness_plus.releases.models import Release
 
-# Ours: the page shows the first few items due, as Section 2 asks for the next due.
-NEXT_SHOWN = 3
+MAINTENANCE_PAGES = {"Maintenance Programme", "Airworthiness Directives", "Aircraft Configuration"}
 
 
 class RefusedError(ValueError):
@@ -100,15 +100,19 @@ def record_detail(
     source_reference: str,
 ) -> FlightDetail:
     """Record Section 3 of the log for one flight, once (AMC M.A.306(a))."""
-    if FlightDetail.objects.filter(flight=flight).exists():
+    # Serialise transcriptions even when different pages of this aircraft arrive together.
+    Aircraft.objects.select_for_update().get(pk=flight.aircraft_id)
+    details = FlightDetail.objects.filter(flight__aircraft_id=flight.aircraft_id)
+    if details.filter(flight=flight).exists():
         raise RefusedError("The Details of This Flight Are Already Recorded")
     if total_hours < flight_hours:
         raise RefusedError("The Running Total Cannot Be Less Than the Flight")
     earlier = (
-        FlightDetail.objects.filter(
-            flight__aircraft_id=flight.aircraft_id, flight__flown_on__lt=flight.flown_on
+        details.filter(
+            Q(flight__flown_on__lt=flight.flown_on)
+            | Q(flight__flown_on=flight.flown_on, took_off_at__lt=took_off_at)
         )
-        .order_by("-flight__flown_on", "-total_hours")
+        .order_by("-flight__flown_on", "-took_off_at")
         .first()
     )
     if earlier is not None and earlier.total_hours > total_hours - flight_hours:
@@ -118,6 +122,18 @@ def record_detail(
             f"The Running Total Before This Flight Is Below the {earlier.total_hours} Hours "
             "of an Earlier Flight"
         )
+    following = (
+        details.filter(
+            Q(flight__flown_on__gt=flight.flown_on)
+            | Q(flight__flown_on=flight.flown_on, took_off_at__gt=took_off_at)
+        )
+        .order_by("flight__flown_on", "took_off_at")
+        .first()
+    )
+    if following and total_hours > following.total_hours - following.flight_hours:
+        raise RefusedError("The Running Total Would Exceed the Hours Before a Later Flight")
+    if details.filter(flight__flown_on=flight.flown_on, took_off_at=took_off_at).exists():
+        raise RefusedError("Another Flight of This Aircraft Has the Same Take-Off Time")
     return FlightDetail.objects.create(
         organisation_id=flight.organisation_id,
         flight=flight,
@@ -160,5 +176,5 @@ def statement(aircraft: Aircraft, today: date) -> Statement:
             aircraft=aircraft, decision=Decision.DEFERRED, closed_on__isnull=True
         ).order_by("limit_on", "found_on")
     )
-    due = forecast_lines(aircraft, today)[:NEXT_SHOWN]
+    due = [line for line in forecast_lines(aircraft, today) if line.page in MAINTENANCE_PAGES]
     return Statement(current_system(aircraft, today), release, due, deferred)

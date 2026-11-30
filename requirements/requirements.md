@@ -515,3 +515,14 @@ Phase 4.5 finishes Logistics and gives each Part-CAO exposition chapter that was
 | REQ-486 | Record once the result: the day flown, on or after its certificate and with its permit in force, the outcome and the findings and data obtained, and any defect found on the aircraft | GM1 ML.A.301(f)(b), (c) (R) | Must | Test, Browser |
 | REQ-487 | After a satisfactory flight before completion or under a permit, the result names the certificate of release to service that completes the maintenance: of the aircraft, after completed maintenance, issued on or after the flight | GM1 ML.A.301(f)(b)(1), (4) (R) | Must | Test |
 | REQ-488 | Maintenance Check Flights is a view of Aircraft listing each flight with its scenario and status. The Continuing Airworthiness Manager and Planning and Records record them; the records are in the export of the aircraft | CAO.A.075(a); AMC1 CAO.A.025 D.13 (R); REQ-006, REQ-134 | Must | Test |
+
+## Phase 4.5, Aircraft Technical Log
+
+| Identifier | Requirement | Source | Priority | Verification |
+|---|---|---|---|---|
+| REQ-489 | For each aircraft record the operator, technical log system reference, basis for keeping the log, effective date and maintenance support arrangements. Keep previous issues. | M.A.306(a); CAO.A.075(b)(9) | Must | Test |
+| REQ-490 | For operations covered by M.A.306(a), record the initial approval reference and date and the procedure for amendments. Identify a voluntarily kept log separately. | M.A.306(a), (b); CAO.A.025(c) | Must | Test |
+| REQ-491 | Show the aircraft’s release information, scheduled maintenance and component limits, outstanding deferred defects and guidance for contacting maintenance. | M.A.306(a)(2) to (5); AMC M.A.306(a), Sections 1, 2, 4 and 5 | Must | Test |
+| REQ-492 | Alongside the source flight and its reports, transcribe times, flying hours, landings, fuel, oil, pre-flight signatory, commander and any signed nil-defect entry. Identify the original page. | AMC M.A.306(a), Section 3; REQ-304, REQ-305 | Must | Test |
+| REQ-493 | Keep one detail entry per flight and check its running total against surrounding flights of the same aircraft, including flights entered out of order. | AMC M.A.306(a), Section 3(iv); transcription checks (D) | Must | Test |
+| REQ-494 | Restrict the system record to the Continuing Airworthiness Manager and flight details to the roles permitted to transcribe flight records. Preserve the original entries and include both in the organisation and aircraft exports. | CAO.A.075(b)(9); REQ-006, REQ-134 | Must | Test |

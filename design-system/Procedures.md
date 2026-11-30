@@ -52,6 +52,17 @@ Part 21 Subpart J (design) has no exposition guide here yet.
 - Part 2, Production: 2.1 airworthiness coordination with the design organisation, 2.2 incoming inspection, 2.3 stores, 2.4 identification and traceability, 2.5 tools, jigs and test equipment, 2.6 production processes, 2.7 inspection and test, 2.8 non-conforming items, 2.9 record completion, 2.10 handling and packing, 2.11 off-site work, 2.12 technical records, 2.13 critical parts, 2.14 release, 2.15 occurrence reporting
 - Part 3, Management System: 3.1 documents (3.1.1 distribution, 3.1.2 issue, approval and amendment), 3.2 safety and quality assurance, 3.3 suppliers, 3.4 staff competency and authorisation
 
+## Part-CAO Procedures Added in Phase 4.5
+
+| Exposition chapter | Procedure | Where to find it |
+|---|---|---|
+| B.11 | Approval of flight conditions | Aircraft → Permits to Fly |
+| B.12 | Issue of permits to fly | Aircraft → Permits to Fly |
+| C.8 | Fabrication of parts | Stores → Fabricated Parts |
+| D.2 | Minimum equipment list | Defects → Minimum Equipment Lists |
+| D.13 | Maintenance check flights | Aircraft → Maintenance Check Flights |
+| E.4 | Aircraft technical log system | Aircraft → select a registration → Technical Log |
+
 ## Not Yet in Airworthiness+
 
-From the Part-CAO list: flight conditions and permit to fly (B.11, B.12), fabrication (C.8), minimum equipment list (D.2), maintenance check flights (D.13), technical log (E.4). The Part-CAMO and Part 145 lists add engineering activity, reliability programmes, shift and task handover, data inaccuracy reports, external working teams, concessions and customer interface. Part 147 and Part 21 Subpart G need their own modules (courses and examinations; production and conformity).
+The Part-CAMO and Part 145 lists add engineering activity, reliability programmes, shift and task handover, data inaccuracy reports, external working teams, concessions and customer interface. Part 147 and Part 21 Subpart G need their own modules (courses and examinations; production and conformity).

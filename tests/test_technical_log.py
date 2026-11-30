@@ -205,3 +205,46 @@ def test_the_technical_log_follows_the_role_matrix_and_the_organisation(
             nil_defects=True,
             source_reference="x",
         )
+
+
+def test_backfilled_flight_respects_both_neighbours_on_the_same_day(
+    sample: Sample, fleet: dict[str, Aircraft]
+) -> None:
+    """An out-of-order transcription cannot make flying hours go backwards (REQ-493)."""
+    aircraft = fleet["G-CDEF"]
+    day = date(2026, 11, 16)
+    first = flight(aircraft, "Early", day)
+    last = flight(aircraft, "Late", day)
+    middle = flight(aircraft, "Middle", day)
+    assert (
+        detail(sample, last, took_off_at="14:00", landed_at="15:18", total_hours="11.0").status_code
+        == 302
+    )
+    assert b"Later Flight" in detail(sample, first, total_hours="10.0").content
+    assert detail(sample, first, total_hours="8.4").status_code == 302
+    assert (
+        b"Earlier Flight" in detail(sample, middle, took_off_at="11:00", total_hours="9.0").content
+    )
+    assert (
+        detail(
+            sample, middle, took_off_at="11:00", landed_at="12:18", total_hours="9.7"
+        ).status_code
+        == 302
+    )
+
+
+def test_maintenance_statement_keeps_all_scheduled_tasks_and_component_limits(
+    fleet: dict[str, Aircraft], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Administrative records cannot displace due maintenance from Section 2 (REQ-491)."""
+    from airworthiness_plus.configuration.forecast import ForecastLine
+
+    def line(title: str, page: str) -> ForecastLine:
+        return ForecastLine(title, "", "", "", TODAY, "", page, "/")
+
+    due = [line("Review", "Airworthiness Review"), line("Deferred defect", "Defects")]
+    maintenance = [line(str(i), "Maintenance Programme") for i in range(4)]
+    maintenance.append(line("Propeller overhaul", "Aircraft Configuration"))
+    due.extend(maintenance)
+    monkeypatch.setattr(technical_log, "forecast_lines", lambda aircraft, day: due)
+    assert technical_log.statement(fleet["G-CDEF"], TODAY).next_due == maintenance
