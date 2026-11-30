@@ -52,6 +52,8 @@ One sentence that needs attention, on `surface-sunken` with `radius-lg`, no bord
 
 Group names in `meta` and `ink-muted`; items in `label`, `ink-secondary` at rest and `ink` when active. The active item is `surface-raised` with a `divider` ring and `radius-sm`. Counts in Geist Mono `meta`. Each sidebar item is one section; views of the same data are section tabs, never more sidebar items.
 
+Every item of the board is shown, each with its 16 pixel outline icon (1.75 stroke, the board's paths, `currentColor`). An item not yet built has no link, no hover and a lighter icon, and says Not Yet Built to a screen reader. Settings and Help sit in their own navigation at the foot, above the account. Where the window is wider than 800 pixels and at least 560 pixels tall, the sidebar is sticky to the full window height, the sections scroll within it and the foot stays pinned; otherwise it is in the flow of the page (REQ-420, REQ-421).
+
 
 ## Configuration Tree
 
