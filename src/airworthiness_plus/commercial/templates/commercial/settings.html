@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Commercial Settings{% endblock %}
+{% block content %}
+<h1>Commercial Settings</h1>
+{% if may_change %}<p><a href="{% url 'change_commercial_settings' %}">Edit Commercial Settings</a></p>{% endif %}
+<dl>
+<dt>Reply to Enquiries Within</dt><dd>{{ settings.reply_working_days }} Working Day{{ settings.reply_working_days|pluralize }}, Monday to Friday Except Recorded Bank Holidays</dd>
+<dt>Quotes Valid For</dt><dd>{{ settings.quote_valid_days }} Day{{ settings.quote_valid_days|pluralize }}</dd>
+<dt>Payment Terms</dt><dd>{{ settings.payment_terms_days }} Day{{ settings.payment_terms_days|pluralize }}</dd>
+<dt>Value Added Tax Rate</dt><dd>{{ rate }}</dd>
+<dt>Invoice Released Work When the Certificate Is Issued</dt><dd>{{ settings.invoice_on_release|yesno:"Yes,No" }}</dd>
+</dl>
+<p>Settings of the Organisation, Not of the Regulation</p>
+{% endblock %}

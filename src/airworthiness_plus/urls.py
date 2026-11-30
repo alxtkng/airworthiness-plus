@@ -7,6 +7,7 @@ from airworthiness_plus.accounts import passkey_views
 from airworthiness_plus.accounts import user_views as users
 from airworthiness_plus.accounts import views as accounts
 from airworthiness_plus.aircraft import views as aircraft
+from airworthiness_plus.commercial import views as commercial
 from airworthiness_plus.components import views as components
 from airworthiness_plus.configuration import views as configuration
 from airworthiness_plus.contracts import views as contracts
@@ -367,6 +368,18 @@ urlpatterns: list[URLPattern | URLResolver] = [
         "configuration/baselines/<uuid:baseline_id>/",
         configuration.baseline_page,
         name="baseline",
+    ),
+    # Commercial (Phase 8 of the canvas build).
+    path("enquiries/", commercial.enquiries_page, name="enquiries"),
+    path("enquiries/record/", commercial.record_enquiry, name="record_enquiry"),
+    path("enquiries/<uuid:enquiry_id>/", commercial.enquiry_page, name="enquiry"),
+    path("enquiries/<uuid:enquiry_id>/reply/", commercial.reply_enquiry, name="reply_enquiry"),
+    path("enquiries/<uuid:enquiry_id>/close/", commercial.close_enquiry, name="close_enquiry"),
+    path("settings/commercial/", commercial.commercial_settings, name="commercial_settings"),
+    path(
+        "settings/commercial/change/",
+        commercial.change_commercial_settings,
+        name="change_commercial_settings",
     ),
     path("contracts/", contracts.contracts_page, name="contracts"),
     path("contracts/draw-up/", contracts.draw_up_contract, name="draw_up_contract"),

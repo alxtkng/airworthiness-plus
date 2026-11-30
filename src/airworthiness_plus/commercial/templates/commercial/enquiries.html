@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Enquiries{% endblock %}
+{% block content %}
+<h1 class="visually-hidden">Enquiries</h1>
+{% if may_record %}<p><a href="{% url 'record_enquiry' %}">Record an Enquiry</a></p>{% endif %}
+<h2>Open Enquiries</h2>
+<p>Reply to New Enquiries Within {{ settings.reply_working_days }} Working Day{{ settings.reply_working_days|pluralize }}, the Organisation’s Setting</p>
+{% if open %}
+<table>
+<thead>
+<tr><th scope="col">Reference</th><th scope="col">From</th><th scope="col">Aircraft Registration</th><th scope="col">Asked For</th><th scope="col">Received</th><th scope="col">Source</th><th scope="col">Status</th><th scope="col" data-detail>Customer</th><th scope="col" data-detail>Detail</th><th scope="col" data-detail>Reply</th></tr>
+</thead>
+<tbody>
+{% for line in open %}
+<tr>
+<td><a href="{% url 'enquiry' line.enquiry.id %}">{{ line.enquiry.reference }}</a></td>
+<td>{{ line.enquiry.name }}</td>
+<td>{{ line.enquiry.registration }}</td>
+<td>{{ line.enquiry.asked_for }}</td>
+<td>{{ line.enquiry.received_on|long_date }}</td>
+<td>{{ line.enquiry.source }}</td>
+<td>{{ line.status|status }}</td>
+<td>{% if line.not_yet_a_customer %}Not Yet a Customer{% else %}<a href="{% url 'customer' line.enquiry.customer_id %}">{{ line.enquiry.customer.name }}</a>{% endif %}</td>
+<td>{{ line.enquiry.detail }}</td>
+<td>{{ line.reply_note }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p>No Open Enquiries</p>
+{% endif %}
+<h2>{% if every %}Closed Enquiries{% else %}Closed, Last 90 Days{% endif %}</h2>
+{% if every %}<p><a href="{% url 'enquiries' %}">Closed in the Last 90 Days Only</a></p>{% else %}<p><a href="{% url 'enquiries' %}?closed=all">Every Closed Enquiry</a></p>{% endif %}
+{% if closed %}
+<table>
+<thead>
+<tr><th scope="col">Reference</th><th scope="col">From</th><th scope="col">Aircraft Registration</th><th scope="col">Asked For</th><th scope="col">Outcome</th><th scope="col" data-detail>Closed</th><th scope="col" data-detail>Reason</th><th scope="col" data-detail>Received</th></tr>
+</thead>
+<tbody>
+{% for line in closed %}
+<tr>
+<td><a href="{% url 'enquiry' line.enquiry.id %}">{{ line.enquiry.reference }}</a></td>
+<td>{{ line.enquiry.name }}</td>
+<td>{{ line.enquiry.registration }}</td>
+<td>{{ line.enquiry.asked_for }}</td>
+<td>{{ line.outcome_text }}</td>
+<td>{{ line.enquiry.closed_on|long_date }}</td>
+<td>{{ line.enquiry.reason }}</td>
+<td>{{ line.enquiry.received_on|long_date }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p>No Closed Enquiries</p>
+{% endif %}
+{% endblock %}

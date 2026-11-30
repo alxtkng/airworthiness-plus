@@ -18,6 +18,7 @@ from airworthiness_plus.acceptance import forms as acceptance
 from airworthiness_plus.accounts import user_forms as accounts
 from airworthiness_plus.accounts.roles import MATRIX, Action, Role
 from airworthiness_plus.aircraft import forms as aircraft
+from airworthiness_plus.commercial import forms as commercial
 from airworthiness_plus.components import forms as components
 from airworthiness_plus.configuration import forms as configuration
 from airworthiness_plus.contracts import forms as contracts
@@ -125,6 +126,10 @@ WRITES: dict[str, Sets] = {
     "change_owner": (aircraft.OwnerForm,),
     "add_customer": (customers.CustomerForm,),
     "change_customer": (customers.CustomerForm,),
+    "record_enquiry": (commercial.EnquiryForm,),
+    "reply_enquiry": (commercial.ReplyForm,),
+    "close_enquiry": (commercial.CloseEnquiryForm,),
+    "change_commercial_settings": (commercial.SettingsForm,),
     "draw_up_contract": (contracts.ContractForm,),
     "end_contract": (contracts.EndContractForm,),
     "contract_authority_told": (contracts.AuthorityToldForm,),
@@ -292,6 +297,9 @@ READS = frozenset(
         "baseline",
         "contracts",
         "contract",
+        "enquiries",
+        "enquiry",
+        "commercial_settings",
         "release_to_service",
         "release_certificate",
         "programmes",

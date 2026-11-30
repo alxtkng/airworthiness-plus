@@ -33,6 +33,7 @@ from airworthiness_plus.organisations.models import Organisation
 from airworthiness_plus.sample import (
     build,
     calibration,
+    commercial,
     counterfoil,
     goods_in,
     impact,
@@ -164,6 +165,20 @@ def bring_suppliers(administrator: User) -> str:
                     return f"Suppliers of the Sample Added, {count} Suppliers"
     except Exception as error:
         return f"Sample Suppliers Not Added: {type(error).__name__}"
+    return ""
+
+
+def bring_commercial(administrator: User) -> str:
+    """Add the Commercial boards' sample to an earlier primary test-site sample (Phase 8)."""
+    try:
+        with working_for(administrator.organisation_id, administrator.id):
+            organisation = Organisation.objects.get(pk=administrator.organisation_id)
+            if organisation.approval_reference == build.APPROVAL_REFERENCE:
+                count = commercial.add(organisation, administrator)
+                if count:
+                    return f"Commercial Records of the Sample Added, {count} Records"
+    except Exception as error:
+        return f"Sample Commercial Records Not Added: {type(error).__name__}"
     return ""
 
 
@@ -372,6 +387,8 @@ class Command(BaseCommand):
                 self.stdout.write(postings_result)
             if impact_result := bring_tool_impact(first):
                 self.stdout.write(impact_result)
+            if commercial_result := bring_commercial(first):
+                self.stdout.write(commercial_result)
             work_packages = bring_work_packages(first)
             if work_packages:
                 self.stdout.write(work_packages)

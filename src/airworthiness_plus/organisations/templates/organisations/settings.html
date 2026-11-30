@@ -10,6 +10,7 @@
 <dt>Address</dt><dd>{{ organisation.address }}</dd>
 <dt>Approval Reference</dt><dd>{{ organisation.approval_reference }}</dd>
 <dt>Certificate, Privileges and Scope of Work</dt><dd><a href="{% url 'organisation' %}">Approval and Scope</a></dd>
+<dt>Enquiries, Quotes and Invoices</dt><dd><a href="{% url 'commercial_settings' %}">Commercial Settings</a></dd>
 </dl>
 {% if may_change %}
 <form method="post" action="{% url 'change_organisation_details' %}">

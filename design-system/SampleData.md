@@ -337,3 +337,20 @@ Service Providers shows C07 despatched with an expected return of 28 November an
 For a fictitious custody journey, issue a before-use adapter to a named person on an issued test package with a pinned approval. Record an inspection, its single use and a return to quarantine. Attach signed clearance and reconciliation evidence to the test release. The earlier 0142 chronology and the balancing kit conditions remain sourced as recorded.
 
 The marked sample also retains the reported 0142 work claims for G-FMNO (14 May), G-BXYZ (2 August) and G-ABCD (disputed 12 September), with their sources and gaps. These entries require review before technical disposition. A report of a recheck or re-torque needs its own signed evidence and any required logbook, release or notification links.
+
+## Commercial, Enquiries, Quotes and Invoices
+
+Added on 29 November 2026 for the Commercial boards (Phase 8 of the canvas build). The board gives what is in the Commercial section above; the days it does not give are made up here.
+
+| Reference | From | Aircraft Registration | Asked For | Received | Source | Replied | Outcome |
+|---|---|---|---|---|---|---|---|
+| E-2026-036 | [Prospective Customer] | [Registration] | Annual Check, Robin DR 400 series (Lycoming), Wooden Structure | 17 November 2026 | Marketplace | | Open, Reply by 19 November 2026 |
+| E-2026-035 | [Owner Name G-EJKL] | G-EJKL | Annual Check and Right Headset Socket | 10 November 2026 | Existing Customer | 11 November 2026 | Open |
+| E-2026-034 | [Owner Name G-FMNO] | G-FMNO | 50-Hour Check | 13 November 2026 | Existing Customer | 16 November 2026 | Open |
+| E-2026-033 | [Flying Club Name] | G-DGHI | Stabilator Trim Cable Rectification | 14 November 2026 | Existing Customer | 14 November 2026 | Accepted |
+| E-2026-032 | [Owner Name G-ABCD] | G-ABCD | Landing Light Replacement | 11 November 2026 | Existing Customer | 12 November 2026 | Accepted |
+| E-2026-031 | [Owner Name G-HKLM] | G-HKLM | Continuing Airworthiness Management | 2 November 2026 | Referral | 3 November 2026 | Contract Signed 9 November 2026 |
+| E-2026-029 | [Prospective Customer] | [Registration] | Engine Overhaul, Turbine | 27 October 2026 | Marketplace | 28 October 2026 | Declined 28 October 2026, Outside Scope of Approval |
+
+- E-2026-030 is not in the sample: its number is unused.
+- The commercial settings are the defaults: reply within 2 working days, quotes valid 30 days, payment terms 30 days, Value Added Tax at 20%, released work invoiced when the certificate is issued.
