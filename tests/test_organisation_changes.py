@@ -100,3 +100,40 @@ def test_sample_adds_three_board_changes_once(sample: Sample) -> None:
     with working_for(sample.ours.id):
         assert OrganisationChange.objects.count() == 3
     assert "Exposition Revision 7" in page(signed_in(sample.reader), PATH)
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("kind", [ApprovalType.PART_145, ApprovalType.PART_CAMO])
+def test_approved_procedure_governs_the_other_approvals(sample: Sample, kind: ApprovalType) -> None:
+    from airworthiness_plus.organisations import approvals
+
+    with working_for(sample.ours.id, sample.administrator.id):
+        approvals.record(sample.ours, approval=kind, reference="[Sample Reference]")
+        approval = Approval.objects.get(approval=kind)
+    administrator = signed_in(sample.administrator)
+    assert (
+        post(
+            administrator,
+            PATH + "add/",
+            approval=str(approval.pk),
+            title="Exposition",
+            category="own",
+            basis="Approved Procedure 8",
+            made_on="2026-11-09",
+            procedure_due_on="2026-11-11",
+        ).status_code
+        == 302
+    )
+    assert "11 November 2026" in page(administrator, PATH)
+    with working_for(sample.ours.id):
+        change = OrganisationChange.objects.get()
+    assert (
+        post(
+            administrator,
+            PATH + str(change.pk) + "/evidence/",
+            notified_on="2026-11-11",
+            notification_reference="[Sample Transmittal]",
+        ).status_code
+        == 302
+    )
+    assert "Submitted Late" not in page(administrator, PATH)

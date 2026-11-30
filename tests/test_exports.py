@@ -391,6 +391,17 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
             reference="[Part-145 Reference]",
         )
         approval = Approval.objects.get(approval=ApprovalType.PART_145)
+        from airworthiness_plus.organisations.models import ChangeCategory, OrganisationChange
+
+        OrganisationChange.objects.create(
+            organisation=sample.ours,
+            approval=approval,
+            title="Exposition Revision",
+            category=ChangeCategory.OWN,
+            basis="Exposition Change Procedure",
+            made_on=date(2026, 11, 9),
+            procedure_due_on=date(2026, 11, 23),
+        )
         scope.add_line(
             approval,
             scope_class="Aircraft",
