@@ -162,3 +162,5 @@ Hazards answered: H-005.
 ### Management System audit findings and actions
 
 REQ-520 to REQ-531 are exercised with the sample cycle, findings and actions in `tests/test_management_system.py`. The browser journey in `tests/e2e/test_management.py` performs the response and verification under separate sign-ins.
+
+The occurrence clock tests reproduce the independent numerical reference in `assurance/independent-verification/management-system-2026-11-30.md` for all three sample occurrences. They also check exact-deadline inclusivity and a separate reporter notification timestamp.

@@ -29,6 +29,9 @@ class OccurrenceForm(Form):
     )
     identified_at = UnitedKingdomTime(label="Identified At (United Kingdom Time)")
     identified_by = PersonChoice("Identified By")
+    reporter_notified_at = UnitedKingdomTime(
+        label="Reporter Notification (If Different From Identification)", required=False
+    )
     exceptional_circumstances = forms.CharField(
         label="Exceptional Circumstances", widget=forms.Textarea, required=False
     )

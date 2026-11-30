@@ -82,7 +82,9 @@ def _detail(
             "follow_status": occurrences.follow_up_status(
                 report, now.astimezone(occurrences.UK).date()
             ),
-            "follow_due": occurrences.follow_up_due(report.identified_at),
+            "follow_due": occurrences.follow_up_due(
+                report.reporter_notified_at or report.identified_at
+            ),
             "may_record": _user(request).may(Action.RECORD_OCCURRENCE_REPORT),
             "sending": sending or SendingForm(),
             "follow": follow or FollowUpForm(),
