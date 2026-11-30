@@ -1,0 +1,31 @@
+[
+  {
+    "sign_in": 200,
+    "url": "/sign-in/"
+  },
+  {
+    "after_password_only_sign_in": "/dashboard/"
+  },
+  {
+    "help_status": 200,
+    "heading": "Help"
+  },
+  {
+    "icon": "/static/interface/brand/favicon-16.png",
+    "http_status": 200,
+    "content_type": "image/png",
+    "bytes": 671
+  },
+  {
+    "icon": "/static/interface/brand/favicon-32.png",
+    "http_status": 200,
+    "content_type": "image/png",
+    "bytes": 1724
+  },
+  {
+    "icon": "/static/interface/brand/favicon.svg",
+    "http_status": 200,
+    "content_type": "image/svg+xml",
+    "bytes": 771
+  }
+]
