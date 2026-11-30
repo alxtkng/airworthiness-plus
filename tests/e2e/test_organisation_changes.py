@@ -2,7 +2,7 @@
 
 from playwright.sync_api import Browser, expect
 
-from tests.e2e.browser import fill, form_with, signed_in, submit
+from tests.e2e.browser import fill, form_with, reveal, signed_in, submit
 from tests.e2e.conftest import Account
 
 
@@ -25,8 +25,7 @@ def test_administrator_records_a_change_and_its_notification(
         submit(page, form.get_by_role("button", name="Record a Change", exact=True))
         row = page.get_by_role("row").filter(has=page.get_by_role("rowheader", name=title))
         expect(row).to_contain_text("24 November 2026")
-        row.get_by_text(f"Evidence for {title}", exact=True).click()
-        evidence = row.locator("form")
+        evidence = reveal(row).locator("form")
         fill(
             evidence,
             {"notified_on": "2026-11-12", "notification_reference": "Sample submission 12"},
