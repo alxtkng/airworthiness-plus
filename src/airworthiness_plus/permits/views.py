@@ -11,19 +11,13 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 
 from airworthiness_plus.accounts import sign_in
-from airworthiness_plus.accounts.models import User
 from airworthiness_plus.accounts.permissions import address_of, requires
+from airworthiness_plus.accounts.permissions import signed_in_user as _user
 from airworthiness_plus.accounts.roles import Action
 from airworthiness_plus.aircraft import services as aircraft_services
 from airworthiness_plus.permits import services
 from airworthiness_plus.permits.forms import AttestationForm, ConditionsForm, IssueForm, NoticeForm
 from airworthiness_plus.permits.models import Attestation, FlightConditions, Permit
-
-
-def _user(request: HttpRequest) -> User:
-    user = request.user
-    assert isinstance(user, User)  # noqa: S101  guaranteed by requires
-    return user
 
 
 def with_the_privilege(view: Callable[..., HttpResponse]) -> Callable[..., HttpResponse]:

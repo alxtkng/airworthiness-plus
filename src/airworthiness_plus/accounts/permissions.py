@@ -28,6 +28,13 @@ class ActionRefusedError(PermissionDenied):
         self.action = action
 
 
+def signed_in_user(request: HttpRequest) -> User:
+    """Return the user already checked by the view's permission decorator."""
+    user = request.user
+    assert isinstance(user, User)  # noqa: S101
+    return user
+
+
 def address_of(request: HttpRequest) -> str | None:
     """Return the network address the request came from.
 

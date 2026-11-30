@@ -10,6 +10,7 @@ from django.views.decorators.http import require_GET, require_http_methods
 
 from airworthiness_plus.accounts.middleware import recent_verification
 from airworthiness_plus.accounts.permissions import requires
+from airworthiness_plus.accounts.permissions import signed_in_user as _user
 from airworthiness_plus.accounts.roles import Action
 from airworthiness_plus.accounts.user_views import code_page
 from airworthiness_plus.aircraft import services as aircraft_services
@@ -36,7 +37,6 @@ from airworthiness_plus.defects.technical_log_forms import (
     DetailForm,
     SystemForm,
 )
-from airworthiness_plus.defects.views import _user
 from airworthiness_plus.interface.forms import Form
 
 
