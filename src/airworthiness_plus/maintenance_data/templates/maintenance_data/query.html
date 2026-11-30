@@ -8,7 +8,7 @@
 <dt>Raised</dt><dd>{{ query.raised_on|long_date }}</dd>
 <dt>Status</dt><dd>{{ status }}</dd>
 </dl>
-<h2>Correspondence With the Author</h2>
+<h2>Correspondence with the Author</h2>
 {% if steps %}
 <ul>{% for step in steps %}<li>{{ step.kind }}, {{ step.dated|long_date }}, {{ step.evidence }}</li>{% endfor %}</ul>
 {% else %}<p>No Correspondence Recorded</p>{% endif %}
