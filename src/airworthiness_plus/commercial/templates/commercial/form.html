@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+<form method="post">
+{% csrf_token %}
+{% error_summary form %}{% if form.non_field_errors %}<p role="alert">{{ form.non_field_errors|join:", " }}</p>{% endif %}
+{% for hidden in form.hidden_fields %}{{ hidden }}{% if hidden.errors %}<p role="alert">{{ hidden.errors|join:", " }}</p>{% endif %}{% endfor %}
+{% for field in form.visible_fields %}
+<p>{{ field.label_tag }}<br>{{ field }}{% if field.errors %} <span class="field-error" id="{{ field.auto_id }}_error"><span class="visually-hidden">Error, </span>{{ field.errors|join:", " }}</span>{% endif %}</p>
+{% endfor %}
+<p><button type="submit">{{ button }}</button></p>
+</form>
+{% endblock %}

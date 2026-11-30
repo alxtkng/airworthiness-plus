@@ -447,3 +447,33 @@ Added on 29 November 2026 for Phase 7, the Part-66 licence route (REQ-700 to REQ
 - The trim cable entry agrees with the Phase 3 sample: Sam Patel installed the trim cable and signed for it; Ellie Ward did the work under his supervision.
 - **Type training**: Ellie Ward, Cessna/Reims-Cessna 172/F172 Series (Lycoming), B1.2, Group 3, at [Part-147 Organisation]: theory 9 to 20 March 2026, attendance 100%, examination passed 20 March 2026 at 86%; practical 13 to 24 April 2026, assessed on 24 April 2026 by [Designated Assessor]; certificate of recognition [Reference] issued 24 April 2026. Apply by 9 March 2029. Chris Moore, Grob G115/120 Series (Lycoming), B1.2, Group 3, booked at [Part-147 Organisation]: theory 18 to 22 January 2027, practical 25 to 29 January 2027.
 - **On the job training**: Sam Patel is designated as a mentor and Chris Moore as an assessor from 2 March 2026 (Made Up), under [Exposition Reference]. Ellie Ward's programme is On the Job Training Programme, Issue 1, for Cessna/Reims-Cessna 172/F172 Series (Lycoming), B1.2, 40 tasks, at [Your Organisation], [Base], mentor Sam Patel, assessor Chris Moore. 31 tasks are recorded, every one countersigned by Sam Patel on its day: the six of the board on G-BXYZ (7 April, 16 June, 10, 11, 12 and 13 November 2026, each [Job Card]) and 25 more on G-BXYZ from 30 March to 9 November 2026 (Made Up), the first on 30 March 2026. None is before the theory started on 9 March 2026. No mentor recommendation or final assessment is recorded yet.
+## Commercial, Enquiries, Quotes and Invoices
+
+Added on 29 November 2026 for the Commercial boards (Phase 8 of the canvas build). The board gives what is in the Commercial section above; the days it does not give are made up here.
+
+| Reference | From | Aircraft Registration | Asked For | Received | Source | Replied | Outcome |
+|---|---|---|---|---|---|---|---|
+| E-2026-036 | [Prospective Customer] | [Registration] | Annual Check, Robin DR 400 series (Lycoming), Wooden Structure | 17 November 2026 | Marketplace | | Open, Reply by 19 November 2026 |
+| E-2026-035 | [Owner Name G-EJKL] | G-EJKL | Annual Check and Right Headset Socket | 10 November 2026 | Existing Customer | 11 November 2026 | Open |
+| E-2026-034 | [Owner Name G-FMNO] | G-FMNO | 50-Hour Check | 13 November 2026 | Existing Customer | 16 November 2026 | Open |
+| E-2026-033 | [Flying Club Name] | G-DGHI | Stabilator Trim Cable Rectification | 14 November 2026 | Existing Customer | 14 November 2026 | Accepted |
+| E-2026-032 | [Owner Name G-ABCD] | G-ABCD | Landing Light Replacement | 11 November 2026 | Existing Customer | 12 November 2026 | Accepted |
+| E-2026-031 | [Owner Name G-HKLM] | G-HKLM | Continuing Airworthiness Management | 2 November 2026 | Referral | 3 November 2026 | Contract Signed 9 November 2026 |
+| E-2026-029 | [Prospective Customer] | [Registration] | Engine Overhaul, Turbine | 27 October 2026 | Marketplace | 28 October 2026 | Declined 28 October 2026, Outside Scope of Approval |
+
+- E-2026-030 is not in the sample: its number is unused.
+- The commercial settings are the defaults: reply within 2 working days, quotes valid 30 days, payment terms 30 days, Value Added Tax at 20%, released work invoiced when the certificate is issued.
+
+| Reference | Aircraft Registration | Enquiry | Work | Sent | Valid To | Accepted | Work Order | Lines |
+|---|---|---|---|---|---|---|---|---|
+| Q-2026-023 | G-EJKL | E-2026-035 | Annual Check and Right Headset Socket | 17 November 2026 | 17 December 2026 | | | £1,280.00, £120.00, £310.00, £150.00, as the board gives them |
+| Q-2026-022 | G-FMNO | E-2026-034 | 50-Hour Check | 16 November 2026 | 16 December 2026 | 16 November 2026 | 50-Hour Check, 16 November 2026 | 50-Hour Check 4 Hours £320.00; Parts and Materials £100.00 |
+| Q-2026-021 | G-DGHI | E-2026-033 | Stabilator Trim Cable Rectification | 14 November 2026 | 14 December 2026 | 14 November 2026 | Stabilator Trim Cable Rectification, 14 November 2026 | Rectification 9 Hours £720.00; Parts and Materials £260.00 |
+| Q-2026-020 | G-ABCD | E-2026-032 | Landing Light Replacement, Engine Oil and Filter Change | 12 November 2026 | 12 December 2026 | 12 November 2026 | Landing Light Replacement, 12 November 2026 | Landing Light 1.5 Hours £120.00; Oil and Filter 1 Hour £80.00; Parts and Materials £115.00 |
+| Q-2026-019 | G-CDEF | None | 100-Hour Check and Propeller Spinner | 20 October 2026 | 19 November 2026 | 21 October 2026 | Made by the acceptance, completed 4 November 2026 with the 100-hour check | 100-Hour Check 20 Hours £1,600.00; Spinner 2 Hours £160.00; Parts and Materials £380.00 |
+
+- The lines other than Q-2026-023's, the days Q-2026-019 was sent and accepted, and its work order are made up to the board's totals.
+
+### Phase 8 Sample Invoices
+
+The Invoices board excludes tax from its figures. The sample uses its 20% rate and 30-day terms. INV-2026-0137 records G-FMNO's receiving inspection on 5 October for £185 net, £222 outstanding. INV-2026-0139 and 0140 record the 1 October £360 net quarterly fees for G-DGHI and G-BXYZ. Bank receipts of £432 settled them on 30 and 28 October. INV-2026-0141 records the accepted £2,140 net G-CDEF quote on 5 November, with its 4 November release and a gross balance of £2,568. On 18 November £2,790 is outstanding, including £222 overdue. Payment methods and the issue dates derived from the board’s due dates are ours.

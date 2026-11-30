@@ -103,3 +103,6 @@ Added 29 November 2026 with Phase 4.5, by the method and scales above.
 ### Competency Assessments and Existing Authorisations
 
 An incomplete assessment, an average concealing a low score, or delayed application of a signed restriction could permit unsupervised work. REQ-594 to REQ-599 retain individual ratings, prevent signing a competent verdict below the minimum and check signed restrictions when independent maintenance or review authority is used. A positive assessment and a completed support measure cannot create an authorisation. The organisation verifies the assessor appointment and reviews free-text scope boundaries before independent use.
+### Commercial Release Linkage
+
+A billing failure must not prevent a certificate from being recorded or alter its evidence. Automatic billing runs after the technical transaction commits. It requires an accepted price linked to the released work and leaves unmatched certificates available for manual invoicing. REQ-637 covers this separation.

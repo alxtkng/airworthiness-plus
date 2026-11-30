@@ -747,14 +747,53 @@ BOARD: tuple[Group, ...] = (
     Group(
         "Commercial",
         (
-            Item("Marketplace"),
-            Item("Enquiries and Quotes", tabs=_tabs("Enquiries", "Quotes")),
+            Item(
+                "Marketplace",
+                "marketplace",
+                inside=frozenset(
+                    {
+                        "marketplace_listing",
+                        "prepare_outgoing_enquiry",
+                        "outgoing_enquiry",
+                        "mark_enquiry_sent",
+                    }
+                ),
+            ),
+            Item(
+                "Enquiries and Quotes",
+                "enquiries",
+                tabs=(Tab("Enquiries", "enquiries"), Tab("Quotes", "quotes")),
+                inside=frozenset(
+                    {
+                        "record_enquiry",
+                        "enquiry",
+                        "reply_enquiry",
+                        "close_enquiry",
+                        "write_quote",
+                        "quote",
+                        "accept_quote",
+                        "decline_quote",
+                    }
+                ),
+            ),
             Item(
                 "Customers",
                 "customers",
                 inside=frozenset({"add_customer", "customer", "change_customer"}),
             ),
-            Item("Invoices"),
+            Item(
+                "Invoices",
+                "invoices",
+                inside=frozenset(
+                    {
+                        "invoice",
+                        "raise_invoice",
+                        "record_payment",
+                        "void_invoice",
+                        "withdraw_payment",
+                    }
+                ),
+            ),
         ),
     ),
     Group(
@@ -776,6 +815,8 @@ BOARD: tuple[Group, ...] = (
                         "set_lead_times",
                         "set_reweigh_threshold",
                         "set_deferral_limits",
+                        "commercial_settings",
+                        "change_commercial_settings",
                     }
                 ),
             ),
@@ -849,6 +890,8 @@ def shown(
 
 def navigation(request: HttpRequest) -> dict[str, object]:
     """Give every page its sidebar, its breadcrumb and its section tabs."""
+    from airworthiness_plus.commercial.marketplace import available
+
     user = request.user
     if not isinstance(user, User):
         return {"page_title": "Sign In", "display": []}
@@ -874,6 +917,7 @@ def navigation(request: HttpRequest) -> dict[str, object]:
                     icon(item.label),
                 )
                 for item in items
+                if item.address != "marketplace" or available(request)
             ],
         )
         for label, items in shown(

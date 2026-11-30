@@ -283,3 +283,22 @@ Open Safety Reports. SR-2026-015 is awaiting assessment, and SR-2026-014 links t
 ### Approval and Scope
 
 Sign in as Read Only and open **Organisation → Approval and Scope**. Under Part-CAO, UK.CAO.[Number], the certificate is CAA Form 3-CAO, Unlimited, CAO.A.110(a), with 4 of 4 privileges held, each with its point. The scope of work is the board's five lines, with Not Applicable where management or review does not apply to an engine or a component. Sign in as the Administrator to see **Add to the Scope of Work** and, in the detail of each line, **Remove From the Scope**: add a fictitious component rating and remove it, and it stays under Removed From the Scope. As the second organisation's Administrator the page shows CAA Form 14 for the Part-CAMO, 3 of 6 privileges held, and CAA Form 3-145 for the Part-145, 5 of 6. Tick airworthiness review and permit to fly under the Part-CAMO and **Record Privileges**; tick permit to fly alone to see it refused with CAMO.A.125(f). Airworthiness review is still not offered to the second organisation (Decisions.md, Phase 5 Organisation).
+## Part 8. Commercial (Phase 8)
+
+### Enquiries
+
+Sign in as Planning and Records and open **Commercial → Enquiries and Quotes**. E-2026-036, from a prospective customer through the Marketplace, is **To Answer** with Reply by 19 November 2026: received on Tuesday 17 November, answered within the organisation's 2 working days. Expand it to see Not Yet a Customer and Wooden Structure. Under **Closed, Last 90 Days**, E-2026-031 ended with the G-HKLM contract signed on 9 November, and E-2026-029 was declined as outside the scope of approval. Use **Record an Enquiry** for a fictitious enquiry, then record its reply and close it. As the Administrator, open **Settings → Commercial Settings** to see the reply days, quote validity, payment terms, Value Added Tax rate and invoicing on release, each the organisation's own setting.
+
+### Quotes
+
+Open the **Quotes** tab. Q-2026-023 for G-EJKL, £1,860.00, is Awaiting Acceptance and valid to 17 December 2026, the organisation's 30 days from 17 November; open it to see its four lines and the total excluding Value Added Tax. The accepted quotes for G-FMNO, G-DGHI and G-ABCD show the work order each became, and Q-2026-019 the order for G-CDEF's 100-hour check. As Planning and Records, record acceptance of Q-2026-023: the work order appears under **Contracts**, ordered by the owner that day. Back on **Enquiries**, E-2026-035 is now Accepted. Use **Write a Quote** from a fictitious enquiry to price a job line by line.
+
+### Invoices and Payments
+
+Open Invoices in Commercial. Check the G-CDEF release and priced lines on INV-2026-0141, then compare the G-BXYZ contract fee and recorded receipt. Planning and Records can record a partial payment, check the remaining balance and withdraw a receipt entered in error with a dated reason.
+
+Open the G-FMNO owner under Customers. Follow the open 50-hour check to its work order and INV-2026-0137 to the unpaid receiving inspection. Compare its £222 balance with the G-CDEF syndicate’s £2,568 balance.
+
+### Local Marketplace
+
+On the signed-in local test site, open Marketplace, choose a fleet registration and inspect a listed scope. Open Email Draft for an outgoing enquiry and record the correspondence reference after sending through an independently verified contact. A manager can use Add to Suppliers to start the existing evaluation with the listed name.

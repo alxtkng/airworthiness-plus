@@ -332,6 +332,14 @@ def test_every_table_is_under_the_record_rules() -> None:
     extra_triggers = {
         "organisations_scopeline": {"scope_line_rules"},
         "training_assessment": {"seal_signed_assessment"},
+        "commercial_directoryenquiry": {"outgoing_enquiry_guard"},
+        "commercial_invoice": {"invoice_guard"},
+        "commercial_invoiceline": {"invoiceline_guard"},
+        "commercial_invoicedrelease": {"invoicedrelease_guard"},
+        "commercial_payment": {"payment_guard"},
+        "commercial_enquiry": {"enquiry_rules"},
+        "commercial_quote": {"quote_rules"},
+        "commercial_quoteline": {"quoteline_rules"},
         "logistics_receipt": {"receipt_rules"},
         "logistics_receivingcheck": {"receiving_check_rules"},
         "logistics_receivingdisposition": {

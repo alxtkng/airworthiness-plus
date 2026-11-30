@@ -743,6 +743,14 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
     from airworthiness_plus.sample import competency, training
     from airworthiness_plus.training import services as training_services
     from airworthiness_plus.training.models import AssessmentStandard, Subject
+    from uuid import uuid4
+
+    from airworthiness_plus.commercial import marketplace
+    from airworthiness_plus.commercial import services as commercial_services
+    from airworthiness_plus.commercial.invoices import raise_invoice, record_payment
+    from airworthiness_plus.commercial.models import InvoiceKind, Method, Source
+    from airworthiness_plus.commercial.quotes import Line, write_quote
+    from airworthiness_plus.releases.models import Release
     from tests.test_calibration import (
         certificate,
         complete_results,
@@ -773,6 +781,58 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
             required_for=[],
         )
     exercise_licence_records(sample)
+    with working_for(sample.ours.id, sample.lucy.id):
+        marketplace.prepare(
+            sample.ours,
+            {
+                "key": str(uuid4()),
+                "name": "[Sample Directory Organisation]",
+                "website": "",
+                "company": "",
+                "approvals": [],
+            },
+            subject="Sample Enquiry",
+            message="Please quote for a check.",
+            aircraft=fleet["G-EJKL"],
+            submission=uuid4(),
+        )
+        commercial_services.change_settings(
+            sample.ours,
+            reply_working_days=3,
+            quote_valid_days=30,
+            payment_terms_days=30,
+            value_added_tax_rate=2000,
+            invoice_on_release=True,
+        )
+        commercial_services.record_enquiry(
+            sample.ours,
+            asked_for="Sample inspection",
+            name="[Prospective Customer]",
+            source=Source.REFERRAL,
+            received_on=date(2026, 11, 17),
+        )
+
+        write_quote(
+            fleet["G-EJKL"],
+            work="Sample inspection",
+            sent_on=date(2026, 11, 17),
+            lines=[Line("Labour", 12_500)],
+        )
+
+        release = Release.objects.filter(work__aircraft__customer__isnull=False).first()
+        assert release is not None
+        invoice = raise_invoice(
+            sample.ours,
+            kind=InvoiceKind.RELEASED_WORK,
+            release=release,
+            work=release.maintenance,
+            raised_on=release.issued_on,
+            lines=[Line("Sample labour", 12500)],
+        )
+        record_payment(
+            invoice, received_on=invoice.raised_on, amount=15000, method=Method.BANK_TRANSFER
+        )
+
     card, user = make_job(sample, monkeypatch, fleet["G-EJKL"])
     exercise_custody(sample, card, user)
     exercise_release(sample, card)

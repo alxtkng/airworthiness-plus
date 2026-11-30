@@ -37,6 +37,7 @@ from airworthiness_plus.sample import (
     calibration,
     documentation,
     competency,
+    commercial,
     goods_in,
     impact,
     logistics_close_out,
@@ -690,4 +691,6 @@ def build(ours: Organisation, administrator: User) -> Staff:
     training.add(ours, administrator)
     competency.add(ours, administrator)
     licensing.add(ours, administrator)
+    # Commercial (Phase 8 of the canvas build).
+    commercial.add(ours, administrator)
     return people

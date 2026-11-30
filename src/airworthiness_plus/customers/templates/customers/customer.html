@@ -40,6 +40,11 @@
 {% else %}
 <p>No Contracts Recorded</p>
 {% endif %}
+<h2>Open Work</h2>
+<ul>{% for work in account.work %}<li><a href="{{ work.href }}">{{ work.text }}</a></li>{% empty %}<li>None</li>{% endfor %}</ul>
+<h2>Money Owed</h2>
+<dl><dt>Balance</dt><dd>{{ account.balance|pounds }}</dd><dt>Overdue</dt><dd>{{ account.overdue|pounds }}</dd></dl>
+<ul>{% for line in account.unpaid %}<li><a href="{% url 'invoice' line.invoice.id %}">{{ line.invoice.reference }}</a>, {{ line.amounts.balance|pounds }}, Due {{ line.invoice.due_on|long_date }}</li>{% empty %}<li>No Outstanding Invoices</li>{% endfor %}</ul>
 {% if may_change %}
 <h2>Change the Record of {{ customer.name }}</h2>
 <form method="post" action="{% url 'change_customer' customer.id %}">

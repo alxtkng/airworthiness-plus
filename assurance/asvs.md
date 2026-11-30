@@ -392,3 +392,10 @@ Maintenance Check Flights (REQ-484 to REQ-488) adds two write routes to the gene
 For the Compliance Monitoring and Actions boards, the role matrix limits writes to authorised roles. The action completion and finding response routes check the signed-in person against the owner. The queries use organisation-scoped tables. The role checks and organisation isolation are exercised in `tests/test_management_system.py`.
 
 Confidential safety reports exercise database-enforced row access, column-specific update grants, independent role checks and redaction of confidential values from history and exports. The end-to-end test uses separate reporter, reader and safety manager sessions. Evidence is in `tests/test_safety_reports.py` and `tests/e2e/test_management.py`.
+### Invoice Register
+
+REQ-632 to REQ-638 use the existing signed-in role and organisation controls. The tests exercise reader and writer routes, another organisation’s invoice address, repeated submissions and retained corrections. Adjustments and receipts are local accounting records.
+
+### Local Marketplace
+
+REQ-640 to REQ-644 exercise host and role restrictions, cross-organisation record hiding, contact-free directory fields, retained history and the ordinary supplier-evaluation boundary. The Chromium journey uses a synthetic source listing.

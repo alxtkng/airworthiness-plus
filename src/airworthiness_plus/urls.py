@@ -8,6 +8,8 @@ from airworthiness_plus.accounts import user_views as users
 from airworthiness_plus.accounts import views as accounts
 from airworthiness_plus.aircraft import views as aircraft
 from airworthiness_plus.check_flights import views as check_flights
+from airworthiness_plus.commercial import invoice_views, marketplace_views
+from airworthiness_plus.commercial import views as commercial
 from airworthiness_plus.components import views as components
 from airworthiness_plus.configuration import views as configuration
 from airworthiness_plus.contracts import views as contracts
@@ -560,6 +562,52 @@ urlpatterns: list[URLPattern | URLResolver] = [
         "configuration/baselines/<uuid:baseline_id>/",
         configuration.baseline_page,
         name="baseline",
+    ),
+    # Commercial (Phase 8 of the canvas build).
+    path("marketplace/", marketplace_views.marketplace_page, name="marketplace"),
+    path("marketplace/<uuid:entity_id>/", marketplace_views.listing, name="marketplace_listing"),
+    path(
+        "marketplace/<uuid:entity_id>/enquire/",
+        marketplace_views.prepare_enquiry,
+        name="prepare_outgoing_enquiry",
+    ),
+    path(
+        "marketplace/outgoing/<uuid:enquiry_id>/",
+        marketplace_views.outgoing_enquiry,
+        name="outgoing_enquiry",
+    ),
+    path(
+        "marketplace/outgoing/<uuid:enquiry_id>/sent/",
+        marketplace_views.mark_enquiry_sent,
+        name="mark_enquiry_sent",
+    ),
+    path("invoices/", invoice_views.invoice_register, name="invoices"),
+    path("invoices/raise/", invoice_views.raise_invoice, name="raise_invoice"),
+    path("invoices/<uuid:invoice_id>/", invoice_views.invoice_page, name="invoice"),
+    path(
+        "invoices/<uuid:invoice_id>/payment/", invoice_views.record_payment, name="record_payment"
+    ),
+    path("invoices/<uuid:invoice_id>/void/", invoice_views.void_invoice, name="void_invoice"),
+    path(
+        "invoices/<uuid:invoice_id>/payment/<uuid:payment_id>/withdraw/",
+        invoice_views.withdraw_payment,
+        name="withdraw_payment",
+    ),
+    path("enquiries/", commercial.enquiries_page, name="enquiries"),
+    path("enquiries/record/", commercial.record_enquiry, name="record_enquiry"),
+    path("enquiries/<uuid:enquiry_id>/", commercial.enquiry_page, name="enquiry"),
+    path("enquiries/<uuid:enquiry_id>/reply/", commercial.reply_enquiry, name="reply_enquiry"),
+    path("enquiries/<uuid:enquiry_id>/close/", commercial.close_enquiry, name="close_enquiry"),
+    path("quotes/", commercial.quotes_page, name="quotes"),
+    path("quotes/write/", commercial.write_quote, name="write_quote"),
+    path("quotes/<uuid:quote_id>/", commercial.quote_page, name="quote"),
+    path("quotes/<uuid:quote_id>/accept/", commercial.accept_quote, name="accept_quote"),
+    path("quotes/<uuid:quote_id>/decline/", commercial.decline_quote, name="decline_quote"),
+    path("settings/commercial/", commercial.commercial_settings, name="commercial_settings"),
+    path(
+        "settings/commercial/change/",
+        commercial.change_commercial_settings,
+        name="change_commercial_settings",
     ),
     path("contracts/", contracts.contracts_page, name="contracts"),
     path("contracts/draw-up/", contracts.draw_up_contract, name="draw_up_contract"),

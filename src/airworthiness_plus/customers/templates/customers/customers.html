@@ -7,7 +7,7 @@
 <p>{{ lines|length }} {% if lines|length == 1 %}Customer{% else %}Customers{% endif %}, {{ aircraft }} Aircraft</p>
 <table>
 <thead>
-<tr><th scope="col">Customer</th><th scope="col">Kind</th><th scope="col">Aircraft Registration</th><th scope="col">Customer Since</th></tr>
+<tr><th scope="col">Customer</th><th scope="col">Kind</th><th scope="col">Aircraft Registration</th><th scope="col">Customer Since</th><th scope="col">Current Contracts</th><th scope="col">Open Work</th><th scope="col">Balance</th></tr>
 </thead>
 <tbody>
 {% for line in lines %}
@@ -16,6 +16,9 @@
 <td>{{ line.customer.description }}</td>
 <td>{{ line.registrations|join:", " }}</td>
 <td>{{ line.customer.customer_since|long_date }}</td>
+<td>{{ line.contracts|join:", "|default:"None" }}</td>
+<td>{% for work in line.account.work %}<a href="{{ work.href }}">{{ work.text }}</a>{% if not forloop.last %}, {% endif %}{% empty %}None{% endfor %}</td>
+<td>{{ line.account.balance|pounds }}</td>
 </tr>
 {% endfor %}
 </tbody>

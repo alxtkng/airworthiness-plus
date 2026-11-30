@@ -34,6 +34,7 @@ from airworthiness_plus.sample import (
     build,
     calibration,
     competency,
+    commercial,
     counterfoil,
     documentation,
     goods_in,
@@ -196,6 +197,8 @@ def bring_suppliers(administrator: User) -> str:
 
 def bring_documentation(administrator: User) -> str:
     """Add the Documentation sample (Phase 6) to an earlier primary test-site sample, once."""
+def bring_commercial(administrator: User) -> str:
+    """Add the Commercial boards' sample to an earlier primary test-site sample (Phase 8)."""
     try:
         with working_for(administrator.organisation_id, administrator.id):
             organisation = Organisation.objects.get(pk=administrator.organisation_id)
@@ -211,6 +214,11 @@ def bring_documentation(administrator: User) -> str:
                     return f"Documentation of the Sample Added, {count} Controlled Documents"
     except Exception as error:
         return f"Sample Documentation Not Added: {type(error).__name__}"
+                count = commercial.add(organisation, administrator)
+                if count:
+                    return f"Commercial Records of the Sample Added, {count} Records"
+    except Exception as error:
+        return f"Sample Commercial Records Not Added: {type(error).__name__}"
     return ""
 
 
@@ -479,6 +487,8 @@ class Command(BaseCommand):
                 self.stdout.write(training_result)
             if licensing_result := bring_licensing(first):
                 self.stdout.write(licensing_result)
+            if commercial_result := bring_commercial(first):
+                self.stdout.write(commercial_result)
             work_packages = bring_work_packages(first)
             if work_packages:
                 self.stdout.write(work_packages)

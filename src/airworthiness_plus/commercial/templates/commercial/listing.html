@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ entity.name }}{% endblock %}
+{% block content %}
+<h1>{{ entity.name }}</h1>
+<dl><dt>Directory Date</dt><dd>{{ source_date }}</dd>{% if entity.company %}<dt>Company Number</dt><dd>{{ entity.company }}</dd>{% endif %}{% if entity.website %}<dt>Website</dt><dd><a href="{{ entity.website }}" rel="noreferrer">{{ entity.website }}</a></dd>{% endif %}</dl>
+{% for approval in entity.approvals %}<h2>{{ approval.kind }}{% if approval.reference %}, {{ approval.reference }}{% endif %}</h2>
+<ul>{% for scope in approval.scopes %}<li>{{ scope }}</li>{% empty %}<li>Scope Not Listed</li>{% endfor %}</ul>{% endfor %}
+{% if may_enquire %}<p><a href="{% url 'prepare_outgoing_enquiry' entity.key %}">Prepare an Enquiry</a></p>{% endif %}
+{% if may_evaluate %}<p><a href="{% url 'add_supplier' %}?listing={{ entity.key }}">Add to Suppliers</a></p>{% endif %}
+{% endblock %}

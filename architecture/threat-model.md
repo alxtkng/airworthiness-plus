@@ -279,3 +279,19 @@ Residual risk: the time a report was received and the aircraft it names may poin
 ### Safety report submission, assessment and exports
 
 The application can submit original details only through the database function that checks the current organisation and signed-in user's reporting role. The public receipt and the confidential submission have different read policies. The latter requires the reporter or an active Safety Manager. The database omits the original columns from hashed history, which is also the source for exports. The historical seed function is callable only by the table owner. Assessment and feedback updates require a Safety Manager at the database and the route. REQ-506 to REQ-509, TH-500.
+## Added on 29 November 2026
+
+The canvas build, Phase 8 (`prompts/canvas-build.md`): Commercial.
+
+| What Was Added | Threat | How It Is Met |
+|---|---|---|
+| Enquiries, which hold the names of customers and of people who are not yet customers, and the commercial settings | TH-008, TH-020, TH-021 | Records like any other: row-level security, history, no delete, and each refers only to a customer, an aircraft and a contract of its own organisation, by trigger. What an enquiry says is fixed by the database once recorded; the reply and the outcome are each recorded once. Recording is a POST with the forgery token, checked against the role matrix on the server (Record Enquiry); the settings are the Administrator's (`tests/test_enquiries.py`) |
+| Quotes and their lines, with the customer's name, and the work order an accepted quote makes | TH-008, TH-020, TH-021 | Records like any other, each held to an enquiry, an aircraft, a customer and a work order of its own organisation by trigger. What a quote and its lines say is fixed by the database; acceptance and decline are each recorded once, and no line is added once a quote is decided. Amounts are whole pence, bounded by the form, the service and the database. Writing, accepting and declining are POSTs checked against the role matrix (Record Quote; `tests/test_quotes.py`) |
+
+### Commercial Invoice Integrity
+
+The invoice register takes its customer from the contract or release evidence, locks the issuing organisation for numbering and seals its lines before commit. Receipt changes lock the invoice and a database guard enforces the available balance. Repeated form submissions share a reference. The database retains the initial receipt and subsequent withdrawal. Scope, history and whole-pence arithmetic are exercised by the export, data-layer and invoice checks (REQ-632 to REQ-638).
+
+### Marketplace Exposure
+
+The directory requires a signed-in local test-site request. Its build projection drops source addresses and emails. Each outgoing enquiry is organisation-scoped, immutable apart from its sent reference, protected by database history, and included in export. Preparing correspondence leaves the external recipient for the sender to verify. REQ-640 to REQ-644 cover these controls.

@@ -19,6 +19,7 @@ from airworthiness_plus.accounts import user_forms as accounts
 from airworthiness_plus.accounts.roles import MATRIX, Action, Role
 from airworthiness_plus.aircraft import forms as aircraft
 from airworthiness_plus.check_flights import forms as check_flights
+from airworthiness_plus.commercial import forms as commercial
 from airworthiness_plus.components import forms as components
 from airworthiness_plus.configuration import forms as configuration
 from airworthiness_plus.contracts import forms as contracts
@@ -185,6 +186,19 @@ WRITES: dict[str, Sets] = {
     "change_owner": (aircraft.OwnerForm,),
     "add_customer": (customers.CustomerForm,),
     "change_customer": (customers.CustomerForm,),
+    "record_enquiry": (commercial.EnquiryForm,),
+    "reply_enquiry": (commercial.ReplyForm,),
+    "close_enquiry": (commercial.CloseEnquiryForm,),
+    "change_commercial_settings": (commercial.SettingsForm,),
+    "prepare_outgoing_enquiry": (commercial.OutgoingForm,),
+    "mark_enquiry_sent": (commercial.SentForm,),
+    "raise_invoice": (commercial.InvoiceForm,),
+    "record_payment": (commercial.ReceiptForm,),
+    "withdraw_payment": (commercial.CorrectionForm,),
+    "void_invoice": (commercial.CorrectionForm,),
+    "write_quote": (commercial.QuoteForm,),
+    "accept_quote": (commercial.AcceptQuoteForm,),
+    "decline_quote": (commercial.DeclineQuoteForm,),
     "draw_up_contract": (contracts.ContractForm,),
     "end_contract": (contracts.EndContractForm,),
     "contract_authority_told": (contracts.AuthorityToldForm,),
@@ -443,6 +457,16 @@ READS = frozenset(
         "baseline",
         "contracts",
         "contract",
+        "enquiries",
+        "enquiry",
+        "commercial_settings",
+        "invoice",
+        "invoices",
+        "marketplace",
+        "marketplace_listing",
+        "outgoing_enquiry",
+        "quotes",
+        "quote",
         "release_to_service",
         "release_certificate",
         "programmes",

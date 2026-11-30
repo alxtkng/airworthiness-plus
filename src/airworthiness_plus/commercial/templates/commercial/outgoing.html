@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% load writing %}
+{% block title %}{{ enquiry.subject }}{% endblock %}
+{% block content %}
+<h1>{{ enquiry.subject }}</h1>
+<dl><dt>To</dt><dd>{{ enquiry.recipient }}</dd><dt>Directory Date</dt><dd>{{ enquiry.source_date }}</dd>{% if enquiry.registration %}<dt>Aircraft Registration</dt><dd>{{ enquiry.registration }}</dd>{% endif %}<dt>Status</dt><dd>{% if enquiry.sent_on %}Sent {{ enquiry.sent_on|long_date }}{% else %}Prepared{% endif %}</dd>{% if enquiry.reference %}<dt>Correspondence Reference</dt><dd>{{ enquiry.reference }}</dd>{% endif %}</dl>
+<h2>Message</h2>{{ enquiry.message|linebreaks }}
+{% if may_enquire and not enquiry.sent_on %}<p>Enter the recipient’s verified address in your mail app. After sending the message, record its correspondence reference here.</p><p><a href="{{ mail }}">Open Email Draft</a></p><p><a href="{% url 'mark_enquiry_sent' enquiry.pk %}">Record Sent Enquiry</a></p>{% endif %}
+{% endblock %}
