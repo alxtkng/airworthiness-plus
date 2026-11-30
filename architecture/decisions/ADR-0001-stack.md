@@ -2,7 +2,7 @@
 
 Status: **Accepted by Alex King, 18 November 2026** (Issue #26).
 
-**Corrected 20 November 2026.** This record said hosting was an existing Coolify server. Alex King searched for it on 20 November 2026 and there is none. The stack is unchanged. Each place that named the server is corrected below and marked. Until a server is rented, the service runs only as the test site on Render's free plan with the sample organisation (ADR-0003). There is no budget, so no paid server, Coolify Cloud or backup storage is planned for now.
+**Corrected 20 November 2026.** This record said hosting was an existing Coolify server. Alex King searched for it on 20 November 2026 and there is none. The stack is unchanged. Each place that named the server is corrected below and marked. Until a server is rented, the service runs only as the test site with the sample organisation: on Render's free plan from 20 November 2026 (ADR-0003), and on Alex King's own computer under Docker from 29 November 2026 (ADR-0016). There is no budget, so no paid server, Coolify Cloud or backup storage is planned for now.
 
 Date: 18 November 2026
 
