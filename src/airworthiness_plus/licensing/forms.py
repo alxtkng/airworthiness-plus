@@ -1,0 +1,173 @@
+"""Forms of the licence route. Labels follow design-system/Writing.md."""
+
+from typing import Any
+
+from django import forms
+
+from airworthiness_plus.interface.forms import Form
+from airworthiness_plus.licensing.models import (
+    CATEGORY_CHOICES,
+    EVERY_MODULE,
+    ROUTE_CHOICES,
+    ActivityType,
+    Examiner,
+    HeldCategory,
+)
+from airworthiness_plus.people.models import Person, StaffGroup
+from airworthiness_rules.licensing import Category, Route
+
+
+def _people() -> Any:
+    return Person.objects.filter(left_on__isnull=True)
+
+
+def _person_field() -> "forms.ModelChoiceField[Person]":
+    return forms.ModelChoiceField(label="Person", queryset=_people())
+
+
+class AimForm(Form):
+    """Record that a person works toward a licence category (REQ-710)."""
+
+    person = _person_field()
+
+    category = forms.ChoiceField(label="Category", choices=CATEGORY_CHOICES)
+    route = forms.ChoiceField(label="Basic Experience Route", choices=ROUTE_CHOICES)
+
+    def clean(self) -> dict[str, Any]:
+        data = super().clean() or {}
+        if "category" in data:
+            data["category"] = Category(data["category"])
+        if "route" in data:
+            data["route"] = Route(data["route"])
+        return data
+
+
+class CategoryHeldForm(Form):
+    """Record a category of a Part-66 licence a person holds (REQ-711)."""
+
+    person = _person_field()
+
+    category = forms.ChoiceField(label="Category", choices=HeldCategory.choices)
+    licence_number = forms.CharField(label="Licence Number", max_length=40)
+    held_since = forms.DateField(label="Held Since")
+
+
+_MODULE_CHOICES = [(module, f"Module {module}") for module in EVERY_MODULE]
+_MARK = {"min_value": 0, "max_value": 100, "required": False}
+
+
+class AttemptForm(Form):
+    """Record an attempt at a module, or book one by leaving the marks out (REQ-712)."""
+
+    person = _person_field()
+
+    category = forms.ChoiceField(label="Category", choices=CATEGORY_CHOICES)
+    module = forms.ChoiceField(label="Module", choices=_MODULE_CHOICES)
+    sat_on = forms.DateField(label="Date")
+    examiner = forms.ChoiceField(label="Examined By", choices=Examiner.choices)
+    examining_organisation = forms.CharField(
+        label="Part-147 Organisation and Approval", max_length=200, required=False
+    )
+    after_retraining = forms.BooleanField(
+        label="After Part-147 Retraining in the Failed Subjects", required=False
+    )
+    multi_choice_mark = forms.IntegerField(label="Multi-Choice Mark", **_MARK)  # type: ignore[arg-type]
+    essay_mark = forms.IntegerField(label="Essay Mark", **_MARK)  # type: ignore[arg-type]
+    certificate_reference = forms.CharField(
+        label="Certificate of Recognition", max_length=80, required=False
+    )
+
+    def clean(self) -> dict[str, Any]:
+        data = super().clean() or {}
+        if "category" in data:
+            data["category"] = Category(data["category"])
+        if "examiner" in data:
+            data["examiner"] = Examiner(data["examiner"])
+        return data
+
+
+class ResultForm(Form):
+    """Record the result of a booked attempt (REQ-712)."""
+
+    multi_choice_mark = forms.IntegerField(label="Multi-Choice Mark", **_MARK)  # type: ignore[arg-type]
+    essay_mark = forms.IntegerField(label="Essay Mark", **_MARK)  # type: ignore[arg-type]
+    certificate_reference = forms.CharField(
+        label="Certificate of Recognition", max_length=80, required=False
+    )
+
+
+class EmploymentForm(Form):
+    """Record one employer of the CAP 741 Employment Record (REQ-714)."""
+
+    person = _person_field()
+
+    employer = forms.CharField(label="Employer", max_length=200)
+    position = forms.CharField(label="Position in Company", max_length=120)
+    duties = forms.CharField(label="Nature of Duties", max_length=300)
+    aircraft_types = forms.CharField(label="Types of Aircraft", max_length=300)
+    first_day = forms.DateField(label="From")
+    last_day = forms.DateField(label="To", required=False)
+    on_operating_aircraft = forms.BooleanField(
+        label="Practical Maintenance Experience on Operating Aircraft",
+        required=False,
+        initial=True,
+    )
+    recent_for = forms.MultipleChoiceField(
+        label="On Aircraft of the Categories",
+        choices=CATEGORY_CHOICES,
+        required=False,
+        widget=forms.CheckboxSelectMultiple,
+    )
+    confirmed_by = forms.CharField(label="Confirmed By", max_length=200, required=False)
+    confirmed_by_position = forms.CharField(label="Their Position", max_length=120, required=False)
+    confirmed_on = forms.DateField(label="Confirmed On", required=False)
+
+
+class ConfirmEmploymentForm(Form):
+    """Record the employer's confirmation of a period (REQ-714)."""
+
+    confirmed_by = forms.CharField(label="Confirmed By", max_length=200)
+    confirmed_by_position = forms.CharField(label="Their Position", max_length=120)
+    confirmed_on = forms.DateField(label="Confirmed On")
+
+
+class EndEmploymentForm(Form):
+    """Give the last day of a continuing period (REQ-714)."""
+
+    last_day = forms.DateField(label="Last Day")
+
+
+class EntryForm(Form):
+    """Record one task of the CAP 741 Maintenance Experience (REQ-715)."""
+
+    person = _person_field()
+
+    done_on = forms.DateField(label="Date")
+    aircraft_registration = forms.CharField(label="Aircraft Registration", max_length=16)
+    aircraft_type = forms.CharField(label="Aircraft Type", max_length=150)
+    ata_chapter = forms.IntegerField(label="ATA Chapter", min_value=1, max_value=99)
+    job_number = forms.CharField(label="Job Number", max_length=80)
+    task_detail = forms.CharField(label="Task Detail", max_length=500, widget=forms.Textarea)
+    activity_type = forms.ChoiceField(label="Activity Type", choices=ActivityType.choices)
+    supervisor = forms.ModelChoiceField(label="Task Supervisor", queryset=Person.objects.none())
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self.fields["supervisor"].queryset = _people().filter(  # type: ignore[attr-defined]
+            staff_group=StaffGroup.CERTIFYING
+        )
+
+    def clean(self) -> dict[str, Any]:
+        data = super().clean() or {}
+        if "activity_type" in data:
+            data["activity_type"] = ActivityType(data["activity_type"])
+        return data
+
+
+class CountersignForm(Form):
+    """Record the supervisor's countersignature of an entry (REQ-716)."""
+
+    countersigned_on = forms.DateField(label="Countersigned On")
+    supervision_confirmed = forms.BooleanField(
+        label="The Supervisor Personally Supervised the Task and Signed for It", required=False
+    )

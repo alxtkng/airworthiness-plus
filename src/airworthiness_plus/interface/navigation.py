@@ -440,11 +440,27 @@ BOARD: tuple[Group, ...] = (
             Item("Recurrent Training"),
             Item(
                 "Aircraft Maintenance Licence",
-                tabs=_tabs(
-                    "Basic Examinations",
-                    "Experience Logbook",
-                    "Type Training",
-                    "On the Job Training",
+                "basic_examinations",
+                tabs=(
+                    Tab("Basic Examinations", "basic_examinations"),
+                    Tab("Experience Logbook", "experience_logbook"),
+                    Tab("Type Training"),
+                    Tab("On the Job Training"),
+                ),
+                inside=frozenset(
+                    {
+                        "record_licence_aim",
+                        "record_category_held",
+                        "record_examination",
+                        "record_examination_result",
+                        "record_employment",
+                        "confirm_employment",
+                        "end_employment",
+                        "record_experience_entry",
+                        "countersign_experience_entry",
+                        "experience_logbook_application",
+                        "experience_logbook_csv",
+                    }
                 ),
             ),
             Item("Competency Assessments"),

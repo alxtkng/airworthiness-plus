@@ -26,6 +26,7 @@ from airworthiness_plus.defects import aircraft_records_forms
 from airworthiness_plus.defects import forms as defects
 from airworthiness_plus.directives import forms as directives
 from airworthiness_plus.imports import forms as imports
+from airworthiness_plus.licensing import forms as licensing
 from airworthiness_plus.logistics import forms as logistics
 from airworthiness_plus.maintenance_data import forms as maintenance_data
 from airworthiness_plus.modifications import forms as modifications
@@ -252,6 +253,17 @@ WRITES: dict[str, Sets] = {
     "code": ("Code From the Authenticator Application",),
     "set_up": ("Code From the Authenticator Application",),
     "sign_out": (),
+    # The Part-66 licence route (REQ-710 to REQ-716).
+    "record_licence_aim": (licensing.AimForm,),
+    "record_category_held": (licensing.CategoryHeldForm,),
+    "record_examination": (licensing.AttemptForm,),
+    "record_examination_result": (licensing.ResultForm,),
+    "record_employment": (licensing.EmploymentForm,),
+    "confirm_employment": (licensing.ConfirmEmploymentForm,),
+    "end_employment": (licensing.EndEmploymentForm,),
+    "record_experience_entry": (licensing.EntryForm,),
+    "countersign_experience_entry": (licensing.CountersignForm,),
+    # Type training and on the job training (REQ-720 to REQ-729).
 }
 
 # Every address that only shows something.
@@ -337,6 +349,10 @@ READS = frozenset(
         "settings",
         "users",
         "access_log",
+        "basic_examinations",
+        "experience_logbook",
+        "experience_logbook_application",
+        "experience_logbook_csv",
     }
 )
 

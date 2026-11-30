@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Experience Logbook{% endblock %}
+{% block content %}
+<h1 class="visually-hidden">Experience Logbook</h1>
+{% if may_record %}<p><a href="{% url 'record_experience_entry' %}">Add an Entry</a> <a href="{% url 'record_employment' %}">Record Employment</a></p>{% endif %}
+{% if message %}<p role="alert">{{ message }}</p>{% endif %}
+{% for section in sections %}
+<h2>{{ section.person.full_name }}{% if section.aim %}, Basic Experience Toward Part-66 {{ section.aim.category }}{% else %}, Experience Logbook{% endif %}</h2>
+<p><a href="{% url 'experience_logbook_application' section.person.id %}">Export for Licence Application<span class="visually-hidden">, {{ section.person.full_name }}</span></a></p>
+{% if section.assessed %}{% with found=section.assessed %}
+<dl>
+<dt>Basic Experience</dt><dd>{{ found.months }} of {{ found.required_months }} Months, {{ section.aim.route }}{% if found.meets_duration %}, Met{% elif section.complete_on %}, Met on {{ section.complete_on|long_date }} if the Current Employment Continues{% endif %}</dd>
+<dt>Recent Experience</dt><dd>{{ found.recent_months }} Months Within 7 Years, {{ found.recent_in_last_year }} in the Last 12 Months{% if found.meets_recent %}, Met{% else %}, Not Met: 12 Months Within 7 Years With 6 in the Last 12 Required{% endif %}</dd>
+<dt>Within the Last 10 Years</dt><dd>{% if found.earliest %}From {{ found.earliest|long_date }}, {% endif %}Counted From {{ found.window_from|long_date }}{% if found.left_out %}, {{ found.left_out }} Months Left Out{% endif %}</dd>
+<dt>Awaiting Countersignature</dt><dd>{% if section.awaiting %}{{ section.awaiting|length }} {% if section.awaiting|length == 1 %}Entry{% else %}Entries{% endif %}{% else %}None{% endif %}</dd>
+<dt>Employment Awaiting Confirmation</dt><dd>{% if section.unconfirmed %}{{ section.unconfirmed|length }} {% if section.unconfirmed|length == 1 %}Period, Not Counted{% else %}Periods, Not Counted{% endif %}{% else %}None{% endif %}</dd>
+<dt>How It Was Counted</dt><dd>{% with item=section.working %}{% include "interface/working.html" with title=item.title rule=item.rule inputs=item.inputs source=item.source %}{% endwith %}</dd>
+</dl>
+{% endwith %}{% endif %}
+<h3>Entries</h3>
+{% if section.entries %}
+<table>
+<thead>
+<tr><th scope="col">Date</th><th scope="col">Aircraft Registration</th><th scope="col">ATA Chapter</th><th scope="col">Task Detail</th><th scope="col">Activity Type</th><th scope="col">Supervisor</th><th scope="col">Countersigned</th><th scope="col" data-detail>Aircraft Type</th><th scope="col" data-detail>Job Number</th><th scope="col" data-detail>Supervisor's Licence</th>{% if may_record %}<th scope="col" data-detail>Countersignature</th>{% endif %}</tr>
+</thead>
+<tbody>
+{% for entry in section.entries %}
+<tr>
+<td>{{ entry.done_on|long_date }}</td>
+<td>{{ entry.aircraft_registration }}</td>
+<td>{{ entry.chapter_text }}</td>
+<td>{{ entry.task_detail }}</td>
+<td>{{ entry.activity_type }}</td>
+<td>{{ entry.supervisor_name }}</td>
+<td>{% if entry.countersigned_on %}Countersigned {{ entry.countersigned_on|long_date }}{% else %}Awaiting Countersignature{% endif %}</td>
+<td>{{ entry.aircraft_type }}</td>
+<td>{{ entry.job_number }}</td>
+<td>{{ entry.supervisor_licence }}</td>
+{% if may_record %}<td>{% if not entry.countersigned_on %}<form method="post" action="{% url 'countersign_experience_entry' entry.id %}">
+{% csrf_token %}
+<label for="countersigned-{{ entry.id }}">Countersigned On</label>
+<input type="date" id="countersigned-{{ entry.id }}" name="countersigned_on" required>
+<input type="checkbox" id="supervised-{{ entry.id }}" name="supervision_confirmed">
+<label for="supervised-{{ entry.id }}">The Supervisor Personally Supervised the Task and Signed for It</label>
+<button type="submit">Record the Countersignature</button>
+</form>{% endif %}</td>{% endif %}
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p>No Entries Recorded</p>
+{% endif %}
+<h3>Employment</h3>
+{% if section.employment %}
+<table>
+<thead>
+<tr><th scope="col">Employer</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Position in Company</th><th scope="col">Nature of Duties</th><th scope="col">Confirmed</th><th scope="col" data-detail>Types of Aircraft</th><th scope="col" data-detail>Practical Maintenance Experience on Operating Aircraft</th><th scope="col" data-detail>On Aircraft of the Categories</th>{% if may_record %}<th scope="col" data-detail>Confirmation and Last Day</th>{% endif %}</tr>
+</thead>
+<tbody>
+{% for period in section.employment %}
+<tr>
+<td>{{ period.employer }}</td>
+<td>{{ period.first_day|long_date }}</td>
+<td>{% if period.last_day %}{{ period.last_day|long_date }}{% else %}Now{% endif %}</td>
+<td>{{ period.position }}</td>
+<td>{{ period.duties }}</td>
+<td>{% if period.confirmed %}{{ period.confirmed_by }}, {{ period.confirmed_by_position }}, {{ period.confirmed_on|long_date }}{% else %}Awaiting Confirmation{% endif %}</td>
+<td>{{ period.aircraft_types }}</td>
+<td>{% if period.on_operating_aircraft %}Yes{% else %}No{% endif %}</td>
+<td>{{ period.recent_for|join:", " }}</td>
+{% if may_record %}<td>{% if not period.confirmed %}<form method="post" action="{% url 'confirm_employment' period.id %}">
+{% csrf_token %}
+<label for="confirmed-by-{{ period.id }}">Confirmed By</label>
+<input type="text" id="confirmed-by-{{ period.id }}" name="confirmed_by" maxlength="200" required>
+<label for="confirmed-position-{{ period.id }}">Their Position</label>
+<input type="text" id="confirmed-position-{{ period.id }}" name="confirmed_by_position" maxlength="120" required>
+<label for="confirmed-on-{{ period.id }}">Confirmed On</label>
+<input type="date" id="confirmed-on-{{ period.id }}" name="confirmed_on" required>
+<button type="submit">Record the Confirmation</button>
+</form>{% endif %}{% if not period.last_day %}<form method="post" action="{% url 'end_employment' period.id %}">
+{% csrf_token %}
+<label for="last-day-{{ period.id }}">Last Day</label>
+<input type="date" id="last-day-{{ period.id }}" name="last_day" required>
+<button type="submit">Record the Last Day</button>
+</form>{% endif %}</td>{% endif %}
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p>No Employment Recorded</p>
+{% endif %}
+{% empty %}
+<p>No Logbook Recorded</p>
+{% endfor %}
+<h2>Experience Rules</h2>
+<table>
+<thead>
+<tr><th scope="col">Rule</th><th scope="col">Value</th><th scope="col">Point</th></tr>
+</thead>
+<tbody>
+<tr><td>Basic Experience, A, B1.2, B1.4 and B3</td><td>3 Years, or 2 as a Skilled Worker, or 1 With a Part-147 Basic Course</td><td>66.A.30(a)1</td></tr>
+<tr><td>Basic Experience, B1.1, B1.3 and B2</td><td>5 Years, or 3 as a Skilled Worker, or 2 With a Part-147 Basic Course</td><td>66.A.30(a)2</td></tr>
+<tr><td>Recent Experience</td><td>1 Year on Aircraft of the Category, Half of It in the Last 12 Months and the Rest Within 7 Years</td><td>66.A.30(d); AMC 66.A.30(d)</td></tr>
+<tr><td>Window</td><td>Experience Within the 10 Years Before the Application</td><td>66.A.30(f)</td></tr>
+<tr><td>Countersignature</td><td>By the Task Supervisor Who Personally Supervised the Task; Never the Holder</td><td>CAP 741, Section 1.1</td></tr>
+<tr><td>For the Application</td><td>Pages Collated by ATA Chapter, Not by Aircraft Type</td><td>CAP 741, Section 1.1; Civil Aviation Authority, Engineer Experience Requirements</td></tr>
+</tbody>
+</table>
+{% endblock %}
