@@ -43,6 +43,7 @@ from airworthiness_plus.sample import (
     suppliers,
     tools,
     top_up,
+    training,
 )
 from airworthiness_plus.sample.management.commands.seed_sample_organisation import (
     ADMINISTRATOR,
@@ -150,6 +151,20 @@ def bring_work_packages(administrator: User) -> str:
                 return "Work Packages of the Sample Added, 1 Work Package"
     except Exception as error:
         return f"Sample Work Package Not Added: {type(error).__name__}"
+    return ""
+
+
+def bring_training(administrator: User) -> str:
+    """Add only the Recurrent Training board sample to an earlier marked test site."""
+    try:
+        with working_for(administrator.organisation_id, administrator.id):
+            organisation = Organisation.objects.get(pk=administrator.organisation_id)
+            if organisation.approval_reference == build.APPROVAL_REFERENCE:
+                count = training.add(organisation, administrator)
+                if count:
+                    return f"Training of the Sample Added, {count} Records"
+    except Exception as error:
+        return f"Sample Training Not Added: {type(error).__name__}"
     return ""
 
 
@@ -372,6 +387,8 @@ class Command(BaseCommand):
                 self.stdout.write(postings_result)
             if impact_result := bring_tool_impact(first):
                 self.stdout.write(impact_result)
+            if training_result := bring_training(first):
+                self.stdout.write(training_result)
             work_packages = bring_work_packages(first)
             if work_packages:
                 self.stdout.write(work_packages)

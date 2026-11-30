@@ -42,6 +42,7 @@ from airworthiness_plus.tooling import calibration_forms as calibration
 from airworthiness_plus.tooling import custody_forms as custody
 from airworthiness_plus.tooling import forms as tooling
 from airworthiness_plus.tooling import impact_forms as impact
+from airworthiness_plus.training import forms as training
 
 Sets = tuple[type[forms.Form] | str, ...]
 
@@ -194,7 +195,12 @@ WRITES: dict[str, Sets] = {
     "withdraw_maintenance_authorisation": (people.MaintenanceAuthorisationWithdrawalForm,),
     "record_maintenance_experience": (people.ExperienceEvidenceForm,),
     "withdraw_maintenance_experience": (people.ExperienceWithdrawalForm,),
-    "add_recurrent_training": (people.RecurrentTrainingForm,),
+    "add_recurrent_training": (training.PersonTrainingForm,),
+    "record_training": (training.TrainingRecordForm,),
+    "book_training": (training.BookingForm,),
+    "record_not_required": (training.NotRequiredForm,),
+    "end_not_required": (),
+    "change_training_cycle": (training.CycleForm,),
     "add_person": (people.PersonForm,),
     "change_person": (people.PersonForm,),
     "add_review_staff": (reviews.ReviewStaffForm,),
@@ -285,6 +291,7 @@ READS = frozenset(
         "work_packages",
         "work_package",
         "dashboard",
+        "recurrent_training",
         "transfers",
         "set_up_configuration",
         "aircraft_forecast",

@@ -42,8 +42,11 @@ from airworthiness_plus.sample import (
     stores,
     suppliers,
     tools,
+    training,
 )
 from airworthiness_plus.sample.models import Added, Part
+from airworthiness_plus.training import services as training_services
+from airworthiness_plus.training.models import Subject
 from airworthiness_rules.intervals import Interval, Reading, TaskKind
 
 TODAY = date(2026, 11, 18)
@@ -162,9 +165,10 @@ def add_people(ours: Organisation, administrator: User) -> Staff:
     add_person_records(ours, administrator)
     with working_for(ours.id, administrator.id):
         sam = Person.objects.get(full_name="Sam Patel")
-        people_services.record_recurrent_training(
+        training_services.record_training(
             sam,
-            subject="Human Factors",
+            subject=Subject.HUMAN_FACTORS,
+            stage="Recurrent",
             evidence_reference="[Training Certificate]",
             completed_on=date(2024, 12, 6),
             due_on=date(2026, 12, 6),
@@ -655,4 +659,5 @@ def build(ours: Organisation, administrator: User) -> Staff:
     calibration.add(ours, administrator)
     stores.add_postings(ours, administrator)
     impact.add(ours, administrator)
+    training.add(ours, administrator)
     return people

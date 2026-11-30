@@ -24,7 +24,7 @@
 {% endfor %}
 {% if person.user.review_staff %}{% if person.maintenance_authorisations.all %}<br>{% endif %}<a href="{% url 'review_staff' %}">{{ person.user.review_staff.authorisation_reference }}</a>, Accepted {{ person.user.review_staff.accepted_on|long_date }}{% if person.user.review_staff.authorisation_valid_to %}, To {{ person.user.review_staff.authorisation_valid_to|long_date }}{% endif %}{% elif not person.maintenance_authorisations.all %}No Authorisations Recorded{% endif %}
 </td>
-<td>{% for course in training %}{{ course.subject }}, Completed {{ course.completed_on|long_date }}{% if course.due_on %}, Due {{ course.due_on|long_date }}{% else %}, No Renewal Date Recorded{% endif %}{% if not forloop.last %}<br>{% endif %}{% empty %}No Training Recorded{% endfor %}</td>
+<td>{% for course in training %}{{ course.title }}, Completed {{ course.completed_on|long_date }}{% if course.due_on %}, Due {{ course.due_on|long_date }}{% else %}, No Renewal Date Recorded{% endif %}{% if not forloop.last %}<br>{% endif %}{% empty %}No Training Recorded{% endfor %}</td>
 <td>{% if person.user %}{% if may_manage_users %}{{ person.user.username }}{% else %}Has a Sign-In{% endif %}{% if not person.user.is_active %}, Inactive{% endif %}{% else %}None{% endif %}</td>
 </tr>
 {% endfor %}

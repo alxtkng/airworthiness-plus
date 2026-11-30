@@ -437,7 +437,19 @@ BOARD: tuple[Group, ...] = (
     Group(
         "Training",
         (
-            Item("Recurrent Training"),
+            Item(
+                "Recurrent Training",
+                "recurrent_training",
+                inside=frozenset(
+                    {
+                        "record_training",
+                        "book_training",
+                        "record_not_required",
+                        "end_not_required",
+                        "change_training_cycle",
+                    }
+                ),
+            ),
             Item(
                 "Aircraft Maintenance Licence",
                 tabs=_tabs(

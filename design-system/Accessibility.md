@@ -489,3 +489,7 @@ One row for each canvas page and shared part, with the same columns.
 ## Keeping It Current
 
 A pull request that adds or changes a page passes the accessibility checks and updates this audit (`CONTRIBUTING.md`). A new page or component passes the checklist in `Components.md` before it is merged or published.
+
+### Recurrent Training
+
+The register uses named headings and column headers. Booking, completion, applicability and cycle forms use labelled controls and report validation errors. The browser journeys exercise the row disclosure for a person's exemption and the record, booking and cycle forms. Manual assistive-technology testing remains open.

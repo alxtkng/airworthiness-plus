@@ -178,7 +178,7 @@ Each line is an address that changes something: the action it needs, the roles t
 | Add or Change Person | Administrator | `/staff/maintenance-authorisations/<uuid:authorisation_id>/experience/record/` | Record an assessment of maintenance experience evidence (REQ-301) | Evidence Type; Evidence Reference; Basis for Counting the Experience; Work Date or First Day of Employment; Last Day of Employment; Days Credited; Aircraft Type; Aircraft Registration; Licence Category or Subcategory |
 | Add or Change Person | Administrator | `/staff/maintenance-authorisations/<uuid:authorisation_id>/experience/<uuid:evidence_id>/withdraw/` | Withdraw experience evidence with a reason (REQ-301) | Reason |
 | Add or Change Person | Administrator | `/staff/<uuid:person_id>/maintenance-authorisation/` | Record an existing maintenance authorisation for a person (REQ-297) | Authorisation Reference; Scope and Limitations; Valid From; Valid To |
-| Add or Change Person | Administrator | `/staff/<uuid:person_id>/recurrent-training/` | Record a person's training evidence and stated renewal date (REQ-299) | Training Subject; Evidence Reference; Completed On; Renewal Due On |
+| Record Training | Administrator | `/staff/<uuid:person_id>/recurrent-training/` | Record a person's training from their page (REQ-299), into the training record (REQ-581) | Training Subject; Stage; Completed On; Evidence Reference; Delivered By; Renewal Due On |
 | Add or Change Person | Administrator | `/staff/<uuid:person_id>/change/` | Change what is recorded of a person, or record that they have left | Name; Role; Staff Group; Reports To; Employment; Licence; Joined; Left |
 | Export Records | Administrator, Continuing Airworthiness Manager, Airworthiness Review Staff, Planning and Records | `/records-export/organisation/` | Export the complete record of the organisation | None |
 | Export Records | Administrator, Continuing Airworthiness Manager, Airworthiness Review Staff, Planning and Records | `/aircraft/<uuid:aircraft_id>/export/` | Export the complete record of one aircraft | None |
@@ -213,6 +213,11 @@ Each line is an address that changes something: the action it needs, the roles t
 | None | Anyone, to Sign In or Out | `/sign-in/code/` | Second step: the code from the authenticator application | Code From the Authenticator Application |
 | None | Anyone, to Sign In or Out | `/sign-in/set-up/` | First sign-in: add the account to an authenticator application and confirm a code | Code From the Authenticator Application |
 | None | Anyone, to Sign In or Out | `/sign-out/` | End the session on the server | None |
+| Record Training | Administrator | `/training/recurrent/record/` | Record a completed session for anyone of the organisation (REQ-581) | Training Subject; Stage; Completed On; Evidence Reference; Delivered By; Renewal Due On; Person |
+| Book Training | Administrator, Continuing Airworthiness Manager, Planning and Records | `/training/recurrent/book/` | Book a session for one or more people (REQ-586) | People; Training; Date; Delivered By |
+| Record Training | Administrator | `/training/recurrent/not-required/` | Record that a subject is not required for a person's role (REQ-585) | Person; Training Subject; Reason |
+| Record Training | Administrator | `/training/recurrent/not-required/<uuid:exemption_id>/end/` | Record that the subject is required again (REQ-585) | None |
+| Set Training Cycles | Administrator | `/training/cycles/<str:subject>/` | Change the organisation's own cycle for one subject (REQ-580) | First Due, Months After Joining; Renewed Every, Months; Required For |
 
 <!-- End of the table written by the command. -->
 
