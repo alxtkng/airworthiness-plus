@@ -305,6 +305,7 @@ def exposition_page(request: HttpRequest) -> HttpResponse:
     """The chapters of the exposition, what does each, and its revisions (REQ-560 to REQ-564)."""
     user = _user(request)
     document = services.exposition_document()
+    held = approvals.types_held(user.organisation)
     parts = [
         (
             letter,
@@ -328,7 +329,10 @@ def exposition_page(request: HttpRequest) -> HttpResponse:
             else [],
             "parts": parts,
             "totals": exposition.totals(),
-            "is_cao": ApprovalType.PART_CAO in approvals.types_held(user.organisation),
+            "is_cao": ApprovalType.PART_CAO in held,
+            "has_other_layout": any(
+                t in held for t in (ApprovalType.PART_CAMO, ApprovalType.PART_145)
+            ),
         },
     )
 

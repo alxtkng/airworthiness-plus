@@ -472,7 +472,7 @@ Phase 6 of the canvas build (`prompts/canvas-build.md`, Part 5). Sources read in
 | REQ-561 | Each chapter shows the modules that do it, each linked once its page is built and otherwise marked Page Not Yet Built; or Exposition Text; or Not Yet in Airworthiness+. What does each chapter is kept as data in one place, naming the items and tabs of the sidebar | AMC1 CAO.A.025; Procedures.md | Must | Test |
 | REQ-562 | Above the chapters: the revision in force and the day it took effect, the 59 procedures, and how many are done by modules, in the exposition text and not yet in Airworthiness+ | Exposition board | Must | Test |
 | REQ-563 | The exposition page shows the revisions of the exposition with the chapters each changed, its route and status | CAO.A.025(c); CAO.A.105 | Must | Test |
-| REQ-564 | An organisation that does not hold Part-CAO is told that the list is the layout for a Part-CAO and that the layouts for a Part-CAMO (CAP 2153) and a Part-145 (CAP 2375) are not yet in Airworthiness+ | Procedures.md | Should | Test |
+| REQ-564 | An organisation that does not hold Part-CAO is told that the list is the layout for a Part-CAO and that the index of selected chapters for its Part-CAMO or Part-145 approvals is linked when available. Until then the page identifies CAP 2153 and CAP 2375 | Procedures.md | Should | Test |
 | REQ-565 | The Revisions page lists every revision of every document, those in progress first and then the latest first, with what changed, the route, the status and the day an amendment was sent | Revisions board | Must | Test |
 
 ## Phase 6 Notices and Required Reading
