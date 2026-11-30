@@ -768,7 +768,7 @@ def test_configuration_position_is_saved_before_baseline(
 def test_certifying_staff_evidence_is_retained_with_release_and_deferral(
     chromium: Browser, live_site: str, personas: dict[str, tuple[Account, ...]]
 ) -> None:
-    admin, _, _, planner, _ = personas["your-organisation"]
+    admin, _, _, planner, _ = personas["your-organisation"][:5]
     scope = "G-ABCD Airframe, Inspection and Deferral"
     with signed_in(chromium, live_site, admin) as page:
         page.goto("/staff/")

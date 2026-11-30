@@ -14,7 +14,7 @@ PACKAGE = "WP-TEST-DISPATCH"
 def test_dispatch_moves_work_and_retains_the_incoming_acknowledgement(
     chromium: Browser, live_site: str, personas: dict[str, tuple[Account, ...]]
 ) -> None:
-    _, manager, _, planner, _ = personas["your-organisation"]
+    _, manager, _, planner, _ = personas["your-organisation"][:5]
     old_shift = "Sam Patel · Day Dispatch, Bay 2 · 18 Nov 08:00"
     new_shift = f"{INCOMING} · Evening Dispatch, Bay 2 · 18 Nov 18:30"
     with signed_in(chromium, live_site, planner, width=390) as page:

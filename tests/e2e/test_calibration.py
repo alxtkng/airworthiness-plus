@@ -14,7 +14,7 @@ def test_calibration_scope_order_and_certificate_workflows(
     live_site: str,
     personas: dict[str, tuple[Account, ...]],
 ) -> None:
-    administrator, manager, _, _, reader = personas["your-organisation"]
+    administrator, manager, _, _, reader = personas["your-organisation"][:5]
     with signed_in(chromium, live_site, reader) as page:
         page.goto(HOME)
         page.get_by_role("link", name="2026-C07", exact=True).click()
