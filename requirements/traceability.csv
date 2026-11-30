@@ -306,3 +306,4 @@ REQ-635,"Canvas Build, Commercial",Must,Golden,commercial.invoices.summary and c
 REQ-636,"Canvas Build, Commercial",Must,Test,commercial.invoices.withdraw_payment and void_invoice,test_invoices.test_contract_fee_receipts_and_void,,Tested
 REQ-637,"Canvas Build, Commercial",Must,Test,commercial.invoices.after_release and bill_released_work,test_invoices.test_a_released_accepted_order_is_invoiced_once,,Tested
 REQ-638,"Canvas Build, Commercial",Must,Test,commercial.invoices.raise_invoice and record_payment,test_invoices.test_retried_fee_and_partial_receipt_have_one_reference,,Tested
+REQ-639,"Canvas Build, Commercial",Must,Golden,customers.accounts.for_customers and commercial.invoices.outstanding,test_customers.test_customer_balance_and_open_work_follow_the_records and test_invoices.test_register_balances_include_overdue_once,Customer balance uses the invoice gross less recorded receipts,Tested

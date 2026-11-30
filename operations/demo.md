@@ -257,3 +257,5 @@ Open the **Quotes** tab. Q-2026-023 for G-EJKL, £1,860.00, is Awaiting Acceptan
 ### Invoices and Payments
 
 Open Invoices in Commercial. Check the G-CDEF release and priced lines on INV-2026-0141, then compare the G-BXYZ contract fee and recorded receipt. Planning and Records can record a partial payment, check the remaining balance and withdraw a receipt entered in error with a dated reason.
+
+Open the G-FMNO owner under Customers. Follow the open 50-hour check to its work order and INV-2026-0137 to the unpaid receiving inspection. Compare its £222 balance with the G-CDEF syndicate’s £2,568 balance.

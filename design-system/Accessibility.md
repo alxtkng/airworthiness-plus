@@ -505,3 +505,7 @@ A pull request that adds or changes a page passes the accessibility checks and u
 ### Invoice Register and Receipt Corrections
 
 Invoice detail and correction forms have a page heading, explicit field labels and a linked error summary. The register and line tables expose row and column headings. Each receipt correction link includes the amount. The Chromium journey covers issue, receipt, withdrawal and void through the rendered controls.
+
+### Customer Balances and Open Work
+
+The customer register labels its current contract, open work and balance columns. Customer detail has separate Open Work and Money Owed headings. The text of each outstanding invoice link identifies the invoice.
