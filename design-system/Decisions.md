@@ -477,6 +477,8 @@ Decided 18 November 2026 (REQ-006, REQ-007). Write access by role is a condition
 | Record Directive Compliance | No | Yes | No | Yes | No |
 | Record Maintenance Data | No | Yes | No | Yes | No |
 | Record Amendment Check | No | Yes | No | Yes | No |
+| Issue Notices and Assign Reading | Yes | Yes | No | No | No |
+| Acknowledge Own Reading | Yes | Yes | Yes | Yes | Yes |
 | Record Controlled Documents and Revisions | Yes | Yes | No | No | No |
 | Carry Out Airworthiness Review | No | No | Yes | No | No |
 | Issue Airworthiness Review Certificate | No | No | Yes | No | No |
@@ -668,4 +670,9 @@ Decided as ours while building, from 29 November 2026 (REQ-540 onward; `prompts/
 - **The sample of Phase 6** (SampleData.md, Documentation). It is added once with the sample and by the test site at its next start, through the services the pages use, and is taken as done where the organisation holds a controlled document. No sample part record is added, so that no migration of the sample application is needed while other phases add theirs. No person is found by name: each owner is the one person recorded in that management role, or the Administrator's own person where there is not exactly one. The days the board does not give are the sample's, to be confirmed by Alex King: Revision 6 sent to the Civil Aviation Authority on 20 March 2026; Revision 7 started 12 October 2026 and sent 6 November 2026; Revision 8 started 16 November 2026; Company Forms Issue 13 started 10 November 2026
 - **What the Revisions board shows that the page does differently.** The board lists five revisions; the page lists every revision of every document, so the revisions in force of the Safety Policy, the Human Factors syllabus and Revision 6 of the exposition are there too, with In Force When Entered in the Register where what they changed is not known
 
+### Phase 6 Notices and Required Reading
+
+The notice's permanent identifier supports references from an occurrence. Its human reference is numbered separately for each organisation and year. The Administrator or Continuing Airworthiness Manager issues notices and distributes reading. Issued communications, target revisions and audience snapshots are retained. The current sign-in can acknowledge only its linked person's assignment. Earlier sample register evidence stays identifiable without inventing a sign-in or acknowledgement time. These are our choices under ADR-0002.
+
+Under AMC2 CAO.A.025(a) staff should know the exposition parts relevant to their tasks. Our assignment records the relevant Part A to E and the people selected for its duties. Full exposition distributions go to current staff. A new starter receives the exposition in force when their person record is created. The organisation sets a calendar deadline or identifies the new starter's event deadline. Completed sample distributions use the issue date as their stored nominal deadline where the board only says Complete. The two dated open items, one overdue recipient and five other dated acknowledgements on the sample board exclude the separate new-starter item.
 The six Phase 4.5 procedure mappings activate when their corresponding workflow is installed. B.11 and B.12 open Permits to Fly, C.8 opens Fabricated Parts, D.2 opens Minimum Equipment Lists, and D.13 opens Maintenance Check Flights. E.4 opens aircraft selection once the technical log system procedure is available. Each aircraft record contains its own technical log. The exposition totals follow the installed procedures.

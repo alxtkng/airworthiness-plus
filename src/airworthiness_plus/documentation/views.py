@@ -9,6 +9,7 @@ import uuid
 from collections.abc import Callable
 from typing import Any
 
+from django.db.models import Count, Q
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.cache import never_cache
@@ -17,13 +18,15 @@ from django.views.decorators.http import require_http_methods, require_POST
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.accounts.permissions import requires
 from airworthiness_plus.accounts.roles import Action
-from airworthiness_plus.documentation import exposition, safety_policy, services
+from airworthiness_plus.documentation import exposition, reading, safety_policy, services
 from airworthiness_plus.documentation.forms import (
     ApprovalForm,
     ChangeDocumentForm,
     DocumentForm,
     ExpositionRevisionForm,
     IssueForm,
+    NoticeForm,
+    ReadingForm,
     RevisionForm,
     SubmissionForm,
     WithdrawForm,
@@ -32,9 +35,13 @@ from airworthiness_plus.documentation.models import (
     ControlledDocument,
     DocumentRevision,
     Kind,
+    Notice,
+    Reading,
+    ReadingRecipient,
     Route,
     Stage,
 )
+from airworthiness_plus.interface import formatting
 from airworthiness_plus.interface.forms import Form
 from airworthiness_plus.organisations import approvals
 from airworthiness_plus.organisations.models import ApprovalType
@@ -328,3 +335,139 @@ def exposition_page(request: HttpRequest) -> HttpResponse:
             ),
         },
     )
+
+
+@never_cache
+@requires(Action.VIEW_RECORDS)
+def notices_page(request: HttpRequest) -> HttpResponse:
+    user = _user(request)
+    notices = Notice.objects.annotate(
+        total=Count("reading__recipients"),
+        acknowledged=Count(
+            "reading__recipients",
+            filter=Q(reading__recipients__acknowledged_at__isnull=False)
+            | ~Q(reading__recipients__previous_evidence=""),
+        ),
+    )
+    return render(
+        request,
+        "documentation/notices.html",
+        {"notices": notices, "may_record": user.may(Action.MANAGE_READING)},
+    )
+
+
+@never_cache
+@requires(Action.VIEW_RECORDS)
+def notice_page(request: HttpRequest, notice_id: uuid.UUID) -> HttpResponse:
+    return render(
+        request, "documentation/notice.html", {"notice": get_object_or_404(Notice, pk=notice_id)}
+    )
+
+
+@never_cache
+@requires(Action.MANAGE_READING)
+@require_http_methods(["GET", "POST"])
+def issue_notice(request: HttpRequest) -> HttpResponse:
+    """Issue a safety or quality notice to staff (REQ-549)."""
+    form = NoticeForm(
+        request.POST if request.method == "POST" else None, initial={"issued_on": services.today()}
+    )
+    if form.is_valid():
+        try:
+            notice = reading.issue_notice(_user(request).organisation, **form.cleaned_data)
+        except services.RefusedError as error:
+            form.add_error(None, str(error))
+        else:
+            return redirect("notice", notice_id=notice.id)
+    return render(
+        request,
+        "documentation/form.html",
+        {"form": form, "title": "Issue a Notice", "button": "Issue Notice"},
+    )
+
+
+@never_cache
+@requires(Action.MANAGE_READING)
+@require_http_methods(["GET", "POST"])
+def assign_reading(request: HttpRequest) -> HttpResponse:
+    """Assign a notice or issued revision to staff (REQ-552)."""
+    form = ReadingForm(request.POST if request.method == "POST" else None)
+    if form.is_valid():
+        try:
+            reading.assign(_user(request).organisation, **form.cleaned_data)
+        except services.RefusedError as error:
+            form.add_error(None, str(error))
+        else:
+            return redirect("required_reading")
+    return render(
+        request,
+        "documentation/form.html",
+        {"form": form, "title": "Assign Reading", "button": "Assign Reading"},
+    )
+
+
+@never_cache
+@requires(Action.VIEW_RECORDS)
+def required_reading(request: HttpRequest) -> HttpResponse:
+    user = _user(request)
+    on = services.today()
+    entries = (
+        Reading.objects.select_related("notice", "revision__document")
+        .prefetch_related("recipients__person")
+        .order_by("due_on", "id")
+    )
+    lines = []
+    overdue = awaiting = items = 0
+    for entry in entries:
+        recipients = list(entry.recipients.all())
+        pending = [r for r in recipients if r.acknowledged_at is None and not r.previous_evidence]
+        due = "Complete"
+        if pending:
+            if entry.due_on is None:
+                due = "Before Authorisation Is Issued"
+            else:
+                items += 1
+                days = (entry.due_on - on).days
+                due = f"{formatting.long_date(entry.due_on)}, {services.remaining(days)}"
+                if days < 0:
+                    overdue += len(pending)
+                else:
+                    awaiting += len(pending)
+        own = next(
+            (r for r in pending if r.person.user_id == user.id and r.person.left_on is None), None
+        )
+        lines.append(
+            {
+                "entry": entry,
+                "total": len(recipients),
+                "done": len(recipients) - len(pending),
+                "pending": pending,
+                "receipts": recipients,
+                "own": own,
+                "due": due,
+            }
+        )
+    return render(
+        request,
+        "documentation/reading.html",
+        {
+            "lines": lines,
+            "items": items,
+            "overdue": overdue,
+            "awaiting": awaiting,
+            "may_record": user.may(Action.MANAGE_READING),
+        },
+    )
+
+
+@never_cache
+@requires(Action.ACKNOWLEDGE_READING)
+@require_POST
+def acknowledge_reading(request: HttpRequest, recipient_id: uuid.UUID) -> HttpResponse:
+    """Acknowledge reading assigned to the signed-in person (REQ-554)."""
+    user = _user(request)
+    receipt = get_object_or_404(
+        ReadingRecipient, pk=recipient_id, person__user=user, person__left_on__isnull=True
+    )
+    reading.acknowledge(receipt, user)
+    return redirect("required_reading")

@@ -169,3 +169,120 @@ class DocumentRevision(Record):
 
     def __str__(self) -> str:
         return self.label
+
+
+class NoticeKind(models.TextChoices):
+    SAFETY = "Safety Notice", "Safety Notice"
+    QUALITY = "Quality Notice", "Quality Notice"
+
+
+class Notice(Record):
+    """An issued communication. Other modules refer to this record by its identifier."""
+
+    organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
+    reference = models.CharField(max_length=40)
+    kind = models.CharField(max_length=20, choices=NoticeKind.choices)
+    subject = models.CharField(max_length=200)
+    body = models.TextField("Notice Text")
+    unverified_attribution = models.TextField("Unverified Source Attribution", blank=True)
+    issued_on = models.DateField("Issued")
+
+    class Meta:
+        ordering = ["-issued_on", "-reference"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["organisation", "reference"], name="notice_reference_once"
+            ),
+            models.CheckConstraint(
+                condition=Q(kind__in=NoticeKind.values) & ~Q(subject="") & ~Q(body=""),
+                name="notice_has_type_subject_body",
+            ),
+        ]
+
+    @property
+    def displayed_subject(self) -> str:
+        if self.unverified_attribution:
+            return f"Source Attribution Unverified — {self.subject}"
+        return self.subject
+
+    def __str__(self) -> str:
+        return f"{self.reference} {self.displayed_subject}"
+
+
+class Audience(models.TextChoices):
+    ALL = "All Staff", "All Staff"
+    SELECTED = "Selected Staff", "Selected Staff"
+    STARTER = "New Starter", "New Starter"
+
+
+class Reading(Record):
+    """A fixed issue of a notice or document, with the audience selected on assignment."""
+
+    organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
+    revision = models.ForeignKey(
+        DocumentRevision, null=True, on_delete=models.PROTECT, related_name="reading"
+    )
+    notice = models.ForeignKey(Notice, null=True, on_delete=models.PROTECT, related_name="reading")
+    part = models.CharField("Exposition Part", max_length=1, blank=True)
+    audience = models.CharField(max_length=20, choices=Audience.choices)
+    due_on = models.DateField("Due", null=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(revision__isnull=True, notice__isnull=False, part="")
+                | Q(
+                    revision__isnull=False,
+                    notice__isnull=True,
+                    part__in=["", "A", "B", "C", "D", "E"],
+                ),
+                name="reading_names_one_issued_source",
+            ),
+            models.CheckConstraint(
+                condition=Q(audience=Audience.STARTER, due_on__isnull=True, revision__isnull=False)
+                | Q(audience__in=[Audience.ALL, Audience.SELECTED], due_on__isnull=False),
+                name="reading_audience_has_a_deadline",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        if self.notice_id:
+            return str(self.notice)
+        assert self.revision is not None  # noqa: S101  database constraint
+        return f"{self.revision.document.title}, {self.revision.label}"
+
+
+class ReadingRecipient(Record):
+    """A named recipient and their one-time acknowledgement of exactly this reading."""
+
+    organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
+    reading = models.ForeignKey(Reading, on_delete=models.PROTECT, related_name="recipients")
+    person = models.ForeignKey(Person, on_delete=models.PROTECT, related_name="required_reading")
+    acknowledged_at = models.DateTimeField(null=True)
+    acknowledged_by = models.ForeignKey(User, null=True, on_delete=models.PROTECT, related_name="+")
+    previous_evidence = models.CharField(
+        "Earlier Acknowledgement Evidence", max_length=200, blank=True
+    )
+
+    class Meta:
+        ordering = ["person__full_name", "id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["reading", "person"], name="reading_once_per_recipient"
+            ),
+            models.CheckConstraint(
+                condition=Q(
+                    acknowledged_at__isnull=True, acknowledged_by__isnull=True, previous_evidence=""
+                )
+                | Q(
+                    acknowledged_at__isnull=False,
+                    acknowledged_by__isnull=False,
+                    previous_evidence="",
+                )
+                | (
+                    Q(acknowledged_at__isnull=True, acknowledged_by__isnull=True)
+                    & ~Q(previous_evidence="")
+                ),
+                name="reading_attributed_or_earlier_evidence",
+            ),
+        ]

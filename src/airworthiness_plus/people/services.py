@@ -13,6 +13,7 @@ from django.db.models.functions import Lower
 from airworthiness_plus.accounts import users
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.aircraft import services as aircraft_services
+from airworthiness_plus.documentation.reading import assign_starter
 from airworthiness_plus.history.models import Event
 from airworthiness_plus.interface import formatting
 from airworthiness_plus.interface.working import Working
@@ -54,9 +55,11 @@ def person_for(user: User, person: Person | None = None) -> Person:
     organisation, who has no sign-in and has not left.
     """
     if person is None:
-        return Person.objects.create(
+        created = Person.objects.create(
             organisation_id=user.organisation_id, user=user, full_name=user.full_name
         )
+        assign_starter(created)
+        return created
     # Read again under a lock, so that two sign-ins cannot be given one person.
     chosen = Person.objects.select_for_update().filter(pk=person.pk).first()
     if chosen is None or chosen.organisation_id != user.organisation_id:
@@ -128,7 +131,7 @@ def add_person(
         joined_on=joined_on,
         left_on=left_on,
     )
-    return Person.objects.create(
+    person = Person.objects.create(
         organisation=organisation,
         full_name=full_name,
         role=role.strip(),
@@ -139,6 +142,8 @@ def add_person(
         joined_on=joined_on,
         left_on=left_on,
     )
+    assign_starter(person)
+    return person
 
 
 @transaction.atomic
