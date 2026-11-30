@@ -185,3 +185,6 @@ def test_the_sample_is_added_once(sample: Sample) -> None:
             "Fit for Use Within the Organisation"
         ]
         assert FabricationScope.objects.count() == 2
+        part = FabricatedPart.objects.get()
+        assert part.quantity == 2
+        assert (part.inspection.inspected_on - part.fabricated_on).days == 1

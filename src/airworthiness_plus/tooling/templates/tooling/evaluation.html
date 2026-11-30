@@ -12,7 +12,7 @@
 {% if not current %}<dt>Status</dt><dd>Superseded by a Later Evaluation</dd>{% endif %}
 </dl>
 {% if may_record %}<p><a class="button" href="{% url 'add_tooling_need' evaluation.id %}">Add a Task</a> <a class="button" href="{% url 'start_evaluation' %}?type_rating={{ evaluation.type_rating|urlencode }}">Evaluate Again</a></p>{% endif %}
-<h2>Tasks</h2>
+<h2>Tool Availability on {{ availability_on|long_date }}</h2>
 {% if lines %}
 <table data-search="always">
 <thead><tr><th scope="col">Task</th><th scope="col">Tool in the Maintenance Data</th><th scope="col">Control</th><th scope="col">Available As</th><th scope="col" data-detail>Maintenance Data Reference</th><th scope="col" data-detail>Used Only Occasionally</th><th scope="col" data-detail>How</th></tr></thead>
