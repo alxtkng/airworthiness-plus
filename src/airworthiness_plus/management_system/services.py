@@ -255,6 +255,11 @@ def add_action(
     finding: Finding | None = None,
 ) -> Action:
     """Add an action to a hazard, a finding, or both (REQ-520)."""
+    _lock(organisation)
+    if finding is not None:
+        finding.refresh_from_db()
+    if hazard is not None:
+        hazard.refresh_from_db()
     if hazard is None and finding is None:
         raise RefusedError("An Action Comes From a Hazard or a Finding")
     if finding is not None and finding.verified_on is not None:
@@ -287,6 +292,8 @@ def action_status(action: Action) -> str:
 @transaction.atomic
 def record_done(action: Action, *, on: date, note: str) -> None:
     """Record an action done by its owner (REQ-520, REQ-522)."""
+    _lock(action.organisation)
+    action.refresh_from_db()
     if action.done_on is not None:
         raise RefusedError("This Action Is Already Recorded Done")
     action.done_on = on
@@ -313,6 +320,8 @@ def verify_action(action: Action, *, user: User, on: date) -> None:
 
     REQ-521. Nobody verifies an action they own.
     """
+    _lock(action.organisation)
+    action.refresh_from_db()
     needed = Role.COMPLIANCE_MONITORING if action.finding_id else Role.SAFETY_MANAGER
     if needed not in user.roles:
         raise RefusedError(
@@ -490,10 +499,13 @@ def raise_finding(
     )
 
 
+@transaction.atomic
 def record_response(
     finding: Finding, *, root_cause: str, correction: str, corrective_action_plan: str
 ) -> None:
     """Record the root cause, the correction and the plan (REQ-528; CAMO.A.150(a))."""
+    _lock(finding.organisation)
+    finding.refresh_from_db()
     if finding.verified_on is not None:
         raise RefusedError("This Finding Is Closed")
     if finding.plan_accepted_on is not None and (
@@ -506,8 +518,13 @@ def record_response(
     finding.save(update_fields=["root_cause", "correction", "corrective_action_plan"])
 
 
+@transaction.atomic
 def accept_plan(finding: Finding, *, on: date) -> None:
     """Record the corrective action plan accepted by Compliance Monitoring (REQ-528)."""
+    _lock(finding.organisation)
+    finding.refresh_from_db()
+    if finding.verified_on is not None:
+        raise RefusedError("This Finding Is Closed")
     if not finding.corrective_action_plan:
         raise RefusedError("There Is No Corrective Action Plan to Accept")
     if finding.plan_accepted_on is not None:
@@ -525,10 +542,14 @@ def verify_finding(finding: Finding, *, by: Person, on: date) -> None:
     The view gives the person of the signed-in user, who holds Compliance
     Monitoring; the role is checked before.
     """
+    _lock(finding.organisation)
+    finding.refresh_from_db()
     findings.check_verification(finding, by=by, on=on)
     actions = list(finding.actions.all())
     if any(action.done_on is None for action in actions):
         raise RefusedError("A Finding Is Verified Once Every Action of It Is Done")
+    if any(action.done_on is not None and on < action.done_on for action in actions):
+        raise RefusedError("Verification Is On or After the Day Its Actions Were Done")
     for action in actions:
         if action.verified_on is None and action.owner_id == by.pk:
             raise RefusedError("An Action Is Verified by Someone Other Than Its Owner")
@@ -538,7 +559,7 @@ def verify_finding(finding: Finding, *, by: Person, on: date) -> None:
     for action in actions:
         if action.verified_on is None:
             assert action.done_on is not None  # noqa: S101  checked above
-            action.verified_on = max(on, action.done_on)
+            action.verified_on = on
             action.verified_by = by
             action.save(update_fields=["verified_on", "verified_by"])
             _mitigate_if_done(action.hazard, on)

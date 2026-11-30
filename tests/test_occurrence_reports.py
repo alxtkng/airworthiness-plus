@@ -97,3 +97,69 @@ def test_reporting_to_the_authority_and_following_up(sample: Sample) -> None:
     assert "Closed" in page(client, url)
     assert "OR-2026-001" in page(client, "/occurrence-reports/")
     assert get(signed_in(sample.stranger), url).status_code == 404
+
+
+@pytest.mark.django_db
+def test_follow_up_uses_the_reporters_notification_when_it_differs_from_identification(
+    sample: Sample,
+) -> None:
+    client = signed_in(sample.lucy)
+    with working_for(sample.ours.pk, sample.lucy.pk):
+        by = Person.objects.get(user=sample.lucy)
+    response = post(
+        client,
+        "/occurrence-reports/add/",
+        description="Independent Notification",
+        identified_at="2026-06-03T09:40",
+        identified_by=str(by.pk),
+        reporter_notified_at="2026-06-05T10:00",
+    )
+    assert response.status_code == 302
+    with working_for(sample.ours.pk, sample.lucy.pk):
+        report = Occurrence.objects.get()
+    body = page(client, f"/occurrence-reports/{report.pk}/")
+    assert "5 July 2026" in body
+    assert "6 June 2026" in body
+
+
+@pytest.mark.parametrize(
+    ("aware", "dispatched", "initial_limit", "time_left", "follow_limit"),
+    [
+        ("2026-06-03T09:40", "2026-06-04T11:15", "2026-06-06T09:40", 2785, date(2026, 7, 3)),
+        ("2026-11-06T15:20", "2026-11-07T10:05", "2026-11-09T15:20", 3195, date(2026, 12, 6)),
+        ("2026-11-14T10:30", "2026-11-15T09:00", "2026-11-17T10:30", 2970, date(2026, 12, 14)),
+    ],
+)
+def test_independently_recomputed_board_dates(
+    aware: str, dispatched: str, initial_limit: str, time_left: int, follow_limit: date
+) -> None:
+    """Independent verification, 30 November 2026, elapsed minutes without rounding."""
+    local = ZoneInfo("Europe/London")
+    identified = datetime.fromisoformat(aware).replace(tzinfo=local)
+    initial = deadline(identified)
+    assert initial.astimezone(local) == datetime.fromisoformat(initial_limit).replace(tzinfo=local)
+    assert initial - datetime.fromisoformat(dispatched).replace(tzinfo=local) == timedelta(
+        minutes=time_left
+    )
+    assert follow_up_due(identified) == follow_limit
+
+
+@pytest.mark.django_db
+def test_the_72_hour_and_calendar_deadlines_are_inclusive(sample: Sample) -> None:
+    from airworthiness_plus.management_system import occurrences
+
+    aware = datetime(2026, 11, 14, 10, 30, tzinfo=UTC)
+    with working_for(sample.ours.pk, sample.lucy.pk):
+        report = occurrences.record(
+            sample.ours,
+            description="Clock Boundary",
+            identified_at=aware,
+            identified_by=Person.objects.get(user=sample.lucy),
+        )
+        assert occurrences.sending_status(report, aware + timedelta(hours=72)) == "To Send"
+        assert (
+            occurrences.sending_status(report, aware + timedelta(hours=72, seconds=1))
+            == "Past 72 Hours"
+        )
+        assert occurrences.follow_up_status(report, date(2026, 12, 14)) == "Follow-Up Due"
+        assert occurrences.follow_up_status(report, date(2026, 12, 15)) == "Follow-Up Overdue"

@@ -216,6 +216,7 @@ def add_management_system(ours: Organisation, by: User) -> ManagementSystem:
                 services.record_done(
                     action, on=date(2026, 11, 14), note="Review Dates Added to Every Programme"
                 )
+                finding.refresh_from_db()
         quality = people[QUALITY]
         for (_, _, _, _, _, _, _, _, _, verified), reference in zip(
             FINDINGS, sorted(found), strict=True

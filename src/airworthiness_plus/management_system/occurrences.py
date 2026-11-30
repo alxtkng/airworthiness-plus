@@ -18,8 +18,8 @@ def deadline(identified_at: datetime) -> datetime:
     return identified_at.astimezone(UTC) + timedelta(hours=72)
 
 
-def follow_up_due(identified_at: datetime) -> date:
-    return identified_at.astimezone(UK).date() + timedelta(days=30)
+def follow_up_due(notified_at: datetime) -> date:
+    return notified_at.astimezone(UK).date() + timedelta(days=30)
 
 
 def first_authority_sending(report: Occurrence) -> OccurrenceSending | None:
@@ -37,9 +37,11 @@ def sending_status(report: Occurrence, now: datetime) -> str:
 def follow_up_status(report: Occurrence, on: date) -> str:
     if report.followed_on or report.no_follow_up_reason:
         return "Closed"
-    if first_authority_sending(report) is None:
-        return "Awaiting Initial Report"
-    return "Follow-Up Overdue" if on > follow_up_due(report.identified_at) else "Follow-Up Due"
+    return (
+        "Follow-Up Overdue"
+        if on > follow_up_due(report.reporter_notified_at or report.identified_at)
+        else "Follow-Up Due"
+    )
 
 
 @transaction.atomic

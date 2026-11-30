@@ -232,6 +232,7 @@ class Occurrence(Record):
     )
     description = models.TextField("What Was Found")
     identified_at = models.DateTimeField("Identified")
+    reporter_notified_at = models.DateTimeField("Reporter Notification", null=True, blank=True)
     identified_by = models.ForeignKey(Person, on_delete=models.PROTECT, related_name="+")
     exceptional_circumstances = models.TextField("Exceptional Circumstances", blank=True)
     followed_on = models.DateField("Follow-Up Sent", null=True, blank=True)
