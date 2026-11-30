@@ -725,19 +725,25 @@ def _training(organisation: Organisation, today: date) -> list[Row]:
     rows = []
     url = reverse("recurrent_training")
     references = {cycle.title: cycle.reference for cycle in BY_KEY.values()}
-    for due in training_services.due_for_dashboard(organisation, today):
-        text, remaining, days = _dated(due.due_on, today, due.flag)
-        title = due.title if due.title.endswith("Training") else f"{due.title} Training"
-        word = "Overdue" if due.flag is Flag.OVERDUE else "Due"
-        detail = ", ".join(part for part in (due.booked, references[due.title]) if part)
+    for training_due in training_services.due_for_dashboard(organisation, today):
+        text, remaining, days = _dated(training_due.due_on, today, training_due.flag)
+        title = (
+            training_due.title
+            if training_due.title.endswith("Training")
+            else f"{training_due.title} Training"
+        )
+        word = "Overdue" if training_due.flag is Flag.OVERDUE else "Due"
+        detail = ", ".join(
+            part for part in (training_due.booked, references[training_due.title]) if part
+        )
         rows.append(
             Row(
-                due.person.full_name,
+                training_due.person.full_name,
                 f"{title} {word}",
                 detail,
                 text,
                 remaining,
-                due.flag.value,
+                training_due.flag.value,
                 "Recurrent Training",
                 url,
                 days=days,

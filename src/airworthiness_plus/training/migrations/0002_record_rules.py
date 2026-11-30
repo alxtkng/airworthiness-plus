@@ -19,6 +19,7 @@ from airworthiness_plus.training.sql import COPY
 
 PERSON = (("person_id", "people_person"),)
 
+
 class Migration(migrations.Migration):
     dependencies = [
         ("training", "0001_initial"),

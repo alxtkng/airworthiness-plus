@@ -196,7 +196,9 @@ def test_recording_a_completion_works_out_its_renewal_from_the_cycle(sample: Sam
         "evidence_reference": "TR-101",
         "delivered_by": "[Training Provider]",
     }
-    assert post(signed_in(sample.reader), "/training/recurrent/record/", **fields).status_code == 403
+    assert (
+        post(signed_in(sample.reader), "/training/recurrent/record/", **fields).status_code == 403
+    )
     assert post(signed_in(sample.lucy), "/training/recurrent/record/", **fields).status_code == 403
     assert post(administrator, "/training/recurrent/record/", **fields).status_code == 302
     with working_for(sample.ours.id, sample.reader.id):
@@ -208,7 +210,9 @@ def test_recording_a_completion_works_out_its_renewal_from_the_cycle(sample: Sam
         administrator, "/training/recurrent/record/", **{**fields, "completed_on": "2026-11-19"}
     )
     assert "Completion Cannot Be in the Future" in future.content.decode()
-    wrong_stage = post(administrator, "/training/recurrent/record/", **{**fields, "stage": "Phase 1"})
+    wrong_stage = post(
+        administrator, "/training/recurrent/record/", **{**fields, "stage": "Phase 1"}
+    )
     assert "Choose a Stage of Human Factors" in wrong_stage.content.decode()
 
 
@@ -276,7 +280,10 @@ def test_not_required_for_role_is_recorded_with_its_reason_and_can_end(sample: S
     sam = person(sample, "Sam Patel")
     administrator = signed_in(sample.administrator)
     fields = {"person": str(sam.id), "subject": Subject.EWIS, "reason": "Wooden Aircraft Only"}
-    assert post(signed_in(sample.planner), "/training/recurrent/not-required/", **fields).status_code == 403
+    assert (
+        post(signed_in(sample.planner), "/training/recurrent/not-required/", **fields).status_code
+        == 403
+    )
     assert post(administrator, "/training/recurrent/not-required/", **fields).status_code == 302
     again = post(administrator, "/training/recurrent/not-required/", **fields)
     assert "Already Recorded as Not Required" in again.content.decode()

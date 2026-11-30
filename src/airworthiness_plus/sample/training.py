@@ -86,9 +86,12 @@ def add(organisation: Organisation, administrator: User) -> int:
         count = 0
         for name, subject, stage, completed_on in RECORDS:
             person = people.get(name)
-            if person is None or TrainingRecord.objects.filter(
-                person=person, subject=subject, stage=stage, completed_on=completed_on
-            ).exists():
+            if (
+                person is None
+                or TrainingRecord.objects.filter(
+                    person=person, subject=subject, stage=stage, completed_on=completed_on
+                ).exists()
+            ):
                 continue
             services.record_training(
                 person,
