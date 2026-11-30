@@ -512,3 +512,160 @@ def test_maintenance_data_pages_need_sign_in_and_refuse_forged_writes(
     for method, path, _ in pages:
         if method == "POST":
             assert post(forged, path).status_code == 403, path
+
+
+def test_customer_holding_is_specific_to_the_aircraft_and_shows_its_basis(
+    sample: Sample, fleet: dict[str, Aircraft], data: dict[str, DataSet]
+) -> None:
+    client = signed_in(sample.planner)
+    address = f"/maintenance-data/{data['bxyz'].pk}/holding-basis/"
+    assert (
+        post(
+            client, address, aircraft=str(fleet["G-BXYZ"].pk), held_until="End of Contract"
+        ).status_code
+        == 302
+    )
+    register = page(client, "/maintenance-data/")
+    assert "Customer Data" in register and "End of Contract" in register and "G-BXYZ" in register
+    assert post(signed_in(sample.reader), address).status_code == 403
+    assert post(signed_in(sample.stranger), address).status_code in (403, 404)
+    other = next(a for a in fleet.values() if a.registration != "G-BXYZ")
+    with working_for(sample.ours.id, sample.lucy.id):
+        other.type_rating = fleet["G-BXYZ"].type_rating
+        assert data["bxyz"].pk not in {
+            line.data_set.pk for line in services.data_for(other, TODAY).lines
+        }
+
+
+def test_data_queries_keep_the_safety_reference_and_dated_author_correspondence(
+    sample: Sample, data: dict[str, DataSet]
+) -> None:
+    client = signed_in(sample.planner)
+    response = post(
+        client,
+        f"/maintenance-data/{data['grob'].pk}/queries/add/",
+        safety_reference="SR-2026-015",
+        subject="Torque value differs",
+        raised_on="2026-11-17",
+    )
+    assert response.status_code == 302
+    address = response.headers["Location"]
+    assert "SR-2026-015" in page(client, "/maintenance-data/")
+    assert "To Assess" in page(client, address)
+    assert (
+        post(
+            client,
+            address + "follow-up/",
+            kind="Clarified by Author",
+            dated="2026-11-18",
+            evidence="Author letter",
+        ).status_code
+        == 200
+    )
+    assert (
+        post(
+            client,
+            address + "follow-up/",
+            kind="Author Notified",
+            dated="2026-11-17",
+            evidence="Notification receipt",
+        ).status_code
+        == 302
+    )
+    assert (
+        post(
+            client,
+            address + "follow-up/",
+            kind="Clarified by Author",
+            dated="2026-11-18",
+            evidence="Author letter",
+        ).status_code
+        == 302
+    )
+    body = page(client, address)
+    assert "Notification receipt" in body and "Author letter" in body
+    assert signed_in(sample.stranger).get(address, secure=True).status_code == 404
+
+
+def test_maintenance_board_adds_only_missing_sample_data(
+    sample: Sample, fleet: dict[str, Aircraft], data: dict[str, DataSet]
+) -> None:
+    from airworthiness_plus.exports.build import build as export_records
+    from airworthiness_plus.sample import maintenance_board
+    from tests.test_exports import opened
+
+    assert maintenance_board.add(sample.ours, sample.administrator) > 0
+    assert maintenance_board.add(sample.ours, sample.administrator) == 0
+    body = page(signed_in(sample.reader), "/maintenance-data/")
+    for text in (
+        "Piper PA-28 Series Maintenance Manual",
+        "Continental Service Information",
+        "SR-2026-015",
+        "End of Contract",
+        "G-HKLM",
+        "Data Queries",
+        "Customer Data",
+    ):
+        assert text in body
+    with working_for(sample.ours.pk, sample.lucy.pk):
+        piper = DataSet.objects.get(title=maintenance_board.SETS[0][0])
+        piper.title = "Locally amended example title"
+        piper.save(update_fields=["title"])
+        files = opened(export_records(sample.ours, by=sample.lucy).content)
+    assert maintenance_board.add(sample.ours, sample.administrator) == 0
+    assert maintenance_board.add(sample.other, sample.stranger) == 0
+    with working_for(sample.ours.pk, sample.lucy.pk):
+        assert not DataSet.objects.filter(title=maintenance_board.SETS[0][0]).exists()
+    markers = files["records/maintenance_data_maintenanceboardsample.json"]
+    assert len(markers) == 1 and markers[0]["organisation_id"] == str(sample.ours.pk)
+
+
+def test_part_145_data_query_summary_includes_the_installed_procedure(
+    sample: Sample, data: dict[str, DataSet], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from types import SimpleNamespace
+
+    from django.test import override_settings
+    from django.urls import path
+
+    from airworthiness_plus import urls
+    from airworthiness_plus.maintenance_data import queries, views
+
+    class Integrated:
+        urlpatterns = (
+            *urls.urlpatterns,
+            path("maintenance-data/inaccuracies/", views.data_page, name="data_inaccuracies"),
+            path(
+                "maintenance-data/inaccuracies/<uuid:report_id>/",
+                views.data_query,
+                name="data_inaccuracy",
+            ),
+        )
+
+    report = SimpleNamespace(
+        reference="DI-2026-001",
+        pk=data["grob"].pk,
+        data_set=data["grob"],
+        safety_report="SR-2026-017",
+        description="Unclear inspection reference",
+        found_on=TODAY,
+    )
+    import importlib
+
+    original_import = importlib.import_module
+
+    def installed(name: str, package: str | None = None) -> object:
+        if name == "airworthiness_plus.approval_procedures.services":
+            return SimpleNamespace(
+                inaccuracies=lambda _org: [
+                    SimpleNamespace(report=report, status="Awaiting the Author")
+                ]
+            )
+        return original_import(name, package)
+
+    monkeypatch.setattr(importlib, "import_module", installed)
+    monkeypatch.setattr(queries, "part_145", lambda org: True)
+    with override_settings(ROOT_URLCONF=Integrated):
+        body = page(signed_in(sample.reader), "/maintenance-data/")
+        assert "Unclear inspection reference" in body and "Awaiting the Author" in body
+        assert f'href="/maintenance-data/inaccuracies/{report.pk}/"' in body

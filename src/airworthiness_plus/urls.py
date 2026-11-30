@@ -623,6 +623,22 @@ urlpatterns: list[URLPattern | URLResolver] = [
         name="terminate_directive",
     ),
     path("maintenance-data/", data.data_page, name="maintenance_data"),
+    path(
+        "maintenance-data/<uuid:data_set_id>/holding-basis/",
+        data.holding_basis,
+        name="holding_basis",
+    ),
+    path(
+        "maintenance-data/<uuid:data_set_id>/queries/add/",
+        data.add_data_query,
+        name="add_data_query",
+    ),
+    path("maintenance-data/queries/<uuid:query_id>/", data.data_query, name="data_query"),
+    path(
+        "maintenance-data/queries/<uuid:query_id>/follow-up/",
+        data.follow_up_query,
+        name="follow_up_query",
+    ),
     path("maintenance-data/add/", data.add_data, name="add_data"),
     path("maintenance-data/<uuid:data_set_id>/", data.data_set_page, name="data_set"),
     path("maintenance-data/<uuid:data_set_id>/revisions/", data.add_revision, name="add_revision"),

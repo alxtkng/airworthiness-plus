@@ -152,6 +152,9 @@ Each line is an address that changes something: the action it needs, the roles t
 | Decide Directive Applicability | Continuing Airworthiness Manager | `/aircraft/<uuid:aircraft_id>/directives/<uuid:directive_id>/decide/` | Decide whether one directive applies to one aircraft (REQ-061 to REQ-063) | Applicability; Basis; Action Runs Against; Counted From; Hours Then; Cycles Then; First Within Hours; First Within Cycles; First Within Months; First Within Days; Then Every Hours; Then Every Cycles; Then Every Months; Then Every Days |
 | Record Directive Compliance | Continuing Airworthiness Manager, Planning and Records | `/directive-decisions/<uuid:applicability_id>/comply/` | Record compliance with a directive on one aircraft (REQ-064) | Method of Compliance; Completed; Hours; Cycles; Performed By |
 | Decide Directive Applicability | Continuing Airworthiness Manager | `/directive-decisions/<uuid:applicability_id>/terminate/` | Record a terminating action. Earlier compliance stays in the record (REQ-066) | Terminating Action; Terminated |
+| Record Maintenance Data | Continuing Airworthiness Manager, Planning and Records | `/maintenance-data/<uuid:data_set_id>/holding-basis/` | Record the aircraft and holding period for customer data (REQ-569) | Aircraft Registration; Held Until |
+| Record Maintenance Data | Continuing Airworthiness Manager, Planning and Records | `/maintenance-data/<uuid:data_set_id>/queries/add/` | Record a maintenance data query and its safety report reference (REQ-567) | Existing Internal Safety Report Reference; Query; Raised |
+| Record Maintenance Data | Continuing Airworthiness Manager, Planning and Records | `/maintenance-data/queries/<uuid:query_id>/follow-up/` | Retain notification to the author or the author's clarification (REQ-568) | Action; On; Correspondence Reference or Details |
 | Record Maintenance Data | Continuing Airworthiness Manager, Planning and Records | `/maintenance-data/add/` | Record a set of maintenance data (REQ-080) | Title; Author; Kind; Applies to Type Ratings, One on Each Line; Carries Mandatory Instructions or Airworthiness Limitations; Held; Revision; Revision Date; Amendment Service; Next Amendment Check By; Provided By, If Customer-Provided; Amendment Status Shown By; Shown On |
 | Record Maintenance Data | Continuing Airworthiness Manager, Planning and Records | `/maintenance-data/<uuid:data_set_id>/revisions/` | Record a new revision, superseding the current one (REQ-085) | Revision; Revision Date |
 | Record Amendment Check | Continuing Airworthiness Manager, Planning and Records | `/maintenance-data/<uuid:data_set_id>/checks/` | Record a check of the amendment status (REQ-082) | Checked; Result; Next Amendment Check By |
@@ -236,6 +239,7 @@ The system sets these itself, whatever is sent:
 - who made a change and when, and every entry of the history with its hash
 - the serial and reference of a certificate issued in these records, and the last day of its validity
 - the points of a review, which are those of ML.A.903
+- whether the primary sample organisation has loaded its Maintenance Data board
 - the entries of the access log
 - whether a password must be changed, and when a first password was given
 

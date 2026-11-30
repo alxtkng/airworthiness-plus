@@ -38,6 +38,7 @@ from airworthiness_plus.sample import (
     documentation,
     goods_in,
     impact,
+    maintenance_board,
     phase1,
     planning,
     stores,
@@ -651,6 +652,7 @@ def build(ours: Organisation, administrator: User) -> Staff:
     add_reviews(people, fleet)
     add_directives(people, fleet)
     add_maintenance_data(people)
+    maintenance_board.add(ours, administrator)
     planning.add_work_packages(ours, people.planner, fleet["G-EJKL"])
     suppliers.add(ours, administrator)
     goods_in.add(ours, administrator)

@@ -3,7 +3,9 @@
 {% block title %}Maintenance Data{% endblock %}
 {% block content %}
 <h1 class="visually-hidden">Maintenance Data</h1>
-<p><a href="{% url 'add_data' %}">Record Maintenance Data</a></p>
+{% if may_record %}<p><a href="{% url 'add_data' %}">Record Maintenance Data</a></p>{% endif %}
+<p class="counts"><span><strong>{{ held_current }}</strong> Held and Current</span> <span><strong>{{ amendments }}</strong> Amendment Checks Due or Approaching</span> <span><strong>{{ needed|length }}</strong> Not Held</span> <span><strong>{{ open_queries }}</strong> Open Data Queries</span></p>
+<h2>Data Held</h2>
 <table>
 <thead>
 <tr><th scope="col">Title</th><th scope="col" data-detail>Author</th><th scope="col" data-detail>Kind</th><th scope="col" data-detail>Applies To</th><th scope="col">Revision</th><th scope="col" data-detail>Revision Date</th><th scope="col">Holding</th><th scope="col" data-detail>Special Attention</th><th scope="col" data-detail>Amendment Status</th><th scope="col" data-detail>Last Checked</th><th scope="col">Next Amendment Check By</th><th scope="col">Status</th></tr>
@@ -27,4 +29,51 @@
 {% endfor %}
 </tbody>
 </table>
+{% if needed %}
+<h2>Data Not Held</h2><ul>{% for data, registrations in needed %}<li>{{ data.title }}{% if registrations %}, Needed for {{ registrations|join:", " }}{% endif %}</li>{% endfor %}</ul>{% endif %}
+<h2>Data Queries</h2>
+{% if part_145 %}{% url 'data_inaccuracies' as inaccuracy_register %}{% if inaccuracy_register %}<p><a href="{{ inaccuracy_register }}">Part-145 Data Inaccuracies and Author Follow-Up</a></p>{% endif %}{% endif %}
+{% if queries %}<table>
+<thead>
+<tr>
+<th scope="col">Reference</th>
+<th scope="col">Maintenance Data</th>
+<th scope="col">Query</th>
+<th scope="col" data-detail>Raised</th>
+<th scope="col">Status</th>
+<th scope="col" data-detail>Safety Report</th>
+</tr>
+</thead>
+<tbody>
+{% for row in queries %}
+<tr>
+<td><a href="{{ row.url }}">{{ row.reference }}</a></td>
+<td>{{ row.data.title }}</td>
+<td>{{ row.subject }}</td>
+<td>{{ row.raised|long_date }}</td>
+<td>{{ row.status }}</td>
+<td>{% if row.report_url %}<a href="{{ row.report_url }}">{{ row.safety_reference }}</a>{% else %}{{ row.safety_reference }}{% endif %}</td>
+</tr>{% endfor %}
+</tbody>
+</table>{% else %}<p>No Data Queries Recorded</p>{% endif %}
+<h2>Customer Data</h2>
+{% if customer_data %}<table>
+<thead>
+<tr>
+<th scope="col">Aircraft Registration</th>
+<th scope="col">Maintenance Data</th>
+<th scope="col">Amendment Status Shown By</th>
+<th scope="col">Held Until</th>
+</tr>
+</thead>
+<tbody>
+{% for item in customer_data %}
+<tr>
+<td>{{ item.customer_aircraft.registration|default:"Not Recorded" }}</td>
+<td><a href="{% url 'data_set' item.pk %}">{{ item.title }}</a></td>
+<td>{{ item.evidence }}, {{ item.evidence_dated|long_date }}</td>
+<td>{% if item.no_longer_held_on %}No Longer Held, {{ item.no_longer_held_on|long_date }}{% else %}{{ item.held_until|default:"Not Recorded" }}{% endif %}</td>
+</tr>{% endfor %}
+</tbody>
+</table>{% else %}<p>No Customer Data Recorded</p>{% endif %}
 {% endblock %}

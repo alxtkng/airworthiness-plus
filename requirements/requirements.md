@@ -486,3 +486,12 @@ Phase 6 of the canvas build (`prompts/canvas-build.md`, Part 5). Sources read in
 | REQ-554 | Each signed-in person can acknowledge their own assigned reading once. The database retains the person, sign-in and acknowledgement time. | Ours; ADR-0002 | Must | Test |
 | REQ-556 | The reading register shows the names outstanding, the acknowledgements and the due date. The summary counts open dated assignments, overdue recipients and other recipients awaiting a dated acknowledgement. New-starter items retain their event deadline. | Required Reading board; ours | Must | Test |
 | REQ-557 | The Administrator and Continuing Airworthiness Manager issue notices and assign reading. Each notice, assignment and receipt is scoped to its organisation with history and export. Earlier register evidence remains distinct from personal electronic acknowledgements. | ADR-0002; ours | Must | Test |
+
+## Phase 6 Maintenance Data
+
+| Number | Requirement | Source | Priority | Verification |
+|---|---|---|---|---|
+| REQ-566 | The Maintenance Data register counts current organisation holdings, checks due or within the configured lead time, sets not held and open queries. It shows the registrations that need a missing set by its recorded type applicability. | Maintenance Data board; REQ-082 to REQ-089 | Must | Test |
+| REQ-567 | A maintenance data query retains the set, existing internal safety report reference, query and date. The register links matching public assessments when available. Organisations currently holding Part-145 use the Part-145 data inaccuracies procedure. | Ours for Part-CAO; 145.A.45(c) for Part-145 | Must | Test |
+| REQ-568 | A query retains the dated evidence of notifying the author and the subsequent clarification. Completed steps stay in the history and cannot be replaced. | AMC1 145.A.45(c); ours for Part-CAO | Must | Test |
+| REQ-569 | Customer data lists the customer aircraft, amendment evidence and when the holding ends. Where recorded, aircraft-specific data follows that aircraft on its register and export. Older customer records identify an unrecorded aircraft or holding term. | CAO.A.055(a); 145.A.45(a),(g); Maintenance Data board | Must | Test |
