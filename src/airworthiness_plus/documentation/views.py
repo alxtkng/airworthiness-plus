@@ -38,6 +38,7 @@ from airworthiness_plus.documentation.models import (
 from airworthiness_plus.interface.forms import Form
 from airworthiness_plus.organisations import approvals
 from airworthiness_plus.organisations.models import ApprovalType
+from airworthiness_rules.documents import next_review_proposed
 
 
 def _user(request: HttpRequest) -> User:
@@ -119,7 +120,10 @@ def _document_page(
                 initial={"owner": document.owner_id, "next_review_on": document.next_review_on}
             ),
             "revision_form": revision_form or _revision_form(document),
-            "issue_form": IssueForm(),
+            "issue_form": IssueForm(
+                auto_id="issue_%s",
+                initial={"issued_on": on, "next_review_on": next_review_proposed(on)},
+            ),
             "approval_form": ApprovalForm(),
             "withdraw_form": WithdrawForm(),
             "submission_form": SubmissionForm(),
@@ -199,7 +203,7 @@ def _on_revision(
             act(revision, form.cleaned_data if form else {})
         except services.RefusedError as error:
             if form is None:
-                form = Form()
+                form = Form({})
                 form.is_valid()
             form.add_error(None, str(error))
         else:

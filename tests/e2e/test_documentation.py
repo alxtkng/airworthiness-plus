@@ -1,0 +1,52 @@
+"""Live journeys for the Documentation boards."""
+
+from playwright.sync_api import Browser, expect
+
+from tests.e2e.browser import fill, save, signed_in, submit
+from tests.e2e.conftest import Account
+
+
+def test_controlled_document_and_revision_routes(
+    chromium: Browser, live_site: str, personas: dict[str, tuple[Account, ...]]
+) -> None:
+    with signed_in(chromium, live_site, personas["your-organisation"][1]) as page:
+        page.goto("/documents/")
+        page.get_by_role("link", name="Add a Document").click()
+        save(
+            page,
+            "Add Document",
+            {
+                "title": "Sample Procedures",
+                "kind": "Manual",
+                "owner": "[Maintenance Manager]",
+                "revision": "Issue 1",
+                "effective_on": "2026-11-10",
+                "route": "Internal",
+                "next_review_on": "2027-11-10",
+            },
+            "Sample Procedures",
+        )
+        save(page, "Change Document", {"next_review_on": "2027-10-20"}, "20 October 2027")
+
+        page.goto("/documents/")
+        page.get_by_role("link", name="Combined Airworthiness Exposition", exact=True).click()
+        save(page, "Put in Review", {}, "Revision 8, In Review")
+        save(page, "Return to Draft", {}, "Revision 8, Draft")
+        save(page, "Put in Review", {}, "Revision 8, In Review")
+        save(
+            page,
+            "Issue Revision",
+            {"issued_on": "2026-11-17", "next_review_on": "2027-11-17"},
+            "Issued 17 November 2026",
+        )
+        save(page, "Record Amendment Sent", {"submitted_on": "2026-11-18"}, "18 November 2026")
+        form = page.get_by_role("button", name="Start Revision").locator("xpath=ancestor::form")
+        fill(form, {"label": "Revision 9", "started_on": "2026-11-18", "route": "Prior Approval"})
+        form.locator('input[value="A.1"]').check()
+        submit(page, form.get_by_role("button", name="Start Revision"))
+        save(page, "Record Approval", {"approved_on": "2026-11-18"}, "18 November 2026")
+        save(page, "Withdraw Revision", {"withdrawn_on": "2026-11-18"}, "Withdrawn")
+        page.goto("/revisions/")
+        expect(page.locator("main")).to_contain_text("Revision 9")
+        page.goto("/documents/exposition/")
+        expect(page.locator("main")).to_contain_text("Statement by the Accountable Manager")

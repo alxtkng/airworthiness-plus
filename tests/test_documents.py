@@ -486,3 +486,33 @@ def test_an_organisation_without_part_cao_is_told_the_layout_is_part_caos(sample
     assert "The Exposition Is Not in the Register of Controlled Documents" in body
     # The first organisation, a Part-CAO, is not told so.
     assert "CAP 2153" not in page(signed_in(sample.reader), "/documents/exposition/")
+
+
+def test_review_forms_offer_unique_controls_and_the_next_review(sample: Sample) -> None:
+    from html.parser import HTMLParser
+
+    class Identifiers(HTMLParser):
+        def __init__(self) -> None:
+            super().__init__()
+            self.ids: list[str] = []
+
+        def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+            value = dict(attrs).get("id")
+            if value:
+                self.ids.append(value)
+
+    document = _document(sample, "Company Forms")
+    body = page(signed_in(sample.lucy), f"/documents/{document.id}/")
+    parsed = Identifiers()
+    parsed.feed(body)
+    assert len(parsed.ids) == len(set(parsed.ids))
+    assert "2027-11-18" in body
+
+
+def test_repeated_transition_shows_its_reason(sample: Sample) -> None:
+    with working_for(sample.ours.id, sample.lucy.id):
+        revision = DocumentRevision.objects.get(label="Revision 8")
+    client = signed_in(sample.lucy)
+    address = f"/revisions/{revision.id}/review/"
+    assert post(client, address).status_code == 302
+    assert post(client, address).status_code == 200

@@ -489,3 +489,7 @@ One row for each canvas page and shared part, with the same columns.
 ## Keeping It Current
 
 A pull request that adds or changes a page passes the accessibility checks and updates this audit (`CONTRIBUTING.md`). A new page or component passes the checklist in `Components.md` before it is merged or published.
+
+### Phase 6 Controlled Documents
+
+The document register, revisions and exposition use named links, table column headings and text status. Each revision form has distinct field identifiers and a refusal identifies the field or transition in words. The live browser journey covers the register, both amendment routes and the exposition. These pages remain part of the manual keyboard and screen-reader pass.

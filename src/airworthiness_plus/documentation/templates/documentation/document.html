@@ -11,7 +11,7 @@
 <dt>Next Review</dt><dd>{{ document.next_review_on|long_date }}</dd>
 </dl>
 {% if is_exposition %}<p><a href="{% url 'exposition' %}">The Chapters of the Exposition and What Does Each</a></p>{% endif %}
-{% if refused %}{% include "documentation/fields.html" with form=refused only %}{% endif %}
+{% if refused %}<div role="alert">{% for error in refused.non_field_errors %}<p>{{ error }}</p>{% endfor %}{% for field in refused %}{% for error in field.errors %}<p>{{ field.label }} — {{ error }}</p>{% endfor %}{% endfor %}</div>{% endif %}
 <h2>Revisions</h2>
 {% if lines %}
 {% include "documentation/revision_table.html" with lines=lines only %}
