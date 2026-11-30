@@ -240,7 +240,7 @@ def test_import_is_checked_against_source_by_a_second_person(
     personas: dict[str, tuple[Account, ...]],
     organisation: str,
 ) -> None:
-    _, manager, _, planner, _ = personas[organisation]
+    _, manager, _, planner, _ = personas[organisation][:5]
     content = (
         "Aircraft Registration,Type Rating,Aircraft Serial Number,Aircraft Manufacturer,"
         "Manufacturer's Designation,Owned By,Totals Dated,Airframe Hours,Airframe Cycles\n"
@@ -348,8 +348,10 @@ def test_settings_and_help_stay_at_the_foot_of_the_sidebar_where_the_window_allo
         expect(foot.get_by_role("link", name="Settings")).to_be_visible()
         expect(foot.get_by_text("Help")).to_be_visible()
         # Every item of the board is in the sidebar; one not built has no link.
-        expect(sections.get_by_text("Hazard Log", exact=False)).to_be_visible()
-        expect(sections.get_by_role("link", name="Hazard Log")).to_have_count(0)
+        expect(sections.get_by_role("link", name="Hazard Log")).to_be_visible()
+        unbuilt = sections.locator("span.unbuilt").first
+        expect(unbuilt).to_be_visible()
+        expect(sections.locator("a .unbuilt, .unbuilt a")).to_have_count(0)
         page.mouse.wheel(0, 4000)
         box = foot.bounding_box()
         assert box is not None and box["y"] + box["height"] <= 800

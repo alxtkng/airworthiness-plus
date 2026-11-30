@@ -497,6 +497,33 @@ Decided 18 November 2026 (REQ-006, REQ-007). Write access by role is a condition
 | Add to Problem Log | Yes | Yes | Yes | Yes | No |
 | Import Records | No | Yes | No | No | No |
 | Check Imported Records | No | Yes | Yes | Yes | No |
+| Record Occurrence Report | No | Yes | Yes | Yes | No |
+| Report a Safety Issue | Yes | Yes | Yes | Yes | No |
+| Assess Safety Report | No | No | No | No | No |
+| Record Hazard | No | Yes | Yes | Yes | No |
+| Record Action | No | Yes | Yes | Yes | No |
+| Verify Action | No | No | No | No | No |
+| Record Audit Programme | No | No | No | No | No |
+| Raise or Verify Finding | No | No | No | No | No |
+| Record Finding Response | No | Yes | Yes | Yes | No |
+
+### Roles of the Management System
+
+Added 29 November 2026 (REQ-500; Decisions.md, Phase 5 Management System). The two roles of the Management System are given their own table, so that a row added to the table above by another piece of work needs no cell for them. A role of this table is No for every action this table does not list; `tests/test_roles.py` reads both tables and checks every cell of both roles against `accounts/roles.py`.
+
+| Action | Safety Manager | Compliance Monitoring |
+|---|---|---|
+| View Records | Yes | Yes |
+| Export Records | Yes | Yes |
+| Record Occurrence Report | Yes | No |
+| Report a Safety Issue | Yes | Yes |
+| Assess Safety Report | Yes | No |
+| Record Hazard | Yes | No |
+| Record Action | Yes | Yes |
+| Verify Action | Yes | Yes |
+| Record Audit Programme | No | Yes |
+| Raise or Verify Finding | No | Yes |
+| Record Finding Response | Yes | Yes |
 
 ## Writing
 
@@ -533,11 +560,11 @@ Confirmed against the UK text in the Civil Aviation Authority Regulatory Library
 | What the annual review considers | The results of the maintenance performed during that year; the results of the airworthiness review; revisions to the documents affecting the programme basis, such as the Minimum Inspection Programme or the design approval holder's data; changes in the aircraft configuration, and type and specificity of operation; changes in the list of pilot-owners; applicable mandatory requirements, such as directives, airworthiness limitations, certification maintenance requirements and specific maintenance requirements in the type certificate data sheet | AMC1 ML.A.302(c)(9), point (a)(1) to (6), read 27 November 2026 |
 | Deviations from the design approval holder's recommendations | A programme declared by the owner contains a signed statement that the owner is fully responsible for its content and for any deviations. One approved by a CAMO or CAO is signed by it, and it retains records with the justification for any deviation. Alternative actions are not less restrictive than the Minimum Inspection Programme | ML.A.302(c)(3), (c)(7), (c)(8), read 27 November 2026 |
 | Transfer of records | When an aircraft is permanently transferred the continuing airworthiness records are transferred too; when the owner contracts a CAMO or CAO the owner ensures the records are transferred to it; the periods of retention continue to apply | ML.A.307, read 27 November 2026 |
-| Occurrence report | Within 72 hours, then a follow-up | ML.A.202, M.A.202 |
+| Occurrence report | Within 72 hours, then a follow-up | ML.A.202, M.A.202. Corrected 29 November 2026: ML.A.202(d) gives the 72 hours and has no follow-up; the follow-up is M.A.202(e), CAMO.A.160(e) and Regulation (EU) No 376/2014 Article 13(4). See Phase 5 Management System |
 | Part-CAO own-procedure changes | Notified within 15 days | CAO.A.105 |
-| Level 2 finding | Corrective action within 3 months, extendable with a plan | CAO.B.050, CAMO.B.350 |
+| Level 2 finding | Corrective action within 3 months, extendable with a plan | CAO.B.050, CAMO.B.350. Corrected 29 November 2026: the Part-CAO point is CAO.B.060(a)(2); CAO.B.050 is the issue of the certificate. CAMO.B.350(d)(2)(i) and 145.B.350(e)(2)(i) |
 | Authority oversight cycle | 24 months, up to 36 or 48 with good record | CAMO.B.305, 145.B.305 |
-| Internal audit | Every item every 12 months, up to 100% extension | CAO.A.100, CAMO.A.200 |
+| Internal audit | Every item every 12 months, up to 100% extension | CAO.A.100, CAMO.A.200. Read 29 November 2026: the 12 months and the 100% are in AMC1 CAO.A.100(b)(e), (f) and AMC2 CAMO.A.200(a)(6)(e), (f), not the rules |
 | Contract ended for non-compliance | In case of any non-conformity with the contract by either signatory it becomes null, and the owner informs the Civil Aviation Authority within 2 weeks about the termination. The organisation and the owner each inform the authority whenever the contract is denounced by either party; no period is given | Appendix I to Part-ML, read again 27 November 2026 |
 | Content of a continuing airworthiness management contract | As a minimum: the aircraft registration, type and serial number; the owner's or registered lessee's name or company details including the address; details of the contracted CAMO or CAO including the address; the type of operation. A copy signed by both parties is sent to the Civil Aviation Authority by the owner on request | Appendix I to Part-ML, read 27 November 2026. It names ML.A.201 as the point the owner contracts under; ML.A.201 itself is To Be Checked |
 | Maintenance records retention | 36 months after release; totals and directive status 12 months after withdrawal | ML.A.305(h) |
@@ -554,8 +581,8 @@ Confirmed against the UK text in the Civil Aviation Authority Regulatory Library
 | Unserviceable components | Unserviceable on expiry of the service life limit; non-compliance with applicable directives; absence of the information to determine airworthiness status or eligibility; evidence of defects; involvement in an incident or accident. One that has reached its certified life limit is unsalvageable | ML.A.504(a), (c), read 27 November 2026 |
 | Component classes | Serviceable with release document, unserviceable, unsalvageable, standard part, material | M.A.501(a), 145.A.42(a), read 27 November 2026. ML.A.501 does not list these classes; it sets the conditions for fitting, and ML.A.504 defines unserviceable and unsalvageable. See Fitting components, Part-ML, below |
 | Unsalvageable items | Secure area, mutilated, or kept for training or research, with a named person responsible | ML.A.504(c) to (e), AMC1 CAO.A.030 point (n), read 27 November 2026. Under ML.A.504(e) the unmutilated component is not kept: responsibility for it may be transferred to an organisation for training or research |
-| Finding levels | Level 1 lowers safety or seriously endangers flight safety, immediate action; Level 2 may lower safety | CAMO.B.350, CAO.B.050 |
-| Internal audit independence | Auditors independent of the area audited; plan includes unannounced and product audits | AMC CAO.A.100 |
+| Finding levels | Level 1 lowers safety or seriously endangers flight safety, immediate action; Level 2 may lower safety | CAMO.B.350, CAO.B.050. Corrected 29 November 2026: for a Part-CAO the levels are CAO.A.115(a), (b) and the action CAO.B.060; CAMO.B.350(b), (c); 145.B.350(b), (d) |
+| Internal audit independence | Auditors independent of the area audited; plan includes unannounced and product audits | AMC CAO.A.100. Read 29 November 2026: independence is GM1 CAO.A.100(a)(b), product sampling AMC1 CAO.A.100(b)(b); unannounced audits are named in AMC2 145.A.200(a)(6)(c), not in the Part-CAO text |
 | Basic examinations | Part-147 organisation or the Civil Aviation Authority; pass 75%; valid 10 years; retake after 90 days (30 with retraining); 3 attempts in 12 months | 66.A.25, Appendix II to Part-66 |
 | Type training | Theory and practical completed within 3 years before application; pass 75% | Appendix III to Part-66 |
 | On the job training | First type rating in first category; within 3 years; 50% of tasks after theory; mentor 1 year in category; assessor 3 years and not the mentor | 66.A.45(c), Appendix III Section 6 |
@@ -731,3 +758,91 @@ Read in the UK text on 29 November 2026 for Phase 4.5. They add to Regulation Fa
 Our system transcribes signed source pages. The manager records the operator’s choice or operational basis and each version of the log. People authorised to transcribe flight reports record the flight detail once, with a source reference. The same aircraft’s earlier and later entries constrain the running hours so a late transcription preserves their order.
 
 The signed Section 2 reference identifies the certificate for the complete aircraft. The manager selects the existing certificate and records its source. An ordinary work certificate becomes eligible for display as current only when explicitly identified this way. Where two identified certificates share an issue date, the more recently recorded identification stands.
+## Canvas Build, Phase 5 Management System
+
+Decided as ours on 29 November 2026 while building REQ-500 to REQ-533 (`prompts/canvas-build.md`, Part 5, Phase 5). The Organisation boards of the phase (Approval and Scope, Changes, Oversight) are built separately under REQ-680 to REQ-699. Each decision can be changed by Alex King.
+
+### Open Points Settled
+
+- **Quality Manager or Compliance Monitoring Manager** (decision 9; the question left from the private beta brief). Each approval's own term is used. CAO.A.100(a) has a Part-CAO establish a quality system and designate a quality manager; CAO.A.100(f) lets a small CAO replace the quality system by organisational reviews. CAMO.A.305(a)(4) and 145.A.30(b)(2) have a person or group of persons manage the compliance monitoring function, and AMC1 CAMO.A.305(a)(4);(a)(5) and AMC1 145.A.30(b)(2);(b)(3) name the focal point the compliance monitoring manager. CAO.A.035 names the accountable manager and the persons of (b) only, and CAO.A.040 and CAO.A.075 (certifying staff, continuing airworthiness management) name neither post. The function itself is called compliance monitoring in all three, AMC1 CAO.A.100(a)(c)(1) included, so the role is Compliance Monitoring, and the pages name the post Quality Manager where the organisation holds Part-CAO and Compliance Monitoring Manager where it holds Part-CAMO or Part-145; an organisation holding both is shown both, Quality Manager first
+- **An action is its own record** (the open point of the plan; REQ-520). Not a view of hazards and findings. A finding needs a correction, a corrective action and a preventive action, each with its own owner and day (AMC1 CAMO.A.150, AMC1 145.A.95), and a hazard's mitigation is taken and its effectiveness verified (CAMO.A.200(a)(3); Regulation (EU) No 376/2014 Article 13(2)(b)). The sample needs one action to come from a finding and a hazard at once: 9 actions, 7 from hazards and 3 from findings, because the action of 2026-F03 also closes hazard 2026-0006. So an action names a hazard, a finding, or both, and has its owner, day, completion and verification
+- **Decision 5 stands.** The five Management System pages show to Part-CAO, Part-CAMO and Part-145 alike (REQ-533)
+- **N-2026-001.** The 29 November inference of a 5 June issue date is superseded. The Notices board records 3 March 2026 and the Occurrences board dates OR-2026-001 to 3 June 2026. The sample preserves both board dates. The attribution of the notice to the June occurrence remains unverified. Sources: `canvas/Notices.dc.html` and `canvas/Occurrences.dc.html`.
+
+### Roles
+
+- **Two roles are added** (REQ-500): Safety Manager and Compliance Monitoring. Regulation (EU) No 376/2014 Article 6(1) has every organisation designate one or more persons to handle reports independently and safeguard the confidentiality of the reporter, and Article 16(2) lets personal details reach other staff only where absolutely necessary to investigate. That designation is the Safety Manager role. It is a role and not a check on a person record, because the database must decide who reads a reporter's name (REQ-507), and it reads a user's roles, as every other permission does. The Administrator gives the role on the Users page, and the change is in the user's history (threat TH-500)
+- **The two roles have a table of their own** under Roles and Permissions, so the table there gains rows and no columns. A role of the second table is No for any action it does not list
+- **The Administrator may report a safety issue** and nothing else of the Management System. Reporting changes no airworthiness record, and the accountable manager is not to be kept from reporting
+- **Read Only does not report.** Read Only views and does nothing else (REQ-007). A Read Only user reports through a Safety Manager or the Civil Aviation Authority; the page says nothing of this, and an organisation that wants it gives the user a role
+
+### Occurrence Reports
+
+- **The 72 hours** (REQ-503). From the time the condition was identified (ML.A.202(d), M.A.202(d)), in United Kingdom time, to the time the report reached the Civil Aviation Authority. The 72 hours run whatever the day of the week. A report is To Send until then, Past 72 Hours after, and Sent Late if it went after. Exceptional circumstances are recorded in words; the system does not judge them
+- **Who it goes to** (REQ-502). The Civil Aviation Authority always: a report is recorded as sent only with a sending to it. The design approval holder, the owner and the managing organisation are recorded where they were told. ML.A.202(a)(2) also names the design approval holder; the board's OR-2026-001 and OR-2026-003 went to the authority and the owner only, so the system shows who was told and does not refuse the record
+- **The follow-up** (REQ-504). ML.A.202 has no follow-up point; M.A.202(e) and CAMO.A.160(e) ask for one as soon as the actions are identified, and Regulation (EU) No 376/2014 Article 13(4) asks for the preliminary results and the actions within 30 days of notification where a risk is identified. The statutory preliminary follow-up clock for an identified actual or potential aviation safety risk runs from notification by the reporter. The sample uses identification as notification. A separate reporter notification date and time may be recorded. Follow-up is tracked unless no follow-up is needed and the reason is recorded. The final results within 3 months of Article 13(4) are not tracked yet
+- **Where the reports are sent from.** The Civil Aviation Authority takes reports through the ECCAIRS2 portal (caa.co.uk, Occurrence Reporting, read 29 November 2026). The system records what was sent and its reference; it sends nothing
+
+### Safety Reports
+
+- **Confidential by the database** (REQ-507). The reporter's name, section and sign-in, and what happened, how it could be prevented, where and at what time, in their own words, are held apart from the report, in a row that only the reporter and a Safety Manager can read. Row-level security refuses it to everyone else, whatever a page asks. Its values are kept out of the history, so they are in no export either; the de-identified report is exported like any record
+- **The history does not name the reporter.** The history records who made each change. A report is therefore written by a database function that runs as the owner of the tables, as provisioning is, so its history says Database Role and the reporter is named only in the confidential row. The intake function takes the user and organisation from the signed-in session and checks that the user is active and may report
+- **Names removed before others see it** (REQ-508). Until a Safety Manager records the title and summary with names removed, everyone else sees the reference, the type, the day received and To Assess. The board's Name Removed by the Safety Manager Before Assessment is this step
+- **The ratings of the form** (Unlikely 1, Probable 2, Likely 3; Negligible 1, Serious Incident 3, Fatal Accident 5) are the reporter's own view, kept as the board gives them. They are not the hazard log's assessment, which uses the scales of CAP 795 (REQ-512)
+- **Not built from the boards:** Save Draft, because a draft would hold a report in a reporter's name that nobody has received; and Average Time to Assess, because the board does not say what it averages over, and the 2 working days of the board's steps is no rule. Reports received on paper are typed in by the Safety Manager through the same form, which then names the Safety Manager as reporter: the system has no separate path for them yet
+
+### Hazard Log
+
+- **CAP 795's example matrix is used as it stands** (REQ-512): severity and likelihood each 1 to 5, the index their product, and the classes of the Example Risk Tolerability Matrix. CAP 795 gives it as an example; it is not a setting yet. The board's grid is the same cell for cell
+- **The second assessment** (REQ-513) is CAP 795's "verified by at least one other person or by one of the safety committees". The person is named; a committee is recorded through the person who signs for it
+- **Review after mitigation** needs the endorsement of the individual ultimately accountable for safety (CAP 795, Risk Classification). The system records the named endorser and the date. It checks that the person holds the Accountable Manager role and has no recorded leaving date
+- **References** are the year and a four-figure number, 2026-0007, as the board gives them
+
+### Compliance Monitoring
+
+- **The audit programme** (REQ-524 to REQ-526). A cycle of at most 12 months; every area audited once in it (AMC1 CAO.A.100(b)(e), AMC2 CAMO.A.200(a)(6)(e)). The extension by up to 100% needs the authority's agreement (AMC1 CAO.A.100(b)(f)) and is not offered. The area is next due 12 months after the audit was completed, in calendar months, as the board shows (January 2026 to January 2027)
+- **Independence** (REQ-525) is held as one rule the system can check: the person responsible for the area is not its auditor (GM1 CAO.A.100(a)(b)). Who is responsible for what else is for the exposition
+- **The finding shape** (REQ-530). A finding's reference, title, level, raised day, owner, due day, root cause, correction, corrective action plan, plan accepted day and verification are one abstract record, `management.findings.FindingRecord`, with its rules in `management.findings`. Internal findings use it here; findings raised by the Civil Aviation Authority (Oversight) use the same shape
+- **The corrective action due day of an internal finding** is the organisation's, given when it is raised. The sample's 3 months follow CAO.B.060(a)(2), which is the authority's period for its own Level 2 findings; nothing gives one for internal findings. Compliance Monitoring may set any day after the raised day
+- **Verification** (REQ-529) is by Compliance Monitoring and never by the finding's owner, and not while an action of the finding is open
+
+### Regulation Facts, Phase 5
+
+Read in the CAA's UK Regulation (EU) No. 1321/2014, Fifth edition, amendment 2, September 2026 (the text of the Regulatory Library), and at legislation.gov.uk for Regulation (EU) No 376/2014, on 29 November 2026.
+
+| Fact | Value | Source |
+|---|---|---|
+| Occurrence report, Part-ML | Any identified condition of an aircraft or component which endangers flight safety, to the Civil Aviation Authority and the design approval holder; under a written contract also to the owner and the managing CAMO or CAO; as soon as possible and no later than 72 hours from identification, unless exceptional circumstances prevent this. No follow-up point | ML.A.202(a) to (d) |
+| Occurrence report, Part-M | As Part-ML, and the owner and operator; and a follow-up report of the actions intended to prevent recurrence as soon as they are identified | M.A.202(a) to (e) |
+| Occurrence reporting, Part-CAMO | A reporting system meeting Regulation (EU) No 376/2014; reports to the authority and the design organisation; within 72 hours; a follow-up where relevant | CAMO.A.160(a) to (e) |
+| Occurrence reporting, Part-145 | Any condition that has resulted or may result in an unsafe condition, to the authority and the design organisation, and to a contracting commercial operator, within 72 hours; an internal occurrence reporting system | 145.A.60(a) to (e) |
+| Mandatory reporting, organisations | Persons report within 72 hours of becoming aware (4(7)); the organisation reports to the CAA no later than 72 hours after becoming aware (4(8)) | Regulation (EU) No 376/2014 Article 4(7), (8), as it has effect in the United Kingdom |
+| Handling reports | Each organisation designates one or more persons to handle reports independently, safeguarding the confidentiality of the reporter and of persons mentioned | Regulation (EU) No 376/2014 Article 6(1) |
+| Analysis and follow-up | Analyse occurrences, take corrective or preventive action and monitor its implementation and effectiveness; tell staff; where a risk is identified, send the preliminary results and the action to the CAA within 30 days of notification, and the final results in principle within 3 months | Regulation (EU) No 376/2014 Article 13(1) to (4) |
+| Personal details | Made available to staff other than the designated persons only where absolutely necessary to investigate; disidentified information is disseminated | Regulation (EU) No 376/2014 Article 16(1), (2) |
+| CAP 382 | The CAA labels its online guidance on occurrence-report attributes CAP382. A report closed on receipt needs no further submission when the reported status records that decision. If simple analysis after submission finds that investigation offers no safety benefit, the organisation sends the updated status. Personal identifiers are excluded from the narrative sent to the authority. The historical standalone edition remains To Be Checked. | [CAA, Use of Attributes](https://www.caa.co.uk/about-us/make-a-report-or-complaint/report-something/mor/use-of-attributes/), read 30 November 2026. [CAA, Occurrence Reporting](https://www.caa.co.uk/about-us/make-a-report-or-complaint/report-something/mor/occurrence-reporting/), read 29 November 2026 |
+| Internal safety reporting | A scheme to collect and evaluate occurrences and internally reported errors, near misses and hazards; causes identified and addressed in safety risk management; confidential to the reporter, closed-loop, with feedback to staff individually and generally | CAMO.A.202, AMC1 CAMO.A.202(a), (c), (d); 145.A.202, AMC1 145.A.202(a). Part-CAO has no internal safety reporting point |
+| Quality manager, Part-CAO | A quality system and a designated quality manager; a small CAO may use organisational reviews instead, with the authority's approval; monitoring records kept 2 years | CAO.A.100(a), (c), (e), (f) |
+| Compliance monitoring manager | The person or group managing the compliance monitoring function; the focal point is the compliance monitoring manager, not one of the persons of CAMO.A.305(a)(3), with access to all parts of the organisation | CAMO.A.305(a)(4), AMC1 CAMO.A.305(a)(4);(a)(5)(b); 145.A.30(b)(2), AMC1 145.A.30(b)(2);(b)(3)(b) |
+| Safety manager | The focal point of safety management: facilitates hazard identification and risk assessment, monitors mitigating actions, initiates and follows up internal occurrence investigations | AMC1 CAMO.A.305(a)(4);(a)(5)(a); AMC1 145.A.30(b)(2);(b)(3)(a) |
+| Hazards and risk | The management system identifies hazards, evaluates them, manages the risks, takes action to mitigate them and verifies its effectiveness | CAMO.A.200(a)(3); 145.A.200(a)(3) |
+| Risk tolerability | Severity Catastrophic 5 to Negligible 1; likelihood Frequent 5 to Extremely Improbable 1; an example matrix of Acceptable, Review and Unacceptable; assessments verified by at least one other person or a safety committee; a Review risk accepted with the endorsement of the individual ultimately accountable for safety | CAP 795 (Version 1, 2 February 2015, Current on caa.co.uk on 29 November 2026), Chapter 4 |
+| Internal audit, Part-CAO | Feedback system for findings with target rectification dates agreed with the department; accountable manager informed; audit plan verifying all aspects every year; up to 100% longer with no safety-related findings and the authority's agreement; a report of each audit; auditors not responsible for what they audit | AMC1 CAO.A.100(a); GM1 CAO.A.100(a)(b); AMC1 CAO.A.100(b)(d) to (h) |
+| Findings, Part-CAO | Level 1 significant non-compliance lowering the safety standard and seriously hazarding flight safety; Level 2 any non-compliance that may lower it; a corrective action plan within the period the authority sets | CAO.A.115(a) to (c) |
+| Findings, Part-CAMO and Part-145 | Root cause and contributing factors, a corrective action plan, implementation demonstrated within the agreed period; the analysis asks why, not who | CAMO.A.150, AMC1 and GM1 CAMO.A.150; 145.A.95, AMC1 145.A.95 |
+| Authority findings and periods | Level 1: immediate action to revoke, limit or suspend; Level 2: a corrective action period of no more than 3 months, extendable with a plan | CAO.B.060(a); CAMO.B.350(d); 145.B.350(e) |
+| Authority oversight, Part-CAO | An audit at periods not exceeding 24 months, concentrating on notified changes; a meeting with the accountable manager at least once every 24 months | CAO.B.055(b), (f) |
+
+### External reporting times and recipients
+
+The initial clock counts 72 elapsed hours through both United Kingdom clock changes. The follow-up uses the local calendar day. An owner's receipt remains distinct from the CAA receipt. [ML.A.202](https://regulatorylibrary.caa.co.uk/1321-2014/Content/Document%20Structure/05b%20ML/2%20Regs/03780_ML.A.202.htm)
+
+For Part-145, 145.A.60 remains applicable alongside the additional management system reporting provisions in 145.A.61. The 72-hour deadline in 145.A.60(e) concerns the organisation identifying the condition. [145.A.60](https://regulatorylibrary.caa.co.uk/1321-2014/Content/Document%20Structure/02%20145/2%20Regs/01654%20145.A.60%20Occurrence%20reporting.htm)
+
+### Confidential safety report intake
+
+The ordinary intake always uses the current sign-in. The sample contains three historical original accounts with names supplied by the board but no corresponding sign-in. Only a Safety Manager can read those sample originals. No synthetic user is given somebody else's account.
+
+An assessment records a public summary and outcome with names removed, and may link an existing hazard. The report and hazard link to each other. Feedback for the reporter is confidential. The role of Safety Manager designates who may handle the original account in this application. [Regulation (EU) No 376/2014, Article 16(2), UK text](https://www.caa.co.uk/media/tfwcibgu/law-376-2014-30-mar-2021.pdf)
+
+The independent numerical reference confirmed the three sample notification dates, which coincide with identification. A report now records a different notification time when needed. The follow-up due date is independent of when the authority received the initial report, including when that sending remains outstanding. [Article 13(4), UK Regulation (EU) No 376/2014](https://www.legislation.gov.uk/eur/2014/376/data.html)

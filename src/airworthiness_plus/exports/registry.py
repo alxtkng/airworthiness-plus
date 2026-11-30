@@ -71,6 +71,17 @@ from airworthiness_plus.logistics.quarantine_models import (
     QuarantineResponsibilityEnd,
 )
 from airworthiness_plus.maintenance_data.models import AmendmentCheck, DataSet, Revision
+from airworthiness_plus.management_system.models import (
+    Action,
+    Audit,
+    AuditCycle,
+    Finding,
+    Hazard,
+    Occurrence,
+    OccurrenceSending,
+    SafetyReport,
+    SafetySubmission,
+)
 from airworthiness_plus.modifications.models import Bulletin, Change, Weighing, WeightSchedule
 from airworthiness_plus.organisations.models import Approval, Organisation
 from airworthiness_plus.people.models import (
@@ -397,4 +408,15 @@ REGISTRY: tuple[Exported, ...] = (
     Exported(PublishedRoster, None),
     Exported(Settings, None),
     Exported(Shift, None),
+    # The Management System (REQ-532): records of the organisation, not of one aircraft.
+    Exported(AuditCycle, None),
+    Exported(Audit, None),
+    Exported(Finding, None),
+    Exported(Hazard, None),
+    Exported(SafetyReport, None),
+    # The private table exports its value-free history. See migration 0005.
+    Exported(SafetySubmission, None),
+    Exported(Occurrence, _by("aircraft")),
+    Exported(OccurrenceSending, _by("occurrence__aircraft")),
+    Exported(Action, None),
 )

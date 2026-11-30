@@ -266,11 +266,67 @@ BOARD: tuple[Group, ...] = (
         (
             # The board shows these two to Part-CAMO and Part-145. Decisions.md, Canvas
             # Build, decision 5, shows them to Part-CAO as well.
-            Item("Hazard Log"),
-            Item("Safety Reports"),
-            Item("Occurrence Reports"),
-            Item("Compliance Monitoring"),
-            Item("Actions"),
+            Item(
+                "Hazard Log",
+                "hazard_log",
+                inside=frozenset(
+                    {
+                        "add_hazard",
+                        "hazard",
+                        "hazard_second_assessment",
+                        "endorse_hazard",
+                        "review_hazard",
+                        "add_hazard_action",
+                    }
+                ),
+            ),
+            Item(
+                "Safety Reports",
+                "safety_reports",
+                inside=frozenset(
+                    {
+                        "safety_report",
+                        "report_safety_issue",
+                        "assess_safety_report",
+                        "safety_feedback",
+                    }
+                ),
+            ),
+            Item(
+                "Occurrence Reports",
+                "occurrences",
+                inside=frozenset(
+                    {
+                        "occurrence",
+                        "add_occurrence",
+                        "add_occurrence_sending",
+                        "occurrence_follow_up",
+                    }
+                ),
+            ),
+            Item(
+                "Compliance Monitoring",
+                "compliance_monitoring",
+                inside=frozenset(
+                    {
+                        "add_audit_cycle",
+                        "plan_audit",
+                        "audit",
+                        "complete_audit",
+                        "raise_finding",
+                        "finding",
+                        "finding_response",
+                        "accept_finding_plan",
+                        "verify_finding",
+                        "add_finding_action",
+                    }
+                ),
+            ),
+            Item(
+                "Actions",
+                "actions",
+                inside=frozenset({"action", "action_done", "verify_action"}),
+            ),
         ),
     ),
     Group(

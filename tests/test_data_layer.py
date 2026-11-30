@@ -189,6 +189,9 @@ def test_every_table_is_under_the_record_rules() -> None:
     assert {"organisations_organisation", "accounts_user", "aircraft_aircraft"} <= records
     usual = ["INSERT", "SELECT", "UPDATE"]
     privileges_expected = {
+        # Confidential intake is through the database function; updates are column-specific.
+        "management_system_safetyreport": ["SELECT"],
+        "management_system_safetysubmission": ["SELECT"],
         # The application cannot create an organisation (REQ-004).
         "organisations_organisation": ["SELECT", "UPDATE"],
         # An entry of hours and cycles is added and never changed (REQ-025).
@@ -314,7 +317,11 @@ def test_every_table_is_under_the_record_rules() -> None:
         "modifications_weightschedule": ["INSERT", "SELECT"],
     }
     # While a user name is being checked at sign-in, that one user can be read.
-    extra_policies = {"accounts_user": ["sign_in_lookup"]}
+    extra_policies = {
+        "accounts_user": ["sign_in_lookup"],
+        "management_system_safetyreport": ["safety_assessment_write"],
+        "management_system_safetysubmission": ["safety_feedback_write", "safety_original_read"],
+    }
     extra_triggers = {
         "logistics_receipt": {"receipt_rules"},
         "logistics_receivingcheck": {"receiving_check_rules"},

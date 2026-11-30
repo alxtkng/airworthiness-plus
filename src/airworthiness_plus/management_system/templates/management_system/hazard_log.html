@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Hazard Log{% endblock %}
+{% block content %}
+<h1 class="visually-hidden">Hazard Log</h1>
+{% if record_hazard %}<p><a class="button" href="{% url 'add_hazard' %}">Record a Hazard</a></p>{% endif %}
+<h2>Hazards Assessed Before and After Mitigation</h2>
+{% if lines %}
+<table>
+<thead><tr><th scope="col">Reference</th><th scope="col">Hazard</th><th scope="col">Risk Now</th><th scope="col">Risk After Mitigation</th><th scope="col">Owner</th><th scope="col">Mitigation Due</th><th scope="col">Next Review</th><th scope="col">Status</th><th scope="col" data-detail>Source</th><th scope="col" data-detail>Second Assessment</th></tr></thead>
+<tbody>
+{% for line in lines %}
+<tr>
+<td><a href="{% url 'hazard' line.hazard.id %}">{{ line.hazard.reference }}</a></td>
+<td>{{ line.hazard.title }}</td>
+<td>{{ line.now.label }}</td>
+<td>{{ line.after.label }}</td>
+<td>{{ line.hazard.owner.full_name }}</td>
+<td>{{ line.hazard.due_on|long_date }}</td>
+<td>{{ line.hazard.next_review_on|long_date }}</td>
+<td>{{ line.status|status }}</td>
+<td>{{ line.hazard.source }}</td>
+<td>{{ line.verification }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>No Hazards Recorded</p>{% endif %}
+<h2>Risk Tolerability</h2>
+<p>Severity and Likelihood From 1 to 5, Classed by the Example Matrix of CAP 795</p>
+{% endblock %}

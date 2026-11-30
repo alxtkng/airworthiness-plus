@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Record a Hazard{% endblock %}
+{% block content %}
+<h1>Record a Hazard</h1>
+{% if form.non_field_errors %}<p role="alert">{{ form.non_field_errors|join:", " }}</p>{% endif %}
+{% url 'add_hazard' as address %}{% include "management_system/form.html" with form=form address=address button="Record Hazard" %}
+{% endblock %}

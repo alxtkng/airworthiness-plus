@@ -269,3 +269,12 @@ Open **Defects → Minimum Equipment Lists**. G-BXYZ's [MEL Reference G-BXYZ], R
 ### Maintenance Check Flights (Phase 4.5, Exposition D.13)
 
 Open **Aircraft → Maintenance Check Flights** as Planning and Records. **Plan a Maintenance Check Flight** for G-CDEF, chosen after the spinner replacement, on the WP-2026-043 certificate. Try the scenario the data requires before completion on the same certificate and read the refusal: it needs a certificate after incomplete maintenance. Try a diagnosis in flight on G-DGHI with its ferry permit: refused, because the permit is not for troubleshooting or checking systems. **Record the Result**.
+## Compliance Monitoring and Actions
+
+Open Compliance Monitoring in the primary sample to see the 2025–2026 audit cycle and its findings. Open 2026-F04 to see its completed action awaiting independent verification. The Actions register also lists work arising from the hazard log.
+
+Open Hazard Log and select 2026-0007. The initial risk is 12 Unacceptable. Its residual risk of 6 Review requires endorsement by the Accountable Manager. The detail also shows the next review and the related action.
+
+Open Occurrence Reports and select OR-2026-002 to see the sending receipts for the trim-cable occurrence. Its initial report reached the authority on 15 November. The follow-up date is 14 December.
+
+Open Safety Reports. SR-2026-015 is awaiting assessment, and SR-2026-014 links to hazard 2026-0007. A reporter can see their submissions and private feedback under Report a Safety Issue. A Safety Manager can assess a report and record feedback.

@@ -26,6 +26,8 @@ from airworthiness_plus.logistics import stores_views as stores
 from airworthiness_plus.logistics import views as logistics
 from airworthiness_plus.logistics.models import AllocationKind
 from airworthiness_plus.maintenance_data import views as data
+from airworthiness_plus.management_system import occurrence_views, safety_views
+from airworthiness_plus.management_system import views as management
 from airworthiness_plus.modifications import views as modifications
 from airworthiness_plus.organisations import views as settings
 from airworthiness_plus.people import views as people
@@ -44,6 +46,93 @@ from airworthiness_plus.tooling import impact_views as impact
 from airworthiness_plus.tooling import views as tooling
 
 urlpatterns: list[URLPattern | URLResolver] = [
+    path("safety-reports/", safety_views.register, name="safety_reports"),
+    path("safety-reports/report/", safety_views.report_issue, name="report_safety_issue"),
+    path("safety-reports/<uuid:report_id>/", safety_views.detail, name="safety_report"),
+    path(
+        "safety-reports/<uuid:report_id>/assess/", safety_views.assess, name="assess_safety_report"
+    ),
+    path(
+        "safety-reports/<uuid:report_id>/feedback/",
+        safety_views.give_feedback,
+        name="safety_feedback",
+    ),
+    path("occurrence-reports/", occurrence_views.register, name="occurrences"),
+    path("occurrence-reports/add/", occurrence_views.add, name="add_occurrence"),
+    path("occurrence-reports/<uuid:report_id>/", occurrence_views.detail, name="occurrence"),
+    path(
+        "occurrence-reports/<uuid:report_id>/sendings/add/",
+        occurrence_views.add_sending,
+        name="add_occurrence_sending",
+    ),
+    path(
+        "occurrence-reports/<uuid:report_id>/follow-up/",
+        occurrence_views.follow_up,
+        name="occurrence_follow_up",
+    ),
+    # The Management System (REQ-511 to REQ-533).
+    path("hazard-log/", management.hazard_log, name="hazard_log"),
+    path("hazard-log/add/", management.add_hazard, name="add_hazard"),
+    path("hazard-log/<uuid:hazard_id>/", management.hazard_page, name="hazard"),
+    path(
+        "hazard-log/<uuid:hazard_id>/second-assessment/",
+        management.second_assessment,
+        name="hazard_second_assessment",
+    ),
+    path("hazard-log/<uuid:hazard_id>/endorse/", management.endorse_hazard, name="endorse_hazard"),
+    path("hazard-log/<uuid:hazard_id>/review/", management.review_hazard, name="review_hazard"),
+    path(
+        "hazard-log/<uuid:hazard_id>/actions/add/",
+        management.add_hazard_action,
+        name="add_hazard_action",
+    ),
+    path("actions/", management.actions_page, name="actions"),
+    path("actions/<uuid:action_id>/", management.action_page, name="action"),
+    path("actions/<uuid:action_id>/done/", management.action_done, name="action_done"),
+    path("actions/<uuid:action_id>/verify/", management.verify_action, name="verify_action"),
+    path("compliance-monitoring/", management.compliance_monitoring, name="compliance_monitoring"),
+    path("compliance-monitoring/cycles/add/", management.add_audit_cycle, name="add_audit_cycle"),
+    path(
+        "compliance-monitoring/cycles/<uuid:cycle_id>/audits/add/",
+        management.plan_audit,
+        name="plan_audit",
+    ),
+    path("compliance-monitoring/audits/<uuid:audit_id>/", management.audit_page, name="audit"),
+    path(
+        "compliance-monitoring/audits/<uuid:audit_id>/complete/",
+        management.complete_audit,
+        name="complete_audit",
+    ),
+    path(
+        "compliance-monitoring/audits/<uuid:audit_id>/findings/add/",
+        management.raise_finding,
+        name="raise_finding",
+    ),
+    path(
+        "compliance-monitoring/findings/<uuid:finding_id>/",
+        management.finding_page,
+        name="finding",
+    ),
+    path(
+        "compliance-monitoring/findings/<uuid:finding_id>/response/",
+        management.finding_response,
+        name="finding_response",
+    ),
+    path(
+        "compliance-monitoring/findings/<uuid:finding_id>/accept/",
+        management.accept_finding_plan,
+        name="accept_finding_plan",
+    ),
+    path(
+        "compliance-monitoring/findings/<uuid:finding_id>/verify/",
+        management.verify_finding,
+        name="verify_finding",
+    ),
+    path(
+        "compliance-monitoring/findings/<uuid:finding_id>/actions/add/",
+        management.add_finding_action,
+        name="add_finding_action",
+    ),
     path("goods-in/", logistics.goods_in, name="goods_in"),
     path("goods-in/receive/", logistics.receive, name="receive_item"),
     path("goods-in/<uuid:receipt_id>/", logistics.receipt, name="goods_receipt"),

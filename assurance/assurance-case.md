@@ -158,3 +158,15 @@ Hazards answered: H-005.
 - A pull request that adds evidence changes the Status here in the same pull request.
 - A new hazard is added to the hazard log and to the sub-claim that answers it.
 - The case is reviewed in full at the readiness review. Reviewed 19 November 2026: every sub-claim's evidence and status brought up to date. No sub-claim is Planned except C3.5, the external test.
+
+### Management System audit findings and actions
+
+REQ-520 to REQ-531 are exercised with the sample cycle, findings and actions in `tests/test_management_system.py`. The browser journey in `tests/e2e/test_management.py` performs the response and verification under separate sign-ins.
+
+### Confidential safety reporting
+
+REQ-506 to REQ-510 and REQ-517 have separate database and application evidence. The original submission is visible only to its reporter and the Safety Manager. The tests exercise the de-identified receipt across three sign-ins, the link into the hazard log, and the absence of original words in the export.
+
+The occurrence clock tests reproduce the independent numerical reference in `assurance/independent-verification/management-system-2026-11-30.md` for all three sample occurrences. They also check exact-deadline inclusivity and a separate reporter notification timestamp.
+
+The independent Management System numerical reference of 30 November 2026 reproduces the 25-cell risk matrix, the seven sample hazards, eight completed audits out of ten and nine distinct actions. The implementation and golden tests agree on those values. The occurrence clock comparison is recorded with the reporting board.

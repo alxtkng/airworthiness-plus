@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Hazard {{ hazard.reference }}{% endblock %}
+{% block content %}
+{% if message %}<p role="alert">{{ message }}</p>{% endif %}
+<h1>{{ hazard.reference }} {{ hazard.title }}</h1>
+<dl>
+<dt>Source</dt><dd>{{ hazard.source }}</dd>
+<dt>Raised</dt><dd>{{ hazard.raised_on|long_date }}</dd>
+<dt>Controls in Place</dt><dd>{{ hazard.existing_controls }}</dd>
+<dt>Risk Now</dt><dd>{{ line.now.label }}, {{ line.now.detail }}</dd>
+<dt>Further Mitigation</dt><dd>{{ hazard.further_mitigation }}</dd>
+<dt>Risk After Mitigation</dt><dd>{{ line.after.label }}, {{ line.after.detail }}</dd>
+<dt>Owner</dt><dd>{{ hazard.owner.full_name }}</dd>
+<dt>Mitigation Due</dt><dd>{{ hazard.due_on|long_date }}</dd>
+<dt>Assessed By</dt><dd>{{ hazard.assessed_by.full_name }}</dd>
+<dt>Second Assessment</dt><dd>{{ line.verification }}</dd>
+{% if line.endorsement %}<dt>Endorsement</dt><dd>{{ line.endorsement }}</dd>{% endif %}
+<dt>Last Review</dt><dd>{{ hazard.last_review_on|long_date }}</dd>
+<dt>Next Review</dt><dd>{{ hazard.next_review_on|long_date }}</dd>
+<dt>Mitigation in Place</dt><dd>{% if hazard.mitigated_on %}{{ hazard.mitigated_on|long_date }}{% else %}Not Yet{% endif %}</dd>
+<dt>Status</dt><dd>{{ line.status|status }}</dd>
+</dl>
+{% if hazard.safety_reports.all %}<h2>Source Safety Reports</h2><ul>{% for report in hazard.safety_reports.all %}<li><a href="{% url 'safety_report' report.pk %}">{{ report.reference }}</a></li>{% endfor %}</ul>{% endif %}
+<h2>Actions</h2>
+{% if actions %}
+<table>
+<thead><tr><th scope="col">Action</th><th scope="col">Owner</th><th scope="col">Due</th><th scope="col">Status</th></tr></thead>
+<tbody>
+{% for action, state in actions %}<tr><td><a href="{% url 'action' action.id %}">{{ action.text }}</a></td><td>{{ action.owner.full_name }}</td><td>{{ action.due_on|long_date }}</td><td>{{ state }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>No Actions Recorded</p>{% endif %}
+{% if record_action and not hazard.mitigated_on %}<h2>Add an Action</h2>
+{% url 'add_hazard_action' hazard.id as address %}{% include "management_system/form.html" with form=action_form address=address button="Add Action" %}{% endif %}
+{% if record_hazard %}
+{% if not hazard.second_assessor %}<h2>Record the Second Assessment</h2>
+{% url 'hazard_second_assessment' hazard.id as address %}{% include "management_system/form.html" with form=second_form address=address button="Record Second Assessment" %}{% endif %}
+{% if line.endorsement == "Endorsement Needed" %}<h2>Record the Endorsement</h2>
+{% url 'endorse_hazard' hazard.id as address %}{% include "management_system/form.html" with form=endorse_form address=address button="Record Endorsement" %}{% endif %}
+<h2>Record a Review</h2>
+{% url 'review_hazard' hazard.id as address %}{% include "management_system/form.html" with form=review_form address=address button="Record Review" %}
+{% endif %}
+{% endblock %}

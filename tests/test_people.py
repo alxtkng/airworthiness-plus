@@ -98,9 +98,9 @@ def test_the_people_of_the_sample_are_those_of_the_staff_board(sample: Sample) -
     assert by_group == {
         "Management": [
             "[Accountable Manager]",
-            "[Compliance Monitoring Manager]",
             "[Continuing Airworthiness Manager]",
             "[Maintenance Manager]",
+            "[Quality Manager]",
         ],
         "Certifying Staff": [
             "Chris Moore",
@@ -353,7 +353,7 @@ def test_the_staff_page_lists_everyone_and_those_who_have_left(sample: Sample) -
     assert by_name["Ellie Ward"][5] == "6 January 2025"
     assert by_name["[Independent Auditor]"][:3] == [
         "Auditor",
-        "Compliance Monitoring Manager",
+        "Quality Manager",
         "Contracted",
     ]
     assert by_name["[Accountable Manager]"][1] == ""
