@@ -45,6 +45,9 @@ from airworthiness_plus.sample import (
     tools,
     top_up,
 )
+from airworthiness_plus.sample import (
+    reading as sample_reading,
+)
 from airworthiness_plus.sample.management.commands.seed_sample_organisation import (
     ADMINISTRATOR,
     seed,
@@ -175,6 +178,9 @@ def bring_documentation(administrator: User) -> str:
             organisation = Organisation.objects.get(pk=administrator.organisation_id)
             if organisation.approval_reference == build.APPROVAL_REFERENCE:
                 count = documentation.add(organisation, administrator)
+                notices = sample_reading.add(organisation, administrator)
+                if notices and not count:
+                    return f"Sample Notices Added, {notices}"
                 if count:
                     return f"Documentation of the Sample Added, {count} Controlled Documents"
     except Exception as error:

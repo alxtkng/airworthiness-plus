@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load writing %}
+{% block title %}{{ notice.reference }} {{ notice.subject }}{% endblock %}
+{% block content %}<h1>{{ notice.reference }} {{ notice.subject }}</h1>
+<p>{{ notice.kind }}, {{ notice.issued_on|long_date }}</p>{{ notice.body|linebreaks }}
+<p><a href="{% url 'required_reading' %}">Required Reading</a></p>{% endblock %}

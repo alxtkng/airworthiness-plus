@@ -50,3 +50,34 @@ def test_controlled_document_and_revision_routes(
         expect(page.locator("main")).to_contain_text("Revision 9")
         page.goto("/documents/exposition/")
         expect(page.locator("main")).to_contain_text("Statement by the Accountable Manager")
+
+
+def test_notice_assignment_and_personal_acknowledgement(
+    chromium: Browser, live_site: str, personas: dict[str, tuple[Account, ...]]
+) -> None:
+    with signed_in(chromium, live_site, personas["your-organisation"][1]) as page:
+        page.goto("/notices/")
+        page.get_by_role("link", name="Issue a Notice").click()
+        save(
+            page,
+            "Issue Notice",
+            {
+                "kind": "Quality Notice",
+                "subject": "Sample reading journey",
+                "body": "Read the revised form.",
+                "issued_on": "2026-11-18",
+            },
+            "Read the revised form.",
+        )
+        page.get_by_role("link", name="Required Reading", exact=True).last.click()
+        page.get_by_role("link", name="Assign Reading", exact=True).click()
+        form = page.locator("main form")
+        option = form.locator('[name="notice"] option').filter(has_text="Sample reading journey")
+        form.locator('[name="notice"]').select_option(label=option.inner_text())
+        fill(form, {"audience": "All Staff", "due_on": "2026-11-25"})
+        submit(page, form.get_by_role("button", name="Assign Reading"))
+        row = page.locator("main tbody tr").filter(has_text="Sample reading journey").first
+        submit(page, row.get_by_role("button", name="Acknowledge"))
+        page.reload()
+        expect(row).to_contain_text("1 of ")
+        expect(row.get_by_role("button", name="Acknowledge")).to_have_count(0)

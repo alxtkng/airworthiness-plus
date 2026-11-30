@@ -5,7 +5,15 @@ from typing import Any
 from django import forms
 
 from airworthiness_plus.documentation import exposition
-from airworthiness_plus.documentation.models import Kind, Route
+from airworthiness_plus.documentation.models import (
+    Audience,
+    DocumentRevision,
+    Kind,
+    Notice,
+    NoticeKind,
+    Route,
+    Stage,
+)
 from airworthiness_plus.interface.forms import Form
 from airworthiness_plus.people.models import Person
 
@@ -99,3 +107,39 @@ class SubmissionForm(Form):
     """Record the day the amendment was sent to the Civil Aviation Authority."""
 
     submitted_on = forms.DateField(label="Sent to the Civil Aviation Authority")
+
+
+class NoticeForm(Form):
+    kind = forms.ChoiceField(label="Type", choices=NoticeKind.choices)
+    subject = forms.CharField(label="Subject", max_length=200)
+    body = forms.CharField(label="Notice Text", widget=forms.Textarea)
+    issued_on = forms.DateField(label="Issued")
+
+
+class ReadingForm(Form):
+    revision = forms.ModelChoiceField(
+        label="Issued Document Revision", queryset=DocumentRevision.objects.none(), required=False
+    )
+    notice = forms.ModelChoiceField(
+        label="Issued Notice", queryset=Notice.objects.none(), required=False
+    )
+    part = forms.ChoiceField(
+        label="Exposition Part",
+        choices=[("", "Whole Document"), *exposition.PARTS.items()],
+        required=False,
+    )
+    audience = forms.ChoiceField(label="Assign To", choices=Audience.choices)
+    people = forms.ModelMultipleChoiceField(
+        label="People for Selected Staff or New Starter",
+        queryset=Person.objects.none(),
+        required=False,
+    )
+    due_on = forms.DateField(label="Due Date, Except for a New Starter", required=False)
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        revisions = DocumentRevision.objects.filter(stage=Stage.ISSUED).select_related("document")
+        self.fields["revision"].queryset = revisions  # type: ignore[attr-defined]
+        self.fields["revision"].label_from_instance = lambda r: f"{r.document.title}, {r.label}"  # type: ignore[attr-defined]
+        self.fields["notice"].queryset = Notice.objects.all()  # type: ignore[attr-defined]
+        self.fields["people"].queryset = _people()  # type: ignore[attr-defined]

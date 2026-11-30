@@ -13,3 +13,5 @@ For Part-CAO the five-section safety policy layout is an organisation choice. CA
 ## Application Boundary
 
 The application records who issued a revision. It does not confer regulatory approval or submit amendments to the authority. The six Part-CAO procedures awaiting another module keep their explicit status until the corresponding workflows are integrated.
+
+Under #206 the application keeps the issued communication and its recipients as separate protected records. An acknowledgement links to the version the person was assigned. Historical register evidence retains its source without attributing an electronic action to someone who never signed in. REQ-549, REQ-550, REQ-552 to REQ-554, REQ-556 and REQ-557 cover this part.

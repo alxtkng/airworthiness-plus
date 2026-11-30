@@ -474,3 +474,15 @@ Phase 6 of the canvas build (`prompts/canvas-build.md`, Part 5). Sources read in
 | REQ-563 | The exposition page shows the revisions of the exposition with the chapters each changed, its route and status | CAO.A.025(c); CAO.A.105 | Must | Test |
 | REQ-564 | An organisation that does not hold Part-CAO is told that the list is the layout for a Part-CAO and that the layouts for a Part-CAMO (CAP 2153) and a Part-145 (CAP 2375) are not yet in Airworthiness+ | Procedures.md | Should | Test |
 | REQ-565 | The Revisions page lists every revision of every document, those in progress first and then the latest first, with what changed, the route, the status and the day an amendment was sent | Revisions board | Must | Test |
+
+## Phase 6 Notices and Required Reading
+
+| Number | Requirement | Source | Priority | Verification |
+|---|---|---|---|---|
+| REQ-549 | An issued safety or quality notice has a unique reference for its organisation and year, subject, text and issue date. The notice has a stable address that another module can reference. | Notices board | Must | Test |
+| REQ-550 | The notices register shows the issue date, type, subject and number of recipient acknowledgements against each notice. | Notices board | Must | Test |
+| REQ-552 | A reading assignment identifies one issued document revision or notice, with its selected audience, due day and named recipients. A full exposition is assigned to all staff. A part can be assigned to the people whose tasks use it. | AMC2 CAO.A.025(a); Decisions.md | Must | Test |
+| REQ-553 | A new staff record receives the current exposition, where one is held, as reading due before authorisation is issued. | Decisions.md; CAP 2375 example | Must | Test |
+| REQ-554 | Each signed-in person can acknowledge their own assigned reading once. The database retains the person, sign-in and acknowledgement time. | Ours; ADR-0002 | Must | Test |
+| REQ-556 | The reading register shows the names outstanding, the acknowledgements and the due date. The summary counts open dated assignments, overdue recipients and other recipients awaiting a dated acknowledgement. New-starter items retain their event deadline. | Required Reading board; ours | Must | Test |
+| REQ-557 | The Administrator and Continuing Airworthiness Manager issue notices and assign reading. Each notice, assignment and receipt is scoped to its organisation with history and export. Earlier register evidence remains distinct from personal electronic acknowledgements. | ADR-0002; ours | Must | Test |

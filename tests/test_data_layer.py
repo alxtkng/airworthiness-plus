@@ -189,6 +189,8 @@ def test_every_table_is_under_the_record_rules() -> None:
     assert {"organisations_organisation", "accounts_user", "aircraft_aircraft"} <= records
     usual = ["INSERT", "SELECT", "UPDATE"]
     privileges_expected = {
+        "documentation_notice": ["INSERT", "SELECT"],
+        "documentation_reading": ["INSERT", "SELECT"],
         # The application cannot create an organisation (REQ-004).
         "organisations_organisation": ["SELECT", "UPDATE"],
         # An entry of hours and cycles is added and never changed (REQ-025).
@@ -438,6 +440,8 @@ def test_every_table_is_under_the_record_rules() -> None:
         "programme_annualreview": {"annualreview_rules"},
         "directives_applicability": {"no_bulk_insert", "no_bulk_update"},
         "maintenance_data_revision": {"never_current_again"},
+        "documentation_reading": {"reading_source"},
+        "documentation_readingrecipient": {"own_acknowledgement"},
         "documentation_controlleddocument": {"document_rules"},
         "documentation_documentrevision": {"revision_rules"},
         "reviews_certificate": {

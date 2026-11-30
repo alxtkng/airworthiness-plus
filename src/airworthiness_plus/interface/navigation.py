@@ -494,8 +494,12 @@ BOARD: tuple[Group, ...] = (
                     }
                 ),
             ),
-            Item("Required Reading"),
-            Item("Notices"),
+            Item(
+                "Required Reading",
+                "required_reading",
+                inside=frozenset({"assign_reading", "acknowledge_reading"}),
+            ),
+            Item("Notices", "notices", inside=frozenset({"issue_notice", "notice"})),
         ),
     ),
     Group(

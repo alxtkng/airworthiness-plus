@@ -790,6 +790,16 @@ urlpatterns: list[URLPattern | URLResolver] = [
     path("sign-out/", accounts.sign_out, name="sign_out"),
     # Documentation (Phase 6 of the canvas build): controlled documents, revisions
     # and the exposition (REQ-540 to REQ-565).
+    path("notices/", documentation.notices_page, name="notices"),
+    path("notices/issue/", documentation.issue_notice, name="issue_notice"),
+    path("notices/<uuid:notice_id>/", documentation.notice_page, name="notice"),
+    path("required-reading/", documentation.required_reading, name="required_reading"),
+    path("required-reading/assign/", documentation.assign_reading, name="assign_reading"),
+    path(
+        "required-reading/<uuid:recipient_id>/acknowledge/",
+        documentation.acknowledge_reading,
+        name="acknowledge_reading",
+    ),
     path("documents/", documentation.manuals_page, name="manuals"),
     path("documents/add/", documentation.add_document, name="add_document"),
     path("documents/exposition/", documentation.exposition_page, name="exposition"),

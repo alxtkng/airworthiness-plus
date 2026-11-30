@@ -44,6 +44,9 @@ from airworthiness_plus.sample import (
     suppliers,
     tools,
 )
+from airworthiness_plus.sample import (
+    reading as sample_reading,
+)
 from airworthiness_plus.sample.models import Added, Part
 from airworthiness_rules.intervals import Interval, Reading, TaskKind
 
@@ -658,4 +661,5 @@ def build(ours: Organisation, administrator: User) -> Staff:
     impact.add(ours, administrator)
     # Documentation (Phase 6 of the canvas build).
     documentation.add(ours, administrator)
+    sample_reading.add(ours, administrator)
     return people

@@ -302,3 +302,10 @@ REQ-562,Documentation,Must,Test,documentation.exposition.totals; exposition.html
 REQ-563,Documentation,Must,Test,documentation.services.revision_lines; exposition.html,test_documents: the_exposition_page_is_the_board,CAO.A.105,Tested
 REQ-564,Documentation,Should,Test,documentation.views.exposition_page,test_documents: an_organisation_without_part_cao_is_told_the_layout_is_part_caos,Procedures.md,Tested
 REQ-565,Documentation,Must,Test,documentation.views.revisions_page; services.revision_lines,test_documents: the_revisions_page_lists_those_in_progress_first,Revisions board,Tested
+REQ-549,Documentation,Must,Test,documentation.Notice; reading.issue_notice,test_required_reading: an_issued_notice_is_a_stable_record,Notices board,Tested
+REQ-550,Documentation,Must,Test,documentation.views.notices_page,test_required_reading: retained_sample_reading_keeps_the_board_counts_and_its_earlier_evidence,Notices board,Tested
+REQ-552,Documentation,Must,Test,documentation.reading.assign,test_required_reading: reading_is_tied_to_one_issued_source_and_acknowledged_by_its_recipient,AMC2 CAO.A.025(a); Decisions.md,Tested
+REQ-553,Documentation,Must,Test,documentation.reading.assign_starter; people.services,test_required_reading: new_starter_receives_the_current_exposition_once,Decisions.md; CAP 2375 example,Tested
+REQ-554,Documentation,Must,Test,documentation.reading.acknowledge; documentation.reading_sql,test_required_reading: reading_is_tied_to_one_issued_source_and_acknowledged_by_its_recipient,Ours; ADR-0002,Tested
+REQ-556,Documentation,Must,Test,documentation.views.required_reading; airworthiness_rules.documents,test_required_reading: retained_sample_reading_keeps_the_board_counts_and_its_earlier_evidence,Required Reading board; ours,Tested
+REQ-557,Documentation,Must,Test,accounts.roles; documentation migrations; exports.registry,test_required_reading: an_issued_notice_is_a_stable_record,ADR-0002; ours,Tested
