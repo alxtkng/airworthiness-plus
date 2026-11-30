@@ -61,7 +61,7 @@ from airworthiness_plus.programme.models import Programme
 from airworthiness_plus.sample import build
 from airworthiness_rules.intervals import Interval, Reading, TaskKind
 from tests.conftest import as_owner
-from tests.support import TODAY, Sample, dot, get, make_sample, page, signed_in
+from tests.support import TODAY, Sample, dot, get, make_sample, page, sidebar_of, signed_in
 from tests.test_imports import csv_of
 
 pytestmark = pytest.mark.django_db
@@ -249,7 +249,7 @@ def test_the_dashboard_stands_at_the_head_of_the_sidebar_and_links_to_each_page(
 ) -> None:
     """REQ-202, REQ-215. Outside the groups; each row links to the page that holds it."""
     body = page(signed_in(sample.reader), "/dashboard/")
-    sidebar = body.split('<nav aria-label="Sections">', 1)[1].split("</nav>", 1)[0]
+    sidebar = sidebar_of(body)
     first = re.findall(r'<a href="([^"]+)"(?: aria-current="page")?>([^<]+)</a>', sidebar)[0]
     assert first == ("/dashboard/", "Dashboard")
     assert sidebar.index("Dashboard") < sidebar.index("<h2>")

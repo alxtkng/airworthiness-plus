@@ -4,6 +4,7 @@ Everything here is from design-system/SampleData.md. Today in the sample
 world is 18 November 2026.
 """
 
+import re
 import uuid
 from dataclasses import dataclass
 from datetime import date
@@ -192,3 +193,12 @@ def appoint_for_stores(person: Person, *duties: str) -> None:
                 "submission": uuid.uuid4(),
             },
         )
+
+
+def sidebar_of(body: str, label: str = "Sections") -> str:
+    """The sidebar navigation named ``label``, without its icons (REQ-420).
+
+    ``Sections`` is the groups; ``Settings and Help`` is the foot (REQ-421).
+    """
+    nav = body.split(f'<nav aria-label="{label}">', 1)[1].split("</nav>", 1)[0]
+    return re.sub(r"<svg .*?</svg>", "", nav)

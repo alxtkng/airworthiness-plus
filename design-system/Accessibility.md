@@ -139,6 +139,8 @@ Automated checks find only part of what WCAG asks. None of the following has bee
 
 ## Audit, Application
 
+**Changed 28 November 2026, the shared sidebar on every page (REQ-420, REQ-421).** Every board item shown with an icon; unbuilt items as text with no link. Checked: the icons are `aria-hidden` and not focusable, so names are unchanged (SC 1.1.1, 4.1.2); an unbuilt item is text at 4.5:1 or more and adds no tab stop (SC 1.4.3, 2.4.3); Settings and Help are a second named navigation (SC 1.3.1, 2.4.1); the sticky sidebar applies only in a window wider than 800 pixels and at least 560 pixels tall, and the sections scroll inside it with room for the focus ring, so focus is never hidden (SC 1.4.10, 2.4.11). Browser test: `test_settings_and_help_stay_at_the_foot_of_the_sidebar_where_the_window_allows`. Manual: scrolling the sections by keyboard alone, and with a screen reader, is still to be checked in the manual pass.
+
 One row for each address and its template. Columns are the rules above. Pass: met before this work. Fixed: met by this work. Not Applicable: the page has nothing the rule covers. Manual: the rule is met by the markup but is confirmed only by the manual pass. Recorded 28 November 2026, against main at ad9dbf9 (264 routes).
 
 | Route | Name | Templates | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | Note |

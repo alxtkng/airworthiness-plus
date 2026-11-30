@@ -24,6 +24,7 @@ from tests.support import (
     add_sample_reviews,
     dot,
     page,
+    sidebar_of,
     signed_in,
 )
 
@@ -185,12 +186,15 @@ def test_the_sidebar_the_breadcrumb_and_the_tabs_say_where_a_page_is(
     body = page(client, "/reviews/")
     assert '<link rel="stylesheet" href="/static/interface/app.css">' in body
     assert '<script src="/static/interface/app.js" defer></script>' in body
-    sidebar = body.split('<nav aria-label="Sections">', 1)[1].split("</nav>", 1)[0]
+    sidebar = sidebar_of(body)
+    # Every group of the board, built or not (REQ-420).
     assert re.findall(r"<h2>([^<]+)</h2>", sidebar) == [
         "Continuing Airworthiness",
+        "Management System",
         "Planning",
         "Logistics",
         "People",
+        "Training",
         "Documentation",
         "Organisation",
         "Commercial",
@@ -215,7 +219,6 @@ def test_the_sidebar_the_breadcrumb_and_the_tabs_say_where_a_page_is(
         "Approval and Scope",
         "Records",
         "Customers",
-        "Settings",
     ]
     assert '<a href="/" aria-current="page">Aircraft</a>' in sidebar
     assert sidebar.count("aria-current") == 1
