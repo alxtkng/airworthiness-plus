@@ -435,6 +435,15 @@ Every page meets WCAG 2.2 at Level AA (ISO/IEC 40500:2025), in the application a
 | REQ-409 | Reduce Motion is System, On or Off. System follows `prefers-reduced-motion` | Accessibility.md, Display Settings; WCAG 2.2 SC 2.3.3 | Must | Test |
 | REQ-410 | Display settings belong to the person's account and apply to every page they open. Until a person chooses, the device decides. Choosing changes nothing for anyone else | Accessibility.md, Display Settings; Decisions.md, Accessibility | Must | Test |
 
+## Test Site in Docker, Locked Down
+
+Added 29 November 2026, after ADR-0016 moved the test site to Docker on Alex King's computer. `operations/test-site.md`.
+
+| ID | Requirement | Source | Priority | Verification |
+|---|---|---|---|---|
+| REQ-440 | The test site's service and proxy cannot write to their own images, hold no Linux capability except the one Caddy needs to start, and cannot gain a privilege. The service is limited to 512 megabytes, as on Render's free plan | NCSC Software Security Code of Practice, principle 1 (least privilege), To Be Checked against its text; ADR-0016 | Should | Test, Demonstration |
+| REQ-441 | The proxy starts only once the service answers its health check | ADR-0016 | Should | Test |
+
 ### Navigation, Sidebar
 
 Decided 28 November 2026 by Alex King: the sidebar shows every page of the board, with the board's icons, and Settings and Help stay in view at its foot when the window allows.
