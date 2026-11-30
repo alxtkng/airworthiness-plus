@@ -4,6 +4,8 @@ design-system/SampleData.md, Second Organisation, Phase 10. Made through the ser
 the pages, once, and given to a second organisation set up before Phase 10.
 """
 
+import secrets
+
 import pytest
 
 from airworthiness_plus.aircraft import services as aircraft_services
@@ -18,7 +20,7 @@ from tests.support import TODAY
 
 pytestmark = pytest.mark.django_db
 
-PASSWORD = "a first password for these tests 2026"  # noqa: S105  # pragma: allowlist secret
+PASSWORD = secrets.token_urlsafe(24)
 
 
 @pytest.fixture(autouse=True)

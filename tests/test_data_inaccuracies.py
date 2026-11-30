@@ -12,6 +12,7 @@ from datetime import date
 
 import pytest
 from django.db import DatabaseError, transaction
+from django.http import HttpResponse
 
 from airworthiness_plus.aircraft import services as aircraft_services
 from airworthiness_plus.approval_procedures import services
@@ -68,7 +69,7 @@ def lucy(sample: Sample) -> str:
     return str(Person.objects.get(user=sample.lucy).id)
 
 
-def report(sample: Sample, manual: DataSet, **values: str) -> object:
+def report(sample: Sample, manual: DataSet, **values: str) -> HttpResponse:
     values = {
         "data_set": str(manual.id),
         "revision": "[Revision 12]",
@@ -83,7 +84,7 @@ def report(sample: Sample, manual: DataSet, **values: str) -> object:
     return post(signed_in(sample.planner), f"{REPORTS}report/", **values)
 
 
-def follow_up(sample: Sample, found: DataInaccuracy, **values: str) -> object:
+def follow_up(sample: Sample, found: DataInaccuracy, **values: str) -> HttpResponse:
     values = {
         "kind": "Notified to the Author",
         "dated": "2026-11-13",

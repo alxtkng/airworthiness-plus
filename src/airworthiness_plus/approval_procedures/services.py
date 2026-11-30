@@ -55,12 +55,14 @@ def _person_on(person: Person, organisation: Organisation, day: date) -> None:
         raise RefusedError(f"{person.full_name} Was Not With the Organisation on That Day")
 
 
-def _next_reference(organisation: Organisation, model: type, prefix: str, day: date) -> str:
+def _next_reference(organisation: Organisation, day: date) -> str:
     """Return the next reference of the year, as WP-2026-046 is written. Ours."""
     # One at a time for an organisation, so that two reports never share a number.
     Organisation.objects.select_for_update(no_key=True).get(pk=organisation.pk)
-    start = f"{prefix}-{day.year}-"
-    taken = model.objects.filter(organisation=organisation, reference__startswith=start).count()
+    start = f"DI-{day.year}-"
+    taken = DataInaccuracy.objects.filter(
+        organisation=organisation, reference__startswith=start
+    ).count()
     return f"{start}{taken + 1:03d}"
 
 
@@ -93,7 +95,7 @@ def report_inaccuracy(
         organisation=organisation,
         approval=approval,
         approval_reference=reference,
-        reference=_next_reference(organisation, DataInaccuracy, "DI", found_on),
+        reference=_next_reference(organisation, found_on),
         data_set=data_set,
         revision=revision.strip(),
         location=location.strip(),
@@ -121,7 +123,9 @@ def follow_up_inaccuracy(
     """Record that the author was told, or that the author clarified the data. Each once."""
     # One at a time for an organisation: a report is added to and never changed, so the
     # organisation is locked, not the report.
-    organisation = Organisation.objects.select_for_update(no_key=True).get(pk=report.organisation_id)
+    organisation = Organisation.objects.select_for_update(no_key=True).get(
+        pk=report.organisation_id
+    )
     done = {step.kind: step for step in report.follow_ups.all()}
     if kind not in FollowUp.values:
         raise RefusedError("Choose the Follow-Up")
