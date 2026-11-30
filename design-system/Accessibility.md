@@ -495,4 +495,4 @@ A pull request that adds or changes a page passes the accessibility checks and u
 
 ### Organisation Changes
 
-The Changes board uses labelled native controls, a captioned table with row and column headings, and a named disclosure for the evidence on each change. The dated status is given in words. Rejected evidence opens its disclosure and keeps the submitted values. Covered by the application's rendered-page checks; a keyboard and screen-reader pass with a person remains outstanding.
+The Changes board uses labelled native controls, a captioned table with row and column headings, and the table’s Show Details button for evidence on each change. The dated status is given in words. Rejected evidence opens its disclosure and keeps the submitted values. Covered by the application's rendered-page checks; a keyboard and screen-reader pass with a person remains outstanding.
