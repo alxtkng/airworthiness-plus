@@ -222,6 +222,7 @@ def test_what_is_built_has_an_address_and_what_is_not_has_none() -> None:
     assert {"Marketplace", "Help"} <= {item.label for item in not_built}
     assert "Marketplace" in built
     assert {"Hazard Log", "Help"} <= {item.label for item in not_built}
+    assert {"Hazard Log", "Marketplace"} <= {item.label for item in not_built}
     for item in not_built:
         assert item.inside == frozenset(), item.label
         assert all(tab.address is None for tab in item.tabs), item.label
@@ -270,7 +271,7 @@ def test_the_sidebar_shows_every_page_and_marks_what_is_not_built() -> None:
     assert "<a href" not in sections.split("Marketplace", 1)[0].rsplit("<li>", 1)[1]
     foot = sidebar_of(body, "Settings and Help")
     assert '<a href="/settings/">Settings</a>' in foot
-    assert 'Help<span class="visually-hidden">, Not Yet Built</span>' in foot
+    assert '<a href="/help/">Help</a>' in foot
     assert "Settings" not in sections
 
 

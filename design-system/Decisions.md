@@ -1145,3 +1145,80 @@ Show the recorded open work orders and unreleased packages on the customer recor
 - Outgoing enquiries use the existing Record Enquiry permission. Preparing one retains the recipient, message and aircraft registration. Open Email Draft lets the sender enter a separately verified recipient address. Record Sent Enquiry retains the date and the sender’s correspondence reference. Supplier selection starts the existing supplier evaluation with the legal name filled in.
 - Omit Claim This Listing. The source supplies no identity-verification process for a claimant and the product has no authorised way to let a listing holder edit the authority’s published data.
 - Enable the directory only on the signed-in local test site. Before external use Alex arranges the privacy and licensing review documented in `operations/data-protection/marketplace-review.md`. Issue 25 remains open.
+## Phase 9, Help
+
+Decided as ours on 29 November 2026 while building Help (REQ-660 to REQ-667). Each can be changed by Alex King.
+
+- **Help is data.** `help/content.py` holds one entry for each item of `BOARD` in `navigation.py`, tied to it by the item's label: what it holds, its point and the corrections made to the board. Who an item shows for, its section and its views are not written there: Help reads them from `BOARD` and the role matrix, so it cannot say otherwise than the sidebar. `tests/test_help.py` fails if an item has no entry or an entry has no item
+- **An item not yet built** has an entry written from its board, the brief and this file, marked Not Yet Built with the phase that builds it. The test fails once the item has a page and its entry still says Not Yet Built: the phase that builds an item rewrites its entry from what it built. Phases 4.5 to 8 are being built at the same time as this one, so most entries are of this kind
+- **Every time limit is read from what the system applies.** A regulatory period is read from its constant in `airworthiness_rules` (for example `review.COPY_TO_AUTHORITY_DAYS`) and an organisation's setting from the organisation signed in, when the page is made. Nothing is copied. A limit the system does not yet hold has no number on Help: it says To Be Confirmed When the phase that builds it Lands. The records retention of ML.A.305(h) is held by no phase yet, and says so
+- **The status marks** are read from the words the system marks (`formatting.STATUS_MARKS`). The board's Open, an open square, is not built: under Interface, any word but those is written with no dot, and Help says so
+- **The competency assessment scale** waits for Phase 7. Decision 6 makes the scale and its minimum the organisation's settings, and no setting exists on `main`, so Help gives the meanings of the lowest, minimum and highest scores and says each score is To Be Confirmed When Phase 7, Training, Lands. The stages and the six behaviours are the Assessor Guide's, written as the board gives them, with no regulatory source read; Phase 7 checks them
+- **Finding an item quickly** (WCAG 2.2 SC 2.4.5, 2.4.6). The page opens on a list of its four sections, On This Page. The table of items always has the search of REQ-196, and each item has an anchor, `#item-` and its label, so another page can link to its line. Headings run in order: one `h1`, four `h2`, and `h3` under two of them
+- **Shown For** writes the approvals of the item. Under Logistics, Part-CAO is written With the Maintenance Privilege, because the sidebar shows Logistics only to an organisation holding Part-145 or that privilege. The Owner of the board is not built (Phase 0), so it is never written
+- **Help holds no records.** It adds no record type, so nothing goes into the export registry, the history, row-level security or `fields-by-action.md`. It is read by every role (View Records). It shows the settings of the organisation signed in and no other's
+- **The hazard of a wrong limit on Help** is H-066, numbered after this phase's block of requirements so that phases built at the same time do not take the same number
+
+### Corrections to the Help Board
+
+The Help board gives these; Help shows the record's in their place, and the line of each item or limit says what the board gave. Read against Regulation Facts and the code, and where neither held the point, against the UK text on legislation.gov.uk on 29 November 2026.
+
+| Board | Record | Where |
+|---|---|---|
+| Copy of review certificate: ML.A.904, Appendix I | ML.A.903(f) | Regulation Facts; `review.COPY_TO_AUTHORITY_DAYS` |
+| Early airworthiness review: ML.A.901 | ML.A.903(d) | Regulation Facts; `review.REVIEW_ANTICIPATION_DAYS` |
+| Review certificate extended "in a Controlled Environment" | By a CAMO or CAO that has managed the aircraft for the previous 12 months, ML.A.901(c) | Regulation Facts |
+| Early extension: not on the board | Up to 30 days before expiry, ML.A.901(d) | Regulation Facts; `review.EXTENSION_ANTICIPATION_DAYS` |
+| Review staff recency: CAO.A.045, CAMO.A.305 | CAO.A.045(c), AMC1 CAO.A.045(c); for Part-CAMO CAMO.A.310(d) and its AMC | Regulation Facts |
+| Lapsed review staff: AMC CAO.A.045 | AMC1 CAO.A.045(d) | Regulation Facts |
+| Certifying staff: CAO.A.040, 66.A.20(b), 145.A.35 | 66.A.20(b)(2), AMC 66.A.20(b)(2) for the 100 days; licence validity and recurrent training are 145.A.35(b), (d), not CAO.A.040 | Regulation Facts |
+| Minimum Inspection Programme: AMC ML.A.302 | ML.A.302(d)(1)(a), (b) | Regulation Facts; `intervals.MINIMUM_INSPECTION_PROGRAMME_*` |
+| Programme review: ML.A.302 | ML.A.302(c)(9) | Regulation Facts; `programme.PROGRAMME_REVIEW_MONTHS` |
+| Release to service in the records: ML.A.305, M.A.305 | ML.A.305(a) | Regulation Facts; `records.RELEASE_RECORD_DAYS` |
+| Pilot-owner tells the organisation: Appendix I | Appendices I and II to Part-ML | `programme.PILOT_OWNER_NOTIFICATION_DAYS` |
+| Records retention: ML.A.305 | ML.A.305(h) | Regulation Facts |
+| Component classes: M.A.501, ML.A.501, 145.A.42 | M.A.501(a), 145.A.42(a); ML.A.501 does not list the classes | Regulation Facts |
+| Unsalvageable items: AMC1 CAO.A.030(n), kept for training or research | Point (n) of AMC1 CAO.A.030; under ML.A.504(e) responsibility is transferred | Regulation Facts |
+| Contracted software: AMC CAO.A.090, AMC CAMO.A.220 | AMC1 CAO.A.100(f) point (d)(2); Part-CAMO To Be Checked | Regulation Facts |
+| Level 2 finding: CAO.B.050, CAMO.B.350 | CAO.B.060, CAMO.B.350, 145.B.350 | UK text, below |
+| Oversight cycle: CAMO.B.305, 145.B.305 | CAO.B.055 added | UK text, below |
+| Work Packages: CAO.A.070 | CAO.A.055, CAO.A.060, 145.A.48(c), ML.A.801 | Phase 3 Planning, above. CAO.A.070 is the component certificate of release to service |
+| Manhours and Capacity: 145.A.30 | Staffing and Capacity: CAO.A.035(d), CAMO.A.305(d), 145.A.30(d), AMC1 145.A.30(d), 145.A.47 | Phase 3 Planning; Regulation Facts |
+| Goods In: CAP 3037 | CAO.A.050(c), M.A.501(a), 145.A.42(a), with CAP 3037 as guidance | Phase 4 Logistics; Regulation Facts |
+| Stores: ML.A.504 | CAO.A.030(b) and point (n) of AMC1 CAO.A.030 added | Regulation Facts |
+| Tools and Equipment: 145.A.40 | CAO.A.050(a), (b) added | Regulation Facts |
+| Suppliers: 145.A.42, CAO.A.050 | AMC1 and GM3 145.A.42(b)(i) | Phase 4 Logistics; Regulation Facts |
+| Staff: CAO.A.040 | CAO.A.035(e), CAMO.A.220, 145.A.55, CAO.A.045(e). CAO.A.040 is certifying staff | Regulation Facts |
+| Authorisations: 145.A.35, CAO.A.045 | CAO.A.040, 66.A.20(b) and CAMO.A.310 added | Regulation Facts |
+| Hazard Log and Safety Reports: Part-CAMO and Part-145 only | Part-CAO as well; Part-CAO has no such point | Decision 5 |
+| Hazard Log: CAMO.A.200, 145.A.200 | Point (a)(3) of each | UK text, below |
+| Compliance Monitoring: CAO.A.100, CAMO.A.200 | CAMO.A.200(a)(6), and 145.A.200(a)(6) added | UK text, below |
+| Occurrence Reports: ML.A.202, M.A.202 | CAMO.A.160 and 145.A.60 added for the organisation | UK text, below |
+| Required Reading and Notices: GM1 145.A.200(a)(4) | To Be Checked: 145.A.200(a)(4) is trained and competent personnel, and the guidance could not be read | UK text, below |
+| Release to Service: Owner, Part-CAO, Part-145 | Part-CAO, Part-145; the Owner is not built | `navigation.MAINTAINS`; Phase 0 |
+| Marketplace: a dash | None: ours, decision 8 | Canvas Build |
+
+### Regulation Facts, Phase 9
+
+Read on 29 November 2026 in the UK text of Regulation (EU) No 1321/2014 on legislation.gov.uk (Annex II, Part-145; Annex Vc, Part-CAMO; Annex Vd, Part-CAO). The Civil Aviation Authority Regulatory Library asked for a sign-in that day, so it was not read.
+
+| Fact | Value | Source |
+|---|---|---|
+| Findings, Part-CAO, the authority's | Level 1: immediate action to revoke, limit or suspend. Level 2: a corrective action period of no more than 3 months, which may be extended with a satisfactory plan | CAO.B.060. This corrects the rows Level 2 Finding and Finding Levels of Regulation Facts above, which give CAO.B.050: CAO.B.050 is the issue of the initial certificate. Those rows stand, and are read with this one |
+| Continuing oversight, Part-CAO | The authority audits each organisation at periods not exceeding 24 months, and surveys a sample of its aircraft in every 24-month period | CAO.B.055 |
+| Oversight programme, Part-CAMO and Part-145 | A cycle not exceeding 24 months; 36 months where the previous 24 met the conditions, such as no level 1 finding; at most 48 with an approved continuous reporting system | CAMO.B.305, 145.B.305 |
+| Findings, Part-CAMO and Part-145, the authority's | A level 2 corrective action period of not more than 3 months from the written finding, extendable with a plan | CAMO.B.350, 145.B.350 |
+| Management system, Part-CAMO and Part-145 | (a)(3) hazard identification, evaluation and management of risk, with mitigation and verification; (a)(4) trained and competent personnel; (a)(5) documentation of the key processes, including how staff are made aware of their responsibilities; (a)(6) a function to monitor compliance, with feedback of findings to the accountable manager | CAMO.A.200(a), 145.A.200(a). The guidance GM1 145.A.200(a)(4) was not read: To Be Checked |
+| Internal safety reporting | An internal safety reporting scheme collecting occurrences, errors, near misses and hazards, and addressing their causes | CAMO.A.202, 145.A.202 |
+| Occurrence reporting, the organisation | Part-CAMO CAMO.A.160; Part-145 145.A.60 and 145.A.61. Part-CAO has no point of its own in Section A | Titles read; their periods are To Be Checked with Phase 5 |
+| Terms of approval, Part-CAO | The organisation specifies its approved scope of work in its exposition | CAO.A.020 |
+| Component certificate of release to service, Part-CAO | A component certificate is issued at the completion of component maintenance, on CAA Form 1 | CAO.A.070 |
+| Changes to the organisation, Part-CAO | A description of the changes and the exposition amendments goes to the authority within 15 days; some changes need its approval first | CAO.A.105 |
+| Competence, Part-145 | The organisation establishes and controls the competence of personnel in maintenance, airworthiness reviews, safety management and compliance monitoring, including human factors and human performance | 145.A.30(e) |
+
+### Help Verification, 30 November 2026
+
+- **Ours.** Everyone can read the description of every sidebar item. Its link follows the signed-in person's sidebar, including their approvals, maintenance privilege and role. The read-only role can find Users and read who it is for. The administrator can open it.
+- **Ours.** Required Reading acknowledgements and staff notices are our means of communicating relevant information. The Part-145 guidance describes safety promotion through communication and sharing information. Point (a) of AMC2 CAO.A.025 addresses familiarity with relevant sections of the exposition. These checked sources supersede the 29 November To Be Checked entries for that guidance. [GM1 145.A.200(a)(4)](https://regulatorylibrary.caa.co.uk/1321-2014/Content/Document%20Structure/02%20145/4%20GM/GM1%20145%20A%20200%20a%204%20Management%20system.htm), [AMC2 CAO.A.025](https://regulatorylibrary.caa.co.uk/1321-2014/Content/Document%20Structure/05d%20CAO/3%20AMC/AMC2%20CAO%20A%20025%20Combined%20airworthiness.htm).
+- The earlier summary of certificate extension eligibility gave only continuous management. All three confirmations on the extension form apply, covering continuous management, approved maintenance and evidence of airworthiness. The validity and extension count come from the review rules. The ten-day deadline for sending the copy is ML.A.903(f). [ML.A.901(c)](https://regulatorylibrary.caa.co.uk/1321-2014/Content/Document%20Structure/05b%20ML/2%20Regs/04000_ML.A.901.htm), [ML.A.903(f)](https://regulatorylibrary.caa.co.uk/1321-2014/Content/Document%20Structure/05b%20ML/2%20Regs/04020_ML.A.903.htm).
+- The certifying staff and review staff experience windows use the same constants as the assessment and involvement forms. The contract end notice uses the day count applied by the contracts rule. Occurrence reporting periods remain for Phase 5 to implement. The Part-CAMO reference for the contracted software conditions remains To Be Checked.

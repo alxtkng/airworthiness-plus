@@ -16,6 +16,7 @@ from airworthiness_rules.dates import add_months, add_years
 STANDARD_DAYS = Decimal(100)
 SUBSTITUTE_LIMIT = Decimal(20)
 STANDARD_MONTHS = 6
+WINDOW_YEARS = 2
 ONE_DAY = Decimal(1)
 ZERO = Decimal(0)
 
@@ -44,7 +45,7 @@ class ExperienceDuration:
 
 def window_start(assessment_on: date) -> date:
     """First included date, for an assessment at the start of the given day."""
-    return add_years(assessment_on, -2)
+    return add_years(assessment_on, -WINDOW_YEARS)
 
 
 def _full_months(start: date, end: date, employment: Iterable[tuple[date, date]]) -> int:

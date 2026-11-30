@@ -170,3 +170,6 @@ REQ-506 to REQ-510 and REQ-517 have separate database and application evidence. 
 The occurrence clock tests reproduce the independent numerical reference in `assurance/independent-verification/management-system-2026-11-30.md` for all three sample occurrences. They also check exact-deadline inclusivity and a separate reporter notification timestamp.
 
 The independent Management System numerical reference of 30 November 2026 reproduces the 25-cell risk matrix, the seven sample hazards, eight completed audits out of ten and nine distinct actions. The implementation and golden tests agree on those values. The occurrence clock comparison is recorded with the reporting board.
+## Help and Alert Information
+
+H-066 covers staff acting on an incorrect explanation of an alert. REQ-660 to REQ-667 tie Help to the sidebar, the role matrix, organisation settings and the rule modules. The Help tests vary settings across two organisations and change rule constants to check the displayed limits. They also check the source corrections and detect missing, duplicate or obsolete entries. Each implementation phase must reconcile its Help entries against the pages and limits it delivers.

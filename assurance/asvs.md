@@ -399,3 +399,6 @@ REQ-632 to REQ-638 use the existing signed-in role and organisation controls. Th
 ### Local Marketplace
 
 REQ-640 to REQ-644 exercise host and role restrictions, cross-organisation record hiding, contact-free directory fields, retained history and the ordinary supplier-evaluation boundary. The Chromium journey uses a synthetic source listing.
+## Help
+
+The Help route requires View Records. The organisation used for settings comes from the authenticated user and the page sets private, no-store caching. Sidebar item links use the existing navigation permissions. The role and organisation boundary tests in `tests/test_help.py` cover the route (ASVS 8.2, REQ-667).

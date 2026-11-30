@@ -295,3 +295,6 @@ The invoice register takes its customer from the contract or release evidence, l
 ### Marketplace Exposure
 
 The directory requires a signed-in local test-site request. Its build projection drops source addresses and emails. Each outgoing enquiry is organisation-scoped, immutable apart from its sent reference, protected by database history, and included in export. Preparing correspondence leaves the external recipient for the sender to verify. REQ-640 to REQ-644 cover these controls.
+## Help
+
+A signed-in reader could receive another organisation's alert settings if the page accepted a tenant identifier or shared a cached response. The view takes the organisation from the authenticated session, reads through the existing database scope and disables response caching. The two-organisation case in `tests/test_help.py` sets different lead times and checks each response (REQ-667).

@@ -7,6 +7,7 @@ from django import forms
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.interface.forms import Form
 from airworthiness_plus.reviews.models import ProgrammeDiscrepancy, Result, ReviewStaff
+from airworthiness_rules.review import INVOLVEMENT_WINDOW_MONTHS
 
 
 def _name_and_authorisation(staff: ReviewStaff) -> str:
@@ -84,7 +85,7 @@ class ReviewStaffForm(Form):
     months_involved = forms.IntegerField(
         label="Months of Continuing Airworthiness Management in the 2-Year Period",
         min_value=0,
-        max_value=24,
+        max_value=INVOLVEMENT_WINDOW_MONTHS,
         initial=0,
     )
     last_review_before_records = forms.DateField(
@@ -131,7 +132,7 @@ class InvolvementForm(Form):
     months = forms.IntegerField(
         label="Months of Continuing Airworthiness Management in the 2-Year Period",
         min_value=0,
-        max_value=24,
+        max_value=INVOLVEMENT_WINDOW_MONTHS,
     )
     last_review_before_records = forms.DateField(
         label="Last Review Before These Records", required=False

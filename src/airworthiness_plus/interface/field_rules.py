@@ -450,6 +450,7 @@ READS = frozenset(
         "competency_assessments",
         "competency_form",
         "recurrent_training",
+        "help",
         "transfers",
         "set_up_configuration",
         "aircraft_forecast",
