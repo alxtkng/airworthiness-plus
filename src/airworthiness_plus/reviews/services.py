@@ -34,6 +34,7 @@ from airworthiness_rules.programme import Flag, deadline_flag, limit_flag
 from airworthiness_rules.review import (
     COPY_TO_AUTHORITY_DAYS,
     EXTENSION_ANTICIPATION_DAYS,
+    INVOLVEMENT_WINDOW_MONTHS,
     MAX_CONSECUTIVE_EXTENSIONS,
     ExtensionNotPermittedError,
     copy_to_authority_deadline,
@@ -364,7 +365,7 @@ def update_involvement(
     today = aircraft_services.today()
     if last_review_before_records is not None and last_review_before_records > today:
         raise RefusedError("A Review Cannot Be Dated After Today")
-    if not 0 <= months <= 24:
+    if not 0 <= months <= INVOLVEMENT_WINDOW_MONTHS:
         raise RefusedError("Months in a 2-Year Period Are Between 0 and 24")
     # Held while this is decided, so that a certificate from before these
     # records cannot be recorded against the date being replaced.

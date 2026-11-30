@@ -16,6 +16,7 @@ from airworthiness_plus.defects import aircraft_records, maintenance_history
 from airworthiness_plus.defects import views as defects
 from airworthiness_plus.directives import views as directives
 from airworthiness_plus.exports import views as exports
+from airworthiness_plus.help import views as help_views
 from airworthiness_plus.imports import views as imports
 from airworthiness_plus.logistics import allocation_views
 from airworthiness_plus.logistics import stores_views as stores
@@ -744,6 +745,7 @@ urlpatterns: list[URLPattern | URLResolver] = [
     path("organisation/approval/", acceptance.record_approval, name="record_records_approval"),
     path("organisation/parallel-run/", acceptance.record_parallel_run, name="record_parallel_run"),
     path("settings/", settings.settings_page, name="settings"),
+    path("help/", help_views.help_page, name="help"),
     path("settings/details/", settings.change_details, name="change_organisation_details"),
     path("settings/approvals/", settings.record_approval_held, name="record_approval_held"),
     path(

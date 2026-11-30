@@ -108,6 +108,9 @@ RECENCY_INVOLVEMENT_MONTHS = 6
 """AMC1 CAO.A.045(c)(1): involved in continuing airworthiness management
 for at least 6 months in every 2-year period."""
 
+INVOLVEMENT_WINDOW_MONTHS = 24
+"""AMC1 CAO.A.045(c)(1): the period over which the involvement is assessed."""
+
 
 def recency_by_review_lasts_to(last_review: date) -> date:
     """Return the last day on which ``last_review`` still counts (REQ-113).

@@ -562,7 +562,7 @@ BOARD: tuple[Group, ...] = (
                     }
                 ),
             ),
-            Item("Help"),
+            Item("Help", "help"),
         ),
     ),
 )
@@ -681,6 +681,10 @@ def navigation(request: HttpRequest) -> dict[str, object]:
     return {
         "sidebar": entries,
         "sidebar_foot": sidebar_foot,
+        "sidebar_addresses": {
+            item.address for _, items in entries for item, _, _ in items if item.address
+        }
+        | {item.address for item, _, _ in sidebar_foot if item.address},
         "place": found,
         "section_tabs": tabs,
         "page_title": title,

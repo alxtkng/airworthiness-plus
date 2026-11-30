@@ -158,3 +158,7 @@ Hazards answered: H-005.
 - A pull request that adds evidence changes the Status here in the same pull request.
 - A new hazard is added to the hazard log and to the sub-claim that answers it.
 - The case is reviewed in full at the readiness review. Reviewed 19 November 2026: every sub-claim's evidence and status brought up to date. No sub-claim is Planned except C3.5, the external test.
+
+## Help and Alert Information
+
+H-066 covers staff acting on an incorrect explanation of an alert. REQ-660 to REQ-667 tie Help to the sidebar, the role matrix, organisation settings and the rule modules. The Help tests vary settings across two organisations and change rule constants to check the displayed limits. They also check the source corrections and detect missing, duplicate or obsolete entries. Each implementation phase must reconcile its Help entries against the pages and limits it delivers.

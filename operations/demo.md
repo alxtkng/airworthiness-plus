@@ -243,3 +243,13 @@ In **Stores**, open **Practise Stock Lookup** and compare ZRH Main, ZRH and the 
 The structured work-card signing queue needs the synthetic trial setting enabled in an isolated local environment. Follow the mobile journey and review the archived version while independent inspection is outstanding. For the two-organisation stop, fallback and cutover exercises, follow the [parallel handover protocol](amos-parallel-handover.md). The locally tested outcomes and outstanding operational evidence are in the [case matrix](../assurance/amos-evidence-matrix.md).
 
 For a fictitious custody and release journey, issue a test work package and select the governing maintenance approval. Register and issue an adapter with a before-use control. On the issue, record a satisfactory inspection and a signed use for the selected work card and revision. Record the actual return destination and condition. Complete the card, record the certifier’s separate clearance and panel findings, and record the tool-accountability evidence before release.
+
+## Part 10. Help (Phase 9)
+
+Sign in as any role and choose **Help** at the foot of the sidebar.
+
+1. **On This Page** lists the four parts. Choose **Sidebar Items**. Type `Part-145` in the search above the table: the items shown for Part-145 remain. Open **Hazard Log**: it is Not Yet Built, comes with Phase 5, and the board's Part-CAMO and Part-145 is replaced by every approval, decision 5.
+2. Open **Release to Service**: Shown For is Part-CAO, Part-145, read from the sidebar itself. Find **Users**. Every role can read its description. The Administrator can follow its link to the page.
+3. Choose **Time Limits Used in Alerts**. The lead times are the organisation's own: sign in as the Administrator, change the calendar lead time in **Settings**, and Help shows the new value.
+4. In **Limits Held in Airworthiness+**, open **Copy of the Review Certificate to the Civil Aviation Authority**: Within 10 Days, ML.A.903(f), with the board's ML.A.904 listed as corrected. **Occurrence Report** says To Be Confirmed When Phase 5 Lands.
+5. **Competency Assessment Scale** says it waits for Phase 7, Training.
