@@ -27,10 +27,10 @@ class OccurrenceForm(Form):
     aircraft = forms.ModelChoiceField(
         label="Aircraft", queryset=Aircraft.objects.all(), required=False
     )
-    identified_at = UnitedKingdomTime(label="Identified At (United Kingdom Time)")
+    identified_at = UnitedKingdomTime(label="When Identified (United Kingdom Time)")
     identified_by = PersonChoice("Identified By")
     reporter_notified_at = UnitedKingdomTime(
-        label="Reporter Notification (If Different From Identification)", required=False
+        label="Reporter Notification (if Different From Identification)", required=False
     )
     exceptional_circumstances = forms.CharField(
         label="Exceptional Circumstances", widget=forms.Textarea, required=False
@@ -39,7 +39,7 @@ class OccurrenceForm(Form):
 
 class SendingForm(Form):
     recipient = forms.ChoiceField(label="Recipient", choices=Recipient.choices)
-    sent_at = UnitedKingdomTime(label="Sent At (United Kingdom Time)")
+    sent_at = UnitedKingdomTime(label="When Sent (United Kingdom Time)")
     reference = forms.CharField(label="Sending Reference", max_length=100)
     exceptional_circumstances = forms.CharField(
         label="Reason for Late Sending", widget=forms.Textarea, required=False
