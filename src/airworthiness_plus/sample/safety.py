@@ -8,7 +8,7 @@ from django.db import connection
 
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.history.session import working_for
-from airworthiness_plus.management_system.models import Hazard
+from airworthiness_plus.management_system.models import Hazard, SafetyReport
 from airworthiness_plus.management_system.occurrences import UK
 from airworthiness_plus.organisations.models import Organisation
 from airworthiness_plus.sample.models import Added, Part
@@ -67,9 +67,22 @@ CASES = [
 def top_up(organisation: Organisation, by: User) -> None:
     with working_for(organisation.pk, by.pk):
         Organisation.objects.select_for_update().get(pk=organisation.pk)
-        if Added.objects.filter(part=Part.SAFETY_REPORTS).exists():
+        if Added.objects.filter(organisation=organisation, part=Part.SAFETY_REPORTS).exists():
             return
-        planner = User.objects.get(username="planning@your-organisation.example")
+        if SafetyReport.objects.filter(organisation=organisation).exists():
+            return
+        if not Added.objects.filter(organisation=organisation, part=Part.MANAGEMENT).exists():
+            return
+        hazard = Hazard.objects.filter(
+            organisation=organisation, reference="2026-0007", source="Safety Report SR-2026-014"
+        ).first()
+        if hazard is None:
+            return
+        planner = User.objects.filter(
+            organisation=organisation,
+            username="planning@your-organisation.example",
+            full_name="[Planning and Records Name]",
+        ).first()
         for number, kind, day, title, name, assessed, feedback in CASES:
             received = datetime.fromisoformat(day + "T12:00").replace(tzinfo=UK)
             values: dict[str, Any] = {
@@ -91,9 +104,11 @@ def top_up(organisation: Organisation, by: User) -> None:
                     feedback_on=feedback,
                     feedback="The assessment was shared with the reporter.",
                 )
+            if planner is not None and number in (11, 14):
+                values["sample_reporter_id"] = str(planner.pk)
             if number == 14:
-                values["hazard_id"] = str(Hazard.objects.get(reference="2026-0007").pk)
-            with working_for(organisation.pk, planner.pk), connection.cursor() as cursor:
+                values["hazard_id"] = str(hazard.pk)
+            with connection.cursor() as cursor:
                 cursor.execute(
                     "SELECT safety_store_report(%s::jsonb,%s,%s)",
                     [json.dumps(values), received, f"SR-2026-{number:03d}"],

@@ -81,7 +81,7 @@ BEGIN
         (id,organisation_id,report_id,reporter_id,reporter_name,section,aircraft_id,event_at,
          location,description,prevention,likelihood,outcome,feedback)
         VALUES (gen_random_uuid(),org,report_id,
-          CASE WHEN sample_reference IS NULL OR details->>'reporter_name'=actor_name THEN actor END,
+          CASE WHEN sample_reference IS NULL THEN actor ELSE (details->>'sample_reporter_id')::uuid END,
           CASE WHEN sample_reference IS NOT NULL THEN coalesce(details->>'reporter_name',actor_name) ELSE actor_name END,
           details->>'section',nullif(details->>'aircraft','')::uuid,(details->>'event_at')::timestamptz,
           details->>'location',details->>'description',coalesce(details->>'prevention',''),
