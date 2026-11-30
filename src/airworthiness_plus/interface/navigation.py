@@ -90,6 +90,13 @@ BOARD: tuple[Group, ...] = (
         "Continuing Airworthiness",
         (
             Item(
+                "Modification and Repair Designs",
+                "designs",
+                shown_for=frozenset({str(CAMO)}),
+                inside=frozenset({"design", "record_design", "progress_design"}),
+                ours=True,
+            ),
+            Item(
                 "Aircraft",
                 "home",
                 tabs=(
@@ -264,6 +271,13 @@ BOARD: tuple[Group, ...] = (
     Group(
         "Management System",
         (
+            Item(
+                "Concessions",
+                "concessions",
+                shown_for=frozenset({str(P145)}),
+                inside=frozenset({"concession", "record_concession", "progress_concession"}),
+                ours=True,
+            ),
             # The board shows these two to Part-CAMO and Part-145. Decisions.md, Canvas
             # Build, decision 5, shows them to Part-CAO as well.
             Item(
@@ -332,6 +346,13 @@ BOARD: tuple[Group, ...] = (
     Group(
         "Planning",
         (
+            Item(
+                "External Working Teams",
+                "external_teams",
+                shown_for=frozenset({str(P145)}),
+                inside=frozenset({"external_team", "record_external_team"}),
+                ours=True,
+            ),
             Item(
                 "Work Packages",
                 "work_packages",
@@ -627,6 +648,12 @@ BOARD: tuple[Group, ...] = (
                     }
                 ),
             ),
+                "Procedures by Approval",
+                "procedures_by_approval",
+                shown_for=frozenset({str(CAMO), str(P145)}),
+                ours=True,
+            ),
+            Item("Manuals and Procedures"),
             Item(
                 "Maintenance Data",
                 "maintenance_data",
@@ -665,6 +692,19 @@ BOARD: tuple[Group, ...] = (
                 inside=frozenset({"assign_reading", "acknowledge_reading"}),
             ),
             Item("Notices", "notices", inside=frozenset({"issue_notice", "notice"})),
+            # Ours: the Part-145 exposition's 2.27, 145.A.45(c) (Procedures.md, Phase 10).
+            Item(
+                "Data Inaccuracy Reports",
+                "data_inaccuracies",
+                shown_for=frozenset({str(P145)}),
+                inside=frozenset(
+                    {"report_data_inaccuracy", "data_inaccuracy", "follow_up_data_inaccuracy"}
+                ),
+                ours=True,
+            ),
+            Item("Revisions"),
+            Item("Required Reading"),
+            Item("Notices"),
         ),
     ),
     Group(

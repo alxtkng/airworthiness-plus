@@ -20,6 +20,7 @@ from airworthiness_plus.accounts.roles import MATRIX, Action, Role
 from airworthiness_plus.aircraft import forms as aircraft
 from airworthiness_plus.check_flights import forms as check_flights
 from airworthiness_plus.commercial import forms as commercial
+from airworthiness_plus.approval_procedures import forms as approval_procedures
 from airworthiness_plus.components import forms as components
 from airworthiness_plus.configuration import forms as configuration
 from airworthiness_plus.contracts import forms as contracts
@@ -263,6 +264,13 @@ WRITES: dict[str, Sets] = {
     "add_data_query": (maintenance_data.DataQueryForm,),
     "follow_up_query": (maintenance_data.CorrespondenceForm,),
     "add_data": (maintenance_data.DataSetForm,),
+    "record_external_team": (approval_procedures.ExternalTeamForm,),
+    "record_concession": (approval_procedures.ConcessionForm,),
+    "progress_concession": (approval_procedures.ConcessionStepForm,),
+    "record_design": (approval_procedures.EngineeringDesignForm,),
+    "progress_design": (approval_procedures.EngineeringDesignStepForm,),
+    "report_data_inaccuracy": (approval_procedures.InaccuracyForm,),
+    "follow_up_data_inaccuracy": (approval_procedures.InaccuracyFollowUpForm,),
     "add_revision": (maintenance_data.RevisionForm,),
     "record_check": (maintenance_data.CheckForm,),
     "customer_status": (maintenance_data.CustomerStatusForm,),
@@ -493,6 +501,15 @@ READS = frozenset(
         "maintenance_data",
         "data_query",
         "data_set",
+        "external_team",
+        "external_teams",
+        "concessions",
+        "concession",
+        "design",
+        "designs",
+        "procedures_by_approval",
+        "data_inaccuracies",
+        "data_inaccuracy",
         "aircraft_data",
         "review_schedule",
         "review_staff",

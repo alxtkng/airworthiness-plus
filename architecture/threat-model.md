@@ -298,3 +298,17 @@ The directory requires a signed-in local test-site request. Its build projection
 ## Help
 
 A signed-in reader could receive another organisation's alert settings if the page accepted a tenant identifier or shared a cached response. The view takes the organisation from the authenticated session, reads through the existing database scope and disables response caching. The two-organisation case in `tests/test_help.py` sets different lead times and checks each response (REQ-667).
+## Added on 29 November 2026, Phase 10
+
+The canvas build, Phase 10: the Part-CAMO and Part-145 procedures beyond Part-CAO.
+
+| What Was Added | Threat | How It Is Met |
+|---|---|---|
+| Data inaccuracy reports and their follow-up | TH-008, TH-020, TH-021 | Records like any other: row-level security, history, no delete and no update, each refers only to data, a work package, a person and an approval of its own organisation, by trigger. Writes are POSTs with the forgery token, checked against the role matrix on the server (Report Maintenance Data Inaccuracy, Record Data Inaccuracy Follow-Up) |
+| A page of one approval reached by an organisation that does not hold it | TH-008 | The sidebar hides the item, and every page of the procedure refuses an organisation without the approval on the server, with the refusal in the access log. The database refuses a record under any other approval, or under one not held on the record's day, and writes the approval's reference itself (`tests/test_data_inaccuracies.py`) |
+
+External working team agreements (REQ-746). The application enforces its action and current approval at each address. The database enforces tenant references, historic approval and operator attribution, immutable history and the release-basis constraint.
+
+Concessions (REQ-747). Enforce named operators, historical approval, row-level security, immutable records, chronological progress and a single decision at each stage in PostgreSQL.
+
+Engineering designs (REQ-748). The tenant and Part-CAMO checks apply to reads and writes. Historical approval and person, aircraft ownership and the ordered decisions are checked at database level. Separate acceptance, submission and authority outcome prevent ambiguous states.

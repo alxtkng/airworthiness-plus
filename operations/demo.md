@@ -311,3 +311,10 @@ Sign in as any role and choose **Help** at the foot of the sidebar.
 3. Choose **Time Limits Used in Alerts**. The lead times are the organisation's own: sign in as the Administrator, change the calendar lead time in **Settings**, and Help shows the new value.
 4. In **Limits Held in Airworthiness+**, open **Copy of the Review Certificate to the Civil Aviation Authority**: Within 10 Days, ML.A.903(f), with the board's ML.A.904 listed as corrected. **Occurrence Report** says To Be Confirmed When Phase 5 Lands.
 5. **Competency Assessment Scale** says it waits for Phase 7, Training.
+## Phase 10, Part-CAMO and Part-145 Procedures
+
+Sign in as the second organisation's Continuing Airworthiness Manager, manager@second-organisation.example, which holds Part-CAMO and Part-145. The first organisation holds Part-CAO alone and is not shown these items.
+
+1. Documentation, Data Inaccuracy Reports. DI-2026-001: the Piper PA-28 Series Maintenance Manual's trim cable tension table, Ambiguous, internal safety report SR-2026-003, Awaiting the Author (145.A.45(c)).
+2. Open it, then Record a Follow-Up: Clarified by the Author, with how staff were told. The status becomes Clarified by the Author. A clarification before the author was told is refused with the reason.
+3. Sign in as the first organisation's Read Only user and see that Data Inaccuracy Reports is not in the sidebar.

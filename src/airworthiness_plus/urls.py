@@ -10,6 +10,7 @@ from airworthiness_plus.aircraft import views as aircraft
 from airworthiness_plus.check_flights import views as check_flights
 from airworthiness_plus.commercial import invoice_views, marketplace_views
 from airworthiness_plus.commercial import views as commercial
+from airworthiness_plus.approval_procedures.urls import urlpatterns as approval_procedures
 from airworthiness_plus.components import views as components
 from airworthiness_plus.configuration import views as configuration
 from airworthiness_plus.contracts import views as contracts
@@ -142,6 +143,8 @@ urlpatterns: list[URLPattern | URLResolver] = [
         management.add_finding_action,
         name="add_finding_action",
     ),
+    # Phase 10, the Part-CAMO and Part-145 procedures (REQ-740 to REQ-779).
+    *approval_procedures,
     path("goods-in/", logistics.goods_in, name="goods_in"),
     path("goods-in/receive/", logistics.receive, name="receive_item"),
     path("goods-in/<uuid:receipt_id>/", logistics.receipt, name="goods_receipt"),

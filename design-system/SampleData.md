@@ -477,3 +477,15 @@ Added on 29 November 2026 for the Commercial boards (Phase 8 of the canvas build
 ### Phase 8 Sample Invoices
 
 The Invoices board excludes tax from its figures. The sample uses its 20% rate and 30-day terms. INV-2026-0137 records G-FMNO's receiving inspection on 5 October for £185 net, £222 outstanding. INV-2026-0139 and 0140 record the 1 October £360 net quarterly fees for G-DGHI and G-BXYZ. Bank receipts of £432 settled them on 30 and 28 October. INV-2026-0141 records the accepted £2,140 net G-CDEF quote on 5 November, with its 4 November release and a gross balance of £2,568. On 18 November £2,790 is outstanding, including £222 overdue. Payment methods and the issue dates derived from the board’s due dates are ours.
+## Second Organisation, Phase 10
+
+Added on 29 November 2026 for the procedures only a Part-CAMO or a Part-145 holds (Procedures.md, Part-CAMO and Part 145 Procedures). Every value is made up and is to be confirmed by Alex King. The second organisation's maintenance data was none before; it now holds one manual.
+
+- Maintenance data: Piper PA-28 Series Maintenance Manual, by [Type Certificate Holder], Instructions for Continued Airworthiness, for Piper PA-28 Series (Lycoming), [Revision Number] of 1 June 2026. No amendment check is recorded yet, and the Dashboard says so.
+- Data inaccuracy report DI-2026-001: the Chapter 27 Stabilator Trim Cable Tension Table gives two tensions for the same temperature band (Ambiguous), found on 10 November 2026 by [Second Certifying Staff Name], internal safety report SR-2026-003; the task held at the rigging check until the author replies. Notified to the author on 11 November 2026 by [Second Continuing Airworthiness Manager], technical query to [Type Certificate Holder], [Query Reference]. Awaiting the Author.
+
+The second organisation recorded an agreement on 12 November 2026 with [Second Inspection Team] for [Inspection Work Order] in [Second Hangar]. The external team releases under UK.145.[External Team]. [Second Maintenance Manager] recorded the configuration hazard, separate work areas and the briefing agreed for both teams.
+
+The second organisation requested [Temporary Records Location] on 14 November 2026 for 18–30 November. [Second Maintenance Manager] recorded continued control of access and inventory during refurbishment. It awaits internal validation.
+
+The second organisation recorded [Repair Design Package] Issue 1 for G-JNOP on 10 November 2026. [Second Continuing Airworthiness Manager] accepted it on 11 November, evidenced by [Design Acceptance Reference] Issue 1. The sample awaits submission.

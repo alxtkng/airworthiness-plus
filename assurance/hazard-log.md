@@ -116,3 +116,16 @@ Added 29 November 2026 with Help (REQ-660 to REQ-667). Numbered H-066, after the
 | Identifier | Hazard | Cause | Effect on Airworthiness | Severity | Likelihood | Mitigations | Verification | Owner | Status |
 |---|---|---|---|---|---|---|---|---|---|
 | H-066 | Help states a time limit, a point or who sees an item that differs from what the system applies | A number or reference written on Help apart from the rule the system uses, or copied from the canvas board, or an entry left as Not Yet Built after its page changes | Staff plan or report to a limit the system does not apply: a copy of a review certificate or a release reaches the authority or the records late | Medium | Possible | Every limit is read from the constant or setting the system applies when the page is made; a limit not held says To Be Confirmed with no number; who an item shows for is read from the sidebar; references are corrected from the record; the build fails if an entry and its item disagree on whether the page is built | REQ-661, REQ-663; test_help: a_time_limit_is_read_from_the_constant_the_system_uses, an_entry_is_not_yet_built_exactly_while_its_item_has_no_page | Alex King | Mitigated |
+## Phase 10 Hazards
+
+Added on 29 November 2026 with the Part-CAMO and Part-145 procedures (REQ-740 to REQ-779). Numbered from the phase's block of requirements, so that phases built at the same time do not share a number.
+
+| Identifier | Hazard | Cause | Effect on Airworthiness | Severity | Likelihood | Mitigations | Verification | Owner | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| H-741 | Maintenance data found wrong is not passed to its author, or is used again as if it were right | The report is kept by the person who found it; the author is never told; staff are not told of the clarification | A task is done again to data known to be inaccurate, incomplete or ambiguous (145.A.45(c)) | High | Possible | Each report shows Author Not Yet Told until the notification is recorded, then Awaiting the Author until the clarification is recorded with how staff were told; both are recorded once, in order, by the database as well as the service; the report keeps its internal safety report reference and the effect on the work in progress | REQ-741 to REQ-743, `tests/test_data_inaccuracies.py` | Alex King | Verification in progress |
+
+External working team agreements (REQ-746). A mistaken release allocation or missing concurrent-work controls could leave work uncertified or conflicting tasks unchecked. Record both the responsible approval and local safeguards. Test both release bases and tenant isolation.
+
+Concessions (REQ-747). Internal validation alone must never present a concession as effective. Distinguish the authority response and evaluate the approved validity window. Keep evidence and refused requests.
+
+Engineering design evidence (REQ-748). Mistaking an internal acceptance or submission for approved data could lead to use of an unauthorised design. Record the design revision, supporting documents and authority decision as separate evidence, and preserve the record for aircraft export.

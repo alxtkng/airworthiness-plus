@@ -277,6 +277,14 @@ def test_every_table_is_under_the_record_rules() -> None:
         "logistics_quarantineresponsibilityend": ["INSERT", "SELECT"],
         "logistics_quarantinedecision": ["INSERT", "SELECT"],
         "logistics_quarantinecompletion": ["INSERT", "SELECT"],
+        # Phase 10 procedures are added and never changed (REQ-741 to REQ-779).
+        "approval_procedures_datainaccuracy": ["INSERT", "SELECT"],
+        "approval_procedures_engineeringdesign": ["INSERT", "SELECT"],
+        "approval_procedures_engineeringdesignstep": ["INSERT", "SELECT"],
+        "approval_procedures_concession": ["INSERT", "SELECT"],
+        "approval_procedures_concessionstep": ["INSERT", "SELECT"],
+        "approval_procedures_externalteam": ["INSERT", "SELECT"],
+        "approval_procedures_datainaccuracyfollowup": ["INSERT", "SELECT"],
         "tooling_workpackageapproval": ["INSERT", "SELECT"],
         "tooling_toolissue": ["INSERT", "SELECT"],
         "tooling_toolpreuseinspection": ["INSERT", "SELECT"],
@@ -408,6 +416,22 @@ def test_every_table_is_under_the_record_rules() -> None:
         **{
             f"logistics_quarantine{name}": {"history_refuse_update", "quarantine_rules"}
             for name in ("item", "responsibility", "responsibilityend", "decision", "completion")
+        **{
+            f"approval_procedures_{name}": {"history_refuse_update", "approval_procedures_rules"}
+            for name in ("datainaccuracy", "datainaccuracyfollowup")
+        },
+        "approval_procedures_externalteam": {"history_refuse_update", "procedure_header"},
+        "approval_procedures_concession": {"history_refuse_update", "procedure_header"},
+        "approval_procedures_concessionstep": {
+            "history_refuse_update",
+            "procedure_header",
+            "procedure_step_order",
+        },
+        "approval_procedures_engineeringdesign": {"history_refuse_update", "procedure_header"},
+        "approval_procedures_engineeringdesignstep": {
+            "history_refuse_update",
+            "procedure_header",
+            "procedure_step_order",
         },
         "tooling_tool": {"history_refuse_update", "tooling_tool_a_check_evidence"},
         "tooling_toolserviceproviderauthorisation": {

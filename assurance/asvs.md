@@ -402,3 +402,12 @@ REQ-640 to REQ-644 exercise host and role restrictions, cross-organisation recor
 ## Help
 
 The Help route requires View Records. The organisation used for settings comes from the authenticated user and the page sets private, no-store caching. Sidebar item links use the existing navigation permissions. The role and organisation boundary tests in `tests/test_help.py` cover the route (ASVS 8.2, REQ-667).
+## Phase 10 procedure routes
+
+Data Inaccuracy Reports add two write routes, listed with their action and values in Fields by Action (8.1.2), each a POST with the forgery token behind the role matrix and a check of the approval held. PostgreSQL scopes every parent reference to the organisation, writes the approval reference and names, keeps the follow-up in order and refuses update and delete (8.2.2, 16.4.2). `tests/test_data_inaccuracies.py` tries each from the page and from the database.
+
+Phase 10 (REQ-746). The external team agreement is restricted by tenant, approval and role at all routes. The external approval is required only for an external release. The named operator must belong on the agreement date. See test_external_working_teams.py.
+
+REQ-747. The server permits progress to managers holding Part-145. Database constraints and triggers refuse out-of-order or conflicting authority decisions independently of the form. See test_concessions.py.
+
+REQ-748. Tests exercise denial to a Part-145-only holder, read-only accounts and other tenants, the manager progress action and refusal of an early submission by the database.

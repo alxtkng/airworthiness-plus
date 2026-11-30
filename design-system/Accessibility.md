@@ -602,3 +602,27 @@ Added 29 November 2026 with Help (REQ-660 to REQ-667). The columns are those of 
 | `/help/` | help | `help/help.html` | Pass | Not Applicable | Pass | Pass | Manual | Pass | Pass | Pass | Pass | Not Applicable | Pass | Pass | Not Applicable | Pass | Not Applicable | Pass | Not Applicable | Not Applicable | Pass | Pass | Pass | Pass | New. One `h1`, four `h2` in order with `h3` under two; On This Page links each `h2` (SC 2.4.5, 2.4.6); the table of items and the table of limits always have the search, with its count in a live region; each item has an anchor; status dots carry their words; green only in the Status column. Walked by test_accessibility; the manual pass is still to be done |
 
 On 30 November 2026 the Help page was exercised against the sample service in Chromium as a Part-CAO reader at 375 CSS pixels and as an administrator of the second organisation at 1280 CSS pixels. Both could use the sidebar, keyboard, section links, table search and expandable details. The page stayed within both viewport widths. The WCAG 2.2 A and AA axe scan reported zero violations in both sessions. The manual screen-reader pass remains open.
+## Audit, Phase 10
+
+Added 29 November 2026: the pages of the Part-CAMO and Part-145 procedures, shown only to an organisation holding their approval, so the sample walk of the first organisation does not reach them. Each is checked by `tests/test_data_inaccuracies.py`, the pages have their structure, against the same parser, and in the browser by `tests/e2e/test_approval_procedures.py`. Columns as in Audit, Application.
+
+| Route | Name | Templates | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `/maintenance-data/inaccuracies/` | data_inaccuracies | `approval_procedures/inaccuracies.html` | Pass | Fixed | Pass | Pass | Manual | Not Applicable | Pass | Fixed | Fixed | Not Applicable | Fixed | Pass | Not Applicable | Fixed | Not Applicable | Pass | Not Applicable | Not Applicable | Pass | Pass | Pass | Pass | New, Phase 10: structure checked |
+| `/maintenance-data/inaccuracies/report/` | report_data_inaccuracy | `approval_procedures/form.html` | Pass | Fixed | Pass | Pass | Manual | Not Applicable | Pass | Fixed | Fixed | Not Applicable | Fixed | Pass | Not Applicable | Pass | Fixed | Pass | Manual | Not Applicable | Pass | Pass | Not Applicable | Pass | New, Phase 10: structure checked |
+| `/maintenance-data/inaccuracies/<uuid:report_id>/` | data_inaccuracy | `approval_procedures/inaccuracy.html` | Pass | Fixed | Pass | Fixed | Manual | Not Applicable | Pass | Fixed | Fixed | Not Applicable | Fixed | Pass | Fixed | Not Applicable | Not Applicable | Pass | Not Applicable | Not Applicable | Pass | Fixed | Not Applicable | Pass | New, Phase 10: structure checked |
+| `/maintenance-data/inaccuracies/<uuid:report_id>/follow-up/` | follow_up_data_inaccuracy | `approval_procedures/form.html` | Pass | Fixed | Pass | Pass | Manual | Not Applicable | Pass | Fixed | Fixed | Not Applicable | Fixed | Pass | Not Applicable | Pass | Fixed | Pass | Manual | Not Applicable | Pass | Pass | Not Applicable | Pass | New, Phase 10: structure checked |
+
+### External Working Teams
+
+The list has a named table with column headers. The record uses a single first heading and labelled values. Forms use the shared visible labels, error summary and keyboard-operable controls. The live browser test covers recording an agreement for work released under the host approval. Manual assistive-technology inspection remains outstanding.
+
+### Concessions
+
+The list has a named table with column headers. The record uses a single first heading and labelled values. Forms use the shared visible labels, error summary and keyboard-operable controls. The live browser test covers the authority's response to a validated request. Manual assistive-technology inspection remains outstanding.
+
+### Modification and Repair Designs
+
+The list has a named table with column headers. The record uses a single first heading and labelled values. Forms use the shared visible labels, error summary and keyboard-operable controls. The live browser test covers the named acceptance and subsequent submission. Manual assistive-technology inspection remains outstanding.
+
+Procedures by Approval uses a second-level heading and a named table for each approval. The linked procedure name identifies the destination. Each table has scoped column headings.

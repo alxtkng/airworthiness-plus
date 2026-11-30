@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}External Working Teams{% endblock %}
+{% block content %}
+<h1>External Working Teams</h1>
+{% if may_record %}<p><a class="button" href="{% url 'record_external_team' %}">Record an External Working Team</a></p>{% endif %}
+{% if records %}
+<table aria-label="External Working Team Agreements"><thead><tr><th scope="col">Team</th><th scope="col">Facility</th><th scope="col">Release Responsibility</th><th scope="col">Agreement Date</th></tr></thead><tbody>
+{% for row in records %}<tr><td><a href="{% url 'external_team' row.pk %}">{{ row.team }}</a></td><td>{{ row.facility }}</td><td>{{ row.release_basis }}</td><td>{{ row.dated|long_date }}</td></tr>{% endfor %}
+</tbody></table>
+{% else %}<p>No External Working Teams Recorded</p>{% endif %}
+{% endblock %}
