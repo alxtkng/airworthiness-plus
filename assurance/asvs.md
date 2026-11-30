@@ -383,3 +383,5 @@ Data Inaccuracy Reports add two write routes, listed with their action and value
 Phase 10 (REQ-746). The external team agreement is restricted by tenant, approval and role at all routes. The external approval is required only for an external release. The named operator must belong on the agreement date. See test_external_working_teams.py.
 
 REQ-747. The server permits progress to managers holding Part-145. Database constraints and triggers refuse out-of-order or conflicting authority decisions independently of the form. See test_concessions.py.
+
+REQ-748. Tests exercise denial to a Part-145-only holder, read-only accounts and other tenants, the manager progress action and refusal of an early submission by the database.

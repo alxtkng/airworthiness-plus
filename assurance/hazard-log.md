@@ -95,3 +95,5 @@ Added on 29 November 2026 with the Part-CAMO and Part-145 procedures (REQ-740 to
 External working team agreements (REQ-746). A mistaken release allocation or missing concurrent-work controls could leave work uncertified or conflicting tasks unchecked. Record both the responsible approval and local safeguards. Test both release bases and tenant isolation.
 
 Concessions (REQ-747). Internal validation alone must never present a concession as effective. Distinguish the authority response and evaluate the approved validity window. Keep evidence and refused requests.
+
+Engineering design evidence (REQ-748). Mistaking an internal acceptance or submission for approved data could lead to use of an unauthorised design. Record the design revision, supporting documents and authority decision as separate evidence, and preserve the record for aircraft export.

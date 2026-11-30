@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}{{ record.title }} · Modification and Repair Designs{% endblock %}
+{% block content %}
+<h1>{{ record.title }}</h1>
+<dl>
+<dt>Kind of Design</dt><dd>{{ record.category }}</dd>
+<dt>Design Reference and Revision</dt><dd>{{ record.revision }}</dd>
+<dt>Applicable Types and Configurations</dt><dd>{{ record.applicability }}</dd>
+<dt>Aircraft Where Specific to One</dt><dd>{{ record.aircraft|default:"General Design" }}</dd>
+<dt>Supporting Documents and Forms</dt><dd>{{ record.documents }}</dd>
+<dt>Recorded On</dt><dd>{{ record.dated|long_date }}</dd>
+<dt>Responsible Person</dt><dd>{{ record.by_name }}</dd>
+<dt>Organisation Approval</dt><dd>{{ record.approval_reference }}</dd>
+<dt>Status</dt><dd>{{ status }}</dd>
+</dl>
+{% if may_progress %}<p><a class="button" href="{% url 'progress_design' record.pk %}">Record Design Progress</a></p>{% endif %}
+<h2>Progress</h2>
+{% if record.steps.all %}
+<table aria-label="Recorded Progress"><thead><tr><th scope="col">Decision</th><th scope="col">Date</th><th scope="col">Responsible Person</th><th scope="col">Evidence</th></tr></thead><tbody>
+{% for step in record.steps.all %}<tr><td>{{ step.kind }}</td><td>{{ step.dated|long_date }}</td><td>{{ step.by_name }}</td><td>{{ step.evidence }}</td></tr>{% endfor %}
+</tbody></table>
+{% else %}<p>No Decisions Recorded</p>{% endif %}
+{% endblock %}

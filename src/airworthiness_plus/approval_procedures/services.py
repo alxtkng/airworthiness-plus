@@ -11,12 +11,16 @@ from datetime import date
 from django.db import transaction
 
 from airworthiness_plus.aircraft import services as aircraft_services
+from airworthiness_plus.aircraft.models import Aircraft
 from airworthiness_plus.approval_procedures.models import (
     Concession,
     ConcessionStage,
     ConcessionStep,
     DataInaccuracy,
     DataInaccuracyFollowUp,
+    DesignStage,
+    EngineeringDesign,
+    EngineeringDesignStep,
     ExternalTeam,
     FollowUp,
     Problem,
@@ -314,6 +318,72 @@ def progress_concession(
         granted_from=granted_from,
         granted_to=granted_to,
         granted_conditions=granted_conditions.strip(),
+        organisation=organisation,
+        approval=approval,
+        case=case,
+        dated=dated,
+        by=by,
+        evidence=evidence,
+        kind=kind,
+    )
+
+
+@transaction.atomic
+def record_design(
+    organisation: Organisation,
+    *,
+    dated: date,
+    by: Person,
+    aircraft: Aircraft | None = None,
+    **details: str,
+) -> EngineeringDesign:
+    approval = procedure_approval(organisation, ApprovalType.PART_CAMO, dated, by)
+    if aircraft is not None and aircraft.organisation_id != organisation.pk:
+        raise RefusedError("Choose an Aircraft of This Organisation")
+    return EngineeringDesign.objects.create(
+        organisation=organisation,
+        approval=approval,
+        by=by,
+        dated=dated,
+        aircraft=aircraft,
+        **details,
+    )
+
+
+def design_next(case: EngineeringDesign) -> tuple[DesignStage, ...]:
+    steps = list(case.steps.all())
+    if not steps:
+        return (DesignStage.ACCEPTED,)
+    if steps[-1].kind == DesignStage.ACCEPTED:
+        return (DesignStage.SUBMITTED,)
+    if steps[-1].kind == DesignStage.SUBMITTED:
+        return (DesignStage.APPROVED, DesignStage.REFUSED)
+    return ()
+
+
+def design_status(case: EngineeringDesign) -> str:
+    steps = list(case.steps.all())
+    if not steps:
+        return "Awaiting Acceptance"
+    stage = DesignStage(steps[-1].kind)
+    if stage == DesignStage.SUBMITTED:
+        return "Awaiting the Civil Aviation Authority"
+    return stage.label
+
+
+@transaction.atomic
+def progress_design(
+    case: EngineeringDesign, *, kind: str, by: Person, dated: date, evidence: str
+) -> EngineeringDesignStep:
+    organisation = Organisation.objects.select_for_update(no_key=True).get(pk=case.organisation_id)
+    approval = procedure_approval(organisation, ApprovalType.PART_CAMO, dated, by)
+    case = EngineeringDesign.objects.get(pk=case.pk, organisation=organisation)
+    previous = case.steps.last()
+    if kind not in design_next(case):
+        raise RefusedError("Choose the Next Step for This Design")
+    if dated < (previous.dated if previous else case.dated):
+        raise RefusedError("The Step Cannot Predate the Previous Record")
+    return EngineeringDesignStep.objects.create(
         organisation=organisation,
         approval=approval,
         case=case,

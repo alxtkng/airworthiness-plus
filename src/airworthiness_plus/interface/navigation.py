@@ -90,6 +90,13 @@ BOARD: tuple[Group, ...] = (
         "Continuing Airworthiness",
         (
             Item(
+                "Modification and Repair Designs",
+                "designs",
+                shown_for=frozenset({str(CAMO)}),
+                inside=frozenset({"design", "record_design", "progress_design"}),
+                ours=True,
+            ),
+            Item(
                 "Aircraft",
                 "home",
                 tabs=(
@@ -467,6 +474,12 @@ BOARD: tuple[Group, ...] = (
     Group(
         "Documentation",
         (
+            Item(
+                "Procedures by Approval",
+                "procedures_by_approval",
+                shown_for=frozenset({str(CAMO), str(P145)}),
+                ours=True,
+            ),
             Item("Manuals and Procedures"),
             Item(
                 "Maintenance Data",

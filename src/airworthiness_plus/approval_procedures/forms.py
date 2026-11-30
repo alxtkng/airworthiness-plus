@@ -4,11 +4,14 @@ from typing import Any
 
 from django import forms
 
+from airworthiness_plus.aircraft.models import Aircraft
 from airworthiness_plus.approval_procedures import services
 from airworthiness_plus.approval_procedures.models import (
     Concession,
     ConcessionStage,
+    DesignKind,
     EngagedBy,
+    EngineeringDesign,
     FollowUp,
     Problem,
     ReleaseBasis,
@@ -165,3 +168,52 @@ class ConcessionStepForm(Form):
         if ConcessionStage.APPROVED not in choices:
             for name in ("granted_from", "granted_to", "granted_conditions"):
                 self.fields.pop(name)
+
+
+class EngineeringDesignForm(Form):
+    title = forms.CharField(label="Design", max_length=200)
+    category = forms.ChoiceField(label="Kind of Design", choices=DesignKind.choices)
+    revision = forms.CharField(label="Design Reference and Revision", max_length=120)
+    applicability = forms.CharField(
+        label="Applicable Types and Configurations", widget=forms.Textarea
+    )
+    aircraft = forms.ModelChoiceField(
+        label="Aircraft Where Specific to One", queryset=Aircraft.objects, required=False
+    )
+    documents = forms.CharField(label="Supporting Documents and Forms", widget=forms.Textarea)
+    dated = forms.DateField(label="Design Date")
+    by = forms.ModelChoiceField(label="Responsible Person", queryset=Person.objects)
+
+    def __init__(self, *args: Any, organisation: Organisation, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        _set_operator(self, organisation)
+        field = self.fields["aircraft"]
+        assert isinstance(field, forms.ModelChoiceField)  # noqa: S101  declared above
+        field.queryset = Aircraft.objects.filter(organisation=organisation).order_by("registration")
+
+
+class EngineeringDesignStepForm(Form):
+    kind = forms.ChoiceField(label="Progress")
+    evidence = forms.CharField(
+        label="Decision, Evidence and Reference",
+        widget=forms.Textarea,
+        help_text=(
+            "Identify the design revision and the evidence for acceptance, "
+            "submission or the authority decision."
+        ),
+    )
+    dated = forms.DateField(label="Decision Date")
+    by = forms.ModelChoiceField(
+        label="Responsible Person",
+        queryset=Person.objects,
+        help_text="For acceptance, select the person who accepted this design before submission.",
+    )
+
+    def __init__(
+        self, *args: Any, organisation: Organisation, case: EngineeringDesign, **kwargs: Any
+    ) -> None:
+        super().__init__(*args, **kwargs)
+        _set_operator(self, organisation)
+        field = self.fields["kind"]
+        assert isinstance(field, forms.ChoiceField)  # noqa: S101  declared above
+        field.choices = [(step.value, step.label) for step in services.design_next(case)]

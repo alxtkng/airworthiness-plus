@@ -38,3 +38,17 @@ def test_the_chapters_are_those_named_beyond_part_cao() -> None:
     assert reliability.done_by == exposition.NOT_YET
     assert "M.A.302(g)" in reliability.note
     assert exposition.chapters_for(ApprovalType.PART_CAO) == []
+
+
+def test_operator_scope_and_customer_paperwork_are_specific_to_the_exposition() -> None:
+    """CAP 2375 4.1 and 4.2: the operator's contracted scope and limitations matter."""
+    chapters = {row.number: row for row in exposition.chapters_for(ApprovalType.PART_145)}
+    assert chapters["4.1"].done_by == exposition.TEXT
+    assert chapters["4.2"].done_by == exposition.TEXT
+    assert "limitations" in chapters["4.1"].note
+    assert chapters["2.26"].address == "staff_roster"
+    assert chapters["3.15"].done_by == exposition.TEXT
+
+
+def test_chapters_have_a_documentation_entry_point() -> None:
+    assert reverse("procedures_by_approval") == "/documentation/procedures-by-approval/"

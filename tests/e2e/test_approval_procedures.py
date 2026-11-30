@@ -133,3 +133,46 @@ def test_concession_records_the_authority_response(
                 expected,
             )
         assert definition(page, "Status") == "Refused by the Civil Aviation Authority"
+
+
+def test_design_acceptance_precedes_the_submission(
+    chromium: Browser, live_site: str, personas: dict[str, tuple[Account, ...]]
+) -> None:
+    with signed_in(chromium, live_site, personas["second-organisation"][1]) as page:
+        page.goto("/engineering/designs/")
+        page.get_by_role("link", name="Record a Modification or Repair Design").click()
+        save(
+            page,
+            "Record a Modification or Repair Design",
+            {
+                "title": "[Test Design]",
+                "category": "Repair",
+                "revision": "[Test Revision]",
+                "applicability": "[Applicable Type and Configuration]",
+                "documents": "[Supporting Drawing Reference]",
+                "dated": "2026-11-15",
+                "by": "[Second Maintenance Manager]",
+            },
+            "Awaiting Acceptance",
+        )
+        for kind, evidence, expected in (
+            ("Accepted for Submission", "[Acceptance Reference]", "Accepted for Submission"),
+            (
+                "Submitted to the Civil Aviation Authority",
+                "[Submission Reference]",
+                "Awaiting the Civil Aviation Authority",
+            ),
+        ):
+            page.get_by_role("link", name="Record Design Progress").click()
+            save(
+                page,
+                "Record Design Progress",
+                {
+                    "kind": kind,
+                    "evidence": evidence,
+                    "dated": "2026-11-18",
+                    "by": "[Second Continuing Airworthiness Manager]",
+                },
+                expected,
+            )
+        assert definition(page, "Status") == "Awaiting the Civil Aviation Authority"

@@ -531,6 +531,27 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
             by=Person.objects.get(full_name="Sam Patel"),
             evidence="[Validation Reference]",
         )
+        approvals.record(
+            sample.ours, approval=ApprovalType.PART_CAMO, reference="[Part-CAMO Reference]"
+        )
+        design = procedures.record_design(
+            sample.ours,
+            title="[Repair Design]",
+            category="Repair",
+            revision="[Drawing Issue 1]",
+            applicability=ejkl.registration,
+            aircraft=ejkl,
+            documents="[Design Analysis]",
+            dated=date(2026, 11, 14),
+            by=Person.objects.get(full_name="Sam Patel"),
+        )
+        procedures.progress_design(
+            design,
+            kind="Accepted for Submission",
+            dated=date(2026, 11, 15),
+            by=Person.objects.get(full_name="Sam Patel"),
+            evidence="[Acceptance Reference]",
+        )
     baseline_for_the_export(sample, fleet)
     return fleet
 

@@ -348,3 +348,5 @@ Added on 29 November 2026 for the procedures only a Part-CAMO or a Part-145 hold
 The second organisation recorded an agreement on 12 November 2026 with [Second Inspection Team] for [Inspection Work Order] in [Second Hangar]. The external team releases under UK.145.[External Team]. [Second Maintenance Manager] recorded the configuration hazard, separate work areas and the briefing agreed for both teams.
 
 The second organisation requested [Temporary Records Location] on 14 November 2026 for 18–30 November. [Second Maintenance Manager] recorded continued control of access and inventory during refurbishment. It awaits internal validation.
+
+The second organisation recorded [Repair Design Package] Issue 1 for G-JNOP on 10 November 2026. [Second Continuing Airworthiness Manager] accepted it on 11 November, evidenced by [Design Acceptance Reference] Issue 1. The sample awaits submission.

@@ -508,3 +508,9 @@ The list has a named table with column headers. The record uses a single first h
 ### Concessions
 
 The list has a named table with column headers. The record uses a single first heading and labelled values. Forms use the shared visible labels, error summary and keyboard-operable controls. The live browser test covers the authority's response to a validated request. Manual assistive-technology inspection remains outstanding.
+
+### Modification and Repair Designs
+
+The list has a named table with column headers. The record uses a single first heading and labelled values. Forms use the shared visible labels, error summary and keyboard-operable controls. The live browser test covers the named acceptance and subsequent submission. Manual assistive-technology inspection remains outstanding.
+
+Procedures by Approval uses a second-level heading and a named table for each approval. The linked procedure name identifies the destination. Each table has scoped column headings.

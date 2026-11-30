@@ -33,6 +33,15 @@ class Chapter:
 
 CHAPTERS: tuple[Chapter, ...] = (
     Chapter(
+        ApprovalType.PART_CAMO,
+        "1.9",
+        "Engineering Activity",
+        MODULE,
+        "airworthiness_plus.approval_procedures",
+        "designs",
+        "CAMO.A.315(b)(3); ML.A.304; CAP 2153 1.9 (REQ-748)",
+    ),
+    Chapter(
         ApprovalType.PART_145,
         "3.15",
         "Deviation from Aircraft or Component Maintenance Tasks",
@@ -81,11 +90,10 @@ CHAPTERS: tuple[Chapter, ...] = (
         "4.1",
         "List of the Commercial Operators to Which the Organisation Provides Regular "
         "Aircraft Maintenance Services",
-        MODULE,
-        "airworthiness_plus.customers",
-        "customers",
-        "Customers of the kind Operator, with their aircraft, 145.A.70(a)(13); the scope of "
-        "work for each is Exposition Text",
+        TEXT,
+        note="Maintain the list of regular commercial operators in the exposition, with "
+        "aircraft or engine types, scope of services and limitations. Customers supplies "
+        "operator details and Contracts supplies work orders (145.A.70(a)(13); CAP 2375 4.1).",
     ),
     Chapter(
         ApprovalType.PART_145,
@@ -100,8 +108,9 @@ CHAPTERS: tuple[Chapter, ...] = (
         "1.10",
         "Reliability Programmes",
         NOT_YET,
-        note="Required for complex motor-powered aircraft under Part-M (M.A.302(g)); "
-        "ML.A.302 asks for none, and the aircraft of this build are Part-ML",
+        note="Required under M.A.302(g) for complex motor-powered aircraft with a programme "
+        "based on maintenance steering group logic or condition monitoring. The fleet here "
+        "is Part-ML; ML.A.302 does not require a reliability programme.",
     ),
 )
 
