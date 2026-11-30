@@ -5,6 +5,19 @@ from django.urls import URLPattern, path
 from airworthiness_plus.approval_procedures import views
 
 urlpatterns: list[URLPattern] = [
+    path(
+        "documentation/procedures-by-approval/",
+        views.procedures_by_approval,
+        name="procedures_by_approval",
+    ),
+    path("engineering/designs/", views.designs, name="designs"),
+    path("engineering/designs/record/", views.record_design, name="record_design"),
+    path("engineering/designs/<uuid:record_id>/", views.design, name="design"),
+    path(
+        "engineering/designs/<uuid:record_id>/progress/",
+        views.progress_design,
+        name="progress_design",
+    ),
     path("management/concessions/", views.concessions, name="concessions"),
     path("management/concessions/record/", views.record_concession, name="record_concession"),
     path("management/concessions/<uuid:record_id>/", views.concession, name="concession"),

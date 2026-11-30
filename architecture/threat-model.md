@@ -275,3 +275,5 @@ The canvas build, Phase 10: the Part-CAMO and Part-145 procedures beyond Part-CA
 External working team agreements (REQ-746). The application enforces its action and current approval at each address. The database enforces tenant references, historic approval and operator attribution, immutable history and the release-basis constraint.
 
 Concessions (REQ-747). Enforce named operators, historical approval, row-level security, immutable records, chronological progress and a single decision at each stage in PostgreSQL.
+
+Engineering designs (REQ-748). The tenant and Part-CAMO checks apply to reads and writes. Historical approval and person, aircraft ownership and the ordered decisions are checked at database level. Separate acceptance, submission and authority outcome prevent ambiguous states.

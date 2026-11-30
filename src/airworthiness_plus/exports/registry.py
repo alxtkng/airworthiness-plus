@@ -20,6 +20,8 @@ from airworthiness_plus.approval_procedures.models import (
     ConcessionStep,
     DataInaccuracy,
     DataInaccuracyFollowUp,
+    EngineeringDesign,
+    EngineeringDesignStep,
     ExternalTeam,
 )
 from airworthiness_plus.components.models import Component, Installation
@@ -260,6 +262,8 @@ REGISTRY: tuple[Exported, ...] = (
     # Data inaccuracy reports (REQ-741, REQ-742), with the data they are about.
     Exported(Concession, None),
     Exported(ConcessionStep, None),
+    Exported(EngineeringDesign, _by("aircraft")),
+    Exported(EngineeringDesignStep, _by("case__aircraft")),
     Exported(ExternalTeam, None),
     Exported(DataInaccuracy, _maintenance_data("data_set__")),
     Exported(DataInaccuracyFollowUp, _maintenance_data("report__data_set__")),

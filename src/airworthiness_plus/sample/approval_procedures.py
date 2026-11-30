@@ -8,10 +8,12 @@ the pages, and a part already there is left as it is.
 
 from datetime import date
 
+from airworthiness_plus.aircraft.models import Aircraft
 from airworthiness_plus.approval_procedures import services
 from airworthiness_plus.approval_procedures.models import (
     Concession,
     DataInaccuracy,
+    EngineeringDesign,
     ExternalTeam,
     FollowUp,
     Problem,
@@ -110,4 +112,26 @@ def add(organisation: Organisation) -> int:
             by=_person(organisation, "[Second Maintenance Manager]"),
         )
         count += 1
+    if not EngineeringDesign.objects.filter(
+        organisation=organisation, title="[Repair Design Package]"
+    ).exists():
+        design = services.record_design(
+            organisation,
+            title="[Repair Design Package]",
+            category="Repair",
+            revision="[Design Reference] Issue 1",
+            applicability="Piper PA-28 Series, G-JNOP",
+            aircraft=Aircraft.objects.get(organisation=organisation, registration="G-JNOP"),
+            documents="[Drawing Register] and [Supporting Analysis]",
+            dated=date(2026, 11, 10),
+            by=_person(organisation, "[Second Maintenance Manager]"),
+        )
+        services.progress_design(
+            design,
+            kind="Accepted for Submission",
+            dated=date(2026, 11, 11),
+            by=_person(organisation, MANAGER),
+            evidence="[Design Acceptance Reference] Issue 1",
+        )
+        count += 2
     return count

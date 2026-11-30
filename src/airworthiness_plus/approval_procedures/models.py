@@ -231,3 +231,67 @@ class ConcessionStep(ProcedureRecord):
                 name="concession_step_has_evidence",
             ),
         ]
+
+
+class DesignKind(models.TextChoices):
+    MODIFICATION = "Modification", "Modification"
+    REPAIR = "Repair", "Repair"
+
+
+class EngineeringDesign(ProcedureRecord):
+    """A revision of a proposed design submitted through the CAME 1.9 procedure."""
+
+    title = models.CharField("Design", max_length=200)
+    category = models.CharField("Kind of Design", max_length=20, choices=DesignKind.choices)
+    revision = models.CharField("Design Reference and Revision", max_length=120)
+    applicability = models.TextField("Applicable Types and Configurations")
+    aircraft = models.ForeignKey(
+        "aircraft.Aircraft", on_delete=models.PROTECT, related_name="+", blank=True, null=True
+    )
+    documents = models.TextField("Supporting Documents and Forms")
+
+    class Meta(ProcedureRecord.Meta):
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(category__in=DesignKind.values)
+                & ~Q(title="")
+                & ~Q(revision="")
+                & ~Q(applicability="")
+                & ~Q(documents=""),
+                name="engineering_design_has_revision_and_data",
+            ),
+        ]
+
+
+class DesignStage(models.TextChoices):
+    ACCEPTED = "Accepted for Submission", "Accepted for Submission"
+    SUBMITTED = (
+        "Submitted to the Civil Aviation Authority",
+        "Submitted to the Civil Aviation Authority",
+    )
+    APPROVED = (
+        "Approved by the Civil Aviation Authority",
+        "Approved by the Civil Aviation Authority",
+    )
+    REFUSED = "Refused by the Civil Aviation Authority", "Refused by the Civil Aviation Authority"
+
+
+class EngineeringDesignStep(ProcedureRecord):
+    """The named acceptance, actual submission or subsequent authority decision."""
+
+    case = models.ForeignKey(EngineeringDesign, on_delete=models.PROTECT, related_name="steps")
+    kind = models.CharField("Progress", max_length=60, choices=DesignStage.choices)
+    evidence = models.TextField("Decision, Evidence and Reference")
+    position = models.PositiveSmallIntegerField(editable=False, default=0)
+
+    class Meta(ProcedureRecord.Meta):
+        ordering = ["position"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["case", "position"], name="design_one_step_per_position"
+            ),
+            models.CheckConstraint(
+                condition=Q(kind__in=DesignStage.values) & ~Q(evidence=""),
+                name="design_step_has_evidence",
+            ),
+        ]

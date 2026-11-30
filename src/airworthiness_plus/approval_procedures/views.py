@@ -16,15 +16,22 @@ from django.views.decorators.http import require_http_methods
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.accounts.permissions import ActionRefusedError, requires
 from airworthiness_plus.accounts.roles import Action
-from airworthiness_plus.approval_procedures import services
+from airworthiness_plus.approval_procedures import exposition, services
 from airworthiness_plus.approval_procedures.forms import (
     ConcessionForm,
     ConcessionStepForm,
+    EngineeringDesignForm,
+    EngineeringDesignStepForm,
     ExternalTeamForm,
     InaccuracyFollowUpForm,
     InaccuracyForm,
 )
-from airworthiness_plus.approval_procedures.models import Concession, DataInaccuracy, ExternalTeam
+from airworthiness_plus.approval_procedures.models import (
+    Concession,
+    DataInaccuracy,
+    EngineeringDesign,
+    ExternalTeam,
+)
 from airworthiness_plus.organisations.models import ApprovalType
 
 
@@ -234,3 +241,99 @@ def progress_concession(request: HttpRequest, record_id: UUID) -> HttpResponse:
         else:
             return redirect("concession", record_id=record.pk)
     return _form(request, form, "Record Concession Progress", record=record)
+
+
+@never_cache
+@requires(Action.VIEW_RECORDS)
+def designs(request: HttpRequest) -> HttpResponse:
+    """List modification and repair designs and their current status (REQ-748)."""
+    user = _access(request, Action.VIEW_RECORDS, ApprovalType.PART_CAMO)
+    records = EngineeringDesign.objects.filter(organisation=user.organisation).prefetch_related(
+        "steps"
+    )
+    return render(
+        request,
+        "approval_procedures/designs.html",
+        {
+            "lines": [(record, services.design_status(record)) for record in records],
+            "may_record": user.may(Action.RECORD_DESIGN),
+        },
+    )
+
+
+@never_cache
+@requires(Action.VIEW_RECORDS)
+def design(request: HttpRequest, record_id: UUID) -> HttpResponse:
+    """Read the record together with each named decision and its evidence."""
+    user = _access(request, Action.VIEW_RECORDS, ApprovalType.PART_CAMO)
+    record = get_object_or_404(
+        EngineeringDesign.objects.prefetch_related("steps"),
+        organisation=user.organisation,
+        pk=record_id,
+    )
+    return render(
+        request,
+        "approval_procedures/design.html",
+        {
+            "record": record,
+            "status": services.design_status(record),
+            "may_progress": user.may(Action.PROGRESS_DESIGN) and bool(services.design_next(record)),
+        },
+    )
+
+
+@never_cache
+@requires(Action.RECORD_DESIGN)
+@require_http_methods(["GET", "POST"])
+def record_design(request: HttpRequest) -> HttpResponse:
+    """Record a Modification or Repair Design (REQ-748)."""
+    user = _access(request, Action.RECORD_DESIGN, ApprovalType.PART_CAMO)
+    form = EngineeringDesignForm(
+        request.POST if request.method == "POST" else None, organisation=user.organisation
+    )
+    if request.method == "POST" and form.is_valid():
+        try:
+            record = services.record_design(user.organisation, **form.cleaned_data)
+        except services.RefusedError as error:
+            form.add_error(None, str(error))
+        else:
+            return redirect("design", record_id=record.pk)
+    return _form(request, form, "Record a Modification or Repair Design")
+
+
+@never_cache
+@requires(Action.PROGRESS_DESIGN)
+@require_http_methods(["GET", "POST"])
+def progress_design(request: HttpRequest, record_id: UUID) -> HttpResponse:
+    """Record Design Progress (REQ-748)."""
+    user = _access(request, Action.PROGRESS_DESIGN, ApprovalType.PART_CAMO)
+    record = get_object_or_404(EngineeringDesign, organisation=user.organisation, pk=record_id)
+    form = EngineeringDesignStepForm(
+        request.POST if request.method == "POST" else None,
+        organisation=user.organisation,
+        case=record,
+    )
+    if request.method == "POST" and form.is_valid():
+        try:
+            services.progress_design(record, **form.cleaned_data)
+        except services.RefusedError as error:
+            form.add_error(None, str(error))
+        else:
+            return redirect("design", record_id=record.pk)
+    return _form(request, form, "Record Design Progress", record=record)
+
+
+@never_cache
+@requires(Action.VIEW_RECORDS)
+def procedures_by_approval(request: HttpRequest) -> HttpResponse:
+    """Show the exposition chapters covered by these procedures for approvals held (REQ-740)."""
+    user = request.user
+    assert isinstance(user, User)  # noqa: S101  guaranteed by requires
+    sections = [
+        (kind.label, exposition.chapters_for(kind))
+        for kind in (ApprovalType.PART_CAMO, ApprovalType.PART_145)
+        if services.held_now(user.organisation, kind)
+    ]
+    if not sections:
+        raise ActionRefusedError(Action.VIEW_RECORDS)
+    return render(request, "approval_procedures/chapters.html", {"sections": sections})

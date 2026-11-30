@@ -77,6 +77,8 @@ class Action(Enum):
     RECORD_EXTERNAL_TEAM = "Record External Working Team"
     PROGRESS_CONCESSION = "Record Concession Progress"
     RECORD_CONCESSION = "Record Concession Request"
+    PROGRESS_DESIGN = "Record Design Progress"
+    RECORD_DESIGN = "Record Modification or Repair Design"
     REPORT_DATA_INACCURACY = "Report Maintenance Data Inaccuracy"
     FOLLOW_UP_DATA_INACCURACY = "Record Data Inaccuracy Follow-Up"
     CARRY_OUT_AIRWORTHINESS_REVIEW = "Carry Out Airworthiness Review"
@@ -141,6 +143,8 @@ MATRIX: dict[Action, frozenset[Role]] = {
     Action.RECORD_EXTERNAL_TEAM: frozenset({_MANAGER, _RECORDS}),
     Action.PROGRESS_CONCESSION: frozenset({_MANAGER}),
     Action.RECORD_CONCESSION: frozenset({_MANAGER, _RECORDS}),
+    Action.PROGRESS_DESIGN: frozenset({_MANAGER}),
+    Action.RECORD_DESIGN: frozenset({_MANAGER, _RECORDS}),
     Action.REPORT_DATA_INACCURACY: frozenset({_MANAGER, _REVIEW, _RECORDS}),
     Action.FOLLOW_UP_DATA_INACCURACY: frozenset({_MANAGER, _RECORDS}),
     Action.CARRY_OUT_AIRWORTHINESS_REVIEW: frozenset({_REVIEW}),

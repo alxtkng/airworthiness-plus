@@ -480,6 +480,8 @@ Decided 18 November 2026 (REQ-006, REQ-007). Write access by role is a condition
 | Record External Working Team | No | Yes | No | Yes | No |
 | Record Concession Progress | No | Yes | No | No | No |
 | Record Concession Request | No | Yes | No | Yes | No |
+| Record Design Progress | No | Yes | No | No | No |
+| Record Modification or Repair Design | No | Yes | No | Yes | No |
 | Report Maintenance Data Inaccuracy | No | Yes | Yes | Yes | No |
 | Record Data Inaccuracy Follow-Up | No | Yes | No | Yes | No |
 | Carry Out Airworthiness Review | No | No | Yes | No | No |
@@ -679,3 +681,7 @@ Read in the Civil Aviation Authority Regulatory Library on 29 November 2026, as 
 - **External working teams (ours).** Record the agreement for each visit at the host facility. The party commissioning the work and the approval responsible for its release are separate fields. The named responsible person and historical host approval are retained. The register is organisation-wide. The Continuing Airworthiness Manager and Planning and Records may enter the evidence. The record does not issue a release. [CAP 2375, section 3.18](https://www.caa.co.uk/publication/download/22229)
 
 - **Concession decisions (ours).** The Continuing Airworthiness Manager and Planning and Records may transcribe requests. The manager records the named internal validator, authority decision evidence and follow-up. Evidence of the authority response is separate from internal validation. Approval takes effect within the recorded validity window. A refusal ends the request. [CAP 2375, section 3.16](https://www.caa.co.uk/publication/download/22229)
+
+- **Engineering design records (ours).** A record describes one proposed design revision. Accepting a revised design requires a fresh record. The responsible person field on the acceptance records the individual who accepted the design before submission. The manager records the evidence for acceptance, submission and authority outcome. Aircraft-specific designs and decisions belong in that aircraft’s export. Embodiment remains with Modifications and Repairs. [CAP 2153, section 1.9](https://www.caa.co.uk/publication/download/25501)
+
+- **Commercial operator list (ours, supersedes the earlier customer mapping).** The organisation maintains the regular operators, aircraft or engine types, scope and limitations in its exposition. Customer identity and individual work orders supply evidence but do not establish regular contracted maintenance. [CAP 2375, sections 4.1–4.2](https://www.caa.co.uk/publication/download/22229)
