@@ -50,7 +50,7 @@ from airworthiness_plus.logistics.models import (
 )
 from airworthiness_plus.maintenance_data.models import AmendmentCheck, DataSet, Revision
 from airworthiness_plus.modifications.models import Bulletin, Change, Weighing, WeightSchedule
-from airworthiness_plus.organisations.models import Approval, Organisation
+from airworthiness_plus.organisations.models import Approval, Organisation, ScopeLine
 from airworthiness_plus.people.models import (
     ExperienceEvidence,
     ExperienceWithdrawal,
@@ -190,6 +190,7 @@ def _impact_candidate(prefix: str = "") -> Callable[[Aircraft], Q]:
 REGISTRY: tuple[Exported, ...] = (
     Exported(Organisation, None),
     Exported(Approval, None),
+    Exported(ScopeLine, None),
     Exported(User, None),
     Exported(Person, None),
     Exported(MaintenanceAuthorisation, None),

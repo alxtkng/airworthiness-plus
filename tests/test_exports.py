@@ -383,7 +383,7 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
             critical=True,
         )
     with working_for(sample.ours.id, sample.administrator.id):
-        from airworthiness_plus.organisations import approvals
+        from airworthiness_plus.organisations import approvals, scope
 
         approvals.record(
             sample.ours,
@@ -391,6 +391,14 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
             reference="[Part-145 Reference]",
         )
         approval = Approval.objects.get(approval=ApprovalType.PART_145)
+        scope.add_line(
+            approval,
+            scope_class="Aircraft",
+            rating="Piper PA-28 Series (Lycoming)",
+            maintenance=scope.YES,
+            management=scope.NOT_APPLICABLE,
+            review=scope.NO,
+        )
         demand = staffing_services.record_demand(
             actor=sample.planner,
             approval=approval,

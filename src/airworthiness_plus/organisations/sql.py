@@ -81,3 +81,89 @@ DROP TRIGGER set_up_approval_guard ON organisations_organisation;
 DROP FUNCTION organisations_set_up_approval_guard();
 DROP FUNCTION organisations_is_owner();
 """
+
+# A line of the scope of work (REQ-683, REQ-684). Which of maintenance,
+# management and review apply follows the approval and the class; each may
+# be Yes only where the approval holds the privilege. What a line says is
+# never altered, and its removal is recorded once.
+CREATE_SCOPE_LINE_RULES = """
+CREATE FUNCTION organisations_scope_line_rules() RETURNS trigger
+LANGUAGE plpgsql AS $$
+DECLARE
+    kind text;
+    ended date;
+    held text[];
+    cao text[];
+    aircraft boolean := NEW.scope_class = 'Aircraft';
+BEGIN
+    IF TG_OP = 'UPDATE' THEN
+        IF NEW.approval_id IS DISTINCT FROM OLD.approval_id
+           OR NEW.scope_class IS DISTINCT FROM OLD.scope_class
+           OR NEW.rating IS DISTINCT FROM OLD.rating
+           OR NEW.limitation IS DISTINCT FROM OLD.limitation
+           OR NEW.maintenance IS DISTINCT FROM OLD.maintenance
+           OR NEW.management IS DISTINCT FROM OLD.management
+           OR NEW.review IS DISTINCT FROM OLD.review
+           OR NEW.in_scope_from IS DISTINCT FROM OLD.in_scope_from THEN
+            RAISE EXCEPTION 'What a line of the scope of work says is never altered once recorded'
+                USING ERRCODE = 'check_violation';
+        END IF;
+        IF OLD.removed_on IS NOT NULL AND NEW.removed_on IS DISTINCT FROM OLD.removed_on THEN
+            RAISE EXCEPTION 'A line is removed from the scope of work once'
+                USING ERRCODE = 'check_violation';
+        END IF;
+        RETURN NEW;
+    END IF;
+
+    SELECT approval.approval, approval.no_longer_held_on, approval.privileges,
+           organisation.privileges
+      INTO kind, ended, held, cao
+      FROM organisations_approval approval
+      JOIN organisations_organisation organisation ON organisation.id = approval.organisation_id
+     WHERE approval.id = NEW.approval_id;
+    IF ended IS NOT NULL THEN
+        RAISE EXCEPTION 'A line of the scope of work is added to an approval held'
+            USING ERRCODE = 'check_violation';
+    END IF;
+    IF kind = 'Part-CAMO' THEN
+        IF NOT aircraft OR NEW.maintenance IS NOT NULL
+           OR NEW.management IS NULL OR NEW.review IS NULL THEN
+            RAISE EXCEPTION 'A Part-CAMO scope of work is of aircraft, managed and reviewed'
+                USING ERRCODE = 'check_violation';
+        END IF;
+    ELSIF kind = 'Part-145' THEN
+        IF NEW.maintenance IS NULL OR NEW.management IS NOT NULL
+           OR aircraft <> (NEW.review IS NOT NULL) THEN
+            RAISE EXCEPTION 'A Part-145 scope of work is of maintenance, and review of aircraft'
+                USING ERRCODE = 'check_violation';
+        END IF;
+    ELSE
+        IF NEW.maintenance IS NULL OR aircraft <> (NEW.management IS NOT NULL)
+           OR aircraft <> (NEW.review IS NOT NULL) THEN
+            RAISE EXCEPTION 'A Part-CAO scope is of maintenance, management and review of aircraft'
+                USING ERRCODE = 'check_violation';
+        END IF;
+        IF (NEW.maintenance AND NOT 'Maintenance' = ANY(cao))
+           OR (NEW.management AND NOT 'Continuing Airworthiness Management' = ANY(cao))
+           OR (NEW.review AND NOT 'Airworthiness Review' = ANY(cao)) THEN
+            RAISE EXCEPTION 'A line of the scope of work is within the privileges held, CAO.A.095'
+                USING ERRCODE = 'check_violation';
+        END IF;
+    END IF;
+    IF kind IN ('Part-CAMO', 'Part-145') AND NEW.review
+       AND NOT 'Airworthiness Review' = ANY(held) THEN
+        RAISE EXCEPTION 'Review is within the scope only with the airworthiness review privilege'
+            USING ERRCODE = 'check_violation';
+    END IF;
+    RETURN NEW;
+END
+$$;
+
+CREATE TRIGGER scope_line_rules BEFORE INSERT OR UPDATE ON organisations_scopeline
+    FOR EACH ROW EXECUTE FUNCTION organisations_scope_line_rules();
+"""
+
+DROP_SCOPE_LINE_RULES = """
+DROP TRIGGER scope_line_rules ON organisations_scopeline;
+DROP FUNCTION organisations_scope_line_rules();
+"""

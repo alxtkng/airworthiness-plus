@@ -156,11 +156,31 @@ class Organisation(Record):
         return self.name
 
 
+class ApprovalPrivilege(models.TextChoices):
+    """A privilege of a Part-CAMO or a Part-145 held only when the approval says so (REQ-682).
+
+    CAMO.A.125(d)(3): limited tasks with subcontracted organisations "as
+    listed on the certificate"; CAMO.A.125(e) and (f): "may additionally be
+    approved"; 145.A.75(f): "if specifically approved". Every other privilege
+    of those points comes with the approval itself. The privileges of a
+    Part-CAO are on the organisation record (CAO.A.095).
+    """
+
+    LIMITED_TASKS = (
+        "Limited Continuing Airworthiness Tasks With Subcontracted Organisations",
+        "Limited Continuing Airworthiness Tasks With Subcontracted Organisations",
+    )
+    AIRWORTHINESS_REVIEW = "Airworthiness Review", "Airworthiness Review"
+    PERMIT_TO_FLY = "Permit to Fly", "Permit to Fly"
+
+
 class Approval(Record):
     """One approval an organisation holds, with its reference (REQ-200).
 
     An approval is recorded once for an organisation. One that ends is kept,
     marked with the day it ended, and may be recorded as held again.
+    ``privileges`` are those of a Part-CAMO or a Part-145 that need specific
+    approval (REQ-682); a Part-CAO's are on the organisation.
     """
 
     organisation = models.ForeignKey(
@@ -169,6 +189,12 @@ class Approval(Record):
     approval = models.CharField("Approval", max_length=20, choices=ApprovalType.choices)
     reference = models.CharField("Approval Reference", max_length=40)
     no_longer_held_on = models.DateField("No Longer Held From", null=True, blank=True)
+    privileges = ArrayField(
+        models.CharField(max_length=80, choices=ApprovalPrivilege.choices),
+        default=list,
+        db_default=models.Value([], output_field=ArrayField(models.CharField(max_length=80))),
+        blank=True,
+    )
 
     class Meta:
         ordering = ["id"]
@@ -177,6 +203,31 @@ class Approval(Record):
             models.CheckConstraint(
                 condition=Q(approval__in=ApprovalType.values) & ~Q(reference=""),
                 name="approval_is_known_and_has_its_reference",
+            ),
+            # CAMO.A.125(d)(3), (e), (f) and 145.A.75(f) (REQ-682).
+            models.CheckConstraint(
+                condition=(Q(approval=ApprovalType.PART_CAO) & Q(privileges=[]))
+                | (
+                    Q(approval=ApprovalType.PART_CAMO)
+                    & Q(
+                        privileges__contained_by=[
+                            ApprovalPrivilege.LIMITED_TASKS,
+                            ApprovalPrivilege.AIRWORTHINESS_REVIEW,
+                            ApprovalPrivilege.PERMIT_TO_FLY,
+                        ]
+                    )
+                )
+                | (
+                    Q(approval=ApprovalType.PART_145)
+                    & Q(privileges__contained_by=[ApprovalPrivilege.AIRWORTHINESS_REVIEW])
+                ),
+                name="approval_privileges_are_those_of_the_approval",
+            ),
+            # CAMO.A.125(f): permit to fly for an organisation holding (e).
+            models.CheckConstraint(
+                condition=~Q(privileges__contains=[ApprovalPrivilege.PERMIT_TO_FLY])
+                | Q(privileges__contains=[ApprovalPrivilege.AIRWORTHINESS_REVIEW]),
+                name="approval_permit_to_fly_needs_review",
             ),
         ]
 
@@ -203,3 +254,65 @@ class Approval(Record):
             cursor.execute("SELECT organisations_approval_reference_on(%s, %s)", [self.pk, day])
             result = cursor.fetchone()
         return str(result[0]) if result and result[0] is not None else None
+
+
+class ScopeClass(models.TextChoices):
+    """A class of the scope of work (REQ-683).
+
+    Appendix I to Part-CAO, points (b) to (e): aircraft, engine, component
+    and non-destructive testing ratings. Appendix II to Part-145, point (l):
+    the classes Aircraft, Engines, Components and Specialised Services,
+    whose one rating is D1 Non-Destructive Testing. A Part-CAMO's scope is
+    of aircraft alone (CAMO.A.125(c), (d)(1)).
+    """
+
+    AIRCRAFT = "Aircraft", "Aircraft"
+    ENGINES = "Engines", "Engines"
+    COMPONENTS = "Components", "Components"
+    NON_DESTRUCTIVE_TESTING = "Non-Destructive Testing", "Non-Destructive Testing"
+
+
+class ScopeLine(Record):
+    """One line of the scope of work of an approval held (REQ-683, REQ-684).
+
+    The board's table: the class, the rating, any limitation, and whether
+    maintenance, continuing airworthiness management and airworthiness
+    review are within it. Each of the three is Yes, No, or not applicable
+    (empty) for this approval and class. What a line says is never altered;
+    a line taken out of the scope is kept with the day it was removed.
+    """
+
+    organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
+    approval = models.ForeignKey(Approval, on_delete=models.PROTECT, related_name="scope_lines")
+    scope_class = models.CharField("Class", max_length=30, choices=ScopeClass.choices)
+    rating = models.CharField("Rating", max_length=200)
+    limitation = models.CharField("Limitation", max_length=300, blank=True)
+    maintenance = models.BooleanField("Maintenance", null=True, blank=True)
+    management = models.BooleanField("Management", null=True, blank=True)
+    review = models.BooleanField("Review", null=True, blank=True)
+    in_scope_from = models.DateField("In Scope From", null=True, blank=True)
+    removed_on = models.DateField("Removed From Scope", null=True, blank=True)
+
+    class Meta:
+        ordering = ["id"]
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(scope_class__in=ScopeClass.values) & ~Q(rating=""),
+                name="scope_line_has_its_class_and_rating",
+            ),
+            # Management and review are of aircraft only (REQ-683).
+            models.CheckConstraint(
+                condition=Q(scope_class=ScopeClass.AIRCRAFT)
+                | Q(management__isnull=True, review__isnull=True),
+                name="scope_line_management_and_review_are_of_aircraft",
+            ),
+            models.CheckConstraint(
+                condition=Q(removed_on__isnull=True)
+                | Q(in_scope_from__isnull=True)
+                | Q(removed_on__gte=F("in_scope_from")),
+                name="scope_line_removed_on_or_after_it_came_in",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.scope_class}, {self.rating}"

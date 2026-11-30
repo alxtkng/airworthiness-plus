@@ -337,3 +337,10 @@ Service Providers shows C07 despatched with an expected return of 28 November an
 For a fictitious custody journey, issue a before-use adapter to a named person on an issued test package with a pinned approval. Record an inspection, its single use and a return to quarantine. Attach signed clearance and reconciliation evidence to the test release. The earlier 0142 chronology and the balancing kit conditions remain sourced as recorded.
 
 The marked sample also retains the reported 0142 work claims for G-FMNO (14 May), G-BXYZ (2 August) and G-ABCD (disputed 12 September), with their sources and gaps. These entries require review before technical disposition. A report of a recheck or re-torque needs its own signed evidence and any required logbook, release or notification links.
+
+## Organisation Section
+
+Added 29 November 2026 for the Organisation half of Phase 5 (Approval and Scope, Changes, Oversight), from the boards. To be confirmed by Alex King.
+
+- Approval and Scope, first organisation: the board's five lines of the scope of work, each with no limitation and no day it came into scope recorded. Aircraft, Aeroplanes, 2,730 Kilograms Maximum Take-Off Mass or Less: Maintenance Yes, Management Yes, Review Yes. Aircraft, Sailplanes and Powered Sailplanes: No, Yes, Yes. Engines, Piston Engines, Lycoming and Continental: Yes, Not Applicable, Not Applicable. Components, C14 Landing Gear and C16 Propellers: Yes, Not Applicable, Not Applicable. The board's Engines and Components show a dash for management and review; the system writes Not Applicable.
+- Approval and Scope, second organisation (made up): Part-CAMO, Aircraft, Aeroplanes, 2,730 Kilograms Maximum Take-Off Mass or Less, Management Yes, Review No. Part-145, Aircraft, A2 Aeroplanes of 5,700 Kilograms Maximum Take-Off Mass and Below, limitation Piper PA-28 Series (Lycoming); Cessna/Reims-Cessna 172/F172 Series (Lycoming); Base, Maintenance Yes, Review No. Neither approval holds the privileges that need specific approval: Part-CAMO 3 of 6 privileges held, Part-145 5 of 6.

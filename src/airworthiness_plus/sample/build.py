@@ -43,6 +43,7 @@ from airworthiness_plus.sample import (
     suppliers,
     tools,
 )
+from airworthiness_plus.sample import organisation as organisation_sample
 from airworthiness_plus.sample.models import Added, Part
 from airworthiness_rules.intervals import Interval, Reading, TaskKind
 
@@ -655,4 +656,6 @@ def build(ours: Organisation, administrator: User) -> Staff:
     calibration.add(ours, administrator)
     stores.add_postings(ours, administrator)
     impact.add(ours, administrator)
+    # The Organisation section (Phase 5 of the canvas build).
+    organisation_sample.add(ours, administrator)
     return people
