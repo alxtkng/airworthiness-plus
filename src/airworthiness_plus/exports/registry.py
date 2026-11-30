@@ -15,7 +15,7 @@ from airworthiness_plus.acceptance.models import Problem, ProblemNote
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.aircraft import services as aircraft_services
 from airworthiness_plus.aircraft.models import Aircraft, Counter, UtilisationEntry
-from airworthiness_plus.commercial.models import Enquiry
+from airworthiness_plus.commercial.models import Enquiry, Quote, QuoteLine
 from airworthiness_plus.commercial.models import Settings as CommercialSettings
 from airworthiness_plus.components.models import Component, Installation
 from airworthiness_plus.configuration.models import Baseline, Position, Transfer, TransferItem
@@ -270,6 +270,8 @@ REGISTRY: tuple[Exported, ...] = (
     # Commercial (Phase 8): the organisation's, not an aircraft's.
     Exported(CommercialSettings, None),
     Exported(Enquiry, None),
+    Exported(Quote, None),
+    Exported(QuoteLine, None),
     Exported(SupplierEvaluation, None),
     Exported(Receipt, None),
     Exported(ReceivingCheck, None),

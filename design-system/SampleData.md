@@ -354,3 +354,13 @@ Added on 29 November 2026 for the Commercial boards (Phase 8 of the canvas build
 
 - E-2026-030 is not in the sample: its number is unused.
 - The commercial settings are the defaults: reply within 2 working days, quotes valid 30 days, payment terms 30 days, Value Added Tax at 20%, released work invoiced when the certificate is issued.
+
+| Reference | Aircraft Registration | Enquiry | Work | Sent | Valid To | Accepted | Work Order | Lines |
+|---|---|---|---|---|---|---|---|---|
+| Q-2026-023 | G-EJKL | E-2026-035 | Annual Check and Right Headset Socket | 17 November 2026 | 17 December 2026 | | | £1,280.00, £120.00, £310.00, £150.00, as the board gives them |
+| Q-2026-022 | G-FMNO | E-2026-034 | 50-Hour Check | 16 November 2026 | 16 December 2026 | 16 November 2026 | 50-Hour Check, 16 November 2026 | 50-Hour Check 4 Hours £320.00; Parts and Materials £100.00 |
+| Q-2026-021 | G-DGHI | E-2026-033 | Stabilator Trim Cable Rectification | 14 November 2026 | 14 December 2026 | 14 November 2026 | Stabilator Trim Cable Rectification, 14 November 2026 | Rectification 9 Hours £720.00; Parts and Materials £260.00 |
+| Q-2026-020 | G-ABCD | E-2026-032 | Landing Light Replacement, Engine Oil and Filter Change | 12 November 2026 | 12 December 2026 | 12 November 2026 | Landing Light Replacement, 12 November 2026 | Landing Light 1.5 Hours £120.00; Oil and Filter 1 Hour £80.00; Parts and Materials £115.00 |
+| Q-2026-019 | G-CDEF | None | 100-Hour Check and Propeller Spinner | 20 October 2026 | 19 November 2026 | 21 October 2026 | Made by the acceptance, completed 4 November 2026 with the 100-hour check | 100-Hour Check 20 Hours £1,600.00; Spinner 2 Hours £160.00; Parts and Materials £380.00 |
+
+- The lines other than Q-2026-023's, the days Q-2026-019 was sent and accepted, and its work order are made up to the board's totals.

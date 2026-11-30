@@ -1,4 +1,4 @@
-"""Enquiries and the commercial settings (REQ-620 to REQ-626).
+"""Enquiries, quotes and the commercial settings (REQ-620 to REQ-631).
 
 None of this is required by the regulation. Each number the boards give
 with no reference is a setting the organisation keeps, with the canvas value
@@ -10,10 +10,11 @@ from django.db import models
 from django.db.models import F, Q
 
 from airworthiness_plus.aircraft.models import Aircraft
-from airworthiness_plus.contracts.models import Contract
+from airworthiness_plus.contracts.models import Contract, WorkOrder
 from airworthiness_plus.customers.models import Customer
 from airworthiness_plus.history.models import Record
 from airworthiness_plus.organisations.models import Organisation
+from airworthiness_rules.money import MOST_PENCE
 
 # The bounds of each setting. Ours, held by the form, the service and the database.
 REPLY_DAYS = (1, 20)
@@ -142,3 +143,100 @@ class Enquiry(Record):
     def reference(self) -> str:
         """Return the reference as the Enquiries board writes it: E-2026-036."""
         return f"E-{self.year}-{self.number:03d}"
+
+
+class Quote(Record):
+    """A priced quote for work on one aircraft of the records (REQ-627).
+
+    The reference is Q-, the year it was sent and its number in that year.
+    It is valid for the organisation's quote validity from the day it was
+    sent, worked out when it is recorded and kept. The customer is the
+    aircraft's owner, and their name and the registration are kept as they
+    stood, written by the database. What it says and its lines are never
+    altered. Accepting it makes the written work order agreed before work
+    starts (CAO.A.055(b)); accepting and declining are each recorded once.
+    """
+
+    organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
+    year = models.PositiveSmallIntegerField()
+    number = models.PositiveIntegerField()
+    enquiry = models.ForeignKey(
+        Enquiry, on_delete=models.PROTECT, null=True, blank=True, related_name="quotes"
+    )
+    aircraft = models.ForeignKey(Aircraft, on_delete=models.PROTECT, related_name="quotes")
+    # As they stood when the quote was recorded, written by the database.
+    customer = models.ForeignKey(
+        Customer, on_delete=models.PROTECT, null=True, blank=True, related_name="quotes"
+    )
+    customer_name = models.CharField(max_length=200, blank=True)
+    registration = models.CharField(max_length=10, blank=True)
+    work = models.CharField("Work", max_length=200)
+    sent_on = models.DateField("Sent")
+    valid_to = models.DateField("Valid To")
+
+    accepted_on = models.DateField("Accepted", null=True, blank=True)
+    work_order = models.OneToOneField(
+        WorkOrder, on_delete=models.PROTECT, null=True, blank=True, related_name="quote"
+    )
+    declined_on = models.DateField("Declined", null=True, blank=True)
+
+    class Meta:
+        ordering = ["-year", "-number"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["organisation", "year", "number"], name="quote_number_once_a_year"
+            ),
+            models.CheckConstraint(
+                condition=~Q(work="")
+                & Q(number__gte=1, number__lte=999_999)
+                & Q(valid_to__gte=F("sent_on")),
+                name="quote_says_its_work_and_validity",
+            ),
+            models.CheckConstraint(
+                condition=Q(accepted_on__isnull=True, work_order__isnull=True)
+                | Q(
+                    accepted_on__isnull=False,
+                    work_order__isnull=False,
+                    accepted_on__gte=F("sent_on"),
+                    accepted_on__lte=F("valid_to"),
+                ),
+                name="quote_accepted_within_its_validity_with_its_order",
+            ),
+            models.CheckConstraint(
+                condition=Q(declined_on__isnull=True)
+                | Q(accepted_on__isnull=True, declined_on__gte=F("sent_on")),
+                name="quote_declined_once_and_not_accepted",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.reference
+
+    @property
+    def reference(self) -> str:
+        """Return the reference as the Quotes board writes it: Q-2026-023."""
+        return f"Q-{self.year}-{self.number:03d}"
+
+
+class QuoteLine(Record):
+    """One priced line of a quote, its amount in whole pence (REQ-627, REQ-631)."""
+
+    organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
+    quote = models.ForeignKey(Quote, on_delete=models.PROTECT, related_name="lines")
+    position = models.PositiveSmallIntegerField()
+    description = models.CharField("Line", max_length=200)
+    basis = models.CharField("Basis", max_length=200, blank=True)
+    quantity = models.CharField("Quantity", max_length=40, blank=True)
+    amount = models.BigIntegerField("Amount")
+
+    class Meta:
+        ordering = ["position"]
+        constraints = [
+            models.UniqueConstraint(fields=["quote", "position"], name="quote_line_once"),
+            models.CheckConstraint(
+                condition=~Q(description="")
+                & Q(position__gte=1)
+                & Q(amount__gte=0, amount__lte=MOST_PENCE),
+                name="quote_line_says_what_and_how_much",
+            ),
+        ]

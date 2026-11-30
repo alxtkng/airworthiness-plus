@@ -9,11 +9,14 @@ from airworthiness_plus.commercial.models import (
     REPLY_DAYS,
     TERMS_DAYS,
     VALID_DAYS,
+    Enquiry,
     Outcome,
     Source,
 )
-from airworthiness_plus.contracts.models import Contract
+from airworthiness_plus.commercial.quotes import MOST_LINES, Line
+from airworthiness_plus.contracts.models import Contract, WorkOrder
 from airworthiness_plus.customers.models import Customer
+from airworthiness_plus.interface.formatting import long_date
 from airworthiness_plus.interface.forms import Form
 from airworthiness_rules import money
 
@@ -132,4 +135,104 @@ class CloseEnquiryForm(Form):
         contracts = Contract.objects.all()
         if aircraft is not None:
             contracts = contracts.filter(aircraft=aircraft)
-        self.fields["contract"].queryset = contracts  # type: ignore[attr-defined]
+        field = self.fields["contract"]
+        field.queryset = contracts  # type: ignore[attr-defined]
+        field.label_from_instance = lambda contract: (  # type: ignore[attr-defined]
+            f"{contract.registration}, Signed {long_date(contract.signed_on)}"
+        )
+
+
+class QuoteForm(Form):
+    """Write a priced quote for work on an aircraft of the records (REQ-627).
+
+    Up to 6 lines, each with what it is, its basis, its quantity and its
+    amount in pounds. A line left with no description is not a line.
+    """
+
+    aircraft = forms.ModelChoiceField(
+        label="Aircraft Registration", queryset=Aircraft.objects.none()
+    )
+    enquiry = forms.ModelChoiceField(
+        label="Enquiry", queryset=Enquiry.objects.none(), required=False, empty_label="None"
+    )
+    work = forms.CharField(label="Work", max_length=200)
+    sent_on = forms.DateField(label="Sent")
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self.fields["aircraft"].queryset = Aircraft.objects.all()  # type: ignore[attr-defined]
+        self.fields["enquiry"].queryset = Enquiry.objects.filter(  # type: ignore[attr-defined]
+            closed_on__isnull=True
+        )
+
+    def clean(self) -> dict[str, Any]:
+        cleaned = super().clean() or {}
+        lines = []
+        for number in range(1, MOST_LINES + 1):
+            description = (cleaned.get(f"line_{number}_description") or "").strip()
+            amount = cleaned.get(f"line_{number}_amount")
+            basis = cleaned.get(f"line_{number}_basis") or ""
+            quantity = cleaned.get(f"line_{number}_quantity") or ""
+            if not description:
+                if amount is not None or basis.strip() or quantity.strip():
+                    self.add_error(f"line_{number}_description", "Say What This Line Is")
+                continue
+            if amount is None:
+                self.add_error(f"line_{number}_amount", "Give the Amount of This Line")
+                continue
+            lines.append(Line(description, amount, basis, quantity))
+        if not lines and not self.errors:
+            self.add_error("line_1_description", "A Quote Has at Least One Line")
+        cleaned["lines"] = lines
+        return cleaned
+
+    def values(self) -> dict[str, Any]:
+        """Return what the service takes: the quote and its lines."""
+        return {
+            key: self.cleaned_data[key]
+            for key in ("aircraft", "enquiry", "work", "sent_on", "lines")
+        }
+
+
+for _number in range(1, MOST_LINES + 1):
+    QuoteForm.base_fields[f"line_{_number}_description"] = forms.CharField(
+        label=f"Line {_number}", max_length=200, required=False
+    )
+    QuoteForm.base_fields[f"line_{_number}_basis"] = forms.CharField(
+        label=f"Line {_number}, Basis", max_length=200, required=False
+    )
+    QuoteForm.base_fields[f"line_{_number}_quantity"] = forms.CharField(
+        label=f"Line {_number}, Quantity", max_length=40, required=False
+    )
+    QuoteForm.base_fields[f"line_{_number}_amount"] = AmountField(
+        label=f"Line {_number}, Amount in Pounds", required=False
+    )
+
+
+class AcceptQuoteForm(Form):
+    """Record that the customer accepted a quote (REQ-629)."""
+
+    accepted_on = forms.DateField(label="Accepted")
+    work_order = forms.ModelChoiceField(
+        label="Work Order Already Recorded",
+        queryset=WorkOrder.objects.none(),
+        required=False,
+        empty_label="None, Make the Work Order From the Quote",
+    )
+
+    def __init__(self, *args: Any, aircraft: Aircraft | None = None, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        orders = WorkOrder.objects.filter(closed_on__isnull=True, quote__isnull=True)
+        if aircraft is not None:
+            orders = orders.filter(aircraft=aircraft)
+        field = self.fields["work_order"]
+        field.queryset = orders  # type: ignore[attr-defined]
+        field.label_from_instance = lambda order: (  # type: ignore[attr-defined]
+            f"{order.work}, Agreed {long_date(order.agreed_on)}"
+        )
+
+
+class DeclineQuoteForm(Form):
+    """Record that the customer declined a quote (REQ-628)."""
+
+    declined_on = forms.DateField(label="Declined")

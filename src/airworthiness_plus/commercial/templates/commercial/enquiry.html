@@ -18,6 +18,10 @@
 <dt>Closed</dt><dd>{{ enquiry.closed_on|long_date }}</dd>
 {% if enquiry.reason %}<dt>Reason</dt><dd>{{ enquiry.reason }}</dd>{% endif %}{% endif %}
 </dl>
+<h2>Quotes for {{ enquiry.reference }}</h2>
+{% if quotes %}<ul>{% for one in quotes %}<li><a href="{% url 'quote' one.quote.id %}">{{ one.quote.reference }}</a>, {{ one.total_text }}, {{ one.status }}</li>{% endfor %}</ul>{% else %}<p>No Quotes Written</p>{% endif %}
+{% if may_quote and not enquiry.closed_on %}<p><a href="{% url 'write_quote' %}?enquiry={{ enquiry.id }}">Write a Quote for {{ enquiry.reference }}</a></p>{% endif %}
+{% if enquiry.closed_on %}{% for error in close_form.non_field_errors %}<p role="alert">{{ error }}</p>{% endfor %}{% endif %}
 {% if may_record and not enquiry.closed_on %}
 {% if not enquiry.replied_on or reply_form.errors %}
 <h2>Record the Reply</h2>

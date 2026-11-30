@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Quotes{% endblock %}
+{% block content %}
+<h1 class="visually-hidden">Quotes</h1>
+{% if may_quote %}<p><a href="{% url 'write_quote' %}">Write a Quote</a></p>{% endif %}
+<h2>Quotes</h2>
+<p>An Accepted Quote Becomes the Written Work Order, Agreed Before Work Starts, CAO.A.055(b)</p>
+{% if lines %}
+<table>
+<thead>
+<tr><th scope="col">Reference</th><th scope="col">Customer</th><th scope="col">Aircraft Registration</th><th scope="col">Work</th><th scope="col">Total</th><th scope="col">Valid To</th><th scope="col">Status</th><th scope="col" data-detail>Detail</th><th scope="col" data-detail>Enquiry</th></tr>
+</thead>
+<tbody>
+{% for line in lines %}
+<tr>
+<td><a href="{% url 'quote' line.quote.id %}">{{ line.quote.reference }}</a></td>
+<td>{{ line.quote.customer_name }}</td>
+<td>{{ line.quote.registration }}</td>
+<td>{{ line.quote.work }}</td>
+<td>{{ line.total_text }}</td>
+<td>{{ line.quote.valid_to|long_date }}</td>
+<td>{{ line.status }}</td>
+<td>{{ line.note }}</td>
+<td>{% if line.quote.enquiry_id %}<a href="{% url 'enquiry' line.quote.enquiry_id %}">{{ line.quote.enquiry.reference }}</a>{% else %}None{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p>No Quotes Recorded</p>
+{% endif %}
+<p>Quotes Are Valid for {{ settings.quote_valid_days }} Day{{ settings.quote_valid_days|pluralize }}, the Organisation’s Setting. Totals Exclude Value Added Tax</p>
+{% endblock %}

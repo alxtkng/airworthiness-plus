@@ -13,11 +13,15 @@ from django.db import transaction
 
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.aircraft.models import Aircraft
-from airworthiness_plus.commercial import services
-from airworthiness_plus.commercial.models import Enquiry, Outcome, Source
-from airworthiness_plus.contracts.models import Contract
+from airworthiness_plus.commercial import quotes, services
+from airworthiness_plus.commercial.models import Enquiry, Outcome, Quote, Source
+from airworthiness_plus.commercial.quotes import Line
+from airworthiness_plus.contracts import services as contract_services
+from airworthiness_plus.contracts.models import Contract, WorkOrder
+from airworthiness_plus.contracts.models import Outcome as OrderOutcome
 from airworthiness_plus.history.session import working_for
 from airworthiness_plus.organisations.models import Organisation
+from airworthiness_plus.programme.models import WorkDone
 
 # Reference number, from, registration, asked for, detail, received, source,
 # replied. The registrations of the sample fleet are given as aircraft of the
@@ -109,6 +113,106 @@ def add_enquiries(organisation: Organisation, actor: User) -> int:
         return added
 
 
+# Number, registration, enquiry, work, sent, accepted, the work order already
+# recorded under Contracts, and the lines. The lines of Q-2026-023 are the
+# board's; those of the others are made up to the board's totals.
+QUOTES: tuple[tuple[int, str, int | None, str, date, date | None, str, tuple[Line, ...]], ...] = (
+    (19, "G-CDEF", None, "100-Hour Check and Propeller Spinner", date(2026, 10, 20),
+     date(2026, 10, 21), "", (
+        Line("100-Hour Check, Robin DR 400 series (Lycoming)", 160_000,
+             "Maintenance Programme", "20 Hours"),
+        Line("Propeller Spinner Replacement", 16_000, "Owner Request", "2 Hours"),
+        Line("Parts and Materials", 38_000, "From Stores or [Parts Distributor]", "Estimate"),
+     )),
+    (20, "G-ABCD", 32, "Landing Light Replacement, Engine Oil and Filter Change",
+     date(2026, 11, 12), date(2026, 11, 12), "Landing Light Replacement", (
+        Line("Landing Light Replacement", 12_000, "Deferred Defect", "1.5 Hours"),
+        Line("Engine Oil and Filter Change", 8_000, "Owner Request", "1 Hour"),
+        Line("Parts and Materials", 11_500, "From Stores or [Parts Distributor]", "Estimate"),
+     )),
+    (21, "G-DGHI", 33, "Stabilator Trim Cable Rectification", date(2026, 11, 14),
+     date(2026, 11, 14), "Stabilator Trim Cable Rectification", (
+        Line("Stabilator Trim Cable Rectification", 72_000, "Defect, Aircraft Grounded",
+             "9 Hours"),
+        Line("Parts and Materials", 26_000, "From Stores or [Parts Distributor]", "Estimate"),
+     )),
+    (22, "G-FMNO", 34, "50-Hour Check", date(2026, 11, 16), date(2026, 11, 16),
+     "50-Hour Check", (
+        Line("50-Hour Check, Grob G115/120 Series (Lycoming)", 32_000,
+             "Maintenance Programme", "4 Hours"),
+        Line("Parts and Materials", 10_000, "From Stores or [Parts Distributor]", "Estimate"),
+     )),
+    (23, "G-EJKL", 35, "Annual Check and Right Headset Socket", date(2026, 11, 17), None, "", (
+        Line("Annual Check, Cessna/Reims-Cessna 152/F152 Series (Lycoming)", 128_000,
+             "Maintenance Programme, Owner Declared, Issue 1", "16 Hours"),
+        Line("Right Headset Socket Replacement", 12_000,
+             "Deferred Defect, Limit 12 December 2026", "1.5 Hours"),
+        Line("Parts and Materials", 31_000, "From Stores or [Parts Distributor]", "Estimate"),
+        Line("Airworthiness Review Support", 15_000, "Physical Survey With the Check",
+             "1.5 Hours"),
+     )),
+)  # fmt: skip
+
+
+def add_quotes(organisation: Organisation, actor: User) -> int:
+    """Add the quotes of the Quotes board once (REQ-627 to REQ-629).
+
+    The accepted quotes of G-ABCD, G-DGHI and G-FMNO are the written orders
+    of the work orders already recorded under Contracts. Q-2026-019 makes
+    its own, which is completed with the 100-hour check on 4 November 2026.
+    E-2026-032 and E-2026-033 are then closed as accepted.
+    """
+    with working_for(organisation.id, actor.id), transaction.atomic():
+        organisation = Organisation.objects.select_for_update().get(pk=organisation.pk)
+        if Quote.objects.exists():
+            return 0
+        added = 0
+        for (
+            number,
+            registration,
+            enquiry_number,
+            work,
+            sent_on,
+            accepted_on,
+            order,
+            lines,
+        ) in QUOTES:
+            aircraft = _aircraft(registration)
+            if aircraft is None:
+                continue
+            enquiry = (
+                Enquiry.objects.filter(number=enquiry_number).first() if enquiry_number else None
+            )
+            quote = quotes.write_quote(
+                aircraft,
+                number=number,
+                enquiry=enquiry,
+                work=work,
+                sent_on=sent_on,
+                lines=list(lines),
+            )
+            added += 1
+            if accepted_on is None:
+                continue
+            existing = WorkOrder.objects.filter(
+                aircraft=aircraft, work=order, closed_on__isnull=True
+            ).first()
+            quote = quotes.accept_quote(quote, accepted_on=accepted_on, work_order=existing)
+            if number == 19 and quote.work_order is not None:
+                done = WorkDone.objects.filter(aircraft=aircraft, description="100-Hour Check")
+                contract_services.close_work_order(
+                    quote.work_order,
+                    closed_on=date(2026, 11, 4),
+                    outcome=OrderOutcome.COMPLETED,
+                    work_done=done.first(),
+                )
+        for enquiry_number, closed_on in ((32, date(2026, 11, 12)), (33, date(2026, 11, 14))):
+            enquiry = Enquiry.objects.filter(number=enquiry_number, closed_on__isnull=True).first()
+            if enquiry is not None and services.has_accepted_quote(enquiry):
+                services.close_enquiry(enquiry, outcome=Outcome.ACCEPTED, closed_on=closed_on)
+        return added
+
+
 def add(organisation: Organisation, actor: User) -> int:
     """Add every part of the Commercial sample that is not there yet."""
-    return add_enquiries(organisation, actor)
+    return add_enquiries(organisation, actor) + add_quotes(organisation, actor)
