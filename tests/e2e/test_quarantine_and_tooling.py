@@ -2,7 +2,7 @@
 
 from playwright.sync_api import Browser, expect
 
-from tests.e2e.browser import definition, open_row_action, save, signed_in
+from tests.e2e.browser import definition, reveal, save, signed_in
 from tests.e2e.conftest import Account
 
 
@@ -18,14 +18,15 @@ def test_quarantine_item_is_decided_and_done_by_the_named_person(
             page,
             "Name the Person",
             {
-                "person": "Chris Moore",
+                "person": "Sam Patel",
                 "duty": "Decision on Unserviceable Components",
                 "starts_on": "2026-01-01",
                 "procedure": "Exposition C.3",
                 "evidence": "Test Appointment",
             },
-            "Decision on Unserviceable Components",
+            "Quarantine and Scrap",
         )
+        expect(page).to_have_url(live_site + "/stores/quarantine/")
         page.get_by_role("link", name="Quarantine an Item", exact=True).click()
         save(
             page,
@@ -49,7 +50,7 @@ def test_quarantine_item_is_decided_and_done_by_the_named_person(
             {
                 "decision": "Maintain",
                 "decided_on": "2026-11-10",
-                "decided_by": "Chris Moore",
+                "decided_by": "Sam Patel",
                 "basis": "Inspection and CAA Form 1",
             },
             "Awaiting Despatch",
@@ -69,7 +70,12 @@ def test_quarantine_item_is_decided_and_done_by_the_named_person(
         assert definition(page, "Status") == "Despatched for Maintenance"
         expect(page.get_by_role("link", name="Record a Decision")).to_have_count(0)
         page.goto("/stores/quarantine/")
-        open_row_action(page, "Decision on Unserviceable Components", "End This Responsibility")
+        appointment = page.get_by_role("row").filter(
+            has_text="Decision on Unserviceable Components"
+        )
+        reveal(appointment.filter(has_text="Sam Patel")).get_by_role(
+            "link", name="End This Responsibility"
+        ).click()
         save(
             page,
             "Record the Last Day",
