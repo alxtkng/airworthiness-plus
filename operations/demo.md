@@ -249,3 +249,7 @@ For a fictitious custody and release journey, issue a test work package and sele
 ### Enquiries
 
 Sign in as Planning and Records and open **Commercial → Enquiries and Quotes**. E-2026-036, from a prospective customer through the Marketplace, is **To Answer** with Reply by 19 November 2026: received on Tuesday 17 November, answered within the organisation's 2 working days. Expand it to see Not Yet a Customer and Wooden Structure. Under **Closed, Last 90 Days**, E-2026-031 ended with the G-HKLM contract signed on 9 November, and E-2026-029 was declined as outside the scope of approval. Use **Record an Enquiry** for a fictitious enquiry, then record its reply and close it. As the Administrator, open **Settings → Commercial Settings** to see the reply days, quote validity, payment terms, Value Added Tax rate and invoicing on release, each the organisation's own setting.
+
+### Quotes
+
+Open the **Quotes** tab. Q-2026-023 for G-EJKL, £1,860.00, is Awaiting Acceptance and valid to 17 December 2026, the organisation's 30 days from 17 November; open it to see its four lines and the total excluding Value Added Tax. The accepted quotes for G-FMNO, G-DGHI and G-ABCD show the work order each became, and Q-2026-019 the order for G-CDEF's 100-hour check. As Planning and Records, record acceptance of Q-2026-023: the work order appears under **Contracts**, ordered by the owner that day. Back on **Enquiries**, E-2026-035 is now Accepted. Use **Write a Quote** from a fictitious enquiry to price a job line by line.

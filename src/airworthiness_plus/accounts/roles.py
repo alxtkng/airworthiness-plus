@@ -82,6 +82,7 @@ class Action(Enum):
     IMPORT_RECORDS = "Import Records"
     CHECK_IMPORTED_RECORDS = "Check Imported Records"
     RECORD_ENQUIRY = "Record Enquiry"
+    RECORD_QUOTE = "Record Quote"
 
 
 _ADMINISTRATOR = Role.ADMINISTRATOR
@@ -142,6 +143,7 @@ MATRIX: dict[Action, frozenset[Role]] = {
     Action.IMPORT_RECORDS: frozenset({_MANAGER}),
     Action.CHECK_IMPORTED_RECORDS: frozenset({_MANAGER, _REVIEW, _RECORDS}),
     Action.RECORD_ENQUIRY: frozenset({_MANAGER, _RECORDS}),
+    Action.RECORD_QUOTE: frozenset({_MANAGER, _RECORDS}),
 }
 
 

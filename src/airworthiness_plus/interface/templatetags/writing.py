@@ -65,3 +65,11 @@ def stock_quantity(value: object) -> str:
     if "." in text:
         text = text.rstrip("0").rstrip(".")
     return text or "0"
+
+
+@register.filter
+def pounds(value: object) -> str:
+    """Write whole pence as £1,860.00, or nothing if there are none (Phase 8, REQ-631)."""
+    from airworthiness_rules.money import pounds as written
+
+    return written(value) if isinstance(value, int) and not isinstance(value, bool) else ""

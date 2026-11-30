@@ -19,6 +19,7 @@ from airworthiness_plus.commercial.models import (
     VALID_DAYS,
     Enquiry,
     Outcome,
+    Quote,
     Settings,
     Source,
 )
@@ -97,7 +98,10 @@ def reply_by(organisation: Organisation, received_on: date) -> date:
     return rules.add_working_days(received_on, count, holidays(received_on))
 
 
-def _next_number(model: type[Enquiry], organisation: Organisation, year: int) -> int:
+Numbered = type[Enquiry] | type[Quote]
+
+
+def _next_number(model: Numbered, organisation: Organisation, year: int) -> int:
     last = (
         model.objects.filter(organisation=organisation, year=year)
         .order_by("-number")
@@ -107,9 +111,7 @@ def _next_number(model: type[Enquiry], organisation: Organisation, year: int) ->
     return (last or 0) + 1
 
 
-def _numbered(
-    model: type[Enquiry], organisation: Organisation, year: int, number: int | None
-) -> int:
+def numbered(model: Numbered, organisation: Organisation, year: int, number: int | None) -> int:
     """Return the next number of the year, or ``number`` if it is above every one used.
 
     A number is never used twice and never goes back, so a reference once
@@ -174,7 +176,7 @@ def record_enquiry(
     enquiry = Enquiry.objects.create(
         organisation=organisation,
         year=year,
-        number=_numbered(Enquiry, organisation, year, number),
+        number=numbered(Enquiry, organisation, year, number),
         customer=customer,
         name=name,
         aircraft=aircraft,
@@ -206,12 +208,8 @@ def record_reply(enquiry: Enquiry, replied_on: date) -> Enquiry:
 
 
 def has_accepted_quote(enquiry: Enquiry) -> bool:
-    """Return whether a quote written for the enquiry has been accepted.
-
-    Quotes are built after enquiries; until there are any, none is.
-    """
-    accepted = getattr(enquiry, "quotes", None)
-    return accepted is not None and accepted.filter(accepted_on__isnull=False).exists()
+    """Return whether a quote written for the enquiry has been accepted."""
+    return enquiry.quotes.filter(accepted_on__isnull=False).exists()
 
 
 @transaction.atomic
@@ -280,8 +278,8 @@ class EnquiryLine:
         enquiry = self.enquiry
         if enquiry.closed_on is not None:
             return str(enquiry.outcome)
-        quotes = list(getattr(enquiry, "quotes", Enquiry.objects.none()).all())
-        if any(getattr(quote, "accepted_on", None) for quote in quotes):
+        quotes = list(enquiry.quotes.all())
+        if any(quote.accepted_on for quote in quotes):
             return "Accepted"
         if quotes:
             return "Quoted"
@@ -304,11 +302,7 @@ class EnquiryLine:
         if enquiry.outcome == Outcome.CONTRACT_SIGNED and enquiry.contract is not None:
             return f"Contract Signed {_long(enquiry.contract.signed_on)}"
         if enquiry.outcome == Outcome.ACCEPTED:
-            accepted = [
-                quote.reference
-                for quote in getattr(enquiry, "quotes", Enquiry.objects.none()).all()
-                if getattr(quote, "accepted_on", None)
-            ]
+            accepted = [quote.reference for quote in enquiry.quotes.all() if quote.accepted_on]
             return ", ".join(["Accepted", *accepted])
         return str(enquiry.outcome)
 
@@ -327,16 +321,18 @@ def open_enquiries(today: date) -> list[EnquiryLine]:
     """Return every enquiry not yet closed, the newest first (REQ-625)."""
     return [
         EnquiryLine(enquiry, today)
-        for enquiry in Enquiry.objects.filter(closed_on__isnull=True).select_related(
-            "customer", "aircraft"
-        )
+        for enquiry in Enquiry.objects.filter(closed_on__isnull=True)
+        .select_related("customer", "aircraft")
+        .prefetch_related("quotes")
     ]
 
 
 def closed_enquiries(today: date, *, every: bool = False) -> list[EnquiryLine]:
     """Return the enquiries closed in the last 90 days, or every one closed (REQ-625)."""
-    found = Enquiry.objects.filter(closed_on__isnull=False).select_related(
-        "customer", "aircraft", "contract"
+    found = (
+        Enquiry.objects.filter(closed_on__isnull=False)
+        .select_related("customer", "aircraft", "contract")
+        .prefetch_related("quotes")
     )
     if not every:
         found = found.filter(closed_on__gt=rules.add_days(today, -CLOSED_SHOWN_DAYS))

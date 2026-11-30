@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}{{ quote.reference }}{% endblock %}
+{% block content %}
+<h1>{{ quote.reference }}</h1>
+<p>Quote</p>
+<dl>
+<dt>Customer</dt><dd>{% if quote.customer_id %}<a href="{% url 'customer' quote.customer_id %}">{{ quote.customer_name }}</a>{% else %}{{ quote.customer_name }}{% endif %}</dd>
+<dt>Aircraft Registration</dt><dd><a href="{% url 'aircraft' quote.aircraft_id %}">{{ quote.registration }}</a></dd>
+<dt>Work</dt><dd>{{ quote.work }}</dd>
+<dt>Enquiry</dt><dd>{% if quote.enquiry_id %}<a href="{% url 'enquiry' quote.enquiry_id %}">{{ quote.enquiry.reference }}</a>{% else %}None{% endif %}</dd>
+<dt>Sent</dt><dd>{{ quote.sent_on|long_date }}</dd>
+<dt>Valid To</dt><dd>{{ quote.valid_to|long_date }}</dd>
+<dt>Status</dt><dd>{{ line.status }}</dd>
+<dt>Detail</dt><dd>{{ line.note }}</dd>
+{% if quote.work_order_id %}<dt>Work Order</dt><dd><a href="{% url 'contracts' %}#order-{{ quote.work_order_id }}">{{ quote.work_order.work }}</a></dd>{% endif %}
+</dl>
+<h2>{{ quote.reference }} Lines</h2>
+<p>Total {{ line.total_text }}, Excluding Value Added Tax</p>
+<table>
+<thead>
+<tr><th scope="col">Line</th><th scope="col">Basis</th><th scope="col">Quantity</th><th scope="col">Amount</th></tr>
+</thead>
+<tbody>
+{% for one in quote.lines.all %}
+<tr>
+<td>{{ one.description }}</td>
+<td>{{ one.basis }}</td>
+<td>{{ one.quantity }}</td>
+<td>{{ one.amount|pounds }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% if quote.accepted_on or quote.declined_on %}{% for error in accept_form.non_field_errors %}<p role="alert">{{ error }}</p>{% endfor %}{% for error in decline_form.non_field_errors %}<p role="alert">{{ error }}</p>{% endfor %}{% endif %}
+{% if may_quote and not quote.accepted_on and not quote.declined_on %}
+<h2>Record Acceptance</h2>
+<form method="post" action="{% url 'accept_quote' quote.id %}">
+{% csrf_token %}
+{% error_summary accept_form %}{% if accept_form.non_field_errors %}<p role="alert">{{ accept_form.non_field_errors|join:", " }}</p>{% endif %}
+{% for field in accept_form %}<p>{{ field.label_tag }}<br>{{ field }}{% if field.errors %} <span class="field-error" id="{{ field.auto_id }}_error"><span class="visually-hidden">Error, </span>{{ field.errors|join:", " }}</span>{% endif %}</p>
+{% endfor %}<p><button type="submit">Record Acceptance</button></p>
+</form>
+<h2>Record That It Was Declined</h2>
+<form method="post" action="{% url 'decline_quote' quote.id %}">
+{% csrf_token %}
+{% error_summary decline_form %}{% if decline_form.non_field_errors %}<p role="alert">{{ decline_form.non_field_errors|join:", " }}</p>{% endif %}
+{% for field in decline_form %}<p>{{ field.label_tag }}<br>{{ field }}{% if field.errors %} <span class="field-error" id="{{ field.auto_id }}_error"><span class="visually-hidden">Error, </span>{{ field.errors|join:", " }}</span>{% endif %}</p>
+{% endfor %}<p><button type="submit">Record Declined</button></p>
+</form>
+{% endif %}
+{% endblock %}

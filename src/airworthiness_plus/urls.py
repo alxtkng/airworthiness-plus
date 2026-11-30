@@ -375,6 +375,11 @@ urlpatterns: list[URLPattern | URLResolver] = [
     path("enquiries/<uuid:enquiry_id>/", commercial.enquiry_page, name="enquiry"),
     path("enquiries/<uuid:enquiry_id>/reply/", commercial.reply_enquiry, name="reply_enquiry"),
     path("enquiries/<uuid:enquiry_id>/close/", commercial.close_enquiry, name="close_enquiry"),
+    path("quotes/", commercial.quotes_page, name="quotes"),
+    path("quotes/write/", commercial.write_quote, name="write_quote"),
+    path("quotes/<uuid:quote_id>/", commercial.quote_page, name="quote"),
+    path("quotes/<uuid:quote_id>/accept/", commercial.accept_quote, name="accept_quote"),
+    path("quotes/<uuid:quote_id>/decline/", commercial.decline_quote, name="decline_quote"),
     path("settings/commercial/", commercial.commercial_settings, name="commercial_settings"),
     path(
         "settings/commercial/change/",

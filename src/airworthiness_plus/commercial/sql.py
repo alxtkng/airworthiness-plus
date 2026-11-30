@@ -57,3 +57,72 @@ DROP_ENQUIRY_RULES = """
 DROP TRIGGER enquiry_rules ON commercial_enquiry;
 DROP FUNCTION commercial_enquiry_rules();
 """
+
+CREATE_QUOTE_RULES = """
+CREATE FUNCTION commercial_quote_rules() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+        SELECT aircraft.registration, aircraft.customer_id, customer.name
+          INTO NEW.registration, NEW.customer_id, NEW.customer_name
+          FROM aircraft_aircraft aircraft
+          JOIN customers_customer customer ON customer.id = aircraft.customer_id
+         WHERE aircraft.id = NEW.aircraft_id;
+        NEW.registration := COALESCE(NEW.registration, '');
+        NEW.customer_name := COALESCE(NEW.customer_name, '');
+        RETURN NEW;
+    END IF;
+
+    IF NEW.year IS DISTINCT FROM OLD.year
+       OR NEW.number IS DISTINCT FROM OLD.number
+       OR NEW.enquiry_id IS DISTINCT FROM OLD.enquiry_id
+       OR NEW.aircraft_id IS DISTINCT FROM OLD.aircraft_id
+       OR NEW.customer_id IS DISTINCT FROM OLD.customer_id
+       OR NEW.customer_name IS DISTINCT FROM OLD.customer_name
+       OR NEW.registration IS DISTINCT FROM OLD.registration
+       OR NEW.work IS DISTINCT FROM OLD.work
+       OR NEW.sent_on IS DISTINCT FROM OLD.sent_on
+       OR NEW.valid_to IS DISTINCT FROM OLD.valid_to THEN
+        RAISE EXCEPTION 'What a quote says is never altered once recorded'
+            USING ERRCODE = 'check_violation';
+    END IF;
+    IF OLD.accepted_on IS NOT NULL OR OLD.declined_on IS NOT NULL THEN
+        RAISE EXCEPTION 'A quote is accepted or declined once'
+            USING ERRCODE = 'check_violation';
+    END IF;
+    RETURN NEW;
+END
+$$;
+
+CREATE TRIGGER quote_rules BEFORE INSERT OR UPDATE ON commercial_quote
+    FOR EACH ROW EXECUTE FUNCTION commercial_quote_rules();
+
+CREATE FUNCTION commercial_quoteline_rules() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+    IF TG_OP = 'UPDATE' THEN
+        RAISE EXCEPTION 'A line of a quote is never altered once recorded'
+            USING ERRCODE = 'check_violation';
+    END IF;
+    IF EXISTS (
+        SELECT 1 FROM commercial_quote
+         WHERE id = NEW.quote_id
+           AND (accepted_on IS NOT NULL OR declined_on IS NOT NULL)
+    ) THEN
+        RAISE EXCEPTION 'No line is added to a quote accepted or declined'
+            USING ERRCODE = 'check_violation';
+    END IF;
+    RETURN NEW;
+END
+$$;
+
+CREATE TRIGGER quoteline_rules BEFORE INSERT OR UPDATE ON commercial_quoteline
+    FOR EACH ROW EXECUTE FUNCTION commercial_quoteline_rules();
+"""
+
+DROP_QUOTE_RULES = """
+DROP TRIGGER quoteline_rules ON commercial_quoteline;
+DROP FUNCTION commercial_quoteline_rules();
+DROP TRIGGER quote_rules ON commercial_quote;
+DROP FUNCTION commercial_quote_rules();
+"""

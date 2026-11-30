@@ -1,4 +1,4 @@
-"""Pages for enquiries and the commercial settings (REQ-620 to REQ-626).
+"""Pages for enquiries, quotes and the commercial settings (REQ-620 to REQ-631).
 
 Every view names the action it takes, and the role matrix is checked on
 the server before it runs (REQ-006). A record of another organisation is
@@ -18,14 +18,18 @@ from airworthiness_plus.accounts.models import User
 from airworthiness_plus.accounts.permissions import requires
 from airworthiness_plus.accounts.roles import Action
 from airworthiness_plus.aircraft import services as aircraft_services
-from airworthiness_plus.commercial import services
+from airworthiness_plus.commercial import quotes, services
 from airworthiness_plus.commercial.forms import (
+    AcceptQuoteForm,
     CloseEnquiryForm,
+    DeclineQuoteForm,
     EnquiryForm,
+    QuoteForm,
     ReplyForm,
     SettingsForm,
 )
-from airworthiness_plus.commercial.models import Enquiry
+from airworthiness_plus.commercial.models import Enquiry, Quote
+from airworthiness_plus.contracts import services as contract_services
 from airworthiness_plus.interface.forms import Form
 
 
@@ -138,6 +142,11 @@ def _enquiry_page(
             "line": services.EnquiryLine(enquiry, aircraft_services.today()),
             "enquiry": enquiry,
             "may_record": may,
+            "may_quote": _user(request).may(Action.RECORD_QUOTE),
+            "quotes": [
+                quotes.QuoteSummary(quote, aircraft_services.today())
+                for quote in enquiry.quotes.all()
+            ],
             "reply_form": reply_form or ReplyForm(),
             "close_form": close_form or CloseEnquiryForm(aircraft=enquiry.aircraft),
         },
@@ -185,3 +194,115 @@ def close_enquiry(request: HttpRequest, enquiry_id: uuid.UUID) -> HttpResponse:
             return redirect("enquiry", enquiry_id=enquiry.id)
     enquiry.refresh_from_db()
     return _enquiry_page(request, enquiry, close_form=form)
+
+
+# Quotes
+
+
+@never_cache
+@requires(Action.VIEW_RECORDS)
+def quotes_page(request: HttpRequest) -> HttpResponse:
+    """Every quote, the newest first (REQ-630)."""
+    user = _user(request)
+    return render(
+        request,
+        "commercial/quotes.html",
+        {
+            "lines": quotes.quote_lines(aircraft_services.today()),
+            "settings": services.settings_for(user.organisation),
+            "may_quote": user.may(Action.RECORD_QUOTE),
+        },
+    )
+
+
+@never_cache
+@requires(Action.RECORD_QUOTE)
+@require_http_methods(["GET", "POST"])
+def write_quote(request: HttpRequest) -> HttpResponse:
+    """Write a priced quote (REQ-627)."""
+    initial = {}
+    chosen = _uuid(request.GET.get("enquiry"))
+    enquiry = Enquiry.objects.filter(pk=chosen).first() if chosen else None
+    if enquiry is not None:
+        initial = {"enquiry": enquiry, "aircraft": enquiry.aircraft, "work": enquiry.asked_for}
+    form = QuoteForm(request.POST or None, initial=initial)
+    if request.method == "POST" and form.is_valid():
+        values = form.values()
+        aircraft = values.pop("aircraft")
+        try:
+            quote = quotes.write_quote(aircraft, **values)
+        except services.RefusedError as error:
+            form.add_error(None, str(error))
+        else:
+            return redirect("quote", quote_id=quote.id)
+    return _form_page(request, form, "Write a Quote", "Record Quote")
+
+
+def _uuid(value: str | None) -> uuid.UUID | None:
+    try:
+        return uuid.UUID(value or "")
+    except ValueError:
+        return None
+
+
+def _quote_page(
+    request: HttpRequest,
+    quote: Quote,
+    accept_form: AcceptQuoteForm | None = None,
+    decline_form: DeclineQuoteForm | None = None,
+) -> HttpResponse:
+    return render(
+        request,
+        "commercial/quote.html",
+        {
+            "line": quotes.QuoteSummary(quote, aircraft_services.today()),
+            "quote": quote,
+            "settings": services.settings_for(_user(request).organisation),
+            "may_quote": _user(request).may(Action.RECORD_QUOTE),
+            "accept_form": accept_form or AcceptQuoteForm(aircraft=quote.aircraft),
+            "decline_form": decline_form or DeclineQuoteForm(),
+        },
+    )
+
+
+@never_cache
+@requires(Action.VIEW_RECORDS)
+def quote_page(request: HttpRequest, quote_id: uuid.UUID) -> HttpResponse:
+    """One quote: its lines, its total and what it led to (REQ-630)."""
+    return _quote_page(request, get_object_or_404(Quote, pk=quote_id))
+
+
+@never_cache
+@requires(Action.RECORD_QUOTE)
+@require_POST
+def accept_quote(request: HttpRequest, quote_id: uuid.UUID) -> HttpResponse:
+    """Record that the customer accepted a quote, making its work order (REQ-629)."""
+    quote = get_object_or_404(Quote, pk=quote_id)
+    form = AcceptQuoteForm(request.POST, aircraft=quote.aircraft)
+    if form.is_valid():
+        try:
+            quotes.accept_quote(quote, **form.cleaned_data)
+        except (services.RefusedError, contract_services.RefusedError) as error:
+            form.add_error(None, str(error))
+        else:
+            return redirect("quote", quote_id=quote.id)
+    quote.refresh_from_db()
+    return _quote_page(request, quote, accept_form=form)
+
+
+@never_cache
+@requires(Action.RECORD_QUOTE)
+@require_POST
+def decline_quote(request: HttpRequest, quote_id: uuid.UUID) -> HttpResponse:
+    """Record that the customer declined a quote (REQ-628)."""
+    quote = get_object_or_404(Quote, pk=quote_id)
+    form = DeclineQuoteForm(request.POST)
+    if form.is_valid():
+        try:
+            quotes.decline_quote(quote, **form.cleaned_data)
+        except services.RefusedError as error:
+            form.add_error(None, str(error))
+        else:
+            return redirect("quote", quote_id=quote.id)
+    quote.refresh_from_db()
+    return _quote_page(request, quote, decline_form=form)
