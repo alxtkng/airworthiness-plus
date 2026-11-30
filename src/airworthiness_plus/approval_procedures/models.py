@@ -218,6 +218,9 @@ class ConcessionStep(ProcedureRecord):
     case = models.ForeignKey(Concession, on_delete=models.PROTECT, related_name="steps")
     kind = models.CharField("Progress", max_length=60, choices=ConcessionStage.choices)
     evidence = models.TextField("Decision, Evidence and Reference")
+    granted_from = models.DateField("Approved From", blank=True, null=True)
+    granted_to = models.DateField("Approved Until", blank=True, null=True)
+    granted_conditions = models.TextField("Conditions in the Authority Decision", blank=True)
     position = models.PositiveSmallIntegerField(editable=False, default=0)
 
     class Meta(ProcedureRecord.Meta):
@@ -229,6 +232,22 @@ class ConcessionStep(ProcedureRecord):
             models.CheckConstraint(
                 condition=Q(kind__in=ConcessionStage.values) & ~Q(evidence=""),
                 name="concession_step_has_evidence",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    Q(
+                        kind=ConcessionStage.APPROVED,
+                        granted_from__isnull=False,
+                        granted_to__isnull=False,
+                        granted_to__gte=models.F("granted_from"),
+                    )
+                    & ~Q(granted_conditions="")
+                )
+                | (
+                    ~Q(kind=ConcessionStage.APPROVED)
+                    & Q(granted_from__isnull=True, granted_to__isnull=True, granted_conditions="")
+                ),
+                name="concession_only_effective_on_authority_terms",
             ),
         ]
 

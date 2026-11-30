@@ -9,7 +9,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
     dependencies = [
         ("aircraft", "0003_owned_by_a_customer"),
-        ("approval_procedures", "0006_concession_rules"),
+        ("approval_procedures", "0007_authority_terms"),
         ("organisations", "0012_approval_periods"),
         ("people", "0009_maintenance_authorisation_withdrawal"),
     ]

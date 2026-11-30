@@ -682,6 +682,8 @@ Read in the Civil Aviation Authority Regulatory Library on 29 November 2026, as 
 
 - **Concession decisions (ours).** The Continuing Airworthiness Manager and Planning and Records may transcribe requests. The manager records the named internal validator, authority decision evidence and follow-up. Evidence of the authority response is separate from internal validation. Approval takes effect within the recorded validity window. A refusal ends the request. [CAP 2375, section 3.16](https://www.caa.co.uk/publication/download/22229)
 
+Concession validity and conditions are transcribed from the written authority decision. The requested period and proposed controls are retained separately. An earlier response lacking the granted dates cannot appear as effective.
+
 - **Engineering design records (ours).** A record describes one proposed design revision. Accepting a revised design requires a fresh record. The responsible person field on the acceptance records the individual who accepted the design before submission. The manager records the evidence for acceptance, submission and authority outcome. Aircraft-specific designs and decisions belong in that aircraft’s export. Embodiment remains with Modifications and Repairs. [CAP 2153, section 1.9](https://www.caa.co.uk/publication/download/25501)
 
 - **Commercial operator list (ours, supersedes the earlier customer mapping).** The organisation maintains the regular operators, aircraft or engine types, scope and limitations in its exposition. Customer identity and individual work orders supply evidence but do not establish regular contracted maintenance. [CAP 2375, sections 4.1–4.2](https://www.caa.co.uk/publication/download/22229)

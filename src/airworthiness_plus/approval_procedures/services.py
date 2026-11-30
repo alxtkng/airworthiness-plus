@@ -275,17 +275,28 @@ def concession_status(case: Concession) -> str:
         return "Awaiting the Civil Aviation Authority"
     if steps[-1].kind == ConcessionStage.REFUSED:
         return ConcessionStage.REFUSED.label
+    grant = next(step for step in steps if step.kind == ConcessionStage.APPROVED)
+    if grant.granted_from is None or grant.granted_to is None:
+        return "Authority Terms Awaiting Verification"
     today = aircraft_services.today()
-    if today < case.valid_from:
+    if today < grant.granted_from:
         return "Approved for a Future Period"
-    if today > case.valid_to:
+    if today > grant.granted_to:
         return "Expired"
     return "Effective"
 
 
 @transaction.atomic
 def progress_concession(
-    case: Concession, *, kind: str, by: Person, dated: date, evidence: str
+    case: Concession,
+    *,
+    kind: str,
+    by: Person,
+    dated: date,
+    evidence: str,
+    granted_from: date | None = None,
+    granted_to: date | None = None,
+    granted_conditions: str = "",
 ) -> ConcessionStep:
     organisation = Organisation.objects.select_for_update(no_key=True).get(pk=case.organisation_id)
     approval = procedure_approval(organisation, ApprovalType.PART_145, dated, by)
@@ -296,7 +307,17 @@ def progress_concession(
         raise RefusedError("Choose the Next Step for This Concession")
     if dated < (previous.dated if previous else case.dated):
         raise RefusedError("The Step Cannot Predate the Previous Record")
+    if kind == ConcessionStage.APPROVED:
+        if not (granted_from and granted_to and granted_conditions.strip()):
+            raise RefusedError("Record the Period and Conditions Granted by the Authority")
+        if granted_to < granted_from:
+            raise RefusedError("The Approved Period Ends Before It Starts")
+    elif granted_from or granted_to or granted_conditions:
+        raise RefusedError("Only an Authority Approval Has an Approved Period and Conditions")
     return ConcessionStep.objects.create(
+        granted_from=granted_from,
+        granted_to=granted_to,
+        granted_conditions=granted_conditions.strip(),
         organisation=organisation,
         approval=approval,
         case=case,

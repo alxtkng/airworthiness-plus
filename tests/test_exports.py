@@ -480,6 +480,19 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
         # Phase 10 (REQ-741, REQ-742): a data inaccuracy report under the Part-145 approval.
         from airworthiness_plus.approval_procedures import services as procedures
 
+        procedures.record_external_team(
+            sample.ours,
+            team="[Inspection Team]",
+            facility="[Hangar]",
+            scope="[Inspection Work Order]",
+            engaged_by="Host Organisation",
+            release_basis="Host Organisation Approval",
+            hazards="[Concurrent Work Hazard]",
+            controls="[Briefing and Configuration Control]",
+            arrangements="[Host Release Procedure]",
+            dated=date(2026, 11, 16),
+            by=Person.objects.get(full_name="Sam Patel"),
+        )
         inaccuracy = procedures.report_inaccuracy(
             sample.ours,
             data_set=data_set,
@@ -498,6 +511,46 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
             dated=date(2026, 11, 17),
             by=Person.objects.get(full_name="Sam Patel"),
             detail="Technical query to the author",
+        )
+        concession = procedures.record_concession(
+            sample.ours,
+            title="[Record Control]",
+            procedure="[Exposition Procedure]",
+            justification="[Building Work]",
+            conditions="[Access Control]",
+            compliance="[Compliance Review]",
+            dated=date(2026, 11, 14),
+            valid_from=date(2026, 11, 15),
+            valid_to=date(2026, 11, 19),
+            by=Person.objects.get(full_name="Sam Patel"),
+        )
+        procedures.progress_concession(
+            concession,
+            kind="Internally Validated",
+            dated=date(2026, 11, 15),
+            by=Person.objects.get(full_name="Sam Patel"),
+            evidence="[Validation Reference]",
+        )
+        approvals.record(
+            sample.ours, approval=ApprovalType.PART_CAMO, reference="[Part-CAMO Reference]"
+        )
+        design = procedures.record_design(
+            sample.ours,
+            title="[Repair Design]",
+            category="Repair",
+            revision="[Drawing Issue 1]",
+            applicability=ejkl.registration,
+            aircraft=ejkl,
+            documents="[Design Analysis]",
+            dated=date(2026, 11, 14),
+            by=Person.objects.get(full_name="Sam Patel"),
+        )
+        procedures.progress_design(
+            design,
+            kind="Accepted for Submission",
+            dated=date(2026, 11, 15),
+            by=Person.objects.get(full_name="Sam Patel"),
+            evidence="[Acceptance Reference]",
         )
     baseline_for_the_export(sample, fleet)
     return fleet
