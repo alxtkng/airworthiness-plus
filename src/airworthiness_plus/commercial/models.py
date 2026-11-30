@@ -1,4 +1,4 @@
-"""Enquiries, quotes and the commercial settings (REQ-620 to REQ-631).
+"""Enquiries, quotes, invoices, payments and the commercial settings (REQ-620 to REQ-636).
 
 None of this is required by the regulation. Each number the boards give
 with no reference is a setting the organisation keeps, with the canvas value
@@ -14,6 +14,7 @@ from airworthiness_plus.contracts.models import Contract, WorkOrder
 from airworthiness_plus.customers.models import Customer
 from airworthiness_plus.history.models import Record
 from airworthiness_plus.organisations.models import Organisation
+from airworthiness_plus.releases.models import Release
 from airworthiness_rules.money import MOST_PENCE
 
 # The bounds of each setting. Ours, held by the form, the service and the database.
@@ -238,5 +239,170 @@ class QuoteLine(Record):
                 & Q(position__gte=1)
                 & Q(amount__gte=0, amount__lte=MOST_PENCE),
                 name="quote_line_says_what_and_how_much",
+            ),
+        ]
+
+
+class InvoiceKind(models.TextChoices):
+    """What an invoice is for (Invoices board)."""
+
+    RELEASED_WORK = "Released Work", "Released Work"
+    CONTRACT_FEE = "Contract Fee", "Contract Fee"
+    OTHER_WORK = "Other Work", "Other Work"
+
+
+class Invoice(Record):
+    """An invoice to a customer, recorded only (REQ-632; decision 7).
+
+    The system takes no payment and connects to no payment service. The
+    reference is INV-, the year raised and its number in that year in four
+    figures. The Value Added Tax rate is the organisation's on the day it
+    was raised, and kept. The customer's name and the registration are
+    written by the database as they stood. What it says and its lines are
+    never altered; it is made void once, with the reason, and its number is
+    not given again.
+    """
+
+    submission = models.UUIDField(null=True, editable=False)
+    organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
+    year = models.PositiveSmallIntegerField()
+    number = models.PositiveIntegerField()
+    customer = models.ForeignKey(Customer, on_delete=models.PROTECT, related_name="invoices")
+    customer_name = models.CharField(max_length=200, blank=True)
+    aircraft = models.ForeignKey(
+        Aircraft, on_delete=models.PROTECT, null=True, blank=True, related_name="invoices"
+    )
+    registration = models.CharField(max_length=10, blank=True)
+    kind = models.CharField("For", max_length=20, choices=InvoiceKind.choices)
+    work = models.CharField("Work", max_length=200)
+    detail = models.CharField("Detail", max_length=200, blank=True)
+    quote = models.ForeignKey(
+        Quote, on_delete=models.PROTECT, null=True, blank=True, related_name="invoices"
+    )
+    contract = models.ForeignKey(
+        Contract, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    raised_on = models.DateField("Raised")
+    due_on = models.DateField("Due")
+    value_added_tax_rate = models.PositiveIntegerField("Value Added Tax Rate")
+    sealed = models.BooleanField(default=False)
+    voided_on = models.DateField("Made Void", null=True, blank=True)
+    void_reason = models.CharField("Reason", max_length=200, blank=True)
+
+    class Meta:
+        ordering = ["-year", "-number"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["organisation", "submission"], name="invoice_one_submission"
+            ),
+            models.UniqueConstraint(
+                fields=["organisation", "year", "number"], name="invoice_number_once_a_year"
+            ),
+            models.CheckConstraint(
+                condition=~Q(work="")
+                & Q(kind__in=InvoiceKind.values)
+                & Q(number__gte=1, number__lte=9_999)
+                & Q(due_on__gte=F("raised_on"))
+                & Q(value_added_tax_rate__gte=RATE[0], value_added_tax_rate__lte=RATE[1])
+                & (~Q(kind=InvoiceKind.CONTRACT_FEE) | Q(contract__isnull=False)),
+                name="invoice_says_what_for_when_and_at_what_rate",
+            ),
+            models.CheckConstraint(
+                condition=Q(voided_on__isnull=True, void_reason="")
+                | (Q(voided_on__isnull=False, voided_on__gte=F("raised_on")) & ~Q(void_reason="")),
+                name="invoice_made_void_has_a_reason",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return self.reference
+
+    @property
+    def reference(self) -> str:
+        """Return the reference as the Invoices board writes it: INV-2026-0141."""
+        return f"INV-{self.year}-{self.number:04d}"
+
+
+class InvoiceLine(Record):
+    """One line of an invoice, its amount in whole pence excluding tax (REQ-632)."""
+
+    organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
+    invoice = models.ForeignKey(Invoice, on_delete=models.PROTECT, related_name="lines")
+    position = models.PositiveSmallIntegerField()
+    description = models.CharField("Line", max_length=200)
+    basis = models.CharField("Basis", max_length=200, blank=True)
+    quantity = models.CharField("Quantity", max_length=40, blank=True)
+    amount = models.BigIntegerField("Amount")
+
+    class Meta:
+        ordering = ["position"]
+        constraints = [
+            models.UniqueConstraint(fields=["invoice", "position"], name="invoice_line_once"),
+            models.CheckConstraint(
+                condition=~Q(description="")
+                & Q(position__gte=1)
+                & Q(amount__gte=0, amount__lte=MOST_PENCE),
+                name="invoice_line_says_what_and_how_much",
+            ),
+        ]
+
+
+class InvoicedRelease(Record):
+    """That a certificate of release to service is invoiced by an invoice (REQ-633)."""
+
+    organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
+    invoice = models.ForeignKey(Invoice, on_delete=models.PROTECT, related_name="releases")
+    release = models.ForeignKey(Release, on_delete=models.PROTECT, related_name="invoiced")
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["invoice", "release"], name="invoiced_release_once"),
+        ]
+
+
+class Method(models.TextChoices):
+    """How a payment was made. Recorded only: the system takes no payment (decision 7)."""
+
+    BANK_TRANSFER = "Bank Transfer", "Bank Transfer"
+    CARD = "Card", "Card"
+    CHEQUE = "Cheque", "Cheque"
+    CASH = "Cash", "Cash"
+    OTHER = "Other", "Other"
+
+
+class Payment(Record):
+    """A payment received against an invoice, recorded only (REQ-634; decision 7).
+
+    Never more than what is owed. Never altered: one recorded in error is
+    withdrawn once, with the reason, and no longer counts.
+    """
+
+    submission = models.UUIDField(null=True, editable=False)
+    organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
+    invoice = models.ForeignKey(Invoice, on_delete=models.PROTECT, related_name="payments")
+    received_on = models.DateField("Received")
+    amount = models.BigIntegerField("Amount")
+    method = models.CharField("Method", max_length=20, choices=Method.choices)
+    reference = models.CharField("Payment Reference", max_length=100, blank=True)
+    withdrawn_on = models.DateField("Withdrawn", null=True, blank=True)
+    withdrawal_reason = models.CharField("Reason", max_length=200, blank=True)
+
+    class Meta:
+        ordering = ["received_on", "id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["invoice", "submission"], name="payment_one_submission"
+            ),
+            models.CheckConstraint(
+                condition=Q(amount__gt=0, amount__lte=MOST_PENCE) & Q(method__in=Method.values),
+                name="payment_has_an_amount_and_a_method",
+            ),
+            models.CheckConstraint(
+                condition=Q(withdrawn_on__isnull=True, withdrawal_reason="")
+                | (
+                    Q(withdrawn_on__isnull=False, withdrawn_on__gte=F("received_on"))
+                    & ~Q(withdrawal_reason="")
+                ),
+                name="payment_withdrawn_has_a_reason",
             ),
         ]

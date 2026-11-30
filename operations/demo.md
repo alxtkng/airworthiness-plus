@@ -253,3 +253,7 @@ Sign in as Planning and Records and open **Commercial → Enquiries and Quotes**
 ### Quotes
 
 Open the **Quotes** tab. Q-2026-023 for G-EJKL, £1,860.00, is Awaiting Acceptance and valid to 17 December 2026, the organisation's 30 days from 17 November; open it to see its four lines and the total excluding Value Added Tax. The accepted quotes for G-FMNO, G-DGHI and G-ABCD show the work order each became, and Q-2026-019 the order for G-CDEF's 100-hour check. As Planning and Records, record acceptance of Q-2026-023: the work order appears under **Contracts**, ordered by the owner that day. Back on **Enquiries**, E-2026-035 is now Accepted. Use **Write a Quote** from a fictitious enquiry to price a job line by line.
+
+### Invoices and Payments
+
+Open Invoices in Commercial. Check the G-CDEF release and priced lines on INV-2026-0141, then compare the G-BXYZ contract fee and recorded receipt. Planning and Records can record a partial payment, check the remaining balance and withdraw a receipt entered in error with a dated reason.

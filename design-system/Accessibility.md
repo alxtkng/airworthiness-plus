@@ -501,3 +501,7 @@ One row for each canvas page and shared part, with the same columns.
 ## Keeping It Current
 
 A pull request that adds or changes a page passes the accessibility checks and updates this audit (`CONTRIBUTING.md`). A new page or component passes the checklist in `Components.md` before it is merged or published.
+
+### Invoice Register and Receipt Corrections
+
+Invoice detail and correction forms have a page heading, explicit field labels and a linked error summary. The register and line tables expose row and column headings. Each receipt correction link includes the amount. The Chromium journey covers issue, receipt, withdrawal and void through the rendered controls.

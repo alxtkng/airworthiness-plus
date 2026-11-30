@@ -486,6 +486,7 @@ Decided 18 November 2026 (REQ-006, REQ-007). Write access by role is a condition
 | Check Imported Records | No | Yes | Yes | Yes | No |
 | Record Enquiry | No | Yes | No | Yes | No |
 | Record Quote | No | Yes | No | Yes | No |
+| Record Invoice | No | Yes | No | Yes | No |
 
 ## Writing
 
@@ -663,3 +664,12 @@ Decided as ours while building from 29 November 2026 (REQ-620 onward). Each can 
 - **What a quote led to** is shown in its detail: Sent, then Work Order with its day and the work packages planned for that order, or Not Planned. The board's Planned as WP-2026-048 for Q-2026-023 is not shown: WP-2026-048 has no work order yet, and a package is linked to a quote only through its order
 - **Who writes a quote**: the Continuing Airworthiness Manager and Planning and Records, who also record acceptance and decline (Roles and Permissions, Record Quote)
 - **The sample's quotes** are the board's five, with Q-2026-023's lines as the board gives them and the other lines made up to the board's totals (`SampleData.md`). Q-2026-019 for G-CDEF was sent 20 October and accepted 21 October 2026 and has no enquiry; its work order is completed with the 100-hour check on 4 November. E-2026-032 and E-2026-033 are closed as accepted on the days their quotes were accepted
+
+### Phase 8 Invoice Records — Our Decisions
+
+- An invoice takes its number in the year raised and snapshots the current payment terms and Value Added Tax rate. A contract fee names the signed contract. A released-work invoice names its certificate. Record other work directly against a customer.
+- Seal the issued lines and source together. A duplicate or incorrect invoice keeps its original number and the dated reason it was made void. An incorrect receipt retains its dated withdrawal and no longer settles the balance. Any outstanding receipts must first be reconciled before the invoice can be made void.
+- The commercial register records amounts in pounds sterling. Net is the sum of line amounts. For invoice traders using the rounding concession, calculate tax once on the total and drop a fractional penny. The concession applies where the amount charged and accounted for is the same. [HMRC VAT Notice 700, paragraph 17.5](https://www.gov.uk/guidance/vat-guide-notice-700#calculation-of-vat-on-invoices--rounding-of-amounts)
+- Record Invoice follows Record Quote. The Continuing Airworthiness Manager and Planning and Records may raise invoices and record receipts and corrections. Every role may consult its own organisation's register.
+- The organisation’s invoice-on-release setting authorises billing only where a single accepted quote identifies the work. All packages on that order must have complete releases. When a certificate predates the completed work-order link, recording the link also checks for the invoice. An unpriced or ambiguous release stays in the unbilled list. Invoicing runs after the technical transaction commits. An invoice made void requires a human decision to reissue.
+- Repeating a submitted invoice or payment form returns its original record. Each fresh form has a separate submission reference so two genuine receipts of the same amount can be recorded.

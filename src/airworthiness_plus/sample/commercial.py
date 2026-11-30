@@ -13,8 +13,16 @@ from django.db import transaction
 
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.aircraft.models import Aircraft
-from airworthiness_plus.commercial import quotes, services
-from airworthiness_plus.commercial.models import Enquiry, Outcome, Quote, Source
+from airworthiness_plus.commercial import invoices, quotes, services
+from airworthiness_plus.commercial.models import (
+    Enquiry,
+    Invoice,
+    InvoiceKind,
+    Method,
+    Outcome,
+    Quote,
+    Source,
+)
 from airworthiness_plus.commercial.quotes import Line
 from airworthiness_plus.contracts import services as contract_services
 from airworthiness_plus.contracts.models import Contract, WorkOrder
@@ -22,6 +30,7 @@ from airworthiness_plus.contracts.models import Outcome as OrderOutcome
 from airworthiness_plus.history.session import working_for
 from airworthiness_plus.organisations.models import Organisation
 from airworthiness_plus.programme.models import WorkDone
+from airworthiness_plus.releases.models import Release
 
 # Reference number, from, registration, asked for, detail, received, source,
 # replied. The registrations of the sample fleet are given as aircraft of the
@@ -213,6 +222,73 @@ def add_quotes(organisation: Organisation, actor: User) -> int:
         return added
 
 
+def add_invoices(organisation: Organisation, actor: User) -> int:
+    """Add the four example invoices and the two received quarterly fees once."""
+    with working_for(organisation.pk, actor.pk), transaction.atomic():
+        Organisation.objects.select_for_update().get(pk=organisation.pk)
+        if Invoice.objects.filter(organisation=organisation).exists():
+            return 0
+        quote = Quote.objects.filter(organisation=organisation, year=2026, number=19).first()
+        if not quote or not quote.work_order or not quote.work_order.work_done_id:
+            return 0
+        release = Release.objects.filter(work_id=quote.work_order.work_done_id).first()
+        contracts = {
+            c.registration: c
+            for c in Contract.objects.filter(
+                organisation=organisation,
+                registration__in=["G-BXYZ", "G-DGHI"],
+                ended_on__isnull=True,
+            )
+        }
+        fmno = Aircraft.objects.filter(organisation=organisation, registration="G-FMNO").first()
+        if not release or not fmno or not fmno.customer or len(contracts) != 2:
+            return 0
+        invoices.raise_invoice(
+            organisation,
+            kind=InvoiceKind.OTHER_WORK,
+            number=137,
+            customer=fmno.customer,
+            other_aircraft=fmno,
+            raised_on=date(2026, 10, 5),
+            work="Owner-Supplied Alternator, Receiving Inspection and Quarantine",
+            lines=[Line("Receiving Inspection and Quarantine", 18500)],
+        )
+        for number, registration, received_day in [(139, "G-DGHI", 30), (140, "G-BXYZ", 28)]:
+            fee = invoices.raise_invoice(
+                organisation,
+                kind=InvoiceKind.CONTRACT_FEE,
+                contract=contracts[registration],
+                number=number,
+                raised_on=date(2026, 10, 1),
+                work="Continuing Airworthiness Management, Quarter 4",
+                lines=[Line("Quarterly Management Fee", 36000)],
+            )
+            invoices.record_payment(
+                fee,
+                received_on=date(2026, 10, received_day),
+                amount=invoices.summary(fee, fee.raised_on).amounts.gross,
+                method=Method.BANK_TRANSFER,
+            )
+        invoices.raise_invoice(
+            organisation,
+            kind=InvoiceKind.RELEASED_WORK,
+            number=141,
+            release=release,
+            quote=quote,
+            raised_on=date(2026, 11, 5),
+            work=quote.work,
+            lines=[
+                Line(line.description, line.amount, line.basis, line.quantity)
+                for line in quote.lines.all()
+            ],
+        )
+        return 4
+
+
 def add(organisation: Organisation, actor: User) -> int:
     """Add every part of the Commercial sample that is not there yet."""
-    return add_enquiries(organisation, actor) + add_quotes(organisation, actor)
+    return (
+        add_enquiries(organisation, actor)
+        + add_quotes(organisation, actor)
+        + add_invoices(organisation, actor)
+    )

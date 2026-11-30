@@ -83,3 +83,7 @@ Owner of every hazard in private beta: Alex King.
 ## Review
 
 The log is reviewed at each step's pull request and in full at the readiness review. Every hazard must be Verified, or Accepted by Alex King, before public beta.
+
+### Commercial Release Linkage
+
+A billing failure must not prevent a certificate from being recorded or alter its evidence. Automatic billing runs after the technical transaction commits. It requires an accepted price linked to the released work and leaves unmatched certificates available for manual invoicing. REQ-637 covers this separation.

@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load writing %}
+{% block title %}{{ invoice.reference }}{% endblock %}
+{% block content %}
+<h1>{{ invoice.reference }}</h1>
+<dl>
+<dt>Customer</dt><dd><a href="{% url 'customer' invoice.customer_id %}">{{ invoice.customer_name }}</a></dd>
+{% if invoice.aircraft_id %}<dt>Aircraft Registration</dt><dd><a href="{% url 'aircraft' invoice.aircraft_id %}">{{ invoice.registration }}</a></dd>{% endif %}
+<dt>For</dt><dd>{{ invoice.kind }}</dd><dt>Work</dt><dd>{{ invoice.work }}</dd>
+{% if invoice.contract_id %}<dt>Contract</dt><dd><a href="{% url 'contract' invoice.contract_id %}">{{ invoice.contract }}</a></dd>{% endif %}
+{% if invoice.quote_id %}<dt>Quote</dt><dd><a href="{% url 'quote' invoice.quote_id %}">{{ invoice.quote.reference }}</a></dd>{% endif %}
+{% for source in invoice.releases.all %}<dt>Certificate of Release to Service</dt><dd>{{ source.release.reference }}</dd>{% endfor %}
+<dt>Raised</dt><dd>{{ invoice.raised_on|long_date }}</dd><dt>Due</dt><dd>{{ invoice.due_on|long_date }}</dd><dt>Status</dt><dd>{{ row.status }}</dd>
+{% if invoice.voided_on %}<dt>Made Void</dt><dd>{{ invoice.voided_on|long_date }}, {{ invoice.void_reason }}</dd>{% endif %}
+</dl>
+<table><thead><tr><th scope="col">Line</th><th scope="col">Basis</th><th scope="col">Quantity</th><th scope="col">Amount</th></tr></thead><tbody>
+{% for one in invoice.lines.all %}<tr><th scope="row">{{ one.description }}</th><td>{{ one.basis }}</td><td>{{ one.quantity }}</td><td>{{ one.amount|pounds }}</td></tr>{% endfor %}
+</tbody></table>
+<dl><dt>Net</dt><dd>{{ row.amounts.net|pounds }}</dd><dt>Value Added Tax at {{ rate }}</dt><dd>{{ row.amounts.tax|pounds }}</dd><dt>Total</dt><dd>{{ row.amounts.gross|pounds }}</dd><dt>Paid</dt><dd>{{ row.amounts.paid|pounds }}</dd><dt>Balance</dt><dd>{{ row.amounts.balance|pounds }}</dd></dl>
+<h2>Payments</h2>
+<ul>{% for receipt in invoice.payments.all %}<li>{{ receipt.received_on|long_date }}, {{ receipt.amount|pounds }}, {{ receipt.method }}{% if receipt.reference %}, {{ receipt.reference }}{% endif %}{% if receipt.withdrawn_on %}, Withdrawn {{ receipt.withdrawn_on|long_date }}, {{ receipt.withdrawal_reason }}{% elif may_record %} — <a href="{% url 'withdraw_payment' invoice.id receipt.id %}">Withdraw Payment of {{ receipt.amount|pounds }}</a>{% endif %}</li>{% empty %}<li>No Payments Recorded</li>{% endfor %}</ul>
+{% if may_record and not invoice.voided_on %}{% if row.amounts.balance %}<p><a href="{% url 'record_payment' invoice.id %}">Record Payment</a></p>{% endif %}{% if not row.amounts.paid %}<p><a href="{% url 'void_invoice' invoice.id %}">Make Invoice Void</a></p>{% endif %}{% endif %}
+{% endblock %}
