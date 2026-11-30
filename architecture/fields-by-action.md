@@ -213,6 +213,15 @@ Each line is an address that changes something: the action it needs, the roles t
 | None | Anyone, to Sign In or Out | `/sign-in/code/` | Second step: the code from the authenticator application | Code From the Authenticator Application |
 | None | Anyone, to Sign In or Out | `/sign-in/set-up/` | First sign-in: add the account to an authenticator application and confirm a code | Code From the Authenticator Application |
 | None | Anyone, to Sign In or Out | `/sign-out/` | End the session on the server | None |
+| Record Controlled Documents and Revisions | Administrator, Continuing Airworthiness Manager | `/documents/add/` | Enter a controlled document in the register with the revision in force (REQ-540) | Document; Type; Owner; Revision in Force; Effective; Route; Approved by the Civil Aviation Authority; Next Review |
+| Record Controlled Documents and Revisions | Administrator, Continuing Airworthiness Manager | `/documents/<uuid:document_id>/change/` | Change who owns a document and when it is next reviewed (REQ-540, REQ-541) | Owner; Next Review |
+| Record Controlled Documents and Revisions | Administrator, Continuing Airworthiness Manager | `/documents/<uuid:document_id>/revise/` | Start a revision as a draft (REQ-542, REQ-545) | Revision; Changes; Started; Revision; Route; Chapters Changed; Changes, If More Than the Chapters; Started |
+| Record Controlled Documents and Revisions | Administrator, Continuing Airworthiness Manager | `/revisions/<uuid:revision_id>/review/` | Move a draft revision into review (REQ-542) | None |
+| Record Controlled Documents and Revisions | Administrator, Continuing Airworthiness Manager | `/revisions/<uuid:revision_id>/draft/` | Return a revision in review to its draft (REQ-542) | None |
+| Record Controlled Documents and Revisions | Administrator, Continuing Airworthiness Manager | `/revisions/<uuid:revision_id>/approval/` | Record the day the Civil Aviation Authority approved a revision (REQ-543) | Approved by the Civil Aviation Authority |
+| Record Controlled Documents and Revisions | Administrator, Continuing Airworthiness Manager | `/revisions/<uuid:revision_id>/issue/` | Issue a revision in review on the day it takes effect (REQ-542, REQ-548) | Effective; Next Review |
+| Record Controlled Documents and Revisions | Administrator, Continuing Airworthiness Manager | `/revisions/<uuid:revision_id>/withdraw/` | Withdraw a revision that will not be issued (REQ-542) | Withdrawn |
+| Record Controlled Documents and Revisions | Administrator, Continuing Airworthiness Manager | `/revisions/<uuid:revision_id>/sent/` | Record the day the amendment went to the Civil Aviation Authority (REQ-544) | Sent to the Civil Aviation Authority |
 
 <!-- End of the table written by the command. -->
 

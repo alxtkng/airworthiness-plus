@@ -453,7 +453,19 @@ BOARD: tuple[Group, ...] = (
     Group(
         "Documentation",
         (
-            Item("Manuals and Procedures"),
+            Item(
+                "Manuals and Procedures",
+                "manuals",
+                inside=frozenset(
+                    {
+                        "add_document",
+                        "document",
+                        "change_document",
+                        "start_revision",
+                        "exposition",
+                    }
+                ),
+            ),
             Item(
                 "Maintenance Data",
                 "maintenance_data",
@@ -468,7 +480,20 @@ BOARD: tuple[Group, ...] = (
                     }
                 ),
             ),
-            Item("Revisions"),
+            Item(
+                "Revisions",
+                "revisions",
+                inside=frozenset(
+                    {
+                        "put_revision_in_review",
+                        "return_revision_to_draft",
+                        "record_revision_approval",
+                        "issue_revision",
+                        "withdraw_revision",
+                        "record_revision_sent",
+                    }
+                ),
+            ),
             Item("Required Reading"),
             Item("Notices"),
         ),

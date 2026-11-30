@@ -15,6 +15,7 @@ from airworthiness_plus.dashboard import views as dashboard
 from airworthiness_plus.defects import aircraft_records, maintenance_history
 from airworthiness_plus.defects import views as defects
 from airworthiness_plus.directives import views as directives
+from airworthiness_plus.documentation import views as documentation
 from airworthiness_plus.exports import views as exports
 from airworthiness_plus.imports import views as imports
 from airworthiness_plus.logistics import allocation_views
@@ -787,4 +788,51 @@ urlpatterns: list[URLPattern | URLResolver] = [
     path("sign-in/code/", accounts.code_page, name="code"),
     path("sign-in/set-up/", accounts.set_up_page, name="set_up"),
     path("sign-out/", accounts.sign_out, name="sign_out"),
+    # Documentation (Phase 6 of the canvas build): controlled documents, revisions
+    # and the exposition (REQ-540 to REQ-565).
+    path("documents/", documentation.manuals_page, name="manuals"),
+    path("documents/add/", documentation.add_document, name="add_document"),
+    path("documents/exposition/", documentation.exposition_page, name="exposition"),
+    path("documents/<uuid:document_id>/", documentation.document_page, name="document"),
+    path(
+        "documents/<uuid:document_id>/change/",
+        documentation.change_document,
+        name="change_document",
+    ),
+    path(
+        "documents/<uuid:document_id>/revise/",
+        documentation.start_revision,
+        name="start_revision",
+    ),
+    path("revisions/", documentation.revisions_page, name="revisions"),
+    path(
+        "revisions/<uuid:revision_id>/review/",
+        documentation.put_revision_in_review,
+        name="put_revision_in_review",
+    ),
+    path(
+        "revisions/<uuid:revision_id>/draft/",
+        documentation.return_revision_to_draft,
+        name="return_revision_to_draft",
+    ),
+    path(
+        "revisions/<uuid:revision_id>/approval/",
+        documentation.record_revision_approval,
+        name="record_revision_approval",
+    ),
+    path(
+        "revisions/<uuid:revision_id>/issue/",
+        documentation.issue_revision,
+        name="issue_revision",
+    ),
+    path(
+        "revisions/<uuid:revision_id>/withdraw/",
+        documentation.withdraw_revision,
+        name="withdraw_revision",
+    ),
+    path(
+        "revisions/<uuid:revision_id>/sent/",
+        documentation.record_revision_sent,
+        name="record_revision_sent",
+    ),
 ]

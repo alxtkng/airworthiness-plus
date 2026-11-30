@@ -438,6 +438,8 @@ def test_every_table_is_under_the_record_rules() -> None:
         "programme_annualreview": {"annualreview_rules"},
         "directives_applicability": {"no_bulk_insert", "no_bulk_update"},
         "maintenance_data_revision": {"never_current_again"},
+        "documentation_controlleddocument": {"document_rules"},
+        "documentation_documentrevision": {"revision_rules"},
         "reviews_certificate": {
             "certificate_serial",
             "certificate_fixed",

@@ -29,6 +29,7 @@ from airworthiness_plus.defects.models import (
     RepeatAction,
 )
 from airworthiness_plus.directives.models import Applicability, Compliance, Directive, Source
+from airworthiness_plus.documentation.models import ControlledDocument, DocumentRevision
 from airworthiness_plus.imports.models import Load, LoadedValue, ValueCheck
 from airworthiness_plus.logistics.models import (
     Receipt,
@@ -250,6 +251,9 @@ REGISTRY: tuple[Exported, ...] = (
     Exported(DataSet, _maintenance_data()),
     Exported(Revision, _maintenance_data("data_set__")),
     Exported(AmendmentCheck, _maintenance_data("data_set__")),
+    # Documentation (Phase 6): the organisation's record, not an aircraft's.
+    Exported(ControlledDocument, None),
+    Exported(DocumentRevision, None),
     Exported(ReviewStaff, None),
     Exported(Certificate, _by("aircraft")),
     Exported(Extension, _by("certificate__aircraft")),
