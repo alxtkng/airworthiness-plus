@@ -74,4 +74,49 @@ urlpatterns: list[URLPattern] = [
         views.record_type_examination,
         name="record_type_examination",
     ),
+    path(
+        "training/licence/on-the-job-training/",
+        views.on_the_job_training,
+        name="on_the_job_training",
+    ),
+    path(
+        "training/licence/on-the-job-training/designations/add/",
+        views.designate_training_staff,
+        name="designate_training_staff",
+    ),
+    path(
+        "training/licence/on-the-job-training/designations/<uuid:designation_id>/end/",
+        views.end_designation,
+        name="end_designation",
+    ),
+    path(
+        "training/licence/on-the-job-training/programmes/add/",
+        views.start_task_programme,
+        name="start_task_programme",
+    ),
+    path(
+        "training/licence/on-the-job-training/programmes/<uuid:programme_id>/tasks/add/",
+        views.record_task,
+        name="record_task",
+    ),
+    path(
+        "training/licence/on-the-job-training/tasks/<uuid:task_id>/countersign/",
+        views.countersign_task,
+        name="countersign_task",
+    ),
+    path(
+        "training/licence/on-the-job-training/programmes/<uuid:programme_id>/recommendation/",
+        views.record_recommendation,
+        name="record_recommendation",
+    ),
+    path(
+        "training/licence/on-the-job-training/programmes/<uuid:programme_id>/assessment/",
+        views.record_final_assessment,
+        name="record_final_assessment",
+    ),
+    path(
+        "training/licence/on-the-job-training/rules/",
+        views.set_training_rules,
+        name="set_training_rules",
+    ),
 ]

@@ -312,3 +312,9 @@ REQ-720,"Training, Part-66 Licence Route",Must,Test,"record_type_course, record_
 REQ-721,"Training, Part-66 Licence Route",Must,Test,_check_certificate,test_licensing_type::test_certificate_chronology_and_category_c,Phase 7 licensing tests and browser journeys,Tested
 REQ-722,"Training, Part-66 Licence Route",Must,Test,record_type_examination,test_licensing_type::test_type_examination_history_and_tenant_scope,Phase 7 licensing tests and browser journeys,Tested
 REQ-723,"Training, Part-66 Licence Route",Must,Test,"course_lines, application_logbook",test_licensing_type::test_course_results_and_deadline,Phase 7 licensing tests and browser journeys,Tested
+REQ-724,"Training, Part-66 Licence Route",Must,Test,"designate, end_designation",test_licensing_ojt::test_designations_programmes_and_permissions,Phase 7 licensing tests and browser journeys,Tested
+REQ-725,"Training, Part-66 Licence Route",Must,Test,start_programme,test_licensing_ojt::test_designations_programmes_and_permissions,Phase 7 licensing tests and browser journeys,Tested
+REQ-726,"Training, Part-66 Licence Route",Must,Test,"record_task, countersign_task",test_licensing_ojt::test_signed_tasks_and_assessment_chronology,Phase 7 licensing tests and browser journeys,Tested
+REQ-727,"Training, Part-66 Licence Route",Must,Test,record_final_assessment,test_licensing_ojt::test_signed_tasks_and_assessment_chronology,Phase 7 licensing tests and browser journeys,Tested
+REQ-728,"Training, Part-66 Licence Route",Must,Test,programme_state,test_licensing_ojt::test_sample_programme_matches_logbook,Phase 7 licensing tests and browser journeys,Tested
+REQ-729,"Training, Part-66 Licence Route",Must,Test,set_training_rules,test_licensing_ojt::test_designations_programmes_and_permissions,Phase 7 licensing tests and browser journeys,Tested

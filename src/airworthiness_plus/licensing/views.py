@@ -27,10 +27,17 @@ from airworthiness_plus.licensing.forms import (
     ConfirmEmploymentForm,
     CountersignForm,
     CourseResultsForm,
+    DesignationForm,
     EmploymentForm,
+    EndDesignationForm,
     EndEmploymentForm,
     EntryForm,
+    FinalAssessmentForm,
+    ProgrammeForm,
+    RecommendationForm,
     ResultForm,
+    TaskForm,
+    TrainingRulesForm,
     TypeCourseForm,
     TypeExaminationForm,
 )
@@ -39,6 +46,9 @@ from airworthiness_plus.licensing.models import (
     EmploymentPeriod,
     ExaminationAttempt,
     ExperienceEntry,
+    TaskProgramme,
+    TaskRecord,
+    TrainingDesignation,
     TypeCourse,
 )
 from airworthiness_plus.people.models import Person
@@ -506,3 +516,175 @@ def record_type_examination(request: HttpRequest) -> HttpResponse:
     return _form_page(
         request, form, "Record a Type Examination", "Save Type Examination", _BACK_TO_TYPE
     )
+
+
+# On the Job Training (REQ-728)
+
+
+def _job_page(request: HttpRequest, message: str = "", status: int = 200) -> HttpResponse:
+    organisation = _user(request).organisation
+    held = services.training_rules(organisation.pk)
+    return render(
+        request,
+        "licensing/on_the_job_training.html",
+        {
+            "states": services.programme_states(),
+            "designations": TrainingDesignation.objects.select_related("person"),
+            "training_rules": held,
+            "rules_form": TrainingRulesForm(
+                initial={name: getattr(held, name) for name in TrainingRulesForm.base_fields}
+            )
+            if _user(request).may(Action.CHANGE_ORGANISATION_RECORD)
+            else None,
+            "may_record": _may_record(request),
+            "may_designate": _user(request).may(Action.DESIGNATE_TRAINING_STAFF),
+            "message": message,
+            "today": services.today(),
+        },
+        status=status,
+    )
+
+
+@never_cache
+@requires(Action.VIEW_RECORDS)
+@require_GET
+def on_the_job_training(request: HttpRequest) -> HttpResponse:
+    """The task logbooks, mentors and assessors, and the final assessment (REQ-728)."""
+    return _job_page(request)
+
+
+@never_cache
+@requires(Action.DESIGNATE_TRAINING_STAFF)
+@require_http_methods(["GET", "POST"])
+def designate_training_staff(request: HttpRequest) -> HttpResponse:
+    """Designate a mentor or an assessor (REQ-724)."""
+    form = DesignationForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        data = dict(form.cleaned_data)
+        person = data.pop("person")
+        try:
+            services.designate(person, **data)
+        except services.RefusedError as error:
+            form.add_error(None, str(error))
+        else:
+            return redirect("on_the_job_training")
+    return _form_page(
+        request, form, "Designate a Mentor or Assessor", "Save Designation", _BACK_TO_JOB
+    )
+
+
+@never_cache
+@requires(Action.DESIGNATE_TRAINING_STAFF)
+@require_POST
+def end_designation(request: HttpRequest, designation_id: uuid.UUID) -> HttpResponse:
+    """Record the day a designation ended (REQ-724)."""
+    designation = get_object_or_404(TrainingDesignation, pk=designation_id)
+    form = EndDesignationForm(request.POST)
+    if not form.is_valid():
+        return _job_page(request, _first_error(form), status=400)
+    try:
+        services.end_designation(designation, **form.cleaned_data)
+    except services.RefusedError as error:
+        return _job_page(request, str(error), status=400)
+    return redirect("on_the_job_training")
+
+
+@never_cache
+@requires(Action.RECORD_LICENCE_TRAINING)
+@require_http_methods(["GET", "POST"])
+def start_task_programme(request: HttpRequest) -> HttpResponse:
+    """Start a task programme for on the job training or practical experience (REQ-725)."""
+    form = ProgrammeForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        data = dict(form.cleaned_data)
+        person = data.pop("person")
+        try:
+            services.start_programme(person, **data)
+        except services.RefusedError as error:
+            form.add_error(None, str(error))
+        else:
+            return redirect("on_the_job_training")
+    return _form_page(request, form, "Start a Task Programme", "Save Task Programme", _BACK_TO_JOB)
+
+
+@never_cache
+@requires(Action.RECORD_LICENCE_TRAINING)
+@require_http_methods(["GET", "POST"])
+def record_task(request: HttpRequest, programme_id: uuid.UUID) -> HttpResponse:
+    """Record one task of a programme (REQ-726)."""
+    programme = get_object_or_404(TaskProgramme.objects.select_related("person"), pk=programme_id)
+    form = TaskForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        try:
+            services.record_task(programme, **form.cleaned_data)
+        except services.RefusedError as error:
+            form.add_error(None, str(error))
+        else:
+            return redirect("on_the_job_training")
+    title = f"Record a Task, {programme.person.full_name}, {programme.type_rating}"
+    return _form_page(request, form, title, "Save Task", _BACK_TO_JOB)
+
+
+@never_cache
+@requires(Action.RECORD_LICENCE_TRAINING)
+@require_POST
+def countersign_task(request: HttpRequest, task_id: uuid.UUID) -> HttpResponse:
+    """Record the supervisor's countersignature of a task (REQ-726)."""
+    record = get_object_or_404(TaskRecord, pk=task_id)
+    form = CountersignForm(request.POST)
+    if not form.is_valid():
+        return _job_page(request, _first_error(form), status=400)
+    try:
+        services.countersign_task(record, **form.cleaned_data)
+    except services.RefusedError as error:
+        return _job_page(request, str(error), status=400)
+    return redirect("on_the_job_training")
+
+
+@never_cache
+@requires(Action.RECORD_LICENCE_TRAINING)
+@require_POST
+def record_recommendation(request: HttpRequest, programme_id: uuid.UUID) -> HttpResponse:
+    """Record the mentor's recommendation for the final assessment (REQ-727)."""
+    programme = get_object_or_404(TaskProgramme, pk=programme_id)
+    form = RecommendationForm(request.POST)
+    if not form.is_valid():
+        return _job_page(request, _first_error(form), status=400)
+    try:
+        services.recommend(programme, **form.cleaned_data)
+    except services.RefusedError as error:
+        return _job_page(request, str(error), status=400)
+    return redirect("on_the_job_training")
+
+
+@never_cache
+@requires(Action.RECORD_LICENCE_TRAINING)
+@require_http_methods(["GET", "POST"])
+def record_final_assessment(request: HttpRequest, programme_id: uuid.UUID) -> HttpResponse:
+    """Record the final assessment of a completed on the job training (REQ-727)."""
+    programme = get_object_or_404(TaskProgramme.objects.select_related("person"), pk=programme_id)
+    form = FinalAssessmentForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        try:
+            services.record_final_assessment(programme, **form.cleaned_data)
+        except services.RefusedError as error:
+            form.add_error(None, str(error))
+        else:
+            return redirect("on_the_job_training")
+    title = f"Record the Final Assessment, {programme.person.full_name}"
+    return _form_page(request, form, title, "Save Final Assessment", _BACK_TO_JOB)
+
+
+@never_cache
+@requires(Action.CHANGE_ORGANISATION_RECORD)
+@require_POST
+def set_training_rules(request: HttpRequest) -> HttpResponse:
+    """Change the organisation's rules for on the job training (REQ-729)."""
+    form = TrainingRulesForm(request.POST)
+    if not form.is_valid():
+        return _job_page(request, _first_error(form), status=400)
+    try:
+        services.set_training_rules(_user(request).organisation.pk, **form.cleaned_data)
+    except services.RefusedError as error:
+        return _job_page(request, str(error), status=400)
+    return redirect("on_the_job_training")

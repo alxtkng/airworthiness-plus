@@ -11,8 +11,10 @@ from airworthiness_plus.licensing.models import (
     ROUTE_CHOICES,
     ActivityType,
     AircraftGroup,
+    DesignationRole,
     Examiner,
     HeldCategory,
+    ProgrammeKind,
     TypeCategory,
 )
 from airworthiness_plus.people.models import Person, StaffGroup
@@ -245,3 +247,117 @@ class TypeExaminationForm(Form):
         if "examiner" in data:
             data["examiner"] = Examiner(data["examiner"])
         return data
+
+
+class DesignationForm(Form):
+    """Designate a mentor or an assessor (REQ-724)."""
+
+    person = _person_field()
+
+    role = forms.ChoiceField(label="Role", choices=DesignationRole.choices)
+    designated_on = forms.DateField(label="Designated From")
+    reference = forms.CharField(label="Exposition Reference", max_length=120)
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self.fields["person"].queryset = _people().filter(  # type: ignore[attr-defined]
+            staff_group=StaffGroup.CERTIFYING
+        )
+
+
+class EndDesignationForm(Form):
+    """Record the day a designation ended (REQ-724)."""
+
+    ended_on = forms.DateField(label="Ended")
+
+
+class ProgrammeForm(Form):
+    """Start a task programme (REQ-725)."""
+
+    person = _person_field()
+
+    kind = forms.ChoiceField(label="Programme", choices=ProgrammeKind.choices)
+    type_rating = forms.CharField(label="Type Rating", max_length=150)
+    category = forms.ChoiceField(label="Category", choices=TypeCategory.choices)
+    reference = forms.CharField(label="Programme Reference", max_length=120)
+    tasks_required = forms.IntegerField(label="Tasks Required", min_value=1, max_value=999)
+    location = forms.CharField(label="Location", max_length=200)
+    mentor = forms.ModelChoiceField(
+        label="Mentor", queryset=Person.objects.none(), required=False, empty_label="None"
+    )
+    assessor = forms.ModelChoiceField(
+        label="Assessor", queryset=Person.objects.none(), required=False, empty_label="None"
+    )
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        certifying = _people().filter(staff_group=StaffGroup.CERTIFYING)
+        self.fields["mentor"].queryset = certifying  # type: ignore[attr-defined]
+        self.fields["assessor"].queryset = certifying  # type: ignore[attr-defined]
+
+
+class TaskForm(Form):
+    """Record one task of a programme (REQ-726)."""
+
+    done_on = forms.DateField(label="Date")
+    aircraft_registration = forms.CharField(label="Aircraft Registration", max_length=16)
+    task = forms.CharField(label="Task", max_length=300)
+    job_card = forms.CharField(label="Job Card or Work Package", max_length=80)
+    signed_by_trainee = forms.BooleanField(label="Signed by the Trainee", required=False)
+    supervisor = forms.ModelChoiceField(label="Supervisor", queryset=Person.objects.none())
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self.fields["supervisor"].queryset = _people().filter(  # type: ignore[attr-defined]
+            staff_group=StaffGroup.CERTIFYING
+        )
+
+
+class RecommendationForm(Form):
+    """Record the mentor's recommendation for the final assessment (REQ-727)."""
+
+    recommended_on = forms.DateField(label="Recommended On")
+
+
+class FinalAssessmentForm(Form):
+    """Record the final assessment (REQ-727)."""
+
+    assessed_on = forms.DateField(label="Assessed On")
+    passed = forms.TypedChoiceField(
+        label="Result",
+        choices=[("Passed", "Passed"), ("Failed", "Failed")],
+        coerce=lambda value: value == "Passed",
+    )
+    diversity_confirmed = forms.BooleanField(
+        label="The Required Diversity and Quantity of Tasks Is Confirmed", required=False
+    )
+    candidate_signed = forms.BooleanField(
+        label="Signed by the Assessor and the Candidate", required=False
+    )
+    additional_training = forms.BooleanField(
+        label="After Additional Training and a New Mentor Recommendation", required=False
+    )
+    note = forms.CharField(label="Note", max_length=300, required=False)
+
+
+class TrainingRulesForm(Form):
+    """Change the organisation's rules for on the job training (REQ-729)."""
+
+    mentor_years = forms.IntegerField(
+        label="Mentor Has Held the Category, Years", min_value=0, max_value=20
+    )
+    assessor_years = forms.IntegerField(
+        label="Assessor Has Held the Category, Years", min_value=0, max_value=20
+    )
+    assessor_may_be_mentor = forms.BooleanField(
+        label="The Assessor May Be the Trainee's Mentor", required=False
+    )
+    retake_months = forms.IntegerField(
+        label="Months Before a Failed Final Assessment Is Taken Again", min_value=1, max_value=24
+    )
+    earlier_with_training = forms.BooleanField(
+        label="Sooner After Additional Training and a New Mentor Recommendation", required=False
+    )
+    failures_before_repeat = forms.IntegerField(
+        label="Failures After Which the Whole Training Is Repeated", min_value=1, max_value=10
+    )

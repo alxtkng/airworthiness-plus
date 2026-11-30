@@ -200,3 +200,32 @@ def test_type_course_through_certificate(
         expect(
             reveal(row_of(section_table(page, "Type Courses"), "Sample type C"))
         ).to_contain_text("Trial Certificate")
+
+
+def test_on_the_job_task_and_countersignature(
+    chromium: Browser, live_site: str, personas: dict[str, tuple[Account, ...]]
+) -> None:
+    with signed_in(chromium, live_site, personas["your-organisation"][3]) as page:
+        page.goto("/training/licence/")
+        page.get_by_role("link", name="On the Job Training", exact=True).click()
+        expect(page.locator("main")).to_contain_text("31 of 40 Tasks Countersigned")
+        page.get_by_role("link", name="Record a Task").click()
+        form = page.locator("main form")
+        fill(
+            form,
+            {
+                "done_on": "2026-11-17",
+                "aircraft_registration": "G-BXYZ",
+                "task": "Trial engine inspection",
+                "job_card": "Sample job card",
+                "supervisor": "Sam Patel",
+            },
+        )
+        form.get_by_label("Signed by the Trainee").check()
+        submit(page, form.get_by_role("button", name="Save Task"))
+        row = page.locator("tr:not(.detail)").filter(has_text="Trial engine inspection")
+        details = reveal(row)
+        details.get_by_label("Countersigned On").fill("2026-11-18")
+        details.get_by_label("Supervisor Confirms Personal Supervision").check()
+        submit(page, details.get_by_role("button", name="Record Countersignature"))
+        expect(page.locator("main")).to_contain_text("32 of 40 Tasks Countersigned")

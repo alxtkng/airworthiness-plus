@@ -6,14 +6,20 @@ people of the sample, is left as it is. Every value marked Made Up in
 SampleData.md is written here as it is there.
 """
 
-from datetime import date
+from datetime import date, timedelta
 
 from django.db import transaction
 
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.history.session import working_for
 from airworthiness_plus.licensing import services
-from airworthiness_plus.licensing.models import ActivityType, Examiner, LicenceAim, TypeCourse
+from airworthiness_plus.licensing.models import (
+    ActivityType,
+    Examiner,
+    LicenceAim,
+    TaskProgramme,
+    TypeCourse,
+)
 from airworthiness_plus.organisations.models import Organisation
 from airworthiness_plus.people.models import Person
 from airworthiness_rules.licensing import Category, Route
@@ -84,6 +90,8 @@ def add(organisation: Organisation, administrator: User) -> int:
             count += _add_examinations(people) + _add_logbook(people)
         if not TypeCourse.objects.exists():
             count += _add_courses(people)
+        if not TaskProgramme.objects.exists():
+            count += _add_task_logbook(people)
         return count
 
 
@@ -208,3 +216,46 @@ def _add_logbook(people: dict[str, Person]) -> int:
         if signed:
             services.countersign(entry, countersigned_on=on, supervision_confirmed=True)
     return 2 + len(ENTRIES)
+
+
+def _add_task_logbook(people: dict[str, Person]) -> int:
+    mentor = people["Sam Patel"]
+    assessor = people["Chris Moore"]
+    for person, role in ((mentor, "Mentor"), (assessor, "Assessor")):
+        services.designate(
+            person, role=role, designated_on=date(2026, 3, 2), reference="[Exposition Reference]"
+        )
+    programme = services.start_programme(
+        people["Ellie Ward"],
+        kind="On the Job Training",
+        type_rating=C172,
+        category="B1.2",
+        reference="On the Job Training Programme, Issue 1",
+        tasks_required=40,
+        location="[Your Organisation], [Base]",
+        mentor=mentor,
+        assessor=assessor,
+    )
+    tasks = [
+        (date(2026, 4, 7), "Engine Oil and Filter Changed"),
+        (date(2026, 6, 16), "Flap Rigging Checked"),
+        (date(2026, 11, 10), "Fuel Strainer Located and Inspected"),
+        (date(2026, 11, 11), "Wheel Brakes Bled"),
+        (date(2026, 11, 12), "Elevator Trim Rigged and Checked"),
+        (date(2026, 11, 13), "100-Hour Inspection Items Checked"),
+    ]
+    # The board shows six of the 31 tasks. SampleData identifies the other 25 as made up.
+    for index in range(25):
+        day = date(2026, 3, 30) + timedelta(days=index * 224 // 24)
+        tasks.append((day, f"Illustrative Programme Task {index + 1}"))
+    for day, description in sorted(tasks):
+        recorded = services.record_task(
+            programme,
+            done_on=day,
+            aircraft_registration="G-BXYZ",
+            task=description,
+            job_card="[Job Card]",
+            supervisor=mentor,
+        )
+        services.countersign_task(recorded, countersigned_on=day, supervision_confirmed=True)
+    return 3 + len(tasks)
