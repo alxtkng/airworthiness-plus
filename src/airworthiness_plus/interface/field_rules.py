@@ -264,17 +264,6 @@ WRITES: dict[str, Sets] = {
     "record_experience_entry": (licensing.EntryForm,),
     "countersign_experience_entry": (licensing.CountersignForm,),
     # Type training and on the job training (REQ-720 to REQ-729).
-    "record_type_course": (licensing.TypeCourseForm,),
-    "record_course_results": (licensing.CourseResultsForm,),
-    "record_type_examination": (licensing.TypeExaminationForm,),
-    "designate_training_staff": (licensing.DesignationForm,),
-    "end_designation": (licensing.EndDesignationForm,),
-    "start_task_programme": (licensing.ProgrammeForm,),
-    "record_task": (licensing.TaskForm,),
-    "countersign_task": (licensing.CountersignForm,),
-    "record_recommendation": (licensing.RecommendationForm,),
-    "record_final_assessment": (licensing.FinalAssessmentForm,),
-    "set_training_rules": (licensing.TrainingRulesForm,),
 }
 
 # Every address that only shows something.
@@ -364,8 +353,6 @@ READS = frozenset(
         "experience_logbook",
         "experience_logbook_application",
         "experience_logbook_csv",
-        "type_training",
-        "on_the_job_training",
     }
 )
 

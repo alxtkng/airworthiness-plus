@@ -489,3 +489,7 @@ One row for each canvas page and shared part, with the same columns.
 ## Keeping It Current
 
 A pull request that adds or changes a page passes the accessibility checks and updates this audit (`CONTRIBUTING.md`). A new page or component passes the checklist in `Components.md` before it is merged or published.
+
+## Part-66 Basic Examinations and Experience Logbook
+
+The two licence boards use the shared keyboard-operable table details, headed columns, labelled form fields and text for status. The application view groups printable entries under chapter headings. The browser journey in `tests/e2e/test_licensing.py` submits the forms, checks a rejected retake and opens the application summary.
