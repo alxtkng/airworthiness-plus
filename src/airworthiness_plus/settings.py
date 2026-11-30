@@ -210,7 +210,6 @@ SESSION_IDLE_MINUTES = 60 if flag("AIRWORTHINESS_MANAGED_DEVICES_ONLY") else 30
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 SESSION_COOKIE_AGE = 12 * 60 * 60
 CSRF_COOKIE_SAMESITE = "Lax"
-X_FRAME_OPTIONS = "DENY"
 
 # HTTP Strict Transport Security is set for this host only. Including
 # subdomains or preloading would bind every other service under the domain,
