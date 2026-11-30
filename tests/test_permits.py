@@ -307,4 +307,7 @@ def test_the_sample_permit_is_added_once(sample: Sample, fleet: dict[str, Aircra
     assert procedures.add_permits(sample.ours, sample.administrator) == 0
     permit = Permit.objects.get()
     assert (permit.reference, permit.valid_to) == ("UK.CAO.[Number]-PTF-0001", date(2026, 11, 30))
-    assert services.copy(permit, TODAY, 30).sent_on == TODAY
+    copy = services.copy(permit, TODAY, 30)
+    assert (copy.due_on, copy.sent_on) == (date(2026, 11, 21), TODAY)
+    assert services.status(permit, date(2026, 11, 30)) == "In Force"
+    assert services.status(permit, date(2026, 12, 1)) == "Expired"

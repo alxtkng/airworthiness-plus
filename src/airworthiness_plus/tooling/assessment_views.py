@@ -163,11 +163,13 @@ def alternative_decision(request: HttpRequest, assessment_id: UUID) -> HttpRespo
 def tooling_needs(request: HttpRequest) -> HttpResponse:
     """Show each type rating and how the tools its tasks need are met (REQ-466, REQ-467)."""
     user = _access(request, Action.VIEW_RECORDS)
+    today = aircraft_services.today()
     return render(
         request,
         "tooling/needs.html",
         {
-            "types": assessments.by_type_rating(user.organisation, aircraft_services.today()),
+            "types": assessments.by_type_rating(user.organisation, today),
+            "availability_on": today,
             "may_record": user.may(Action.RECORD_TOOLING_ASSESSMENT),
         },
     )
@@ -192,6 +194,7 @@ def tooling_evaluation(request: HttpRequest, evaluation_id: UUID) -> HttpRespons
         "tooling/evaluation.html",
         {
             "evaluation": evaluation,
+            "availability_on": today,
             "lines": lines,
             "current": current == evaluation,
             "may_record": user.may(Action.RECORD_TOOLING_ASSESSMENT) and current == evaluation,

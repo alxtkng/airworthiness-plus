@@ -462,4 +462,6 @@ def test_the_sample_is_added_once_as_the_board_has_it(sample: Sample) -> None:
         }
         spinner = QuarantineItem.objects.get(item="Propeller Spinner")
         assert spinner.decisions.get().decided_by_name == "Chris Moore"
+        for item, days in ((spinner, 4), (QuarantineItem.objects.get(item="Main Tyre"), 0)):
+            assert (item.completion.completed_on - item.decisions.get().decided_on).days == days
         assert QuarantineItem.objects.get(item="Alternator").receipt is not None

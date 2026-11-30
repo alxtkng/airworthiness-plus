@@ -20,6 +20,7 @@ Each function below is added on the data layer of ADR-0002: a record table under
 | Fabricated Parts: the kinds of part the exposition allows, each fabrication to approved data, and its inspection by another person | CAO.A.020(c); CAO.A.070(a); 145.A.42(b)(iii); AMC1 145.A.42(b)(iii) | REQ-475 to REQ-478 | C.8 |
 | Minimum Equipment Lists: each aircraft's list by revision, its notice, its items, and the link of a deferral under ML.A.403(b)(2) to an item | NCO.GEN.155; AMC1 NCO.GEN.155; ML.A.301(b); ML.A.403(b)(2), (c); CAO.A.075(a) | REQ-479 to REQ-483 | D.2 |
 | Maintenance Check Flights: the flight, what each scenario rests on (a certificate after incomplete or completed maintenance, or a permit to fly), its result and the release that follows | ML.A.301(f); GM1 ML.A.301(f); ML.A.801(f); 21.A.701(a)(16) | REQ-484 to REQ-488 | D.13 |
+| Aircraft Technical Log: system versions, the complete-aircraft release identified in the signed log, and flight details alongside existing flight reports, maintenance and deferred defects | M.A.306; AMC M.A.306(a); CAO.A.075(b)(9) | REQ-489 to REQ-494 | E.4 |
 
 Later pull requests of the phase add their functions to this table.
 

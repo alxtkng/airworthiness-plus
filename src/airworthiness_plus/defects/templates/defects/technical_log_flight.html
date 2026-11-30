@@ -5,6 +5,25 @@
 <p><a href="{% url 'technical_log' aircraft.id %}">{{ aircraft.registration }} Technical Log</a></p>
 <p>{{ flight.departure }} to {{ flight.arrival }}</p>
 {% if may_record %}<p><a href="{% url 'transcribe_technical_log_report' aircraft.id flight.id %}">Transcribe a Flight Report</a></p>{% endif %}
+<h2>Flight Details</h2>
+{% if detail %}
+<dl>
+<dt>Technical Log Page</dt><dd>{{ detail.source_reference }}</dd>
+<dt>Take-Off Time</dt><dd>{{ detail.took_off_at|time:"H:i" }}</dd>
+<dt>Landing Time</dt><dd>{{ detail.landed_at|time:"H:i" }}</dd>
+<dt>Flight Time in Hours</dt><dd>{{ detail.flight_hours }}</dd>
+<dt>Landings</dt><dd>{{ detail.landings }}</dd>
+<dt>Running Total of Flying Hours</dt><dd>{{ detail.total_hours }}</dd>
+<dt>Fuel Uplifted and on Board</dt><dd>{{ detail.fuel }}</dd>
+<dt>Oil Uplifted</dt><dd>{{ detail.oil }}</dd>
+<dt>Pre-Flight Inspection Signed By</dt><dd>{{ detail.pre_flight_by }}</dd>
+<dt>Commander</dt><dd>{{ detail.commander }}</dd>
+<dt>Commander Signed for No Defects</dt><dd>{{ detail.nil_defects|yesno:"Yes,No" }}</dd>
+</dl>
+{% else %}
+<p>No Flight Details Recorded</p>
+{% if may_record %}<p><a href="{% url 'record_technical_log_flight_detail' aircraft.id flight.id %}">Record the Flight Details</a></p>{% endif %}
+{% endif %}
 <h2>Flight Reports</h2>
 {% include "defects/technical_log_reports.html" with reports=flight.reports.all %}
 {% endblock %}

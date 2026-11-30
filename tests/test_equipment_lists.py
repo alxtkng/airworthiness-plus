@@ -209,4 +209,7 @@ def test_the_sample_list_is_added_once(sample: Sample, fleet: dict[str, Aircraft
     assert procedures.add_equipment_lists(sample.ours, sample.administrator) == 0
     found = EquipmentList.objects.get()
     assert services.notice(found, TODAY, 30).notified_on == date(2026, 10, 2)
-    assert found.items.count() == 2
+    assert sorted(found.items.values_list("installed", "required", "interval_days")) == [
+        (2, 1, 10),
+        (2, 1, 10),
+    ]

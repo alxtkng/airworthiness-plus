@@ -12,7 +12,9 @@ from airworthiness_plus.accounts.middleware import recent_verification
 from airworthiness_plus.accounts.permissions import requires
 from airworthiness_plus.accounts.roles import Action
 from airworthiness_plus.accounts.user_views import code_page
+from airworthiness_plus.aircraft import services as aircraft_services
 from airworthiness_plus.aircraft.models import Aircraft
+from airworthiness_plus.defects import technical_log as log
 from airworthiness_plus.defects.aircraft_records_forms import (
     DamageForm,
     DrawingForm,
@@ -24,9 +26,15 @@ from airworthiness_plus.defects.aircraft_records_forms import (
 from airworthiness_plus.defects.models import (
     AircraftDrawing,
     DamageEntry,
+    FlightDetail,
     FlightEvent,
     FlightReport,
     FlightReportRelease,
+)
+from airworthiness_plus.defects.technical_log_forms import (
+    CurrentReleaseForm,
+    DetailForm,
+    SystemForm,
 )
 from airworthiness_plus.defects.views import _user
 from airworthiness_plus.interface.forms import Form
@@ -222,6 +230,8 @@ def technical_log(request: HttpRequest, aircraft_id: UUID) -> HttpResponse:
             "reports": reports,
             "filter": form,
             "may_record": _user(request).may(Action.RECORD_DEFECT),
+            "may_record_system": _user(request).may(Action.RECORD_TECHNICAL_LOG_SYSTEM),
+            "log": log.statement(aircraft, aircraft_services.today()),
         },
     )
 
@@ -269,6 +279,7 @@ def flight_page(request: HttpRequest, aircraft_id: UUID, flight_id: UUID) -> Htt
         {
             "aircraft": flight.aircraft,
             "flight": flight,
+            "detail": FlightDetail.objects.filter(flight=flight).first(),
             "may_record": _user(request).may(Action.RECORD_DEFECT),
         },
     )
@@ -387,4 +398,69 @@ def link_report_release(request: HttpRequest, aircraft_id: UUID, report_id: UUID
         "Link the Release",
         "technical_log",
         subject=report.source_reference,
+    )
+
+
+# The technical log system and the details of each flight, exposition E.4 (REQ-489 to REQ-494).
+
+
+@never_cache
+@requires(Action.RECORD_TECHNICAL_LOG_SYSTEM)
+@require_http_methods(["GET", "POST"])
+def record_technical_log_system(request: HttpRequest, aircraft_id: UUID) -> HttpResponse:
+    """Record a version of the aircraft's technical log system, M.A.306(a), (b)."""
+    aircraft = get_object_or_404(Aircraft, pk=aircraft_id)
+    form = SystemForm(request.POST if request.method == "POST" else None)
+    if form.is_valid():
+        try:
+            log.record_system(aircraft, **form.cleaned_data)
+        except log.RefusedError as refusal:
+            form.add_error(None, str(refusal))
+        else:
+            return redirect("technical_log", aircraft_id=aircraft.id)
+    return _form_page(request, aircraft, form, "Record the Technical Log System", "technical_log")
+
+
+@never_cache
+@requires(Action.RECORD_DEFECT)
+@require_http_methods(["GET", "POST"])
+def record_flight_detail(request: HttpRequest, aircraft_id: UUID, flight_id: UUID) -> HttpResponse:
+    """Record Section 3 of the log for one flight, AMC M.A.306(a)."""
+    flight = get_object_or_404(
+        FlightEvent.objects.select_related("aircraft"), pk=flight_id, aircraft_id=aircraft_id
+    )
+    form = DetailForm(request.POST if request.method == "POST" else None)
+    if form.is_valid():
+        try:
+            log.record_detail(flight, **form.cleaned_data)
+        except log.RefusedError as refusal:
+            form.add_error(None, str(refusal))
+        else:
+            return redirect("technical_log_flight", aircraft_id=aircraft_id, flight_id=flight.id)
+    return _form_page(
+        request,
+        flight.aircraft,
+        form,
+        "Record the Flight Details",
+        "technical_log",
+        subject=flight,
+    )
+
+
+@never_cache
+@requires(Action.RECORD_TECHNICAL_LOG_SYSTEM)
+@require_http_methods(["GET", "POST"])
+def record_current_release(request: HttpRequest, aircraft_id: UUID) -> HttpResponse:
+    """Identify the current aircraft certificate from the signed technical log (REQ-491)."""
+    aircraft = get_object_or_404(Aircraft, pk=aircraft_id)
+    form = CurrentReleaseForm(request.POST if request.method == "POST" else None, aircraft=aircraft)
+    if form.is_valid():
+        try:
+            log.record_current_release(aircraft, **form.cleaned_data)
+        except log.RefusedError as refusal:
+            form.add_error(None, str(refusal))
+        else:
+            return redirect("technical_log", aircraft_id=aircraft.pk)
+    return _form_page(
+        request, aircraft, form, "Record the Current Aircraft Certificate", "technical_log"
     )

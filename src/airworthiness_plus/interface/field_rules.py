@@ -23,7 +23,7 @@ from airworthiness_plus.components import forms as components
 from airworthiness_plus.configuration import forms as configuration
 from airworthiness_plus.contracts import forms as contracts
 from airworthiness_plus.customers import forms as customers
-from airworthiness_plus.defects import aircraft_records_forms
+from airworthiness_plus.defects import aircraft_records_forms, technical_log_forms
 from airworthiness_plus.defects import forms as defects
 from airworthiness_plus.directives import forms as directives
 from airworthiness_plus.equipment_lists import forms as equipment_lists
@@ -77,6 +77,9 @@ WRITES: dict[str, Sets] = {
     "add_tool": (tooling.RegistrationForm,),
     "plan_check_flight": (check_flights.PlanForm,),
     "record_check_flight_result": (check_flights.ResultForm,),
+    "record_technical_log_system": (technical_log_forms.SystemForm,),
+    "record_technical_log_current_release": (technical_log_forms.CurrentReleaseForm,),
+    "record_technical_log_flight_detail": (technical_log_forms.DetailForm,),
     "add_equipment_list": (equipment_lists.ListForm,),
     "notify_equipment_list": (equipment_lists.NoticeForm,),
     "add_equipment_item": (equipment_lists.ItemForm,),

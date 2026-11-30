@@ -356,3 +356,12 @@ def test_the_sample_is_added_once_as_the_boards_have_it(ours: Sample) -> None:
     # The torque wrench, adapter, released puller held; the balancing kit by loan;
     # the jack segregated and the magneto indicator not yet validated are the gaps.
     assert (pa28.tasks, pa28.held, pa28.access, pa28.not_yet, pa28.status) == (6, 3, 1, 2, "Gap")
+    released = AlternativeToolAssessment.objects.get(reference="2026-A02")
+    notice = assessments.notice(released, date(2026, 12, 4), 30)
+    assert notice is not None and notice.due_on == date(2026, 12, 3) and notice.days == -1
+    assert pa28.evaluation is not None
+    reader = signed_in(ours.reader)
+    detail = get(reader, f"/tools/needs/{pa28.evaluation.id}/").content.decode()
+    assert "10 November 2026" in detail
+    for rendered in (detail, get(reader, "/tools/needs/").content.decode()):
+        assert "Tool Availability on 18 November 2026" in rendered

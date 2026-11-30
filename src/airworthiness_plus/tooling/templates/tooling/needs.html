@@ -6,6 +6,7 @@
 {% if may_record %}<p><a class="button" href="{% url 'start_evaluation' %}">Start an Evaluation</a></p>{% endif %}
 <h2>Evaluations by Type Rating</h2>
 <table>
+<caption>Tool Availability on {{ availability_on|long_date }}</caption>
 <thead><tr><th scope="col">Type Rating</th><th scope="col">Last Evaluated</th><th scope="col">Tasks</th><th scope="col">Held</th><th scope="col">Access Procedure</th><th scope="col">Not Yet Available</th><th scope="col">Status</th><th scope="col" data-detail>Not Yet Available</th></tr></thead>
 <tbody>
 {% for line in types %}
