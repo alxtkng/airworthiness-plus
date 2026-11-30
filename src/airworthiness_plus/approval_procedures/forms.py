@@ -7,6 +7,7 @@ from django import forms
 from airworthiness_plus.approval_procedures import services
 from airworthiness_plus.approval_procedures.models import (
     Concession,
+    ConcessionStage,
     EngagedBy,
     FollowUp,
     Problem,
@@ -132,6 +133,14 @@ class ConcessionForm(Form):
 
 class ConcessionStepForm(Form):
     kind = forms.ChoiceField(label="Progress")
+    granted_from = forms.DateField(label="Approved From", required=False)
+    granted_to = forms.DateField(label="Approved Until", required=False)
+    granted_conditions = forms.CharField(
+        label="Conditions in the Authority Decision",
+        required=False,
+        widget=forms.Textarea,
+        help_text="For an approval, record the authority's conditions or that it imposed none.",
+    )
     evidence = forms.CharField(
         label="Decision, Evidence and Reference",
         widget=forms.Textarea,
@@ -151,4 +160,8 @@ class ConcessionStepForm(Form):
         _set_operator(self, organisation)
         field = self.fields["kind"]
         assert isinstance(field, forms.ChoiceField)  # noqa: S101  declared above
-        field.choices = [(step.value, step.label) for step in services.concession_next(case)]
+        choices = services.concession_next(case)
+        field.choices = [(step.value, step.label) for step in choices]
+        if ConcessionStage.APPROVED not in choices:
+            for name in ("granted_from", "granted_to", "granted_conditions"):
+                self.fields.pop(name)
