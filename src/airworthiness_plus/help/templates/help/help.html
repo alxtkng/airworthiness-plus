@@ -12,12 +12,12 @@
 </ul>
 </nav>
 <h2 id="sidebar-items">Sidebar Items</h2>
-<p>Your Organisation Holds {{ held|default:"No Approval" }}. Approvals Held Are Recorded in <a href="{% url 'settings' %}">Settings</a>. Search the Table to Find an Item</p>
+<p>Your Organisation Holds {{ held|default:"No Approval" }}. Approvals Held Are Recorded in {% if 'settings' in sidebar_addresses %}<a href="{% url 'settings' %}">Settings</a>{% else %}Settings{% endif %}. Search the Table to Find an Item</p>
 <table data-search="always">
 <thead><tr><th scope="col">Item</th><th scope="col">Section</th><th scope="col">Holds</th><th scope="col">Shown For</th><th scope="col">Point</th><th scope="col">Status</th><th scope="col" data-detail>Roles</th><th scope="col" data-detail>Views</th><th scope="col" data-detail>Comes With</th><th scope="col" data-detail>Corrected From the Board</th></tr></thead>
 <tbody>
 {% for line in items %}
-<tr><td id="{{ line.anchor }}">{% if line.address %}<a href="{% url line.address %}">{{ line.item }}</a>{% else %}{{ line.item }}{% endif %}</td><td>{{ line.section }}</td><td>{{ line.holds }}</td><td>{{ line.shown_for }}</td><td>{{ line.point }}</td><td>{% if line.not_yet_built %}Not Yet Built{% else %}Built{% endif %}</td><td>{{ line.roles }}</td><td>{{ line.views }}</td><td>{{ line.comes_with }}</td><td>{% for fix in line.corrections %}{% if not forloop.first %}; {% endif %}The Board Gives {{ fix.board }}. {{ fix.record }}{% endfor %}</td></tr>
+<tr><td id="{{ line.anchor }}">{% if line.address in sidebar_addresses %}<a href="{% url line.address %}">{{ line.item }}</a>{% else %}{{ line.item }}{% endif %}</td><td>{{ line.section }}</td><td>{{ line.holds }}</td><td>{{ line.shown_for }}</td><td>{{ line.point }}</td><td>{% if line.not_yet_built %}Not Yet Built{% else %}Built{% endif %}</td><td>{{ line.roles }}</td><td>{{ line.views }}</td><td>{{ line.comes_with }}</td><td>{% for fix in line.corrections %}{% if not forloop.first %}; {% endif %}The Board Gives {{ fix.board }}. {{ fix.record }}{% endfor %}</td></tr>
 {% endfor %}
 </tbody>
 </table>
@@ -32,7 +32,7 @@
 </table>
 <h2 id="time-limits">Time Limits Used in Alerts</h2>
 <h3>Alert Lead Times in Settings</h3>
-<p>Your Organisation's Own Settings, Changed in <a href="{% url 'settings' %}">Settings</a></p>
+<p>Your Organisation's Own Settings, Changed in {% if 'settings' in sidebar_addresses %}<a href="{% url 'settings' %}">Settings</a>{% else %}Settings{% endif %}</p>
 <table>
 <thead><tr><th scope="col">Rule</th><th scope="col">Limit</th><th scope="col">Point</th><th scope="col" data-detail>Where It Comes From</th><th scope="col" data-detail>Corrected From the Board</th></tr></thead>
 <tbody>

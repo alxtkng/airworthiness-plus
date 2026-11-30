@@ -31,6 +31,7 @@ from airworthiness_plus.logistics.models import ItemClass
 from airworthiness_plus.organisations import configuration
 from airworthiness_plus.organisations.models import Organisation
 from airworthiness_plus.programme import due
+from airworthiness_plus.reviews.forms import ExtensionForm
 from airworthiness_rules import (
     acceptance,
     components,
@@ -135,6 +136,13 @@ ENTRIES: tuple[Entry, ...] = (
         "Certificates of Release to Service, Whether Each Reached the Records in Time, and "
         "Who May Release",
         "ML.A.801, ML.A.305(a)",
+        corrections=(
+            Correction(
+                "Owner, Part-CAO, Part-145. ML.A.801, ML.A.305",
+                "Part-CAO and Part-145 Hold the Sidebar Item. ML.A.305(a) Covers Entry of "
+                "the Certificate in the Records",
+            ),
+        ),
     ),
     Entry(
         "Contracts",
@@ -180,7 +188,7 @@ ENTRIES: tuple[Entry, ...] = (
     ),
     Entry(
         "Occurrence Reports",
-        "Reports Sent Outside the Organisation, the 72-Hour Clock and the Follow-Up Report",
+        "Reports Sent Outside the Organisation, the Reporting Deadline and the Follow-Up Report",
         "ML.A.202, M.A.202; CAMO.A.160 and 145.A.60 for the Organisation",
         not_yet_built=True,
         comes_with=PHASE_5,
@@ -260,7 +268,7 @@ ENTRIES: tuple[Entry, ...] = (
     Entry(
         "Stores",
         "Stock by Class and Location, Shelf Life, Reservations Against Work Packages, Every "
-        "Issue, and Quarantine and Scrap",
+        "Issue, and Items Placed in Quarantine",
         "ML.A.504, CAO.A.030(b), AMC1 CAO.A.030 Point (n)",
         corrections=(
             Correction(
@@ -329,8 +337,8 @@ ENTRIES: tuple[Entry, ...] = (
         corrections=(
             Correction(
                 "145.A.30(e)",
-                "145.A.35(d) Added for the Recurrent Training of Certifying Staff in Each "
-                f"2-Year Period, as {REGULATION_FACTS} Records It",
+                f"145.A.35(d) Added for Recurrent Training of Certifying Staff, as "
+                f"{REGULATION_FACTS} Records It",
             ),
         ),
     ),
@@ -369,10 +377,14 @@ ENTRIES: tuple[Entry, ...] = (
         "CAO.A.025, AMC1 CAO.A.025",
         not_yet_built=True,
         comes_with=PHASE_6,
+        corrections=(
+            Correction("CAO.A.025", "AMC1 CAO.A.025 Added for the Layout of the Exposition"),
+        ),
     ),
     Entry(
         "Maintenance Data",
-        "The Maintenance Data Held, Its Amendment Status, Data Queries and Customer Data",
+        "The Maintenance Data Held, Its Revisions and Amendment Checks, and the Status of "
+        "Customer-Supplied Data",
         "ML.A.401, 145.A.45, CAO.A.055",
     ),
     Entry(
@@ -385,29 +397,28 @@ ENTRIES: tuple[Entry, ...] = (
     Entry(
         "Required Reading",
         "Documents and Notices Assigned to Staff, and Who Has Acknowledged Them",
-        "AMC2 CAO.A.025(a); GM1 145.A.200(a)(4), To Be Checked",
+        "AMC2 CAO.A.025 Point (a), Familiarity With Relevant Exposition Sections. "
+        "GM1 145.A.200(a)(4), Safety Promotion",
         not_yet_built=True,
         comes_with=PHASE_6,
         corrections=(
             Correction(
                 "GM1 145.A.200(a)(4)",
-                "To Be Checked: 145.A.200(a)(4) in the UK Text Is Trained and Competent "
-                "Personnel, and the Guidance Was Not Read. AMC2 CAO.A.025(a) Added, as "
-                "Decisions.md, Navigation, Records It",
+                "Guidance on Sharing Safety Information. AMC2 CAO.A.025 Point (a) Added for "
+                "Familiarity With Relevant Exposition Sections. Acknowledgement Is Our Procedure",
             ),
         ),
     ),
     Entry(
         "Notices",
         "Safety and Quality Notices to Staff",
-        "GM1 145.A.200(a)(4), To Be Checked",
+        "GM1 145.A.200(a)(4), Safety Promotion",
         not_yet_built=True,
         comes_with=PHASE_6,
         corrections=(
             Correction(
                 "GM1 145.A.200(a)(4)",
-                "To Be Checked: 145.A.200(a)(4) in the UK Text Is Trained and Competent "
-                "Personnel, and the Guidance Was Not Read",
+                "Guidance on Sharing Safety Information. Staff Notices Are Our Procedure",
             ),
         ),
     ),
@@ -469,6 +480,7 @@ ENTRIES: tuple[Entry, ...] = (
         "None: Ours, Decision 8 of the Canvas Build",
         not_yet_built=True,
         comes_with=PHASE_8,
+        corrections=(Correction("No Point Given", "Ours, Decision 8 of the Canvas Build"),),
     ),
     Entry(
         "Enquiries and Quotes",
@@ -567,11 +579,12 @@ def _pilot_owner(_: Organisation) -> str:
 
 
 def _validity(_: Organisation) -> str:
+    conditions = ". ".join(str(field.label) for field in ExtensionForm.base_fields.values())
     return (
         f"{_years(review.VALIDITY_YEARS)}, Extended at Most "
         f"{_times(review.MAX_CONSECUTIVE_EXTENSIONS)} in a Row by "
-        f"{_years(review.VALIDITY_YEARS)} Each, by the Organisation That Has Managed the "
-        "Aircraft for the Previous 12 Months"
+        f"{_years(review.VALIDITY_YEARS)} Each. The Appropriately Approved Organisation "
+        f"Confirms All Three Conditions. {conditions}"
     )
 
 
@@ -590,7 +603,7 @@ def _copy(_: Organisation) -> str:
 def _review_recency(_: Organisation) -> str:
     return (
         f"{_months(review.RECENCY_INVOLVEMENT_MONTHS)} of Continuing Airworthiness "
-        "Management in Every 2 Years, or 1 Review in the Last "
+        f"Management in Every {_months(review.INVOLVEMENT_WINDOW_MONTHS)}, or a Review in the Last "
         f"{_months(review.RECENCY_REVIEW_MONTHS)}"
     )
 
@@ -599,7 +612,8 @@ def _certifying_experience(_: Organisation) -> str:
     return (
         f"{_months(maintenance_experience.STANDARD_MONTHS)}, or "
         f"{_days(int(maintenance_experience.STANDARD_DAYS))}, of Maintenance Experience in "
-        f"2 Years; at Most {_days(int(maintenance_experience.SUBSTITUTE_LIMIT))} From "
+        f"{_years(maintenance_experience.WINDOW_YEARS)}. At Most "
+        f"{_days(int(maintenance_experience.SUBSTITUTE_LIMIT))} From "
         "Related Training, Technical Support or Planning"
     )
 
@@ -623,7 +637,7 @@ def _programme_review(_: Organisation) -> str:
 
 def _contract_ended(_: Organisation) -> str:
     return (
-        "The Owner Tells the Civil Aviation Authority Within 2 Weeks, Counted as "
+        "The Owner Tells the Civil Aviation Authority Within "
         f"{_days(contracts.OWNER_NOTICE_DAYS)} From the Day It Ended"
     )
 
@@ -751,8 +765,8 @@ TIME_LIMITS: tuple[TimeLimit, ...] = (
         corrections=(
             Correction(
                 "Extendable Twice by 1 Year in a Controlled Environment",
-                "By the Organisation That Has Managed the Aircraft for the Previous 12 Months, "
-                f"ML.A.901(c), {REGULATION_FACTS}",
+                f"An Appropriately Approved Organisation Confirms Every Condition of ML.A.901(c), "
+                f"{REGULATION_FACTS}",
             ),
         ),
     ),
@@ -794,7 +808,7 @@ TIME_LIMITS: tuple[TimeLimit, ...] = (
         "Lapsed Airworthiness Review Staff",
         "AMC1 CAO.A.045(d)",
         Source.REGULATION,
-        lambda _: "Restored by 1 Review Under Supervision",
+        lambda _: "Restored by a Review Under Supervision",
         corrections=(Correction("AMC CAO.A.045", f"AMC1 CAO.A.045(d), {REGULATION_FACTS}"),),
     ),
     TimeLimit(

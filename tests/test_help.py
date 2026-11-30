@@ -14,6 +14,7 @@ import re
 from decimal import Decimal
 
 import pytest
+from django.urls import reverse
 from playwright.sync_api import Page
 
 from airworthiness_plus.accounts.roles import Action
@@ -22,7 +23,8 @@ from airworthiness_plus.history.session import working_for
 from airworthiness_plus.interface import formatting, navigation
 from airworthiness_plus.organisations import configuration
 from airworthiness_plus.organisations.models import Organisation
-from airworthiness_rules import contracts, records, review
+from airworthiness_rules import contracts, maintenance_experience, records, review
+from tests.accessibility_scan import violations
 from tests.support import Sample, page, sidebar_of, signed_in
 from tests.test_browser import ORIGIN, in_browser, made
 
@@ -114,6 +116,21 @@ def test_the_board_references_are_corrected_from_the_record() -> None:
     assert len(every) >= 20
     for fix in every:
         assert fix.board and fix.record, fix
+    for label in ("Required Reading", "Notices"):
+        assert "GM1 145.A.200(a)(4)" in entry(label).point
+        assert "To Be Checked" not in entry(label).point
+        assert "Safety Promotion" in entry(label).point
+    for label in ("Release to Service", "Manuals and Procedures", "Marketplace"):
+        assert entry(label).corrections, label
+    assert "Data Queries" not in entry("Maintenance Data").holds
+
+
+def test_help_gives_all_three_extension_conditions_from_the_extension_form() -> None:
+    """REQ-662. ML.A.901(c)(1) to (3) and the three confirmations taken at extension."""
+    validity = limit("Airworthiness Review Certificate Validity").says(Organisation())
+    assert "Continuously Managed" in validity
+    assert "Approved Maintenance Organisations" in validity
+    assert "No Evidence or Reason" in validity
 
 
 def test_a_time_limit_is_read_from_the_constant_the_system_uses(
@@ -131,7 +148,9 @@ def test_a_time_limit_is_read_from_the_constant_the_system_uses(
     monkeypatch.setattr(contracts, "OWNER_NOTICE_DAYS", 15)
     assert copy.says(organisation) == "Within 11 Days of Issue or Extension"
     assert release.says(organisation) == "Within 31 Days of Completion"
-    assert "15 Days" in ended.says(organisation)
+    assert ended.says(organisation) == (
+        "The Owner Tells the Civil Aviation Authority Within 15 Days From the Day It Ended"
+    )
 
 
 def test_a_lead_time_is_the_organisations_setting() -> None:
@@ -157,11 +176,21 @@ def test_a_lead_time_is_the_organisations_setting() -> None:
             assert one.limit is not None, one.rule
 
 
+def test_the_experience_windows_come_from_the_rules(monkeypatch: pytest.MonkeyPatch) -> None:
+    """REQ-663. The assessment window and involvement period follow the rules in use."""
+    monkeypatch.setattr(maintenance_experience, "WINDOW_YEARS", 3, raising=False)
+    monkeypatch.setattr(review, "INVOLVEMENT_WINDOW_MONTHS", 36, raising=False)
+    org = Organisation()
+    assert "in 3 Years" in limit("Certifying Staff Experience").says(org)
+    assert "in Every 36 Months" in limit("Airworthiness Review Staff Recency").says(org)
+
+
 def test_a_limit_not_yet_in_the_code_is_to_be_confirmed_when_its_phase_lands() -> None:
     """REQ-663. No number is written down for a limit the system does not yet hold."""
     organisation = Organisation(name="Sample")
     occurrence = limit("Occurrence Report")
     assert occurrence.limit is None
+    assert "72" not in entry("Occurrence Reports").holds
     assert occurrence.says(organisation) == (
         "To Be Confirmed When Phase 5, Management System and Organisation, Lands"
     )
@@ -234,6 +263,9 @@ def test_help_is_built_for_every_role_and_marked_where_it_stands(sample: Sample)
         body = page(signed_in(user), "/help/")
         foot = sidebar_of(body, "Settings and Help")
         assert '<a href="/help/" aria-current="page">Help</a>' in foot
+        user_cell = body.split('id="item-users">', 1)[1].split("</td>", 1)[0]
+        linked = f'<a href="{reverse("users")}">Users</a>'
+        assert user_cell == (linked if user.may(Action.MANAGE_USERS_AND_ROLES) else "Users")
 
 
 @pytest.mark.django_db
@@ -260,6 +292,7 @@ def test_an_item_is_found_by_the_search_above_the_table_in_a_browser(sample: Sam
 
     def check(browser_page: Page) -> None:
         browser_page.goto(f"{ORIGIN}/help/")
+        assert violations(browser_page) == []
         search = browser_page.get_by_label("Search This Table").first
         rows = browser_page.locator("main table").first.locator("tbody tr:not(.detail)")
         assert rows.count() == len(board_items())
@@ -267,6 +300,19 @@ def test_an_item_is_found_by_the_search_above_the_table_in_a_browser(sample: Sam
         visible = [row for row in rows.all() if row.is_visible()]
         assert len(visible) == 1
         assert "Hazard Log" in (visible[0].text_content() or "")
+        toggle = visible[0].get_by_role("button", name="Show Details")
+        toggle.focus()
+        browser_page.keyboard.press("Enter")
+        assert toggle.get_attribute("aria-expanded") == "true"
+        assert (
+            browser_page.locator("tr.detail:visible").get_by_text("Roles", exact=True).count() == 1
+        )
+        browser_page.keyboard.press("Space")
+        assert toggle.get_attribute("aria-expanded") == "false"
+        search.fill("item with no matches")
+        assert not any(row.is_visible() for row in rows.all())
+        search.fill("")
+        assert all(row.is_visible() for row in rows.all())
         browser_page.locator("main nav[aria-label='On This Page'] a").nth(2).click()
         assert browser_page.url.endswith("#time-limits")
 

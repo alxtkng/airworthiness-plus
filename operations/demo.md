@@ -249,7 +249,7 @@ For a fictitious custody and release journey, issue a test work package and sele
 Sign in as any role and choose **Help** at the foot of the sidebar.
 
 1. **On This Page** lists the four parts. Choose **Sidebar Items**. Type `Part-145` in the search above the table: the items shown for Part-145 remain. Open **Hazard Log**: it is Not Yet Built, comes with Phase 5, and the board's Part-CAMO and Part-145 is replaced by every approval, decision 5.
-2. Open **Release to Service**: Shown For is Part-CAO, Part-145, read from the sidebar itself. Open **Users**: only the Administrator may open it.
+2. Open **Release to Service**: Shown For is Part-CAO, Part-145, read from the sidebar itself. Find **Users**. Every role can read its description. The Administrator can follow its link to the page.
 3. Choose **Time Limits Used in Alerts**. The lead times are the organisation's own: sign in as the Administrator, change the calendar lead time in **Settings**, and Help shows the new value.
 4. In **Limits Held in Airworthiness+**, open **Copy of the Review Certificate to the Civil Aviation Authority**: Within 10 Days, ML.A.903(f), with the board's ML.A.904 listed as corrected. **Occurrence Report** says To Be Confirmed When Phase 5 Lands.
 5. **Competency Assessment Scale** says it waits for Phase 7, Training.

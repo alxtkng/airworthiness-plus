@@ -262,3 +262,7 @@ The canvas build, Phase 1 (`prompts/canvas-build.md`): Continuing Airworthiness,
 - Email (password reset, notifications): no email flow is designed yet. It is modelled when it is added.
 - File attachments (scanned certificates, supporting documents for REQ-112): upload handling and malware scanning are modelled when attachments are designed.
 - Corrected 20 November 2026: this said the Coolify server runs other projects. There is no existing server. The diagram above no longer names Coolify, and the hosting account is, for now, the Render account of the test site. Corrected 29 November 2026: the Render account no longer holds the test site, which runs on Alex King's own computer (ADR-0016). If a rented server is shared with anything else, isolation between that and this application is checked at first deployment (`operations/deployment.md`); the build session could not reach the server.
+
+## Help
+
+A signed-in reader could receive another organisation's alert settings if the page accepted a tenant identifier or shared a cached response. The view takes the organisation from the authenticated session, reads through the existing database scope and disables response caching. The two-organisation case in `tests/test_help.py` sets different lead times and checks each response (REQ-667).
