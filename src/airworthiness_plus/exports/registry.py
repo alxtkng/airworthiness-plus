@@ -129,6 +129,12 @@ from airworthiness_plus.tooling.models import (
     ToolDelegation,
     ToolDelegationWithdrawal,
 )
+from airworthiness_plus.training.models import (
+    TrainingBooking,
+    TrainingCycle,
+    TrainingExemption,
+    TrainingRecord,
+)
 
 
 @dataclass(frozen=True)
@@ -197,6 +203,10 @@ REGISTRY: tuple[Exported, ...] = (
     Exported(ExperienceEvidence, None),
     Exported(ExperienceWithdrawal, None),
     Exported(RecurrentTraining, None),
+    Exported(TrainingCycle, None),
+    Exported(TrainingRecord, None),
+    Exported(TrainingExemption, None),
+    Exported(TrainingBooking, None),
     # The owner is part of the aircraft's record (REQ-208): every customer that
     # has ever owned it, so that the names in its history can be read
     # (independent review of 24 November 2026, finding 12).

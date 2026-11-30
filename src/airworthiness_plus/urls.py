@@ -36,6 +36,7 @@ from airworthiness_plus.tooling import calibration_views as calibration
 from airworthiness_plus.tooling import custody_views as custody
 from airworthiness_plus.tooling import impact_views as impact
 from airworthiness_plus.tooling import views as tooling
+from airworthiness_plus.training import views as training
 
 urlpatterns: list[URLPattern | URLResolver] = [
     path("goods-in/", logistics.goods_in, name="goods_in"),
@@ -787,4 +788,22 @@ urlpatterns: list[URLPattern | URLResolver] = [
     path("sign-in/code/", accounts.code_page, name="code"),
     path("sign-in/set-up/", accounts.set_up_page, name="set_up"),
     path("sign-out/", accounts.sign_out, name="sign_out"),
+    path("training/recurrent/", training.recurrent_training, name="recurrent_training"),
+    path("training/recurrent/record/", training.record_training, name="record_training"),
+    path("training/recurrent/book/", training.book_training, name="book_training"),
+    path(
+        "training/recurrent/not-required/",
+        training.record_not_required,
+        name="record_not_required",
+    ),
+    path(
+        "training/recurrent/not-required/<uuid:exemption_id>/end/",
+        training.end_not_required,
+        name="end_not_required",
+    ),
+    path(
+        "training/cycles/<str:subject>/",
+        training.change_training_cycle,
+        name="change_training_cycle",
+    ),
 ]

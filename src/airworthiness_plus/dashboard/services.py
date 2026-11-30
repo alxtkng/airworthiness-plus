@@ -713,7 +713,37 @@ def people(organisation: Organisation, today: date) -> Panel:
                     days=days,
                 )
             )
+    rows.extend(_training(organisation, today))
     return Panel("People", "Name", _ordered(rows))
+
+
+def _training(organisation: Organisation, today: date) -> list[Row]:
+    """Return training overdue, due or due soon, read from the training record (REQ-588)."""
+    from airworthiness_plus.training import services as training_services
+    from airworthiness_rules.training import BY_KEY
+
+    rows = []
+    url = reverse("recurrent_training")
+    references = {cycle.title: cycle.reference for cycle in BY_KEY.values()}
+    for due in training_services.due_for_dashboard(organisation, today):
+        text, remaining, days = _dated(due.due_on, today, due.flag)
+        title = due.title if due.title.endswith("Training") else f"{due.title} Training"
+        word = "Overdue" if due.flag is Flag.OVERDUE else "Due"
+        detail = ", ".join(part for part in (due.booked, references[due.title]) if part)
+        rows.append(
+            Row(
+                due.person.full_name,
+                f"{title} {word}",
+                detail,
+                text,
+                remaining,
+                due.flag.value,
+                "Recurrent Training",
+                url,
+                days=days,
+            )
+        )
+    return rows
 
 
 def documentation(organisation: Organisation, today: date) -> Panel:
