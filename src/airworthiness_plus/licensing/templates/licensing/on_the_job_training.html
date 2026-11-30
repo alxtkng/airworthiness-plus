@@ -7,7 +7,8 @@
 {% if may_record %}<p><a href="{% url 'start_task_programme' %}">Start a Task Programme</a></p>{% endif %}
 {% for state in states %}
 {% with programme=state.programme %}
-<h2>{{ programme.person.full_name }}, {{ programme.type_rating }}</h2>
+<section aria-labelledby="programme-{{ programme.pk }}">
+<h2 id="programme-{{ programme.pk }}">{{ programme.person.full_name }}, {{ programme.type_rating }}</h2>
 <p>{{ programme.kind }}, {{ programme.reference }}{% if programme.attempt_number > 1 %}, Attempt {{ programme.attempt_number }}{% endif %}, Part-66 {{ programme.category }}, {{ programme.location }}</p>
 {% if programme.mentor %}<p>Mentor {{ programme.mentor.full_name }}. Assessor {{ programme.assessor.full_name }}.</p>{% endif %}
 <p>{{ state.countersigned }} of {{ programme.tasks_required }} Tasks Countersigned. {{ state.awaiting }} Awaiting Countersignature.</p>
@@ -25,7 +26,7 @@
 {% if may_record and not state.passed and not state.to_repeat %}
 <form method="post" action="{% url 'record_recommendation' programme.pk %}">{% csrf_token %}<label>Mentor Recommended On <input type="date" name="recommended_on" required></label> <button type="submit">Record Recommendation</button></form>
 <p><a href="{% url 'record_final_assessment' programme.pk %}">Record the Final Assessment</a></p>{% endif %}{% endif %}
-{% endwith %}{% empty %}<p>No Task Programmes Recorded</p>{% endfor %}
+</section>{% endwith %}{% empty %}<p>No Task Programmes Recorded</p>{% endfor %}
 <h2>Mentors and Assessors</h2>
 {% if may_designate %}<p><a href="{% url 'designate_training_staff' %}">Designate Training Staff</a></p>{% endif %}
 {% if designations %}<table><thead><tr><th scope="col">Person</th><th scope="col">Role</th><th scope="col">Designated From</th><th scope="col">Exposition Reference</th><th scope="col" data-detail>Ended</th></tr></thead><tbody>

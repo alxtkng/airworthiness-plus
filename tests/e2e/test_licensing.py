@@ -246,3 +246,101 @@ def test_on_the_job_task_and_countersignature(
         details.get_by_label("Supervisor Confirms Personal Supervision").check()
         submit(page, details.get_by_role("button", name="Record Countersignature"))
         expect(page.locator("main")).to_contain_text("32 of 40 Tasks Countersigned")
+
+
+def test_designations_and_assessment(
+    chromium: Browser, live_site: str, personas: dict[str, tuple[Account, ...]]
+) -> None:
+    board = "/training/licence/on-the-job-training/"
+    with signed_in(chromium, live_site, personas["your-organisation"][0]) as page:
+        page.goto(board)
+        save(page, "Save Rules", {"retake_months": "4"}, "Organisation Rules")
+        page.get_by_role("link", name="Designate Training Staff").click()
+        save(
+            page,
+            "Save Designation",
+            {
+                "person": "Chris Moore",
+                "role": "Mentor",
+                "designated_on": "2026-10-01",
+                "reference": "Trial mentor appointment",
+            },
+            "Trial mentor appointment",
+        )
+        row = page.locator("tr:not(.detail)").filter(has_text="Trial mentor appointment")
+        details = reveal(row)
+        details.get_by_label("Ended On").fill("2026-11-10")
+        submit(page, details.get_by_role("button", name="End Designation"))
+        expect(
+            reveal(page.locator("tr:not(.detail)").filter(has_text="Trial mentor appointment"))
+        ).to_contain_text("10 November 2026")
+    with signed_in(chromium, live_site, personas["your-organisation"][3]) as page:
+        page.goto("/training/licence/type-training/")
+        page.get_by_role("link", name="Book a Type Course").click()
+        save(
+            page,
+            "Save Type Course",
+            {
+                "person": "Ellie Ward",
+                "type_rating": "Trial OJT type",
+                "category": "B1.2",
+                "aircraft_group": "Group 3",
+                "provider": "Sample provider",
+                "theory_starts_on": "2026-09-01",
+                "theory_ends_on": "2026-09-11",
+            },
+            "Trial OJT type",
+        )
+        page.goto(board)
+        page.get_by_role("link", name="Start a Task Programme").click()
+        save(
+            page,
+            "Save Task Programme",
+            {
+                "person": "Ellie Ward",
+                "kind": "On the Job Training",
+                "type_rating": "Trial OJT type",
+                "category": "B1.2",
+                "reference": "Trial OJT",
+                "tasks_required": "1",
+                "location": "Trial hangar",
+                "mentor": "Sam Patel",
+                "assessor": "Chris Moore",
+            },
+            "Trial OJT type",
+        )
+        programme = page.get_by_role("region", name="Ellie Ward, Trial OJT type")
+        programme.get_by_role("link", name="Record a Task").click()
+        save(
+            page,
+            "Save Task",
+            {
+                "done_on": "2026-10-01",
+                "aircraft_registration": "G-BXYZ",
+                "task": "Trial task",
+                "job_card": "Trial job",
+                "signed_by_trainee": "on",
+                "supervisor": "Sam Patel",
+            },
+            "Trial task",
+        )
+        details = reveal(programme.locator("tr:not(.detail)").filter(has_text="Trial task"))
+        details.get_by_label("Countersigned On").fill("2026-10-01")
+        details.get_by_label("Supervisor Confirms Personal Supervision").check()
+        submit(page, details.get_by_role("button", name="Record Countersignature"))
+        programme.get_by_label("Mentor Recommended On").fill("2026-10-02")
+        submit(page, programme.get_by_role("button", name="Record Recommendation"))
+        programme.get_by_role("link", name="Record the Final Assessment").click()
+        save(
+            page,
+            "Save Final Assessment",
+            {
+                "assessed_on": "2026-10-03",
+                "passed": "Passed",
+                "diversity_confirmed": "on",
+                "candidate_signed": "on",
+                "note": "Trial assessment",
+            },
+            "Trial assessment",
+        )
+        expect(programme).to_contain_text("Chris Moore, Passed")
