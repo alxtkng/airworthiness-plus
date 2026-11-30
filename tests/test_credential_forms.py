@@ -201,7 +201,8 @@ def test_change_password_gives_the_user_name_and_names_each_password(
         assert (new["name"], new["type"]) == (called, "password")
         assert new["autocomplete"] == "new-password"
         assert new["minlength"] == "12"
-    assert control(body, "id_new")["passwordrules"] == "minlength: 12; allowed: unicode;"
+    expected_rules = "minlength: 12; allowed: unicode;"
+    assert control(body, "id_new")["passwordrules"] == expected_rules
     shown = [one["id"] for one in fields(body).controls if one.get("type") != "hidden"]
     assert shown[:4] == ["account-user-name", "id_current", "id_new", "id_again"]
     # No password is written into the page, and none is cut short without a word.
@@ -240,7 +241,8 @@ def test_the_password_rules_on_the_page_are_the_rules_that_are_checked(
     body = page(client, "/account/password/")
     assert control(body, "id_new")["minlength"] == "15"
     assert control(body, "id_again")["minlength"] == "15"
-    assert control(body, "id_new")["passwordrules"] == "minlength: 15; allowed: unicode;"
+    expected_rules = "minlength: 15; allowed: unicode;"
+    assert control(body, "id_new")["passwordrules"] == expected_rules
     assert described(body, "id_new") == "At Least 15 Characters"
     settings.AUTH_PASSWORD_VALIDATORS = validators
 
