@@ -452,3 +452,18 @@ Decided 28 November 2026 by Alex King: the sidebar shows every page of the board
 |---|---|---|---|---|
 | REQ-420 | The sidebar shows every item of the Sidebar board for the approvals held and the roles permitted, each with the icon the board gives it. An item whose page is not built is shown with its icon, has no link, takes no hover and is announced to a screen reader as Not Yet Built. A group shows when any of its items is shown. Its tabs are not shown until their views are built. Supersedes the built condition of REQ-201 | Alex King, 28 November 2026; Sidebar board (`canvas/Sidebar.dc.html`); REQ-201; WCAG 2.2 SC 1.3.1, 1.4.3 | Must | Test |
 | REQ-421 | Settings and Help stand apart from the groups, in their own navigation at the foot of the sidebar, above the account. Where the window is wider than 800 pixels and at least 560 pixels tall, the sidebar stays in view as the page scrolls, its sections scroll within it and the foot stays pinned. Otherwise the sidebar is in the flow of the page with the foot last, so nothing is cut off at 200% zoom or on a short window | Alex King, 28 November 2026; Sidebar board; REQ-202; WCAG 2.2 SC 1.4.4, 1.4.10, 2.4.11 | Must | Test, Browser |
+
+### Credential Forms
+
+| ID | Requirement | Source | Priority | Verification |
+|---|---|---|---|---|
+| REQ-780 | The sign-in and re-verification controls identify the account and current password to the browser. | WHATWG HTML Autofill and WCAG 2.2 SC 1.3.5 | Must | Test |
+| REQ-781 | Each password field is masked and has a stable name, identifier and purpose. Both entries of a replacement password identify a new password. | WHATWG HTML Autofill and Chromium Password Form Styles | Must | Test |
+| REQ-782 | A password change shows the signed-in account in a read-only user-name field before the passwords. The account chosen for a write is determined on the server. | Chromium Password Form Styles and product decision | Must | Test |
+| REQ-783 | Every authenticator prompt identifies a one-time code, requests a numeric keyboard and accepts six digits with spaces as displayed by the authenticator. | WHATWG HTML Autofill and Apple Password AutoFill | Must | Test |
+| REQ-784 | Both new-password controls advertise the configured minimum and password generation rules. The new-password field describes the active server validators. | Apple Password Rules and product decision | Must | Test |
+| REQ-785 | The Users page distinguishes a recipient's details and generated first password from the acting Administrator's credentials. A passkey name is a device label. | WCAG 2.2 SC 1.3.5 and product decision | Must | Test |
+| REQ-786 | Credential controls permit paste and password managers. A refused change clears the submitted secrets and explains a password over the accepted length. | OWASP ASVS 5.0.0 6.2.7 and 6.2.8 | Must | Test |
+| REQ-787 | A password-change or code refusal identifies the affected fields and reasons in linked summary and inline text. Existing failed-attempt accounting is retained. | WCAG 2.2 SC 3.3.1 and product decision | Must | Test |
+| REQ-788 | Failed sign-in and full re-verification associate the same message with both credentials without disclosing which failed. | OWASP ASVS 5.0.0 6.3.8 and WCAG 2.2 SC 3.3.1 | Must | Test |
+| REQ-789 | After the verification window expires, a user can complete a mandatory first-password change with the authenticator code and reach the Dashboard. | First-password and verification decisions, REQ-008 | Must | Browser |

@@ -9,6 +9,12 @@ approval reference of the user's own organisation.
 
 import re
 
+from django.contrib.auth.password_validation import (
+    CommonPasswordValidator,
+    MinimumLengthValidator,
+    UserAttributeSimilarityValidator,
+    get_default_password_validators,
+)
 from django.core.exceptions import ObjectDoesNotExist, ValidationError
 
 WORDS = (
@@ -55,3 +61,30 @@ class ContextWordsValidator:
             "A password does not contain the name of the product, the regulator "
             "or your organisation."
         )
+
+
+def minimum_length() -> int:
+    """The strictest configured minimum, also used by password generation hints."""
+    return max(
+        (
+            rule.min_length
+            for rule in get_default_password_validators()
+            if isinstance(rule, MinimumLengthValidator)
+        ),
+        default=0,
+    )
+
+
+def rule_text() -> str:
+    """Describe the active policy. Additional validators supply their own help text."""
+    lines: list[str] = []
+    for rule in get_default_password_validators():
+        if isinstance(rule, MinimumLengthValidator):
+            lines.append(f"At Least {rule.min_length} Characters")
+        elif type(rule) is CommonPasswordValidator:
+            lines.append("Not a Common Password")
+        elif type(rule) is UserAttributeSimilarityValidator and "username" in rule.user_attributes:
+            lines.append(f"Not Like Your User Name. {rule.get_help_text()}")
+        else:
+            lines.append(str(rule.get_help_text()))
+    return ". ".join(line.rstrip(".") for line in lines)

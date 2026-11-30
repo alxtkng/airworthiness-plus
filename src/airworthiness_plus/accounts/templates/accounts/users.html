@@ -16,7 +16,9 @@
 <td><form method="post" action="{% url 'set_user_roles' person.id %}">{% csrf_token %}{{ roles_form.roles }}<button type="submit">Save Roles of {{ person.full_name }}</button></form></td>
 <td>
 <form method="post" action="{% url 'set_user_active' person.id %}">{% csrf_token %}<input type="hidden" name="active" value="{% if person.is_active %}no{% else %}yes{% endif %}"><button type="submit">Make {{ person.full_name }} {% if person.is_active %}Inactive{% else %}Active{% endif %}</button></form>
-<form method="post" action="{% url 'reset_user_password' person.id %}">{% csrf_token %}<button type="submit">Give {{ person.full_name }} a New First Password</button></form>
+<form method="post" action="{% url 'reset_user_password' person.id %}">{% csrf_token %}<label for="reset-user-name-{{ person.pk }}">User Name</label>
+<input type="text" id="reset-user-name-{{ person.pk }}" autocomplete="username" readonly value="{{ person.username }}">
+<button type="submit">Give {{ person.full_name }} a New First Password</button></form>
 <form method="post" action="{% url 'end_user_sessions' person.id %}">{% csrf_token %}<button type="submit">End Sessions of {{ person.full_name }}</button></form>
 <form method="post" action="{% url 'reset_user_second_factor' person.id %}">{% csrf_token %}<button type="submit">Reset Second Factor of {{ person.full_name }}</button></form>
 </td>
@@ -25,10 +27,11 @@
 </tbody>
 </table>
 <h2>Add a User</h2>
+{% error_summary add_form %}
 <p>The system makes the first password and shows it once. Give it to the person by a route other than this system. They change it when they first sign in, within 7 days.</p>
 <form method="post" action="{% url 'add_user' %}">
 {% csrf_token %}
-{% for field in add_form %}<p>{{ field.label_tag }}<br>{{ field }}</p>
+{% for field in add_form %}<p>{{ field.label_tag }}<br>{{ field }}{% if field.errors %}<span class="field-error" id="{{ field.auto_id }}_error"><span class="visually-hidden">Error, </span>{{ field.errors|join:", " }}</span>{% endif %}</p>
 {% endfor %}<p><button type="submit">Add User</button></p>
 </form>
 {% endblock %}

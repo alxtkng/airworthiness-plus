@@ -33,6 +33,7 @@ def _users(
     message: str = "",
     status: int = 200,
     given: tuple[User, str] | None = None,
+    add_form: AddUserForm | None = None,
 ) -> HttpResponse:
     people = [
         (person, RolesForm(initial={"roles": person.roles}, prefix=str(person.pk)))
@@ -43,7 +44,7 @@ def _users(
         "accounts/users.html",
         {
             "people": people,
-            "add_form": AddUserForm(),
+            "add_form": add_form if add_form is not None else AddUserForm(),
             "message": message,
             # A first password is shown once, on the page that follows its making.
             "given": given,
@@ -97,7 +98,7 @@ def add_user(request: HttpRequest) -> HttpResponse:
     """Add a user. The system makes their first password and shows it once."""
     form = AddUserForm(request.POST)
     if not form.is_valid():
-        return _users(request, "Give a Full Name and a User Name That Is an Email Address")
+        return _users(request, add_form=form)
     asked = code_page(request, "Add a User", "Adding a User", full=True)
     if asked is not None:
         return asked
@@ -107,7 +108,10 @@ def add_user(request: HttpRequest) -> HttpResponse:
             organisation=_user(request).organisation, password=password, **form.cleaned_data
         )
     except users.RefusedError as error:
-        return _users(request, str(error))
+        if error.field in form.fields:
+            form.add_error(error.field, str(error))
+            return _users(request, add_form=form)
+        return _users(request, str(error), add_form=form)
     return _users(request, given=(person, password))
 
 
@@ -186,7 +190,7 @@ def code_page(
         refused = "Password or Authenticator Code Is Not Right"
     else:
         refused = "The Code From Your Authenticator Application Is Not Right"
-    message = refused if code else ""
+    message = refused if "code" in request.POST or "verification_password" in request.POST else ""
     return render(
         request,
         "accounts/confirm_code.html",
@@ -304,27 +308,25 @@ def change_password(request: HttpRequest) -> HttpResponse:
     """
     user = _user(request)
     fresh = recently_verified(request.session)
-    message = ""
-    if request.method == "POST":
-        form = ChangePasswordForm(request.POST)
-        message = "Give the Current Password and the New Password Twice"
-        if form.is_valid():
-            try:
-                users.change_password(
-                    user, just_signed_in=fresh, address=address_of(request), **form.cleaned_data
-                )
-            except users.RefusedError as error:
-                message = str(error)
-            else:
-                # Other sessions of this user end; this one continues.
-                update_session_auth_hash(request, user)
-                return redirect("dashboard")
+    form = ChangePasswordForm(
+        request.POST if request.method == "POST" else None, code_needed=not fresh
+    )
+    if request.method == "POST" and form.is_valid():
+        try:
+            users.change_password(
+                user, just_signed_in=fresh, address=address_of(request), **form.cleaned_data
+            )
+        except users.RefusedError as error:
+            form.add_error(error.field, str(error))
+        else:
+            # Other sessions of this user end; this one continues.
+            update_session_auth_hash(request, user)
+            return redirect("dashboard")
     return render(
         request,
         "accounts/change_password.html",
         {
-            "form": ChangePasswordForm(),
-            "message": message,
+            "form": form,
             "must": user.password_must_change,
             "code_needed": not fresh,
             "passkey_available": bool(user.passkeys),

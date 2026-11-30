@@ -639,3 +639,19 @@ Source: CAP 562 Issue 4 Amendment 3 (January 2020), read in full. Its wording pr
 ### Maintenance history
 
 Maintenance History is available from the aircraft tabs and Work Packages. The aircraft entry pins the aircraft. The planning entry can search the fleet in the current organisation or a selected aircraft. A chapter matches its recorded sections and a section matches the exact code. Earlier chapter-only records remain searchable. A defect search distinguishes the submitted report and note from the recorded rectification. Order and package results match these facets through their linked defect. The date refers to defect discovery, order agreement or package planned start, respectively. The state filter groups open and closed records while the results retain each source's own status. The written work order continues to represent the agreed work scope under CAO.A.055(b). [UK authority evidence](../research/amos-uk-authority.md)
+
+### Credential Forms and Password Managers
+
+Agreed as ours on 30 November 2026 after the change-password refusal in Issue 204. Password creation and change identify the account to its owner and to their password manager. The signed-in account is read-only and comes from the session. An Administrator issuing a first password sees the recipient in the reset form. The verification prompt shows the Administrator's own account. Add a User collects another person's details with autofill switched off and the server generates their first password. See the inventory in `architecture/fields-by-action.md`.
+
+Use stable controls for the account, the current password, both copies of a new password, and the authenticator code. The code takes six digits and permits grouping with spaces. Both copies of a new password carry the minimum from the configured validators. Describe the remaining validators beside the new password. A password over the form's existing server limit receives an error so a paste cannot silently become a different password.
+
+Show field errors beside the controls and link to them from the summary. The signed-in person may correct a password change by its field. Sign-in and full re-verification each give one shared refusal, irrespective of which credential failed. Show the account on a refused change and clear the passwords and the code. A code previously counted as a failed attempt still counts, even when the reason displayed is a format error.
+
+Primary sources checked for REQ-780 to REQ-789:
+
+- HTML defines the account, current-password, new-password and one-time-code purposes and the form submission model. [WHATWG HTML Standard, Autofill](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill)
+- Identify supported input purposes for the person completing the form. Identify detected errors and describe them in text. [WCAG 2.2 SC 1.3.5](https://www.w3.org/TR/WCAG22/#identify-input-purpose), [WCAG 2.2 SC 3.3.1](https://www.w3.org/TR/WCAG22/#error-identification)
+- Apple identifies the four credential purposes through autofill tokens and supports password generation hints. [Enabling Password AutoFill on an HTML Input Element](https://developer.apple.com/documentation/security/enabling-password-autofill-on-an-html-input-element), [Password Rules](https://developer.apple.com/password-rules/)
+- Chromium recommends identifying the account in the credential form and marking both entries of a new password. [Password Form Styles That Chromium Understands](https://www.chromium.org/developers/design-documents/form-styles-that-chromium-understands/)
+- ASVS 5.0.0 requires paste and password-manager support in 6.2.7, exact password handling in 6.2.8, and protection against discovering an account through failed authentication in 6.3.8. [OWASP ASVS 5.0.0, Authentication](https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x15-V6-Authentication.md)

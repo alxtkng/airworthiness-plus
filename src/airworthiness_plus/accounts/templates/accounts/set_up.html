@@ -2,7 +2,7 @@
 {% block title %}Set Up Authenticator{% endblock %}
 {% block content %}
 <h1>Set Up Authenticator</h1>
-{% if failed %}<p role="alert">Code Not Accepted</p>{% endif %}
+{% if failed %}{% include "accounts/credential_error.html" with target="code" label="Code From Your Authenticator Application" message="Code Not Accepted" %}{% endif %}
 <dl>
 <dt>Key for Your Authenticator Application</dt>
 <dd><code>{{ secret }}</code></dd>
@@ -11,10 +11,9 @@
 <dt>Set-Up Address</dt>
 <dd><code>{{ address }}</code></dd>
 </dl>
-<form method="post" autocomplete="off">
+<form method="post">
 {% csrf_token %}
-<p><label for="code">Code From Your Authenticator Application</label><br>
-<input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" autofocus required maxlength="12"></p>
+{% include "accounts/credential_code.html" with identifier="code" message=failed|yesno:"Code Not Accepted," autofocus=True %}
 <p><button type="submit" class="primary">Confirm and Sign In</button></p>
 </form>
 {% endblock %}

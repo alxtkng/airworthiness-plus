@@ -489,3 +489,12 @@ One row for each canvas page and shared part, with the same columns.
 ## Keeping It Current
 
 A pull request that adds or changes a page passes the accessibility checks and updates this audit (`CONTRIBUTING.md`). A new page or component passes the checklist in `Components.md` before it is merged or published.
+
+### Credential Form Audit, 30 November 2026
+
+| Criterion | Implemented Behaviour | Evidence |
+|---|---|---|
+| 1.3.5 Identify Input Purpose, Level AA | Sign-in identifies the account and current password. Password changes identify the signed-in account and both new-password fields. Authenticator fields identify a one-time code and request a numeric keyboard. The Administrator's own credential fields are distinct from a recipient's details. | `tests/test_credential_forms.py` inspects labels, control order, identifiers and autocomplete. The live first-password journey in `tests/e2e/test_accounts.py` uses the accessible names. |
+| 3.3.1 Error Identification, Level A | Each password-change error has text, a summary link, an invalid state, and a description attached to the field. Sign-in and full re-verification share a refusal across the factors. Code prompts associate the text with the code field. Passkey action buttons describe their live result. | `tests/test_credential_forms.py` follows description identifiers and checks each refusal, combined errors, and public messages. The existing summary-focus script handles these pages. |
+
+The native Apple Passwords save sheet and spoken output with VoiceOver remain manual checks on macOS. The automated checks exercise the rendered controls, HTTP responses and Chromium journey.
