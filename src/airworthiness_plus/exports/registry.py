@@ -59,6 +59,7 @@ from airworthiness_plus.maintenance_data.models import (
     AmendmentCheck,
     DataQuery,
     DataSet,
+    MaintenanceBoardSample,
     QueryCorrespondence,
     Revision,
 )
@@ -266,6 +267,7 @@ REGISTRY: tuple[Exported, ...] = (
     Exported(Source, _every),
     Exported(Applicability, _by("aircraft")),
     Exported(Compliance, _by("applicability__aircraft")),
+    Exported(MaintenanceBoardSample, None),
     Exported(DataSet, _maintenance_data()),
     Exported(Revision, _maintenance_data("data_set__")),
     Exported(AmendmentCheck, _maintenance_data("data_set__")),

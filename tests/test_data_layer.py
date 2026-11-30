@@ -189,6 +189,7 @@ def test_every_table_is_under_the_record_rules() -> None:
     assert {"organisations_organisation", "accounts_user", "aircraft_aircraft"} <= records
     usual = ["INSERT", "SELECT", "UPDATE"]
     privileges_expected = {
+        "maintenance_data_maintenanceboardsample": ["INSERT", "SELECT"],
         "maintenance_data_dataquery": ["INSERT", "SELECT"],
         "maintenance_data_querycorrespondence": ["INSERT", "SELECT"],
         "documentation_notice": ["INSERT", "SELECT"],

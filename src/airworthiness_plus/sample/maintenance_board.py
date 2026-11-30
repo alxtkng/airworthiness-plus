@@ -8,9 +8,14 @@ from airworthiness_plus.accounts.models import User
 from airworthiness_plus.aircraft.models import Aircraft
 from airworthiness_plus.history.session import working_for
 from airworthiness_plus.maintenance_data import queries, services
-from airworthiness_plus.maintenance_data.models import DataQuery, DataSet, HoldingBasis, Kind
+from airworthiness_plus.maintenance_data.models import (
+    DataQuery,
+    DataSet,
+    HoldingBasis,
+    Kind,
+    MaintenanceBoardSample,
+)
 from airworthiness_plus.organisations.models import Organisation
-from airworthiness_plus.sample.models import Added, Part
 
 # The board gives the last check. The next check of each additional synthetic set is ours.
 SETS = (
@@ -81,9 +86,7 @@ def add(organisation: Organisation, by: User) -> int:
         if aircraft is None or organisation.approval_reference != "UK.CAO.[Number]":
             return 0
         # The primary sample is added once. Later edits remain in place.
-        if Added.objects.filter(
-            organisation=organisation, part=Part.MAINTENANCE_DATA_BOARD
-        ).exists():
+        if MaintenanceBoardSample.objects.filter(organisation=organisation).exists():
             return 0
         added = {}
         for title, author, rating, kind, day in SETS:
@@ -129,5 +132,5 @@ def add(organisation: Organisation, by: User) -> int:
             services.record_holding_basis(
                 customer, aircraft=aircraft, held_until=HoldingBasis.CONTRACT
             )
-        Added.objects.create(organisation=organisation, part=Part.MAINTENANCE_DATA_BOARD)
+        MaintenanceBoardSample.objects.create(organisation=organisation)
         return len(added)

@@ -237,3 +237,9 @@ class QueryCorrespondence(Record):
                 name="query_step_keeps_its_evidence",
             ),
         ]
+
+
+class MaintenanceBoardSample(Record):
+    """The primary sample organisation has loaded its Maintenance Data board (REQ-566)."""
+
+    organisation = models.OneToOneField(Organisation, on_delete=models.PROTECT, related_name="+")

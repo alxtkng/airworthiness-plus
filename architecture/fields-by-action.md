@@ -239,6 +239,7 @@ The system sets these itself, whatever is sent:
 - who made a change and when, and every entry of the history with its hash
 - the serial and reference of a certificate issued in these records, and the last day of its validity
 - the points of a review, which are those of ML.A.903
+- whether the primary sample organisation has loaded its Maintenance Data board
 - the entries of the access log
 - whether a password must be changed, and when a first password was given
 

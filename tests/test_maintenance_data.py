@@ -590,7 +590,9 @@ def test_data_queries_keep_the_safety_reference_and_dated_author_correspondence(
 def test_maintenance_board_adds_only_missing_sample_data(
     sample: Sample, fleet: dict[str, Aircraft], data: dict[str, DataSet]
 ) -> None:
+    from airworthiness_plus.exports.build import build as export_records
     from airworthiness_plus.sample import maintenance_board
+    from tests.test_exports import opened
 
     assert maintenance_board.add(sample.ours, sample.administrator) > 0
     assert maintenance_board.add(sample.ours, sample.administrator) == 0
@@ -605,6 +607,17 @@ def test_maintenance_board_adds_only_missing_sample_data(
         "Customer Data",
     ):
         assert text in body
+    with working_for(sample.ours.pk, sample.lucy.pk):
+        piper = DataSet.objects.get(title=maintenance_board.SETS[0][0])
+        piper.title = "Locally amended example title"
+        piper.save(update_fields=["title"])
+        files = opened(export_records(sample.ours, by=sample.lucy).content)
+    assert maintenance_board.add(sample.ours, sample.administrator) == 0
+    assert maintenance_board.add(sample.other, sample.stranger) == 0
+    with working_for(sample.ours.pk, sample.lucy.pk):
+        assert not DataSet.objects.filter(title=maintenance_board.SETS[0][0]).exists()
+    markers = files["records/maintenance_data_maintenanceboardsample.json"]
+    assert len(markers) == 1 and markers[0]["organisation_id"] == str(sample.ours.pk)
 
 
 def test_part_145_data_query_summary_includes_the_installed_procedure(
