@@ -480,6 +480,19 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
         # Phase 10 (REQ-741, REQ-742): a data inaccuracy report under the Part-145 approval.
         from airworthiness_plus.approval_procedures import services as procedures
 
+        procedures.record_external_team(
+            sample.ours,
+            team="[Inspection Team]",
+            facility="[Hangar]",
+            scope="[Inspection Work Order]",
+            engaged_by="Host Organisation",
+            release_basis="Host Organisation Approval",
+            hazards="[Concurrent Work Hazard]",
+            controls="[Briefing and Configuration Control]",
+            arrangements="[Host Release Procedure]",
+            dated=date(2026, 11, 16),
+            by=Person.objects.get(full_name="Sam Patel"),
+        )
         inaccuracy = procedures.report_inaccuracy(
             sample.ours,
             data_set=data_set,
