@@ -83,6 +83,8 @@ class Action(Enum):
     CHECK_IMPORTED_RECORDS = "Check Imported Records"
     RECORD_TRAINING = "Record Training"
     BOOK_TRAINING = "Book Training"
+    MANAGE_ASSESSMENTS = "Manage Competency Assessments"
+    CONDUCT_ASSESSMENT = "Conduct Assigned Assessment"
     SET_TRAINING_CYCLES = "Set Training Cycles"
 
 
@@ -145,6 +147,8 @@ MATRIX: dict[Action, frozenset[Role]] = {
     Action.CHECK_IMPORTED_RECORDS: frozenset({_MANAGER, _REVIEW, _RECORDS}),
     Action.RECORD_TRAINING: frozenset({_ADMINISTRATOR}),
     Action.BOOK_TRAINING: frozenset({_ADMINISTRATOR, _MANAGER, _RECORDS}),
+    Action.MANAGE_ASSESSMENTS: frozenset({_MANAGER}),
+    Action.CONDUCT_ASSESSMENT: frozenset({_MANAGER, _REVIEW}),
     Action.SET_TRAINING_CYCLES: frozenset({_ADMINISTRATOR}),
 }
 

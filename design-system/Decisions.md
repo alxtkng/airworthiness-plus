@@ -486,6 +486,8 @@ Decided 18 November 2026 (REQ-006, REQ-007). Write access by role is a condition
 | Check Imported Records | No | Yes | Yes | Yes | No |
 | Record Training | Yes | No | No | No | No |
 | Book Training | Yes | Yes | No | Yes | No |
+| Manage Competency Assessments | No | Yes | No | No | No |
+| Conduct Assigned Assessment | No | Yes | Yes | No | No |
 | Set Training Cycles | Yes | No | No | No | No |
 
 ## Writing
@@ -688,3 +690,18 @@ Read in the UK text in the Civil Aviation Authority Regulatory Library, or the C
 | Fuel Tank Safety | Phase 1 precedes unsupervised work and is due within six months of joining. Affected planning and maintenance personnel also receive Phase 2 within twelve months and recurrent training every two years. Management and compliance staff listed in the appendix receive Phase 1 only. The appendix defines affected large aeroplanes and fuel system components. The sample organisation adopts the board's cycles as its own planning settings. | [Appendix IV to AMC5 145.A.30(e), sections A to D](https://regulatorylibrary.caa.co.uk/1321-2014/Content/Document%20Structure/02%20145/3%20AMC/Appendix%20IV%20to%20AMC5%20145%20A%2030%20e%20and%20AMC2%C2%A0145%20B%20200%20a%203.htm) |
 
 This entry supersedes the earlier outstanding check on the appendix. The subject groups are the organisation's decision for planning. Determining applicability for a particular aircraft, person or component requires its approved scope and procedures.
+
+### Competency Assessments and the Assessment Form
+
+| Regulation Fact | UK Source and Finding |
+|---|---|
+| Rating scale | Section 5 of [CAP 1715](https://www.caa.co.uk/publication/download/16772) describes 5 as the minimum on its template's 1–10 scale. It also permits organisations to design their own form. [SRG1700](https://www.caa.co.uk/data-and-publications/publications/documents/forms/srg1700/) is the template. |
+| Assessment scope | [AMC1 145.A.30(e)](https://regulatorylibrary.caa.co.uk/1321-2014/Content/Document%20Structure/02%20145/3%20AMC/AMC1%20145%20A%2030%20e%20Personnel.htm) addresses assessment before unsupervised work, continued control and supervision needs. [GM2 145.A.30(e)](https://regulatorylibrary.caa.co.uk/1321-2014/Content/Document%20Structure/02%20145/4%20GM/GM2%20145%20A%2030%20e%20Competence.htm) provides examples by function. This resolves the previous outstanding GM2 check. |
+| Continuing airworthiness management | [AMC1 CAMO.A.305(g)](https://regulatorylibrary.caa.co.uk/1321-2014/Content/Document%20Structure/05c%20CAMO/3%20AMC/AMC1%20CAMO%20A%20305%20g%20Personnel.htm) covers assessment before unsupervised work, continuing control, evidence, training and supervision. [AMC2 CAMO.A.305(g)](https://regulatorylibrary.caa.co.uk/1321-2014/Content/Document%20Structure/05c%20CAMO/3%20AMC/AMC2%20CAMO%20A%20305%20g%20Personnel.htm) covers the procedure. These resolve the previous outstanding CAMO AMC check. |
+| Combined airworthiness organisation | [AMC1 CAO.A.035(e)](https://regulatorylibrary.caa.co.uk/1321-2014/Content/Document%20Structure/05d%20CAO/3%20AMC/AMC1%20CAO%20A%20035%20e%20Personnel.htm) calls for job-relevant assessment before unsupervised work. |
+
+- **Organisation standard.** The organisation adopts 5 initially and can set its own minimum on a 1–10 scale. An assessment takes its minimum when booked. This supersedes the 29 November decision to fix the threshold for every organisation. CAP 1715 gives guidance for its template. The organisation owns its approved procedure and the sample's own form.
+- **Assessor and candidate.** The Continuing Airworthiness Manager books the candidate, assessor and scope in line with the organisation's appointment procedure. A manager or review staff member with a sign-in linked to the assigned assessor can complete it. Staff can sign their own candidate feedback after the assessor. Historical sample summaries remain attributed to the earlier record.
+- **Evidence and support.** The board's 48 questions and one observed activity are the organisation's form. Out-of-scope topics are excluded from calculations. A low individual score requires support even when the average exceeds the minimum. Open support, a reassessment date and an explicit restriction accompany the signed support decision. Each write retains its audit history.
+- **Effect on authorisation.** Each named position or scope retains its last effective decision. Until a matching scope is reassessed, supervision, limitation, lapse, suspension or awaiting an authorisation blocks independent use. A review-specific restriction applies to airworthiness reviews. Other limitations are conservatively applied across independent work because the scope text is recorded in ordinary language. A positive assessment grants no licence or authorisation. Completing a training course or support measure never removes a restriction.
+- **Personnel records.** The register gives the status. Personal assessment answers and feedback are available to the manager, the named assessor and the candidate. Operational changes in ability are recorded by the manager. Clinical details belong with occupational health. The reassessment interval follows the organisation's procedure for the position and trigger.

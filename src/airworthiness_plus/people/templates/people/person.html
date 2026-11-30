@@ -16,6 +16,10 @@
 <dt>Sign-In</dt><dd>{% if person.user %}{% if may_manage_users %}{{ person.user.username }}{% else %}Has a Sign-In{% endif %}{% if not person.user.is_active %}, Inactive{% endif %}{% else %}None{% endif %}</dd>
 <dt>Reporting to {{ person.full_name }}</dt><dd>{% for one in reports %}<a href="{% url 'person' one.id %}">{{ one.full_name }}</a>{% if not forloop.last %}, {% endif %}{% empty %}None{% endfor %}</dd>
 </dl>
+<h2>Competency Assessments</h2>
+{% for assessment in assessments %}
+<p>{% if assessment_manager or request.user.pk == person.user_id or request.user.pk == assessment.assessor.user_id %}<a href="{% url 'competency_form' assessment.pk %}">{{ assessment.reason }}</a>{% else %}{{ assessment.reason }}{% endif %} · {{ assessment.scheduled_on|long_date }} · {{ assessment.scope }}{% if assessment.effect %} · {{ assessment.effect }}{% endif %}</p>
+{% empty %}<p>No Assessments Recorded</p>{% endfor %}
 <h2>Recurrent Training</h2>
 <table>
 <thead><tr><th scope="col">Subject</th><th scope="col">Stage</th><th scope="col">Completed On</th><th scope="col">Renewal Due On</th><th scope="col">Evidence Reference</th></tr></thead>

@@ -357,3 +357,7 @@ Service Providers shows C07 despatched with an expected return of 28 November an
 For a fictitious custody journey, issue a before-use adapter to a named person on an issued test package with a pinned approval. Record an inspection, its single use and a return to quarantine. Attach signed clearance and reconciliation evidence to the test release. The earlier 0142 chronology and the balancing kit conditions remain sourced as recorded.
 
 The marked sample also retains the reported 0142 work claims for G-FMNO (14 May), G-BXYZ (2 August) and G-ABCD (disputed 12 September), with their sources and gaps. These entries require review before technical disposition. A report of a recheck or re-torque needs its own signed evidence and any required logbook, release or notification links.
+
+### Competency Assessments
+
+On 18 November 2026 the planner's initial assessment has two scores of 4, on Mandatory Requirements and Maintenance Programmes. Eight of nine applicable Continuing Airworthiness questions have been scored. Their total is 45 and their average is 5.6 to one decimal place. Working Under Supervision runs until 18 January 2027, after Human Factors training on 14 January. The L2 engineer has an assessment booked on 25 November and review staff on 2 December. The latter has two support measures, mentoring and Human Factors training. The earlier periodic records report averages of 6.8 for Ellie Ward, 7.4 for Lucy Grant, 7.9 for Sam Patel and 8.2 for Chris Moore. The source board supplies their summaries and does not provide the earlier item-level scores.

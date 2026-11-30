@@ -543,9 +543,9 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
 ) -> None:
     """REQ-135. Every type of record, compared with the database, with its whole history."""
     from airworthiness_plus.people.models import RecurrentTraining
-    from airworthiness_plus.sample import training
+    from airworthiness_plus.sample import competency, training
     from airworthiness_plus.training import services as training_services
-    from airworthiness_plus.training.models import Subject
+    from airworthiness_plus.training.models import AssessmentStandard, Subject
     from tests.test_calibration import (
         certificate,
         complete_results,
@@ -558,7 +558,9 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
     from tests.test_tool_impact import search_fields
 
     training.add(sample.ours, sample.administrator)
+    competency.add(sample.ours, sample.administrator)
     with working_for(sample.ours.id, sample.administrator.id):
+        AssessmentStandard.objects.create(organisation=sample.ours, minimum=6)
         RecurrentTraining.objects.create(
             organisation=sample.ours,
             person=sample.planner.person,

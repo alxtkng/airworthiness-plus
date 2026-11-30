@@ -107,6 +107,10 @@ def _person_page(request: HttpRequest, person: Person, form: PersonForm) -> Http
             "person": person,
             "reports": person.reports.filter(left_on__isnull=True),
             "training_records": training_services.person_training(person),
+            "assessments": person.competency_assessments.select_related("assessor").order_by(
+                "-scheduled_on"
+            ),
+            "assessment_manager": _user(request).may(Action.MANAGE_ASSESSMENTS),
             "earlier_training": training_services.earlier_evidence(person),
             "may_record_training": _user(request).may(Action.RECORD_TRAINING),
             "certifying_staff": person.staff_group == StaffGroup.CERTIFYING,

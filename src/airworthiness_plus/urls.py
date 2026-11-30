@@ -36,6 +36,7 @@ from airworthiness_plus.tooling import calibration_views as calibration
 from airworthiness_plus.tooling import custody_views as custody
 from airworthiness_plus.tooling import impact_views as impact
 from airworthiness_plus.tooling import views as tooling
+from airworthiness_plus.training import competency_views
 from airworthiness_plus.training import views as training
 
 urlpatterns: list[URLPattern | URLResolver] = [
@@ -788,6 +789,48 @@ urlpatterns: list[URLPattern | URLResolver] = [
     path("sign-in/code/", accounts.code_page, name="code"),
     path("sign-in/set-up/", accounts.set_up_page, name="set_up"),
     path("sign-out/", accounts.sign_out, name="sign_out"),
+    path("training/competency/", competency_views.register, name="competency_assessments"),
+    path("training/competency/start/", competency_views.start, name="start_assessment"),
+    path("training/competency/standard/", competency_views.standard, name="assessment_standard"),
+    path(
+        "training/competency/<uuid:assessment_id>/", competency_views.detail, name="competency_form"
+    ),
+    path(
+        "training/competency/<uuid:assessment_id>/checks/",
+        competency_views.checks,
+        name="assessment_checks",
+    ),
+    path(
+        "training/competency/<uuid:assessment_id>/questions/<str:key>/",
+        competency_views.question,
+        name="assessment_question",
+    ),
+    path(
+        "training/competency/<uuid:assessment_id>/observation/",
+        competency_views.observation,
+        name="assessment_observation",
+    ),
+    path(
+        "training/competency/<uuid:assessment_id>/verdict/",
+        competency_views.verdict,
+        name="assessment_verdict",
+    ),
+    path(
+        "training/competency/<uuid:assessment_id>/candidate/",
+        competency_views.candidate,
+        name="assessment_candidate",
+    ),
+    path(
+        "training/competency/<uuid:assessment_id>/support/",
+        competency_views.measure,
+        name="assessment_support",
+    ),
+    path(
+        "training/competency/support/<uuid:measure_id>/progress/",
+        competency_views.progress,
+        name="assessment_progress",
+    ),
+    path("training/competency/ability/", competency_views.ability, name="assessment_ability"),
     path("training/recurrent/", training.recurrent_training, name="recurrent_training"),
     path("training/recurrent/record/", training.record_training, name="record_training"),
     path("training/recurrent/book/", training.book_training, name="book_training"),

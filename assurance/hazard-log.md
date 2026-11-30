@@ -83,3 +83,7 @@ Owner of every hazard in private beta: Alex King.
 ## Review
 
 The log is reviewed at each step's pull request and in full at the readiness review. Every hazard must be Verified, or Accepted by Alex King, before public beta.
+
+### Competency Assessments and Existing Authorisations
+
+An incomplete assessment, an average concealing a low score, or delayed application of a signed restriction could permit unsupervised work. REQ-594 to REQ-599 retain individual ratings, prevent signing a competent verdict below the minimum and check signed restrictions when independent maintenance or review authority is used. A positive assessment and a completed support measure cannot create an authorisation. The organisation verifies the assessor appointment and reviews free-text scope boundaries before independent use.

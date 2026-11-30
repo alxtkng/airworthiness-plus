@@ -151,3 +151,81 @@ class TrainingBooking(Record):
                 name="training_booking_has_subjects_and_provider",
             ),
         ]
+
+
+class AssessmentStandard(Record):
+    organisation = models.OneToOneField(Organisation, on_delete=models.PROTECT, related_name="+")
+    minimum = models.PositiveSmallIntegerField(default=5)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(minimum__range=(1, 10)), name="assessment_standard_scale"
+            )
+        ]
+
+
+class Assessment(Record):
+    """One person's dated assessment. Signed answers are sealed by the service."""
+
+    organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
+    person = models.ForeignKey(
+        Person, on_delete=models.PROTECT, related_name="competency_assessments"
+    )
+    assessor = models.ForeignKey(
+        Person, on_delete=models.PROTECT, related_name="assessments_to_conduct"
+    )
+    reason = models.CharField(max_length=80)
+    scope = models.CharField(max_length=200)
+    scheduled_on = models.DateField()
+    minimum = models.PositiveSmallIntegerField(default=5)
+    checks = models.JSONField(default=dict)
+    answers = models.JSONField(default=dict)
+    observed_on = models.DateField(null=True, blank=True)
+    activity = models.TextField(blank=True)
+    development = models.TextField(blank=True)
+    result = models.CharField(max_length=40, blank=True)
+    effect = models.CharField(max_length=50, blank=True)
+    statement = models.TextField(blank=True)
+    reassess_on = models.DateField(null=True, blank=True)
+    signed_at = models.DateTimeField(null=True, blank=True)
+    assessor_signed_on = models.DateField(null=True, blank=True)
+    candidate_signed_on = models.DateField(null=True, blank=True)
+    candidate_feedback = models.TextField(blank=True)
+    evidence_reference = models.CharField(max_length=160, blank=True)
+    revision = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=~Q(person=F("assessor")) & Q(minimum__range=(1, 10)),
+                name="assessment_distinct_people_and_scale",
+            ),
+            models.UniqueConstraint(
+                fields=["person", "reason", "scheduled_on", "scope"], name="assessment_booked_once"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.person.full_name}, {self.reason}, {self.scheduled_on}"
+
+
+class SupportMeasure(Record):
+    organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
+    assessment = models.ForeignKey(Assessment, on_delete=models.PROTECT, related_name="measures")
+    kind = models.CharField(max_length=40)
+    need = models.CharField(max_length=400)
+    progress = models.CharField(max_length=400, blank=True)
+    due_on = models.DateField()
+    completed_on = models.DateField(null=True, blank=True)
+
+
+class AbilityChange(Record):
+    organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
+    person = models.ForeignKey(Person, on_delete=models.PROTECT, related_name="+")
+    reported_on = models.DateField()
+    change = models.CharField(max_length=300)
+    next_step = models.CharField(max_length=300)
+    assessment = models.ForeignKey(
+        Assessment, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
