@@ -13,7 +13,14 @@ from datetime import date
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.history.session import working_for
 from airworthiness_plus.management_system import services
-from airworthiness_plus.management_system.models import Audit, AuditKind, Finding, Hazard
+from airworthiness_plus.management_system.models import (
+    Action,
+    Audit,
+    AuditCycle,
+    AuditKind,
+    Finding,
+    Hazard,
+)
 from airworthiness_plus.organisations.models import Organisation
 from airworthiness_plus.people import services as people_services
 from airworthiness_plus.people.models import Person, StaffGroup
@@ -124,12 +131,42 @@ class ManagementSystem:
     audits: dict[str, Audit]
 
 
-def add_management_system(ours: Organisation, by: User) -> ManagementSystem:
+def _sample_people(ours: Organisation, by: User) -> dict[str, Person]:
+    from airworthiness_plus.sample.build import SIGN_INS
+
+    people = {}
+    rows = Person.objects.filter(organisation=ours, left_on__isnull=True)
+    for name, role in (
+        (ACCOUNTABLE, "Accountable Manager"),
+        (MANAGER, "Continuing Airworthiness Manager"),
+        (MAINTENANCE, "Maintenance Manager"),
+        (AUDITOR, "Auditor"),
+        (LUCY, "Airworthiness Review Staff"),
+        (SAFETY, "Safety Manager"),
+    ):
+        if name == ACCOUNTABLE:
+            matches = rows.filter(user=by, role=role)
+        elif name in SIGN_INS:
+            matches = rows.filter(user__username=SIGN_INS[name], role=role)
+        else:
+            matches = rows.filter(full_name=name, role=role)
+        if matches.count() == 1:
+            people[name] = matches.get()
+    quality = rows.filter(full_name=QUALITY, role="Quality Manager") | rows.filter(
+        full_name="[Compliance Monitoring Manager]", role="Compliance Monitoring Manager"
+    )
+    if quality.count() == 1:
+        people[QUALITY] = quality.get()
+    return people
+
+
+def add_management_system(
+    ours: Organisation, by: User, *, people: dict[str, Person] | None = None
+) -> ManagementSystem:
     """Add the sample's Management System to the organisation, as ``by``."""
     with working_for(ours.id, by.id):
-        people = {person.full_name: person for person in Person.objects.all()}
-        if QUALITY not in people and "[Compliance Monitoring Manager]" in people:
-            people[QUALITY] = people["[Compliance Monitoring Manager]"]
+        if people is None:
+            people = _sample_people(ours, by)
         accountable = people[ACCOUNTABLE]
         if SAFETY not in people:
             people[SAFETY] = people_services.add_person(
@@ -230,7 +267,25 @@ def top_up(ours: Organisation, by: User) -> None:
     """Add the fictitious board records once on both new and existing sample sites."""
     with working_for(ours.id, by.id):
         Organisation.objects.select_for_update().get(pk=ours.pk)
-        if Added.objects.filter(part=Part.MANAGEMENT).exists():
+        from airworthiness_plus.sample.top_up import aircraft_of_the_sample
+
+        if Added.objects.filter(organisation=ours, part=Part.MANAGEMENT).exists():
             return
-        add_management_system(ours, by)
+        if any(
+            model.objects.filter(organisation=ours).exists()
+            for model in (AuditCycle, Hazard, Action)
+        ):
+            return
+        # The product audit and two findings identify these specific aircraft.
+        if not {"G-BXYZ", "G-EJKL", "G-FMNO"} <= aircraft_of_the_sample(ours).keys():
+            return
+        people = _sample_people(ours, by)
+        if not {ACCOUNTABLE, MANAGER, MAINTENANCE, AUDITOR, LUCY, QUALITY} <= people.keys():
+            return
+        if (
+            SAFETY not in people
+            and Person.objects.filter(organisation=ours, full_name=SAFETY).exists()
+        ):
+            return
+        add_management_system(ours, by, people=people)
         Added.objects.create(organisation=ours, part=Part.MANAGEMENT)

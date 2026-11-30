@@ -82,9 +82,14 @@ def person_of(user: User) -> Person:
 
 
 def next_reference(
-    model: type[Hazard] | type[Finding] | type[Occurrence], prefix: str, width: int
+    model: type[Hazard] | type[Finding] | type[Occurrence],
+    organisation: Organisation,
+    prefix: str,
+    width: int,
 ) -> str:
-    found = model.objects.filter(reference__startswith=prefix).values_list("reference", flat=True)
+    found = model.objects.filter(
+        organisation=organisation, reference__startswith=prefix
+    ).values_list("reference", flat=True)
     numbers = [
         int(reference[len(prefix) :]) for reference in found if reference[len(prefix) :].isdigit()
     ]
@@ -119,7 +124,7 @@ def add_hazard(
     _lock(organisation)
     return Hazard.objects.create(
         organisation=organisation,
-        reference=next_reference(Hazard, f"{raised_on.year}-", 4),
+        reference=next_reference(Hazard, organisation, f"{raised_on.year}-", 4),
         title=title.strip(),
         source=source.strip(),
         raised_on=raised_on,
@@ -490,7 +495,7 @@ def raise_finding(
     return Finding.objects.create(
         organisation=organisation,
         audit=audit,
-        reference=next_reference(Finding, f"{raised_on.year}-F", 2),
+        reference=next_reference(Finding, organisation, f"{raised_on.year}-F", 2),
         title=title.strip(),
         level=level,
         raised_on=raised_on,
