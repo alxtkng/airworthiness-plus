@@ -273,3 +273,5 @@ The canvas build, Phase 10: the Part-CAMO and Part-145 procedures beyond Part-CA
 | A page of one approval reached by an organisation that does not hold it | TH-008 | The sidebar hides the item, and every page of the procedure refuses an organisation without the approval on the server, with the refusal in the access log. The database refuses a record under any other approval, or under one not held on the record's day, and writes the approval's reference itself (`tests/test_data_inaccuracies.py`) |
 
 External working team agreements (REQ-746). The application enforces its action and current approval at each address. The database enforces tenant references, historic approval and operator attribution, immutable history and the release-basis constraint.
+
+Concessions (REQ-747). Enforce named operators, historical approval, row-level security, immutable records, chronological progress and a single decision at each stage in PostgreSQL.

@@ -175,3 +175,78 @@ class ExternalTeam(ProcedureRecord):
                 name="external_team_agreement_and_release_basis",
             ),
         ]
+
+
+class Concession(ProcedureRecord):
+    """A proposed deviation from a procedure in the approved exposition (CAP 2375 3.16)."""
+
+    title = models.CharField("Object of Concession", max_length=200)
+    procedure = models.CharField("Exposition Procedure and Revision", max_length=200)
+    justification = models.TextField("Justification")
+    conditions = models.TextField("Compensating Conditions")
+    compliance = models.TextField("How Regulatory Requirements Remain Satisfied")
+    valid_from = models.DateField("Valid From")
+    valid_to = models.DateField("Valid Until")
+
+    class Meta(ProcedureRecord.Meta):
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(valid_to__gte=models.F("valid_from"))
+                & ~Q(title="")
+                & ~Q(procedure="")
+                & ~Q(justification="")
+                & ~Q(conditions="")
+                & ~Q(compliance=""),
+                name="concession_bounded_to_procedure",
+            ),
+        ]
+
+
+class ConcessionStage(models.TextChoices):
+    VALIDATED = "Internally Validated", "Internally Validated"
+    APPROVED = (
+        "Approved by the Civil Aviation Authority",
+        "Approved by the Civil Aviation Authority",
+    )
+    REFUSED = "Refused by the Civil Aviation Authority", "Refused by the Civil Aviation Authority"
+    CLOSED = "Follow-Up Completed", "Follow-Up Completed"
+
+
+class ConcessionStep(ProcedureRecord):
+    """An internal validation, authority response or subsequent compliance follow-up."""
+
+    case = models.ForeignKey(Concession, on_delete=models.PROTECT, related_name="steps")
+    kind = models.CharField("Progress", max_length=60, choices=ConcessionStage.choices)
+    evidence = models.TextField("Decision, Evidence and Reference")
+    granted_from = models.DateField("Approved From", blank=True, null=True)
+    granted_to = models.DateField("Approved Until", blank=True, null=True)
+    granted_conditions = models.TextField("Conditions in the Authority Decision", blank=True)
+    position = models.PositiveSmallIntegerField(editable=False, default=0)
+
+    class Meta(ProcedureRecord.Meta):
+        ordering = ["position"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["case", "position"], name="concession_one_step_per_position"
+            ),
+            models.CheckConstraint(
+                condition=Q(kind__in=ConcessionStage.values) & ~Q(evidence=""),
+                name="concession_step_has_evidence",
+            ),
+            models.CheckConstraint(
+                condition=(
+                    Q(
+                        kind=ConcessionStage.APPROVED,
+                        granted_from__isnull=False,
+                        granted_to__isnull=False,
+                        granted_to__gte=models.F("granted_from"),
+                    )
+                    & ~Q(granted_conditions="")
+                )
+                | (
+                    ~Q(kind=ConcessionStage.APPROVED)
+                    & Q(granted_from__isnull=True, granted_to__isnull=True, granted_conditions="")
+                ),
+                name="concession_only_effective_on_authority_terms",
+            ),
+        ]

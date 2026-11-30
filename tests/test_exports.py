@@ -512,6 +512,25 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
             by=Person.objects.get(full_name="Sam Patel"),
             detail="Technical query to the author",
         )
+        concession = procedures.record_concession(
+            sample.ours,
+            title="[Record Control]",
+            procedure="[Exposition Procedure]",
+            justification="[Building Work]",
+            conditions="[Access Control]",
+            compliance="[Compliance Review]",
+            dated=date(2026, 11, 14),
+            valid_from=date(2026, 11, 15),
+            valid_to=date(2026, 11, 19),
+            by=Person.objects.get(full_name="Sam Patel"),
+        )
+        procedures.progress_concession(
+            concession,
+            kind="Internally Validated",
+            dated=date(2026, 11, 15),
+            by=Person.objects.get(full_name="Sam Patel"),
+            evidence="[Validation Reference]",
+        )
     baseline_for_the_export(sample, fleet)
     return fleet
 

@@ -12,6 +12,9 @@ from django.db import transaction
 
 from airworthiness_plus.aircraft import services as aircraft_services
 from airworthiness_plus.approval_procedures.models import (
+    Concession,
+    ConcessionStage,
+    ConcessionStep,
     DataInaccuracy,
     DataInaccuracyFollowUp,
     ExternalTeam,
@@ -222,4 +225,100 @@ def record_external_team(
         release_basis=release_basis,
         external_approval=external_approval.strip(),
         **details,
+    )
+
+
+@transaction.atomic
+def record_concession(
+    organisation: Organisation,
+    *,
+    dated: date,
+    by: Person,
+    valid_from: date,
+    valid_to: date,
+    **details: str,
+) -> Concession:
+    approval = procedure_approval(organisation, ApprovalType.PART_145, dated, by)
+    if valid_from > valid_to:
+        raise RefusedError("The End of Validity Cannot Be Before the Start")
+    return Concession.objects.create(
+        organisation=organisation,
+        approval=approval,
+        by=by,
+        dated=dated,
+        valid_from=valid_from,
+        valid_to=valid_to,
+        **details,
+    )
+
+
+def concession_next(case: Concession) -> tuple[ConcessionStage, ...]:
+    steps = list(case.steps.all())
+    if not steps:
+        return (ConcessionStage.VALIDATED,)
+    if steps[-1].kind == ConcessionStage.VALIDATED:
+        return (ConcessionStage.APPROVED, ConcessionStage.REFUSED)
+    if steps[-1].kind == ConcessionStage.APPROVED:
+        return (ConcessionStage.CLOSED,)
+    return ()
+
+
+def concession_status(case: Concession) -> str:
+    steps = list(case.steps.all())
+    if not steps:
+        return "Awaiting Internal Validation"
+    if steps[-1].kind == ConcessionStage.VALIDATED:
+        return "Awaiting the Civil Aviation Authority"
+    if steps[-1].kind == ConcessionStage.REFUSED:
+        return ConcessionStage.REFUSED.label
+    grant = next(step for step in steps if step.kind == ConcessionStage.APPROVED)
+    if grant.granted_from is None or grant.granted_to is None:
+        return "Authority Terms Awaiting Verification"
+    today = aircraft_services.today()
+    if today < grant.granted_from:
+        return "Approved for a Future Period"
+    if today > grant.granted_to:
+        return "Expired"
+    return "Effective"
+
+
+@transaction.atomic
+def progress_concession(
+    case: Concession,
+    *,
+    kind: str,
+    by: Person,
+    dated: date,
+    evidence: str,
+    granted_from: date | None = None,
+    granted_to: date | None = None,
+    granted_conditions: str = "",
+) -> ConcessionStep:
+    organisation = Organisation.objects.select_for_update(no_key=True).get(pk=case.organisation_id)
+    approval = procedure_approval(organisation, ApprovalType.PART_145, dated, by)
+    # Read under the lock even if a caller previously prefetched the steps.
+    case = Concession.objects.get(pk=case.pk, organisation=organisation)
+    previous = case.steps.last()
+    if kind not in concession_next(case):
+        raise RefusedError("Choose the Next Step for This Concession")
+    if dated < (previous.dated if previous else case.dated):
+        raise RefusedError("The Step Cannot Predate the Previous Record")
+    if kind == ConcessionStage.APPROVED:
+        if not (granted_from and granted_to and granted_conditions.strip()):
+            raise RefusedError("Record the Period and Conditions Granted by the Authority")
+        if granted_to < granted_from:
+            raise RefusedError("The Approved Period Ends Before It Starts")
+    elif granted_from or granted_to or granted_conditions:
+        raise RefusedError("Only an Authority Approval Has an Approved Period and Conditions")
+    return ConcessionStep.objects.create(
+        granted_from=granted_from,
+        granted_to=granted_to,
+        granted_conditions=granted_conditions.strip(),
+        organisation=organisation,
+        approval=approval,
+        case=case,
+        dated=dated,
+        by=by,
+        evidence=evidence,
+        kind=kind,
     )

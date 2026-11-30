@@ -98,6 +98,7 @@ ITEM: dict[str, str] = {
     "Help": "help",
     # Ours, Phase 10: the Part-CAMO and Part-145 procedures.
     "External Working Teams": "people",
+    "Concessions": "approval",
     "Data Inaccuracy Reports": "report",
 }
 

@@ -242,6 +242,8 @@ def test_every_table_is_under_the_record_rules() -> None:
         "logistics_stocksubstitution": ["INSERT", "SELECT"],
         # Phase 10 procedures are added and never changed (REQ-741 to REQ-779).
         "approval_procedures_datainaccuracy": ["INSERT", "SELECT"],
+        "approval_procedures_concession": ["INSERT", "SELECT"],
+        "approval_procedures_concessionstep": ["INSERT", "SELECT"],
         "approval_procedures_externalteam": ["INSERT", "SELECT"],
         "approval_procedures_datainaccuracyfollowup": ["INSERT", "SELECT"],
         "tooling_workpackageapproval": ["INSERT", "SELECT"],
@@ -328,6 +330,12 @@ def test_every_table_is_under_the_record_rules() -> None:
             for name in ("datainaccuracy", "datainaccuracyfollowup")
         },
         "approval_procedures_externalteam": {"history_refuse_update", "procedure_header"},
+        "approval_procedures_concession": {"history_refuse_update", "procedure_header"},
+        "approval_procedures_concessionstep": {
+            "history_refuse_update",
+            "procedure_header",
+            "procedure_step_order",
+        },
         "tooling_tool": {"history_refuse_update", "tooling_tool_a_check_evidence"},
         "tooling_toolserviceproviderauthorisation": {
             "history_refuse_update",

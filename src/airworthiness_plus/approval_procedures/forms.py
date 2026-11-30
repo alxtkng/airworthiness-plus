@@ -4,7 +4,15 @@ from typing import Any
 
 from django import forms
 
-from airworthiness_plus.approval_procedures.models import EngagedBy, FollowUp, Problem, ReleaseBasis
+from airworthiness_plus.approval_procedures import services
+from airworthiness_plus.approval_procedures.models import (
+    Concession,
+    ConcessionStage,
+    EngagedBy,
+    FollowUp,
+    Problem,
+    ReleaseBasis,
+)
 from airworthiness_plus.interface.forms import Form
 from airworthiness_plus.maintenance_data.models import DataSet
 from airworthiness_plus.organisations.models import Organisation
@@ -97,3 +105,63 @@ class ExternalTeamForm(Form):
         field = self.fields["by"]
         assert isinstance(field, forms.ModelChoiceField)  # noqa: S101  declared above
         field.queryset = Person.objects.filter(organisation=organisation).order_by("full_name")
+
+
+def _set_operator(form: Form, organisation: Organisation) -> None:
+    field = form.fields["by"]
+    assert isinstance(field, forms.ModelChoiceField)  # noqa: S101  declared by the form
+    field.queryset = Person.objects.filter(organisation=organisation).order_by("full_name")
+
+
+class ConcessionForm(Form):
+    title = forms.CharField(label="Object of Concession", max_length=200)
+    procedure = forms.CharField(label="Exposition Procedure and Revision", max_length=200)
+    justification = forms.CharField(label="Justification", widget=forms.Textarea)
+    conditions = forms.CharField(label="Compensating Conditions", widget=forms.Textarea)
+    compliance = forms.CharField(
+        label="How Regulatory Requirements Remain Satisfied", widget=forms.Textarea
+    )
+    valid_from = forms.DateField(label="Valid From")
+    valid_to = forms.DateField(label="Valid Until")
+    dated = forms.DateField(label="Request Date")
+    by = forms.ModelChoiceField(label="Responsible Person", queryset=Person.objects)
+
+    def __init__(self, *args: Any, organisation: Organisation, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        _set_operator(self, organisation)
+
+
+class ConcessionStepForm(Form):
+    kind = forms.ChoiceField(label="Progress")
+    granted_from = forms.DateField(label="Approved From", required=False)
+    granted_to = forms.DateField(label="Approved Until", required=False)
+    granted_conditions = forms.CharField(
+        label="Conditions in the Authority Decision",
+        required=False,
+        widget=forms.Textarea,
+        help_text="For an approval, record the authority's conditions or that it imposed none.",
+    )
+    evidence = forms.CharField(
+        label="Decision, Evidence and Reference",
+        widget=forms.Textarea,
+        help_text=(
+            "For validation, record the internal assessment and submission reference. "
+            "For the authority response, identify its written decision and conditions. "
+            "For follow-up, record the outcome and feedback to the authority."
+        ),
+    )
+    dated = forms.DateField(label="Decision Date")
+    by = forms.ModelChoiceField(label="Responsible Person", queryset=Person.objects)
+
+    def __init__(
+        self, *args: Any, organisation: Organisation, case: Concession, **kwargs: Any
+    ) -> None:
+        super().__init__(*args, **kwargs)
+        _set_operator(self, organisation)
+        field = self.fields["kind"]
+        assert isinstance(field, forms.ChoiceField)  # noqa: S101  declared above
+        choices = services.concession_next(case)
+        field.choices = [(step.value, step.label) for step in choices]
+        if ConcessionStage.APPROVED not in choices:
+            for name in ("granted_from", "granted_to", "granted_conditions"):
+                self.fields.pop(name)

@@ -84,3 +84,52 @@ def test_external_team_host_release_agreement(
             "[Test Concurrent Work Hazard]",
         )
         assert definition(page, "Release Responsibility") == "Host Organisation Approval"
+
+
+def test_concession_records_the_authority_response(
+    chromium: Browser, live_site: str, personas: dict[str, tuple[Account, ...]]
+) -> None:
+    with signed_in(chromium, live_site, personas["second-organisation"][1]) as page:
+        page.goto("/management/concessions/")
+        page.get_by_role("link", name="Record a Concession Request").click()
+        save(
+            page,
+            "Record a Concession Request",
+            {
+                "title": "[Test Temporary Storage Procedure]",
+                "procedure": "[Exposition Paragraph]",
+                "justification": "[Temporary Works]",
+                "conditions": "[Additional Review]",
+                "compliance": "[Requirements Review]",
+                "valid_from": "2026-11-18",
+                "valid_to": "2026-12-18",
+                "dated": "2026-11-15",
+                "by": "[Second Maintenance Manager]",
+            },
+            "Awaiting Internal Validation",
+        )
+        for kind, evidence, expected in (
+            (
+                "Internally Validated",
+                "[Validation and Submission]",
+                "Awaiting the Civil Aviation Authority",
+            ),
+            (
+                "Refused by the Civil Aviation Authority",
+                "[Authority Response]",
+                "Refused by the Civil Aviation Authority",
+            ),
+        ):
+            page.get_by_role("link", name="Record Concession Progress").click()
+            save(
+                page,
+                "Record Concession Progress",
+                {
+                    "kind": kind,
+                    "evidence": evidence,
+                    "dated": "2026-11-18",
+                    "by": "[Second Continuing Airworthiness Manager]",
+                },
+                expected,
+            )
+        assert definition(page, "Status") == "Refused by the Civil Aviation Authority"
