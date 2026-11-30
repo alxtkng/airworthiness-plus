@@ -18,7 +18,7 @@
 <tr>
 <td><a href="{% url 'notice' n.id %}">{{ n.reference }}</a></td>
 <td>{{ n.kind }}</td>
-<td>{{ n.subject }}</td>
+<td>{{ n.displayed_subject }}</td>
 <td>{{ n.issued_on|long_date }}</td>
 <td>{{ n.acknowledged }} of {{ n.total }}</td>
 </tr>{% endfor %}
