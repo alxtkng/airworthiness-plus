@@ -243,3 +243,11 @@ In **Stores**, open **Practise Stock Lookup** and compare ZRH Main, ZRH and the 
 The structured work-card signing queue needs the synthetic trial setting enabled in an isolated local environment. Follow the mobile journey and review the archived version while independent inspection is outstanding. For the two-organisation stop, fallback and cutover exercises, follow the [parallel handover protocol](amos-parallel-handover.md). The locally tested outcomes and outstanding operational evidence are in the [case matrix](../assurance/amos-evidence-matrix.md).
 
 For a fictitious custody and release journey, issue a test work package and select the governing maintenance approval. Register and issue an adapter with a before-use control. On the issue, record a satisfactory inspection and a signed use for the selected work card and revision. Record the actual return destination and condition. Complete the card, record the certifier’s separate clearance and panel findings, and record the tool-accountability evidence before release.
+
+## Phase 10, Part-CAMO and Part-145 Procedures
+
+Sign in as the second organisation's Continuing Airworthiness Manager, manager@second-organisation.example, which holds Part-CAMO and Part-145. The first organisation holds Part-CAO alone and is not shown these items.
+
+1. Documentation, Data Inaccuracy Reports. DI-2026-001: the Piper PA-28 Series Maintenance Manual's trim cable tension table, Ambiguous, internal safety report SR-2026-003, Awaiting the Author (145.A.45(c)).
+2. Open it, then Record a Follow-Up: Clarified by the Author, with how staff were told. The status becomes Clarified by the Author. A clarification before the author was told is refused with the reason.
+3. Sign in as the first organisation's Read Only user and see that Data Inaccuracy Reports is not in the sidebar.

@@ -83,3 +83,11 @@ Owner of every hazard in private beta: Alex King.
 ## Review
 
 The log is reviewed at each step's pull request and in full at the readiness review. Every hazard must be Verified, or Accepted by Alex King, before public beta.
+
+## Phase 10 Hazards
+
+Added on 29 November 2026 with the Part-CAMO and Part-145 procedures (REQ-740 to REQ-779). Numbered from the phase's block of requirements, so that phases built at the same time do not share a number.
+
+| Identifier | Hazard | Cause | Effect on Airworthiness | Severity | Likelihood | Mitigations | Verification | Owner | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| H-741 | Maintenance data found wrong is not passed to its author, or is used again as if it were right | The report is kept by the person who found it; the author is never told; staff are not told of the clarification | A task is done again to data known to be inaccurate, incomplete or ambiguous (145.A.45(c)) | High | Possible | Each report shows Author Not Yet Told until the notification is recorded, then Awaiting the Author until the clarification is recorded with how staff were told; both are recorded once, in order, by the database as well as the service; the report keeps its internal safety report reference and the effect on the work in progress | REQ-741 to REQ-743, `tests/test_data_inaccuracies.py` | Alex King | Verification in progress |

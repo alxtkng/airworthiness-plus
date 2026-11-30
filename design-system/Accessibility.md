@@ -489,3 +489,14 @@ One row for each canvas page and shared part, with the same columns.
 ## Keeping It Current
 
 A pull request that adds or changes a page passes the accessibility checks and updates this audit (`CONTRIBUTING.md`). A new page or component passes the checklist in `Components.md` before it is merged or published.
+
+## Audit, Phase 10
+
+Added 29 November 2026: the pages of the Part-CAMO and Part-145 procedures, shown only to an organisation holding their approval, so the sample walk of the first organisation does not reach them. Each is checked by `tests/test_data_inaccuracies.py`, the pages have their structure, against the same parser, and in the browser by `tests/e2e/test_approval_procedures.py`. Columns as in Audit, Application.
+
+| Route | Name | Templates | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `/maintenance-data/inaccuracies/` | data_inaccuracies | `approval_procedures/inaccuracies.html` | Pass | Fixed | Pass | Pass | Manual | Not Applicable | Pass | Fixed | Fixed | Not Applicable | Fixed | Pass | Not Applicable | Fixed | Not Applicable | Pass | Not Applicable | Not Applicable | Pass | Pass | Pass | Pass | New, Phase 10: structure checked |
+| `/maintenance-data/inaccuracies/report/` | report_data_inaccuracy | `approval_procedures/form.html` | Pass | Fixed | Pass | Pass | Manual | Not Applicable | Pass | Fixed | Fixed | Not Applicable | Fixed | Pass | Not Applicable | Pass | Fixed | Pass | Manual | Not Applicable | Pass | Pass | Not Applicable | Pass | New, Phase 10: structure checked |
+| `/maintenance-data/inaccuracies/<uuid:report_id>/` | data_inaccuracy | `approval_procedures/inaccuracy.html` | Pass | Fixed | Pass | Fixed | Manual | Not Applicable | Pass | Fixed | Fixed | Not Applicable | Fixed | Pass | Fixed | Not Applicable | Not Applicable | Pass | Not Applicable | Not Applicable | Pass | Fixed | Not Applicable | Pass | New, Phase 10: structure checked |
+| `/maintenance-data/inaccuracies/<uuid:report_id>/follow-up/` | follow_up_data_inaccuracy | `approval_procedures/form.html` | Pass | Fixed | Pass | Pass | Manual | Not Applicable | Pass | Fixed | Fixed | Not Applicable | Fixed | Pass | Not Applicable | Pass | Fixed | Pass | Manual | Not Applicable | Pass | Pass | Not Applicable | Pass | New, Phase 10: structure checked |

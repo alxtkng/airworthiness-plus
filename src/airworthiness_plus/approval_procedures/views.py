@@ -1,0 +1,110 @@
+"""Pages of the Part-CAMO and Part-145 procedures (REQ-740 to REQ-779).
+
+Each page is for an organisation holding the approval its procedure belongs to, as its
+item of the sidebar is shown only to one. Another organisation is refused, and the refusal
+is entered in the access log like any other.
+"""
+
+from typing import Any
+from uuid import UUID
+
+from django.http import HttpRequest, HttpResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_http_methods
+
+from airworthiness_plus.accounts.models import User
+from airworthiness_plus.accounts.permissions import ActionRefusedError, requires
+from airworthiness_plus.accounts.roles import Action
+from airworthiness_plus.approval_procedures import services
+from airworthiness_plus.approval_procedures.forms import InaccuracyFollowUpForm, InaccuracyForm
+from airworthiness_plus.approval_procedures.models import DataInaccuracy
+from airworthiness_plus.organisations.models import ApprovalType
+
+
+def _access(request: HttpRequest, action: Action, kind: ApprovalType) -> User:
+    user = request.user
+    assert isinstance(user, User)  # noqa: S101  guaranteed by requires
+    if not services.held_now(user.organisation, kind):
+        raise ActionRefusedError(action)
+    return user
+
+
+def _form(request: HttpRequest, form: Any, title: str, **extra: Any) -> HttpResponse:
+    return render(request, "approval_procedures/form.html", {"form": form, "title": title, **extra})
+
+
+@never_cache
+@requires(Action.VIEW_RECORDS)
+def data_inaccuracies(request: HttpRequest) -> HttpResponse:
+    """List every report of maintenance data found wrong, and where each stands (REQ-743)."""
+    user = _access(request, Action.VIEW_RECORDS, ApprovalType.PART_145)
+    return render(
+        request,
+        "approval_procedures/inaccuracies.html",
+        {
+            "lines": services.inaccuracies(user.organisation),
+            "may_report": user.may(Action.REPORT_DATA_INACCURACY),
+        },
+    )
+
+
+@never_cache
+@requires(Action.VIEW_RECORDS)
+def data_inaccuracy(request: HttpRequest, report_id: UUID) -> HttpResponse:
+    """Show one report, its notification to the author and the clarification (REQ-742)."""
+    user = _access(request, Action.VIEW_RECORDS, ApprovalType.PART_145)
+    report = get_object_or_404(
+        DataInaccuracy.objects.select_related("data_set", "package"), pk=report_id
+    )
+    status = services.inaccuracy_status(report)
+    return render(
+        request,
+        "approval_procedures/inaccuracy.html",
+        {
+            "report": report,
+            "status": status,
+            "follow_ups": report.follow_ups.all(),
+            "may_follow_up": user.may(Action.FOLLOW_UP_DATA_INACCURACY)
+            and status != "Clarified by the Author",
+        },
+    )
+
+
+@never_cache
+@requires(Action.REPORT_DATA_INACCURACY)
+@require_http_methods(["GET", "POST"])
+def report_data_inaccuracy(request: HttpRequest) -> HttpResponse:
+    """Record maintenance data found inaccurate, incomplete or ambiguous (REQ-741)."""
+    user = _access(request, Action.REPORT_DATA_INACCURACY, ApprovalType.PART_145)
+    form = InaccuracyForm(
+        request.POST if request.method == "POST" else None, organisation=user.organisation
+    )
+    if request.method == "POST" and form.is_valid():
+        try:
+            report = services.report_inaccuracy(user.organisation, **form.cleaned_data)
+        except services.RefusedError as error:
+            form.add_error(None, str(error))
+        else:
+            return redirect("data_inaccuracy", report_id=report.id)
+    return _form(request, form, "Report a Data Inaccuracy")
+
+
+@never_cache
+@requires(Action.FOLLOW_UP_DATA_INACCURACY)
+@require_http_methods(["GET", "POST"])
+def follow_up_data_inaccuracy(request: HttpRequest, report_id: UUID) -> HttpResponse:
+    """Record that the author was told, or that the author clarified the data (REQ-742)."""
+    user = _access(request, Action.FOLLOW_UP_DATA_INACCURACY, ApprovalType.PART_145)
+    report = get_object_or_404(DataInaccuracy, pk=report_id)
+    form = InaccuracyFollowUpForm(
+        request.POST if request.method == "POST" else None, organisation=user.organisation
+    )
+    if request.method == "POST" and form.is_valid():
+        try:
+            services.follow_up_inaccuracy(report, **form.cleaned_data)
+        except services.RefusedError as error:
+            form.add_error(None, str(error))
+        else:
+            return redirect("data_inaccuracy", report_id=report.id)
+    return _form(request, form, "Record a Follow-Up", record=report)

@@ -1,0 +1,188 @@
+"""Record the Part-CAMO and Part-145 procedures of Phase 10 (REQ-740 to REQ-779).
+
+Each procedure belongs to one approval and is offered only to an organisation that holds
+it on the day of the record (Procedures.md, Part-CAMO and Part 145 Procedures). The
+database holds the same rules (``migrations/0002_data_inaccuracy_rules.py``).
+"""
+
+from dataclasses import dataclass
+from datetime import date
+
+from django.db import transaction
+
+from airworthiness_plus.aircraft import services as aircraft_services
+from airworthiness_plus.approval_procedures.models import (
+    DataInaccuracy,
+    DataInaccuracyFollowUp,
+    FollowUp,
+    Problem,
+)
+from airworthiness_plus.maintenance_data.models import DataSet
+from airworthiness_plus.organisations import approvals
+from airworthiness_plus.organisations.models import Approval, ApprovalType, Organisation
+from airworthiness_plus.people.models import Person
+from airworthiness_plus.planning.models import WorkPackage
+
+
+class RefusedError(ValueError):
+    """What was sent does not agree with the regulation or the records."""
+
+
+def held_now(organisation: Organisation, kind: ApprovalType) -> bool:
+    """Return whether ``organisation`` holds the approval ``kind`` today."""
+    return any(
+        approval.approval == kind and approval.held_on(aircraft_services.today())
+        for approval in approvals.every(organisation)
+    )
+
+
+def _not_future(day: date, what: str) -> None:
+    if day > aircraft_services.today():
+        raise RefusedError(f"{what} Cannot Be in the Future")
+
+
+def _approval_on(organisation: Organisation, kind: ApprovalType, day: date) -> tuple[Approval, str]:
+    for approval in approvals.every(organisation):
+        if approval.approval == kind and (reference := approval.reference_on(day)):
+            return approval, reference
+    raise RefusedError(f"The Organisation Held No {kind.label} Approval on That Day")
+
+
+def _person_on(person: Person, organisation: Organisation, day: date) -> None:
+    if person.organisation_id != organisation.id:
+        raise RefusedError("Choose a Person of This Organisation")
+    if (person.joined_on and person.joined_on > day) or (person.left_on and person.left_on < day):
+        raise RefusedError(f"{person.full_name} Was Not With the Organisation on That Day")
+
+
+def _next_reference(organisation: Organisation, day: date) -> str:
+    """Return the next reference of the year, as WP-2026-046 is written. Ours."""
+    # One at a time for an organisation, so that two reports never share a number.
+    Organisation.objects.select_for_update(no_key=True).get(pk=organisation.pk)
+    start = f"DI-{day.year}-"
+    taken = DataInaccuracy.objects.filter(
+        organisation=organisation, reference__startswith=start
+    ).count()
+    return f"{start}{taken + 1:03d}"
+
+
+@transaction.atomic
+def report_inaccuracy(
+    organisation: Organisation,
+    *,
+    data_set: DataSet,
+    revision: str,
+    location: str,
+    problem: str,
+    description: str,
+    effect: str,
+    found_on: date,
+    found_by: Person,
+    safety_report: str,
+    package: WorkPackage | None = None,
+) -> DataInaccuracy:
+    """Record maintenance data found inaccurate, incomplete or ambiguous (145.A.45(c))."""
+    _not_future(found_on, "The Day It Was Found")
+    approval, reference = _approval_on(organisation, ApprovalType.PART_145, found_on)
+    if data_set.organisation_id != organisation.id:
+        raise RefusedError("Choose Maintenance Data of This Organisation")
+    if package is not None and package.organisation_id != organisation.id:
+        raise RefusedError("Choose a Work Package of This Organisation")
+    if problem not in Problem.values:
+        raise RefusedError("Choose Whether the Data Is Inaccurate, Incomplete or Ambiguous")
+    _person_on(found_by, organisation, found_on)
+    return DataInaccuracy.objects.create(
+        organisation=organisation,
+        approval=approval,
+        approval_reference=reference,
+        reference=_next_reference(organisation, found_on),
+        data_set=data_set,
+        revision=revision.strip(),
+        location=location.strip(),
+        problem=problem,
+        description=description.strip(),
+        effect=effect.strip(),
+        package=package,
+        found_on=found_on,
+        found_by=found_by,
+        found_by_name=found_by.full_name,
+        safety_report=safety_report.strip(),
+    )
+
+
+@transaction.atomic
+def follow_up_inaccuracy(
+    report: DataInaccuracy,
+    *,
+    kind: str,
+    dated: date,
+    by: Person,
+    detail: str,
+    staff_told: str = "",
+) -> DataInaccuracyFollowUp:
+    """Record that the author was told, or that the author clarified the data. Each once."""
+    # One at a time for an organisation: a report is added to and never changed, so the
+    # organisation is locked, not the report.
+    organisation = Organisation.objects.select_for_update(no_key=True).get(
+        pk=report.organisation_id
+    )
+    done = {step.kind: step for step in report.follow_ups.all()}
+    if kind not in FollowUp.values:
+        raise RefusedError("Choose the Follow-Up")
+    if kind in done:
+        raise RefusedError(f"{kind} Is Already Recorded")
+    _not_future(dated, "The Follow-Up")
+    if dated < report.found_on:
+        raise RefusedError("A Follow-Up Cannot Be Before the Data Was Found Wrong")
+    if kind == FollowUp.CLARIFIED:
+        notified = done.get(FollowUp.NOTIFIED)
+        if notified is None:
+            # AMC1 145.A.45(c) point 1: the organisation notifies the author.
+            raise RefusedError("Record That the Author Was Told Before the Clarification")
+        if dated < notified.dated:
+            raise RefusedError("The Author Cannot Clarify Before Being Told")
+        if not staff_told.strip():
+            # CAP 2375 2.27: feedback to staff of the correction.
+            raise RefusedError("Say How Staff Were Told of the Clarification")
+    else:
+        staff_told = ""
+    _person_on(by, organisation, dated)
+    return DataInaccuracyFollowUp.objects.create(
+        organisation=organisation,
+        report=report,
+        kind=kind,
+        dated=dated,
+        by=by,
+        by_name=by.full_name,
+        detail=detail.strip(),
+        staff_told=staff_told.strip(),
+    )
+
+
+def inaccuracy_status(report: DataInaccuracy) -> str:
+    """Return where a report stands: with the organisation, with the author, or clarified."""
+    kinds = {step.kind for step in report.follow_ups.all()}
+    if FollowUp.CLARIFIED in kinds:
+        return "Clarified by the Author"
+    if FollowUp.NOTIFIED in kinds:
+        return "Awaiting the Author"
+    return "Author Not Yet Told"
+
+
+@dataclass(frozen=True)
+class InaccuracyLine:
+    report: DataInaccuracy
+    status: str
+
+
+def inaccuracies(organisation: Organisation) -> list[InaccuracyLine]:
+    """Every report, those still to tell the author first, then those awaiting the author."""
+    order = {"Author Not Yet Told": 0, "Awaiting the Author": 1, "Clarified by the Author": 2}
+    lines = [
+        InaccuracyLine(report, inaccuracy_status(report))
+        for report in DataInaccuracy.objects.filter(organisation=organisation)
+        .select_related("data_set", "package")
+        .prefetch_related("follow_ups")
+    ]
+    lines.sort(key=lambda line: (order[line.status], -line.report.found_on.toordinal()))
+    return lines

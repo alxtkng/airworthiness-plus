@@ -7,6 +7,7 @@ from airworthiness_plus.accounts import passkey_views
 from airworthiness_plus.accounts import user_views as users
 from airworthiness_plus.accounts import views as accounts
 from airworthiness_plus.aircraft import views as aircraft
+from airworthiness_plus.approval_procedures.urls import urlpatterns as approval_procedures
 from airworthiness_plus.components import views as components
 from airworthiness_plus.configuration import views as configuration
 from airworthiness_plus.contracts import views as contracts
@@ -38,6 +39,8 @@ from airworthiness_plus.tooling import impact_views as impact
 from airworthiness_plus.tooling import views as tooling
 
 urlpatterns: list[URLPattern | URLResolver] = [
+    # Phase 10, the Part-CAMO and Part-145 procedures (REQ-740 to REQ-779).
+    *approval_procedures,
     path("goods-in/", logistics.goods_in, name="goods_in"),
     path("goods-in/receive/", logistics.receive, name="receive_item"),
     path("goods-in/<uuid:receipt_id>/", logistics.receipt, name="goods_receipt"),

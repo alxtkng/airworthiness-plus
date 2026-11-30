@@ -476,6 +476,29 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
             stage="Cable to Inspect",
             parts="Cable Checked In",
         )
+    with working_for(sample.ours.id, sample.planner.id):
+        # Phase 10 (REQ-741, REQ-742): a data inaccuracy report under the Part-145 approval.
+        from airworthiness_plus.approval_procedures import services as procedures
+
+        inaccuracy = procedures.report_inaccuracy(
+            sample.ours,
+            data_set=data_set,
+            revision="[Revision]",
+            location="Chapter 27",
+            problem="Ambiguous",
+            description="Two tensions for one temperature band",
+            effect="Task held",
+            found_on=date(2026, 11, 16),
+            found_by=Person.objects.get(full_name="Sam Patel"),
+            safety_report="SR-2026-015",
+        )
+        procedures.follow_up_inaccuracy(
+            inaccuracy,
+            kind="Notified to the Author",
+            dated=date(2026, 11, 17),
+            by=Person.objects.get(full_name="Sam Patel"),
+            detail="Technical query to the author",
+        )
     baseline_for_the_export(sample, fleet)
     return fleet
 
