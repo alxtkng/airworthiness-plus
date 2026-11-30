@@ -1,0 +1,89 @@
+"""Where Airworthiness+ does each Part-CAMO and Part-145 chapter of Phase 10 (REQ-740).
+
+The chapter-to-module mapping of the exposition, as data, for the chapters that
+``design-system/Procedures.md``, Not Yet in Airworthiness+, named beyond Part-CAO. It is
+kept apart from the Part-CAO mapping of Phase 6, so that the two are joined as lines. The
+chapters and titles are those of the layouts in AMC1 CAMO.A.300 and AMC1 145.A.70(a).
+
+Each chapter is done by a module, at the address named, or is Exposition Text, or is Not
+Yet in Airworthiness+, with the reason.
+"""
+
+from dataclasses import dataclass
+
+from airworthiness_plus.organisations.models import ApprovalType
+
+MODULE = "Module"
+TEXT = "Exposition Text"
+NOT_YET = "Not Yet in Airworthiness+"
+
+
+@dataclass(frozen=True)
+class Chapter:
+    """One chapter of an exposition and where Airworthiness+ does it."""
+
+    approval: ApprovalType
+    number: str
+    title: str
+    done_by: str
+    module: str = ""
+    address: str = ""
+    note: str = ""
+
+
+CHAPTERS: tuple[Chapter, ...] = (
+    Chapter(
+        ApprovalType.PART_145,
+        "2.26",
+        "Shift/Task Handover Procedures",
+        MODULE,
+        "airworthiness_plus.staffing",
+        "staff_roster",
+        "Record Handover and Acknowledge Handover, 145.A.47(c) (REQ-329)",
+    ),
+    Chapter(
+        ApprovalType.PART_145,
+        "2.27",
+        "Procedures for Notification of Maintenance Data Inaccuracies and Ambiguities",
+        MODULE,
+        "airworthiness_plus.approval_procedures",
+        "data_inaccuracies",
+        "145.A.45(c), AMC1 145.A.45(c) (REQ-741 to REQ-744)",
+    ),
+    Chapter(
+        ApprovalType.PART_145,
+        "4.1",
+        "List of the Commercial Operators to Which the Organisation Provides Regular "
+        "Aircraft Maintenance Services",
+        MODULE,
+        "airworthiness_plus.customers",
+        "customers",
+        "Customers of the kind Operator, with their aircraft, 145.A.70(a)(13); the scope of "
+        "work for each is Exposition Text",
+    ),
+    Chapter(
+        ApprovalType.PART_145,
+        "4.2",
+        "Customer Interface Procedures and Paperwork",
+        TEXT,
+        note="A description for each contracting operator (CAP 2375 4.2); the work order "
+        "agreed before maintenance is on Contracts, 145.A.65(b)(1)",
+    ),
+    Chapter(
+        ApprovalType.PART_CAMO,
+        "1.10",
+        "Reliability Programmes",
+        NOT_YET,
+        note="Required for complex motor-powered aircraft under Part-M (M.A.302(g)); "
+        "ML.A.302 asks for none, and the aircraft of this build are Part-ML",
+    ),
+)
+
+
+def chapters_for(approval: ApprovalType) -> list[Chapter]:
+    """Return the chapters of Phase 10 for one approval, in their order in the exposition."""
+
+    def key(chapter: Chapter) -> tuple[int, ...]:
+        return tuple(int(part) for part in chapter.number.split("."))
+
+    return sorted((one for one in CHAPTERS if one.approval == approval), key=key)

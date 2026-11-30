@@ -375,3 +375,7 @@ The certificate-acceptance service requires ordered uncertainty and coverage for
 Tool custody adds scoped write routes in Fields by Action (8.1.2). PostgreSQL protects the linked issue, inspection, use, return and release evidence. Approval, delegation, person and package checks apply to the normal write paths.
 
 Affected-work review uses the action and field inventory and CSRF checks (8.1.2). Dated case-site authority controls technical review and separate closure. Database rules prevent cross-tenant and mismatched case or search links and protect audit evidence (8.2.2, 16.2.2, 16.4.2). Affected-work tests exercise retries, closure and evidence retention.
+
+## Phase 10 procedure routes
+
+Data Inaccuracy Reports add two write routes, listed with their action and values in Fields by Action (8.1.2), each a POST with the forgery token behind the role matrix and a check of the approval held. PostgreSQL scopes every parent reference to the organisation, writes the approval reference and names, keeps the follow-up in order and refuses update and delete (8.2.2, 16.4.2). `tests/test_data_inaccuracies.py` tries each from the page and from the database.

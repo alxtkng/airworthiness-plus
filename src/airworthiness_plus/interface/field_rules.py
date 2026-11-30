@@ -18,6 +18,7 @@ from airworthiness_plus.acceptance import forms as acceptance
 from airworthiness_plus.accounts import user_forms as accounts
 from airworthiness_plus.accounts.roles import MATRIX, Action, Role
 from airworthiness_plus.aircraft import forms as aircraft
+from airworthiness_plus.approval_procedures import forms as approval_procedures
 from airworthiness_plus.components import forms as components
 from airworthiness_plus.configuration import forms as configuration
 from airworthiness_plus.contracts import forms as contracts
@@ -186,6 +187,8 @@ WRITES: dict[str, Sets] = {
     "comply_directive": (directives.ComplianceForm,),
     "terminate_directive": (directives.TerminationForm,),
     "add_data": (maintenance_data.DataSetForm,),
+    "report_data_inaccuracy": (approval_procedures.InaccuracyForm,),
+    "follow_up_data_inaccuracy": (approval_procedures.InaccuracyFollowUpForm,),
     "add_revision": (maintenance_data.RevisionForm,),
     "record_check": (maintenance_data.CheckForm,),
     "customer_status": (maintenance_data.CustomerStatusForm,),
@@ -316,6 +319,8 @@ READS = frozenset(
         "directive_status",
         "maintenance_data",
         "data_set",
+        "data_inaccuracies",
+        "data_inaccuracy",
         "aircraft_data",
         "review_schedule",
         "review_staff",

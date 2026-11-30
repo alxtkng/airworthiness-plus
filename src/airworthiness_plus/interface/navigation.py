@@ -468,6 +468,16 @@ BOARD: tuple[Group, ...] = (
                     }
                 ),
             ),
+            # Ours: the Part-145 exposition's 2.27, 145.A.45(c) (Procedures.md, Phase 10).
+            Item(
+                "Data Inaccuracy Reports",
+                "data_inaccuracies",
+                shown_for=frozenset({str(P145)}),
+                inside=frozenset(
+                    {"report_data_inaccuracy", "data_inaccuracy", "follow_up_data_inaccuracy"}
+                ),
+                ours=True,
+            ),
             Item("Revisions"),
             Item("Required Reading"),
             Item("Notices"),

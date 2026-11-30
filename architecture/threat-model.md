@@ -262,3 +262,12 @@ The canvas build, Phase 1 (`prompts/canvas-build.md`): Continuing Airworthiness,
 - Email (password reset, notifications): no email flow is designed yet. It is modelled when it is added.
 - File attachments (scanned certificates, supporting documents for REQ-112): upload handling and malware scanning are modelled when attachments are designed.
 - Corrected 20 November 2026: this said the Coolify server runs other projects. There is no existing server. The diagram above no longer names Coolify, and the hosting account is, for now, the Render account of the test site. Corrected 29 November 2026: the Render account no longer holds the test site, which runs on Alex King's own computer (ADR-0016). If a rented server is shared with anything else, isolation between that and this application is checked at first deployment (`operations/deployment.md`); the build session could not reach the server.
+
+## Added on 29 November 2026, Phase 10
+
+The canvas build, Phase 10: the Part-CAMO and Part-145 procedures beyond Part-CAO.
+
+| What Was Added | Threat | How It Is Met |
+|---|---|---|
+| Data inaccuracy reports and their follow-up | TH-008, TH-020, TH-021 | Records like any other: row-level security, history, no delete and no update, each refers only to data, a work package, a person and an approval of its own organisation, by trigger. Writes are POSTs with the forgery token, checked against the role matrix on the server (Report Maintenance Data Inaccuracy, Record Data Inaccuracy Follow-Up) |
+| A page of one approval reached by an organisation that does not hold it | TH-008 | The sidebar hides the item, and every page of the procedure refuses an organisation without the approval on the server, with the refusal in the access log. The database refuses a record under any other approval, or under one not held on the record's day, and writes the approval's reference itself (`tests/test_data_inaccuracies.py`) |

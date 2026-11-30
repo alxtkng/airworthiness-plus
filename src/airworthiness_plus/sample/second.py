@@ -28,6 +28,7 @@ from airworthiness_plus.organisations.models import ApprovalType, Organisation
 from airworthiness_plus.organisations.provisioning import provision_organisation
 from airworthiness_plus.people import services as people_services
 from airworthiness_plus.people.models import Employment, Person, StaffGroup
+from airworthiness_plus.sample import approval_procedures
 from airworthiness_rules.intervals import Reading
 
 TODAY = date(2026, 11, 18)
@@ -122,6 +123,8 @@ def build(organisation: Organisation, administrator: User) -> None:
                 customer=customers[customer],
                 airframe=Reading(TODAY, Decimal(hours), 0),
             )
+        # Phase 10: the procedures only a Part-CAMO or a Part-145 holds (REQ-745).
+        approval_procedures.add(organisation)
 
 
 def seed(password: str) -> Organisation:

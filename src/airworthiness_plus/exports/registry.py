@@ -15,6 +15,7 @@ from airworthiness_plus.acceptance.models import Problem, ProblemNote
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.aircraft import services as aircraft_services
 from airworthiness_plus.aircraft.models import Aircraft, Counter, UtilisationEntry
+from airworthiness_plus.approval_procedures.models import DataInaccuracy, DataInaccuracyFollowUp
 from airworthiness_plus.components.models import Component, Installation
 from airworthiness_plus.configuration.models import Baseline, Position, Transfer, TransferItem
 from airworthiness_plus.contracts.models import Contract, WorkOrder
@@ -250,6 +251,9 @@ REGISTRY: tuple[Exported, ...] = (
     Exported(DataSet, _maintenance_data()),
     Exported(Revision, _maintenance_data("data_set__")),
     Exported(AmendmentCheck, _maintenance_data("data_set__")),
+    # Data inaccuracy reports (REQ-741, REQ-742), with the data they are about.
+    Exported(DataInaccuracy, _maintenance_data("data_set__")),
+    Exported(DataInaccuracyFollowUp, _maintenance_data("report__data_set__")),
     Exported(ReviewStaff, None),
     Exported(Certificate, _by("aircraft")),
     Exported(Extension, _by("certificate__aircraft")),

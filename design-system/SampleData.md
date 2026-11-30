@@ -337,3 +337,10 @@ Service Providers shows C07 despatched with an expected return of 28 November an
 For a fictitious custody journey, issue a before-use adapter to a named person on an issued test package with a pinned approval. Record an inspection, its single use and a return to quarantine. Attach signed clearance and reconciliation evidence to the test release. The earlier 0142 chronology and the balancing kit conditions remain sourced as recorded.
 
 The marked sample also retains the reported 0142 work claims for G-FMNO (14 May), G-BXYZ (2 August) and G-ABCD (disputed 12 September), with their sources and gaps. These entries require review before technical disposition. A report of a recheck or re-torque needs its own signed evidence and any required logbook, release or notification links.
+
+## Second Organisation, Phase 10
+
+Added on 29 November 2026 for the procedures only a Part-CAMO or a Part-145 holds (Procedures.md, Part-CAMO and Part 145 Procedures). Every value is made up and is to be confirmed by Alex King. The second organisation's maintenance data was none before; it now holds one manual.
+
+- Maintenance data: Piper PA-28 Series Maintenance Manual, by [Type Certificate Holder], Instructions for Continued Airworthiness, for Piper PA-28 Series (Lycoming), [Revision Number] of 1 June 2026. No amendment check is recorded yet, and the Dashboard says so.
+- Data inaccuracy report DI-2026-001: the Chapter 27 Stabilator Trim Cable Tension Table gives two tensions for the same temperature band (Ambiguous), found on 10 November 2026 by [Second Certifying Staff Name], internal safety report SR-2026-003; the task held at the rigging check until the author replies. Notified to the author on 11 November 2026 by [Second Continuing Airworthiness Manager], technical query to [Type Certificate Holder], [Query Reference]. Awaiting the Author.

@@ -31,6 +31,7 @@ from airworthiness_plus.history.session import working_for
 from airworthiness_plus.history.sql import APPLICATION_ROLE, SIGNING_IN_SETTING
 from airworthiness_plus.organisations.models import Organisation
 from airworthiness_plus.sample import (
+    approval_procedures,
     build,
     calibration,
     counterfoil,
@@ -292,6 +293,22 @@ def second_organisation() -> str:
     return f"Second Sample Organisation Set Up\nAdministrator {second.ADMINISTRATOR}"
 
 
+def bring_approval_procedures() -> str:
+    """Give a second organisation set up before Phase 10 its sample procedures (REQ-745)."""
+    try:
+        found = administrator_named(second.ADMINISTRATOR)
+        if found is not None:
+            with working_for(found.organisation_id, found.id):
+                theirs = Organisation.objects.get(pk=found.organisation_id)
+                if theirs.approval_reference == second.APPROVAL_REFERENCE and (
+                    count := approval_procedures.add(theirs)
+                ):
+                    return f"Phase 10 Procedures of the Second Sample Added, {count} Records"
+    except Exception as error:
+        return f"Phase 10 Procedures of the Second Sample Not Added: {type(error).__name__}"
+    return ""
+
+
 def service_role(name: str, password: str) -> bool:
     """Make the role the service signs in as, or set its password again.
 
@@ -387,6 +404,8 @@ class Command(BaseCommand):
                 self.stderr.write(f"Counterfoil Sample Not Added: {type(error).__name__}")
         # The second sample organisation holds Part-CAMO and Part-145 (REQ-218).
         self.stdout.write(second_organisation())
+        if procedures_result := bring_approval_procedures():
+            self.stdout.write(procedures_result)
         for username, reference in (
             (ADMINISTRATOR, build.APPROVAL_REFERENCE),
             (second.ADMINISTRATOR, second.APPROVAL_REFERENCE),
