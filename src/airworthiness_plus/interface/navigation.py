@@ -241,11 +241,45 @@ BOARD: tuple[Group, ...] = (
         (
             # The board shows these two to Part-CAMO and Part-145. Decisions.md, Canvas
             # Build, decision 5, shows them to Part-CAO as well.
-            Item("Hazard Log"),
+            Item(
+                "Hazard Log",
+                "hazard_log",
+                inside=frozenset(
+                    {
+                        "add_hazard",
+                        "hazard",
+                        "hazard_second_assessment",
+                        "endorse_hazard",
+                        "review_hazard",
+                        "add_hazard_action",
+                    }
+                ),
+            ),
             Item("Safety Reports"),
             Item("Occurrence Reports"),
-            Item("Compliance Monitoring"),
-            Item("Actions"),
+            Item(
+                "Compliance Monitoring",
+                "compliance_monitoring",
+                inside=frozenset(
+                    {
+                        "add_audit_cycle",
+                        "plan_audit",
+                        "audit",
+                        "complete_audit",
+                        "raise_finding",
+                        "finding",
+                        "finding_response",
+                        "accept_finding_plan",
+                        "verify_finding",
+                        "add_finding_action",
+                    }
+                ),
+            ),
+            Item(
+                "Actions",
+                "actions",
+                inside=frozenset({"action", "action_done", "verify_action"}),
+            ),
         ),
     ),
     Group(

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Actions{% endblock %}
+{% block content %}
+<h1 class="visually-hidden">Actions</h1>
+<dl class="figures">
+<dt>Open Actions</dt><dd>{{ counts.open }}</dd>
+<dt>Due in 30 Days</dt><dd>{{ counts.due_soon }}</dd>
+<dt>Overdue</dt><dd>{{ counts.overdue }}</dd>
+<dt>Awaiting Verification</dt><dd>{{ counts.awaiting }}</dd>
+</dl>
+<h2>Open Actions</h2>
+{% if lines %}
+<table>
+<thead><tr><th scope="col">Action</th><th scope="col">From</th><th scope="col">Owner</th><th scope="col">Due</th><th scope="col">Status</th></tr></thead>
+<tbody>
+{% for line in lines %}
+<tr>
+<td><a href="{% url 'action' line.action.id %}">{{ line.action.text }}</a></td>
+<td>{{ line.source }}</td>
+<td>{{ line.action.owner.full_name }}</td>
+<td>{{ line.action.due_on|long_date }}</td>
+<td>{% if line.due %}{{ line.due|status }}{% else %}{{ line.status }}{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>No Open Actions</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Finding {{ finding.reference }}{% endblock %}
+{% block content %}
+{% if message %}<p role="alert">{{ message }}</p>{% endif %}
+<h1>{{ finding.reference }} {{ finding.title }}</h1>
+<dl>
+<dt>Audit</dt><dd><a href="{% url 'audit' finding.audit.id %}">{{ finding.audit.area }}</a></dd>
+<dt>Level</dt><dd>{{ finding.level }}</dd>
+<dt>Raised</dt><dd>{{ finding.raised_on|long_date }}</dd>
+<dt>Corrective Action Due</dt><dd>{{ finding.due_on|long_date }}</dd>
+<dt>Owner</dt><dd>{{ finding.owner.full_name }}</dd>
+<dt>Root Cause</dt><dd>{{ finding.root_cause|default:"Not Yet Recorded" }}</dd>
+<dt>Correction</dt><dd>{{ finding.correction|default:"Not Yet Recorded" }}</dd>
+<dt>Corrective Action Plan</dt><dd>{{ finding.corrective_action_plan|default:"Not Yet Recorded" }}</dd>
+<dt>Plan Accepted</dt><dd>{% if finding.plan_accepted_on %}{{ finding.plan_accepted_on|long_date }}{% else %}Not Yet{% endif %}</dd>
+<dt>Corrective Action Done</dt><dd>{% if finding.submitted_on %}{{ finding.submitted_on|long_date }}{% else %}Not Yet{% endif %}</dd>
+<dt>Verified</dt><dd>{% if finding.verified_on %}{{ finding.verified_by.full_name }}, {{ finding.verified_on|long_date }}{% else %}Not Yet, by the {{ post }}{% endif %}</dd>
+<dt>Status</dt><dd>{% if status.overdue %}{{ "Overdue"|status }}{% else %}{{ status.word }}{% endif %}</dd>
+</dl>
+<h2>Actions</h2>
+{% if actions %}
+<table>
+<thead><tr><th scope="col">Action</th><th scope="col">Owner</th><th scope="col">Due</th><th scope="col">Status</th></tr></thead>
+<tbody>
+{% for action, state in actions %}<tr><td><a href="{% url 'action' action.id %}">{{ action.text }}</a></td><td>{{ action.owner.full_name }}</td><td>{{ action.due_on|long_date }}</td><td>{{ state }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>No Actions Recorded</p>{% endif %}
+{% if not finding.verified_on %}
+{% if record_finding_response %}<h2>Root Cause and Plan</h2>
+{% url 'finding_response' finding.id as address %}{% include "management_system/form.html" with form=response_form address=address button="Record Response" %}{% endif %}
+{% if record_action %}<h2>Add an Action</h2>
+{% url 'add_finding_action' finding.id as address %}{% include "management_system/form.html" with form=action_form address=address button="Add Action" %}{% endif %}
+{% if raise_or_verify_finding %}
+{% if finding.corrective_action_plan and not finding.plan_accepted_on %}<h2>Accept the Plan</h2>
+{% url 'accept_finding_plan' finding.id as address %}{% include "management_system/form.html" with form=accept_form address=address button="Accept Plan" %}{% endif %}
+<h2>Verify and Close</h2>
+{% url 'verify_finding' finding.id as address %}{% include "management_system/form.html" with form=verify_form address=address button="Verify Finding" %}
+{% endif %}
+{% endif %}
+{% endblock %}
