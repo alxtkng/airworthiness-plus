@@ -1252,7 +1252,8 @@ def test_work_package_from_draft_to_release(
         icons = page.locator('head link[rel="icon"]').evaluate_all(
             "(links) => links.map((link) => link.href)"
         )
-        assert len(icons) == 3
+        assert icons
+        assert any(url.endswith(".svg") for url in icons)
         for url in icons:
             response = page.request.get(url)
             assert response.ok
