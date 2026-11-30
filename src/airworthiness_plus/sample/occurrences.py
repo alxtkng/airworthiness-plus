@@ -3,19 +3,21 @@
 from datetime import date, datetime
 
 from airworthiness_plus.accounts.models import User
-from airworthiness_plus.aircraft.models import Aircraft
 from airworthiness_plus.history.session import working_for
 from airworthiness_plus.management_system import occurrences
-from airworthiness_plus.management_system.models import Recipient
+from airworthiness_plus.management_system.models import Occurrence, Recipient
 from airworthiness_plus.organisations.models import Organisation
 from airworthiness_plus.people.models import Person
 from airworthiness_plus.sample.models import Added, Part
+from airworthiness_plus.sample.top_up import aircraft_of_the_sample
 
 
 def top_up(organisation: Organisation, by: User) -> None:
     with working_for(organisation.pk, by.pk):
         Organisation.objects.select_for_update().get(pk=organisation.pk)
-        if Added.objects.filter(part=Part.OCCURRENCES).exists():
+        if Added.objects.filter(organisation=organisation, part=Part.OCCURRENCES).exists():
+            return
+        if Occurrence.objects.filter(organisation=organisation).exists():
             return
         cases = [
             (
@@ -43,13 +45,17 @@ def top_up(organisation: Organisation, by: User) -> None:
                 "Quarantined the Item",
             ),
         ]
+        fleet = aircraft_of_the_sample(organisation)
+        if any(case[0] not in fleet for case in cases):
+            return
+        identifier = Person.objects.get(organisation=organisation, user=by)
         for registration, description, identified, sent, followed, action in cases:
             report = occurrences.record(
                 organisation,
                 description=description,
-                aircraft=Aircraft.objects.get(registration=registration),
+                aircraft=fleet[registration],
                 identified_at=datetime.fromisoformat(identified).replace(tzinfo=occurrences.UK),
-                identified_by=Person.objects.get(user=by),
+                identified_by=identifier,
             )
             recipients = [Recipient.AUTHORITY, Recipient.OWNER]
             if registration == "G-DGHI":

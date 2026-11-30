@@ -50,7 +50,9 @@ def record(organisation: Organisation, **fields: Any) -> Occurrence:
     identified: datetime = fields["identified_at"]
     prefix = f"OR-{identified.astimezone(UK).year}-"
     return Occurrence.objects.create(
-        organisation=organisation, reference=next_reference(Occurrence, prefix, 3), **fields
+        organisation=organisation,
+        reference=next_reference(Occurrence, organisation, prefix, 3),
+        **fields,
     )
 
 
