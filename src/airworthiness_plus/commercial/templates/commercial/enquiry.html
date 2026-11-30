@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}{{ enquiry.reference }}{% endblock %}
+{% block content %}
+<h1>{{ enquiry.reference }}</h1>
+<p>Enquiry</p>
+<dl>
+<dt>From</dt><dd>{% if line.not_yet_a_customer %}{{ enquiry.name }}, Not Yet a Customer{% else %}<a href="{% url 'customer' enquiry.customer_id %}">{{ enquiry.name }}</a>{% endif %}</dd>
+<dt>Aircraft Registration</dt><dd>{% if enquiry.aircraft_id %}<a href="{% url 'aircraft' enquiry.aircraft_id %}">{{ enquiry.registration }}</a>{% else %}{{ enquiry.registration }}{% endif %}</dd>
+<dt>Asked For</dt><dd>{{ enquiry.asked_for }}</dd>
+<dt>Detail</dt><dd>{{ enquiry.detail }}</dd>
+<dt>Received</dt><dd>{{ enquiry.received_on|long_date }}</dd>
+<dt>Source</dt><dd>{{ enquiry.source }}</dd>
+<dt>Reply By</dt><dd>{{ enquiry.reply_by|long_date }}</dd>
+<dt>Replied</dt><dd>{{ enquiry.replied_on|long_date }}</dd>
+<dt>Status</dt><dd>{{ line.status|status }}</dd>
+{% if enquiry.closed_on %}<dt>Outcome</dt><dd>{{ line.outcome_text }}</dd>
+<dt>Closed</dt><dd>{{ enquiry.closed_on|long_date }}</dd>
+{% if enquiry.reason %}<dt>Reason</dt><dd>{{ enquiry.reason }}</dd>{% endif %}{% endif %}
+</dl>
+{% if may_record and not enquiry.closed_on %}
+{% if not enquiry.replied_on or reply_form.errors %}
+<h2>Record the Reply</h2>
+<form method="post" action="{% url 'reply_enquiry' enquiry.id %}">
+{% csrf_token %}
+{% error_summary reply_form %}{% if reply_form.non_field_errors %}<p role="alert">{{ reply_form.non_field_errors|join:", " }}</p>{% endif %}
+{% for field in reply_form %}<p>{{ field.label_tag }}<br>{{ field }}{% if field.errors %} <span class="field-error" id="{{ field.auto_id }}_error"><span class="visually-hidden">Error, </span>{{ field.errors|join:", " }}</span>{% endif %}</p>
+{% endfor %}<p><button type="submit">Record Reply</button></p>
+</form>
+{% endif %}
+<h2>Close the Enquiry</h2>
+<form method="post" action="{% url 'close_enquiry' enquiry.id %}">
+{% csrf_token %}
+{% error_summary close_form %}{% if close_form.non_field_errors %}<p role="alert">{{ close_form.non_field_errors|join:", " }}</p>{% endif %}
+{% for field in close_form %}<p>{{ field.label_tag }}<br>{{ field }}{% if field.errors %} <span class="field-error" id="{{ field.auto_id }}_error"><span class="visually-hidden">Error, </span>{{ field.errors|join:", " }}</span>{% endif %}</p>
+{% endfor %}<p><button type="submit">Close Enquiry</button></p>
+</form>
+{% endif %}
+{% endblock %}

@@ -262,3 +262,11 @@ The canvas build, Phase 1 (`prompts/canvas-build.md`): Continuing Airworthiness,
 - Email (password reset, notifications): no email flow is designed yet. It is modelled when it is added.
 - File attachments (scanned certificates, supporting documents for REQ-112): upload handling and malware scanning are modelled when attachments are designed.
 - Corrected 20 November 2026: this said the Coolify server runs other projects. There is no existing server. The diagram above no longer names Coolify, and the hosting account is, for now, the Render account of the test site. Corrected 29 November 2026: the Render account no longer holds the test site, which runs on Alex King's own computer (ADR-0016). If a rented server is shared with anything else, isolation between that and this application is checked at first deployment (`operations/deployment.md`); the build session could not reach the server.
+
+## Added on 29 November 2026
+
+The canvas build, Phase 8 (`prompts/canvas-build.md`): Commercial.
+
+| What Was Added | Threat | How It Is Met |
+|---|---|---|
+| Enquiries, which hold the names of customers and of people who are not yet customers, and the commercial settings | TH-008, TH-020, TH-021 | Records like any other: row-level security, history, no delete, and each refers only to a customer, an aircraft and a contract of its own organisation, by trigger. What an enquiry says is fixed by the database once recorded; the reply and the outcome are each recorded once. Recording is a POST with the forgery token, checked against the role matrix on the server (Record Enquiry); the settings are the Administrator's (`tests/test_enquiries.py`) |

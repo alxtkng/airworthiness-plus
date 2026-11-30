@@ -243,3 +243,9 @@ In **Stores**, open **Practise Stock Lookup** and compare ZRH Main, ZRH and the 
 The structured work-card signing queue needs the synthetic trial setting enabled in an isolated local environment. Follow the mobile journey and review the archived version while independent inspection is outstanding. For the two-organisation stop, fallback and cutover exercises, follow the [parallel handover protocol](amos-parallel-handover.md). The locally tested outcomes and outstanding operational evidence are in the [case matrix](../assurance/amos-evidence-matrix.md).
 
 For a fictitious custody and release journey, issue a test work package and select the governing maintenance approval. Register and issue an adapter with a before-use control. On the issue, record a satisfactory inspection and a signed use for the selected work card and revision. Record the actual return destination and condition. Complete the card, record the certifier’s separate clearance and panel findings, and record the tool-accountability evidence before release.
+
+## Part 8. Commercial (Phase 8)
+
+### Enquiries
+
+Sign in as Planning and Records and open **Commercial → Enquiries and Quotes**. E-2026-036, from a prospective customer through the Marketplace, is **To Answer** with Reply by 19 November 2026: received on Tuesday 17 November, answered within the organisation's 2 working days. Expand it to see Not Yet a Customer and Wooden Structure. Under **Closed, Last 90 Days**, E-2026-031 ended with the G-HKLM contract signed on 9 November, and E-2026-029 was declined as outside the scope of approval. Use **Record an Enquiry** for a fictitious enquiry, then record its reply and close it. As the Administrator, open **Settings → Commercial Settings** to see the reply days, quote validity, payment terms, Value Added Tax rate and invoicing on release, each the organisation's own setting.

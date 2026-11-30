@@ -531,7 +531,12 @@ BOARD: tuple[Group, ...] = (
         "Commercial",
         (
             Item("Marketplace"),
-            Item("Enquiries and Quotes", tabs=_tabs("Enquiries", "Quotes")),
+            Item(
+                "Enquiries and Quotes",
+                "enquiries",
+                tabs=(Tab("Enquiries", "enquiries"), Tab("Quotes")),
+                inside=frozenset({"record_enquiry", "enquiry", "reply_enquiry", "close_enquiry"}),
+            ),
             Item(
                 "Customers",
                 "customers",
@@ -559,6 +564,8 @@ BOARD: tuple[Group, ...] = (
                         "set_lead_times",
                         "set_reweigh_threshold",
                         "set_deferral_limits",
+                        "commercial_settings",
+                        "change_commercial_settings",
                     }
                 ),
             ),
