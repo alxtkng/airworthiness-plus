@@ -251,3 +251,5 @@ Open Compliance Monitoring in the primary sample to see the 2025–2026 audit cy
 Open Hazard Log and select 2026-0007. The initial risk is 12 Unacceptable. Its residual risk of 6 Review requires endorsement by the Accountable Manager. The detail also shows the next review and the related action.
 
 Open Occurrence Reports and select OR-2026-002 to see the sending receipts for the trim-cable occurrence. Its initial report reached the authority on 15 November. The follow-up date is 14 December.
+
+Open Safety Reports. SR-2026-015 is awaiting assessment, and SR-2026-014 links to hazard 2026-0007. A reporter can see their submissions and private feedback under Report a Safety Issue. A Safety Manager can assess a report and record feedback.

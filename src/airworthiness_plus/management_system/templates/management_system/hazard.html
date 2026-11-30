@@ -21,6 +21,7 @@
 <dt>Mitigation in Place</dt><dd>{% if hazard.mitigated_on %}{{ hazard.mitigated_on|long_date }}{% else %}Not Yet{% endif %}</dd>
 <dt>Status</dt><dd>{{ line.status|status }}</dd>
 </dl>
+{% if hazard.safety_reports.all %}<h2>Source Safety Reports</h2><ul>{% for report in hazard.safety_reports.all %}<li><a href="{% url 'safety_report' report.pk %}">{{ report.reference }}</a></li>{% endfor %}</ul>{% endif %}
 <h2>Actions</h2>
 {% if actions %}
 <table>

@@ -695,7 +695,7 @@ Decided as ours on 29 November 2026 while building REQ-500 to REQ-533 (`prompts/
 ### Safety Reports
 
 - **Confidential by the database** (REQ-507). The reporter's name, section and sign-in, and what happened, how it could be prevented, where and at what time, in their own words, are held apart from the report, in a row that only the reporter and a Safety Manager can read. Row-level security refuses it to everyone else, whatever a page asks. Its values are kept out of the history, so they are in no export either; the de-identified report is exported like any record
-- **The history does not name the reporter.** The history records who made each change. A report is therefore written by a database function that runs as the owner of the tables, as provisioning is, so its history says Database Role and the reporter is named only in the confidential row. The function checks that the user it is given is an active user of the organisation and takes the organisation from the session, as every policy does
+- **The history does not name the reporter.** The history records who made each change. A report is therefore written by a database function that runs as the owner of the tables, as provisioning is, so its history says Database Role and the reporter is named only in the confidential row. The intake function takes the user and organisation from the signed-in session and checks that the user is active and may report
 - **Names removed before others see it** (REQ-508). Until a Safety Manager records the title and summary with names removed, everyone else sees the reference, the type, the day received and To Assess. The board's Name Removed by the Safety Manager Before Assessment is this step
 - **The ratings of the form** (Unlikely 1, Probable 2, Likely 3; Negligible 1, Serious Incident 3, Fatal Accident 5) are the reporter's own view, kept as the board gives them. They are not the hazard log's assessment, which uses the scales of CAP 795 (REQ-512)
 - **Not built from the boards:** Save Draft, because a draft would hold a report in a reporter's name that nobody has received; and Average Time to Assess, because the board does not say what it averages over, and the 2 working days of the board's steps is no rule. Reports received on paper are typed in by the Safety Manager through the same form, which then names the Safety Manager as reporter: the system has no separate path for them yet
@@ -704,7 +704,7 @@ Decided as ours on 29 November 2026 while building REQ-500 to REQ-533 (`prompts/
 
 - **CAP 795's example matrix is used as it stands** (REQ-512): severity and likelihood each 1 to 5, the index their product, and the classes of the Example Risk Tolerability Matrix. CAP 795 gives it as an example; it is not a setting yet. The board's grid is the same cell for cell
 - **The second assessment** (REQ-513) is CAP 795's "verified by at least one other person or by one of the safety committees". The person is named; a committee is recorded through the person who signs for it
-- **Review after mitigation** needs the endorsement of the individual ultimately accountable for safety (CAP 795, Risk Classification). The system records who endorsed it and does not check that it was the accountable manager: that is for the exposition
+- **Review after mitigation** needs the endorsement of the individual ultimately accountable for safety (CAP 795, Risk Classification). The system records the named endorser and the date. It checks that the person holds the Accountable Manager role and has no recorded leaving date
 - **References** are the year and a four-figure number, 2026-0007, as the board gives them
 
 ### Compliance Monitoring
@@ -747,5 +747,11 @@ Read in the CAA's UK Regulation (EU) No. 1321/2014, Fifth edition, amendment 2, 
 The initial clock counts 72 elapsed hours through both United Kingdom clock changes. The follow-up uses the local calendar day. An owner's receipt remains distinct from the CAA receipt. [ML.A.202](https://regulatorylibrary.caa.co.uk/1321-2014/Content/Document%20Structure/05b%20ML/2%20Regs/03780_ML.A.202.htm)
 
 For Part-145, 145.A.60 remains applicable alongside the additional management system reporting provisions in 145.A.61. The 72-hour deadline in 145.A.60(e) concerns the organisation identifying the condition. [145.A.60](https://regulatorylibrary.caa.co.uk/1321-2014/Content/Document%20Structure/02%20145/2%20Regs/01654%20145.A.60%20Occurrence%20reporting.htm)
+
+### Confidential safety report intake
+
+The ordinary intake always uses the current sign-in. The sample contains three historical original accounts with names supplied by the board but no corresponding sign-in. Only a Safety Manager can read those sample originals. No synthetic user is given somebody else's account.
+
+An assessment records a public summary and outcome with names removed, and may link an existing hazard. The report and hazard link to each other. Feedback for the reporter is confidential. The role of Safety Manager designates who may handle the original account in this application. [Regulation (EU) No 376/2014, Article 16(2), UK text](https://www.caa.co.uk/media/tfwcibgu/law-376-2014-30-mar-2021.pdf)
 
 The independent numerical reference confirmed the three sample notification dates, which coincide with identification. A report now records a different notification time when needed. The follow-up due date is independent of when the authority received the initial report, including when that sending remains outstanding. [Article 13(4), UK Regulation (EU) No 376/2014](https://www.legislation.gov.uk/eur/2014/376/data.html)

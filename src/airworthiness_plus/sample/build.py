@@ -656,8 +656,9 @@ def build(ours: Organisation, administrator: User) -> Staff:
     calibration.add(ours, administrator)
     stores.add_postings(ours, administrator)
     impact.add(ours, administrator)
-    from airworthiness_plus.sample import management_system, occurrences
+    from airworthiness_plus.sample import management_system, occurrences, safety
 
     management_system.top_up(ours, administrator)
     occurrences.top_up(ours, administrator)
+    safety.top_up(ours, administrator)
     return people

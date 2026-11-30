@@ -1,5 +1,7 @@
 """Audit, finding, corrective action and verification in two distinct sign-ins."""
 
+from datetime import UTC, datetime
+
 from playwright.sync_api import Browser, Page, expect
 
 from airworthiness_plus.accounts.roles import Role
@@ -161,3 +163,50 @@ def test_external_occurrence_and_its_follow_up(
         )
         expect(page.locator("main")).to_contain_text("Closed")
         expect(page.locator("main")).to_contain_text("Replaced Fuel Sample Cup")
+
+
+def test_confidential_safety_report_assessment_and_feedback(
+    chromium: Browser, live_site: str, personas: dict[str, tuple[Account, ...]]
+) -> None:
+    accounts = {a.role: a for a in personas["your-organisation"]}
+    day = datetime.now(UTC).date().isoformat()
+    with signed_in(chromium, live_site, accounts[Role.PLANNING_AND_RECORDS]) as reporter:
+        reporter.goto("/safety-reports/report/")
+        expect(reporter.locator("main")).to_contain_text("SR-2026-014")
+        submit_values(
+            reporter,
+            "Submit Safety Report",
+            {
+                "event_at": "2026-11-18T12:00",
+                "location": "Inspection Bay",
+                "kind": "Concern",
+                "description": "Synthetic private torque detail",
+                "likelihood": "Probable",
+                "outcome": "Serious Incident",
+                "section": "Records",
+            },
+        )
+        address = reporter.url
+        expect(reporter.locator("main")).to_contain_text("Synthetic private torque detail")
+        with signed_in(chromium, live_site, accounts[Role.READ_ONLY]) as reader:
+            reader.goto(address)
+            expect(reader.locator("main")).not_to_contain_text("Synthetic private torque detail")
+        with signed_in(chromium, live_site, accounts[Role.SAFETY_MANAGER]) as manager:
+            manager.goto(address)
+            submit_values(
+                manager,
+                "Record Assessment",
+                {
+                    "assessed_on": day,
+                    "title": "Check Work Card",
+                    "summary": "The value differed",
+                    "assessment": "Open a hazard review",
+                },
+            )
+            submit_values(
+                manager,
+                "Record Feedback",
+                {"feedback_on": day, "feedback": "A checked card is available"},
+            )
+        reporter.reload()
+        expect(reporter.locator("main")).to_contain_text("A checked card is available")

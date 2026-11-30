@@ -602,10 +602,12 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
         evidence="Acknowledged in writing",
     )
     submitted(writer, case + "close/", evidence="Reviewed the source and signed follow-up")
-    from airworthiness_plus.sample import management_system, occurrences
+    from airworthiness_plus.sample import management_system, occurrences, safety
 
     management_system.top_up(sample.ours, sample.administrator)
     occurrences.top_up(sample.ours, sample.administrator)
+    with as_owner():
+        safety.top_up(sample.ours, sample.administrator)
     with working_for(sample.ours.id, sample.lucy.id):
         export = build(sample.ours, by=sample.lucy)
     files = opened(export.content)
@@ -618,7 +620,14 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
         omitted = (
             ["password", "second_factor_secret", "passkeys"] if one.table == "accounts_user" else []
         )
-        held = rows(one.table, column, sample.ours.id, omitted)
+        if one.table == "management_system_safetysubmission":
+            # All confidential content is withheld even from an organisation-wide export.
+            held = [
+                {"id": row["id"], "organisation_id": row["organisation_id"]}
+                for row in rows(one.table, column, sample.ours.id, [])
+            ]
+        else:
+            held = rows(one.table, column, sample.ours.id, omitted)
         # Individually seeded workflows have their own populated export tests.
         if one.table not in {
             "logistics_stockallocation",

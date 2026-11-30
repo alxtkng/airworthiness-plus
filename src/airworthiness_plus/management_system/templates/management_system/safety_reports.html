@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load writing %}{% block title %}Safety Reports{% endblock %}
+{% block content %}<h1>Safety Reports</h1>{% if may_report %}<a href="{% url 'report_safety_issue' %}" class="button">Report a Safety Issue</a>{% endif %}
+<dl class="figures"><dt>To Assess</dt><dd>{{ pending }}</dd><dt>Feedback Outstanding</dt><dd>{{ feedback }}</dd></dl>
+<nav aria-label="Filter Safety Reports"><a href="{% url 'safety_reports' %}">All</a> · <a href="?show=pending">To Assess</a> · <a href="?show=hazard">In Hazard Log</a> · <a href="?show=closed">Closed</a></nav>
+{% if reports %}<table><caption>Safety Report Register</caption><thead><tr><th scope="col">Reference</th><th scope="col">Type</th><th scope="col">Received</th><th scope="col">Title</th><th scope="col">Status</th></tr></thead><tbody>{% for r in reports %}<tr><td><a href="{% url 'safety_report' r.pk %}">{{ r.reference }}</a></td><td>{{ r.kind }}</td><td>{{ r.received_at|moment }}</td><td>{{ r.title|default:"Awaiting Assessment" }}</td><td>{{ r.status }}</td></tr>{% endfor %}</tbody></table>{% else %}<p>No Safety Reports in This List</p>{% endif %}{% endblock %}

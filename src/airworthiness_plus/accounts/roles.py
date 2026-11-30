@@ -168,9 +168,7 @@ MATRIX[Action.EXPORT_RECORDS] = MATRIX[Action.EXPORT_RECORDS] | {_SAFETY, _COMPL
 MATRIX.update(
     {
         Action.RECORD_OCCURRENCE_REPORT: frozenset({_MANAGER, _REVIEW, _RECORDS, _SAFETY}),
-        Action.REPORT_SAFETY_ISSUE: frozenset(
-            {_ADMINISTRATOR, _MANAGER, _REVIEW, _RECORDS, _SAFETY, _COMPLIANCE}
-        ),
+        Action.REPORT_SAFETY_ISSUE: frozenset(set(Role) - {_READ_ONLY}),
         Action.ASSESS_SAFETY_REPORT: frozenset({_SAFETY}),
         Action.RECORD_HAZARD: frozenset({_MANAGER, _REVIEW, _RECORDS, _SAFETY}),
         Action.RECORD_ACTION: frozenset({_MANAGER, _REVIEW, _RECORDS, _SAFETY, _COMPLIANCE}),
