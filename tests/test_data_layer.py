@@ -283,6 +283,7 @@ def test_every_table_is_under_the_record_rules() -> None:
     # While a user name is being checked at sign-in, that one user can be read.
     extra_policies = {"accounts_user": ["sign_in_lookup"]}
     extra_triggers = {
+        "commercial_directoryenquiry": {"outgoing_enquiry_guard"},
         "commercial_invoice": {"invoice_guard"},
         "commercial_invoiceline": {"invoiceline_guard"},
         "commercial_invoicedrelease": {"invoicedrelease_guard"},

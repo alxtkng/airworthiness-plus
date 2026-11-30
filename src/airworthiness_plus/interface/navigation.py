@@ -530,7 +530,18 @@ BOARD: tuple[Group, ...] = (
     Group(
         "Commercial",
         (
-            Item("Marketplace"),
+            Item(
+                "Marketplace",
+                "marketplace",
+                inside=frozenset(
+                    {
+                        "marketplace_listing",
+                        "prepare_outgoing_enquiry",
+                        "outgoing_enquiry",
+                        "mark_enquiry_sent",
+                    }
+                ),
+            ),
             Item(
                 "Enquiries and Quotes",
                 "enquiries",
@@ -662,6 +673,8 @@ def shown(
 
 def navigation(request: HttpRequest) -> dict[str, object]:
     """Give every page its sidebar, its breadcrumb and its section tabs."""
+    from airworthiness_plus.commercial.marketplace import available
+
     user = request.user
     if not isinstance(user, User):
         return {"page_title": "Sign In", "display": []}
@@ -687,6 +700,7 @@ def navigation(request: HttpRequest) -> dict[str, object]:
                     icon(item.label),
                 )
                 for item in items
+                if item.address != "marketplace" or available(request)
             ],
         )
         for label, items in shown(

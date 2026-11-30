@@ -94,6 +94,7 @@ TEMPLATES = [
 # and is subject to row-level security (REQ-003, REQ-131, threats TH-020,
 # TH-021). Migrations and the setting up of a new organisation are run
 # separately, as the owner of the tables, with this flag set (threat TH-024).
+MARKETPLACE_TEST_SITE = flag("AIRWORTHINESS_MARKETPLACE_TEST_SITE")
 DATABASE_OWNER_WORK = flag("AIRWORTHINESS_DATABASE_OWNER_WORK")
 
 DATABASES = {

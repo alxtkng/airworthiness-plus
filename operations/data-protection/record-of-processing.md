@@ -68,3 +68,5 @@ For an organisation's records, the basis is the organisation's to determine as c
 4. **Sub-processors.** The hosting provider and the backup storage provider, once chosen.
 5. **Registration** with the Information Commissioner's Office, and whether a data protection impact assessment is needed.
 6. **Failed sign-ins with an unknown user name** are logged with the name that was typed, which could be anything, including someone's password typed in the wrong box. Whether to keep the typed name is a question.
+
+The Marketplace directory and outgoing correspondence have a separate pre-release review record in [Marketplace Review Before External Access](marketplace-review.md). The directory projection excludes email addresses. An organisation may record who it approached and retain the correspondence reference in its protected records.

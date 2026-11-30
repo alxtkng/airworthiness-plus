@@ -303,3 +303,19 @@ class ReceiptForm(Form):
 class CorrectionForm(Form):
     on = forms.DateField(label="Date")
     reason = forms.CharField(label="Reason", max_length=200)
+
+
+class OutgoingForm(Form):
+    submission = forms.UUIDField(
+        label="Submission Reference", widget=forms.HiddenInput, initial=uuid4
+    )
+    aircraft = forms.ModelChoiceField(
+        label="Aircraft Registration", queryset=Aircraft.objects.all(), required=False
+    )
+    subject = forms.CharField(label="Subject", max_length=160)
+    message = forms.CharField(label="Message", max_length=2000, widget=forms.Textarea)
+
+
+class SentForm(Form):
+    sent_on = forms.DateField(label="Sent")
+    reference = forms.CharField(label="Correspondence Reference", max_length=160)

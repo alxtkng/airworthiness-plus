@@ -379,3 +379,7 @@ Affected-work review uses the action and field inventory and CSRF checks (8.1.2)
 ### Invoice Register
 
 REQ-632 to REQ-638 use the existing signed-in role and organisation controls. The tests exercise reader and writer routes, another organisation’s invoice address, repeated submissions and retained corrections. Adjustments and receipts are local accounting records.
+
+### Local Marketplace
+
+REQ-640 to REQ-644 exercise host and role restrictions, cross-organisation record hiding, contact-free directory fields, retained history and the ordinary supplier-evaluation boundary. The Chromium journey uses a synthetic source listing.

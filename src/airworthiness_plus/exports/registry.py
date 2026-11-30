@@ -16,6 +16,7 @@ from airworthiness_plus.accounts.models import User
 from airworthiness_plus.aircraft import services as aircraft_services
 from airworthiness_plus.aircraft.models import Aircraft, Counter, UtilisationEntry
 from airworthiness_plus.commercial.models import (
+    DirectoryEnquiry,
     Enquiry,
     Invoice,
     InvoicedRelease,
@@ -278,6 +279,7 @@ REGISTRY: tuple[Exported, ...] = (
     # Commercial (Phase 8): the organisation's, not an aircraft's.
     Exported(CommercialSettings, None),
     Exported(Enquiry, None),
+    Exported(DirectoryEnquiry, None),
     Exported(Quote, None),
     Exported(QuoteLine, None),
     Exported(Invoice, None),

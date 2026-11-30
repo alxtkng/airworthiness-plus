@@ -197,6 +197,7 @@ def test_a_released_accepted_order_is_invoiced_once(
             return
         invoice = Invoice.objects.get(quote=quote)
         assert invoice.raised_on == release.issued_on
+        assert invoice.due_on == date(2026, 12, 4)
         assert invoices.summary(invoice, DAY).amounts.gross == 256800
         assert invoice.releases.get().release_id == release.pk
         with django_capture_on_commit_callbacks(execute=True):
@@ -261,3 +262,43 @@ def test_retried_fee_and_partial_receipt_have_one_reference(sample: Sample) -> N
             )
         assert invoice.payments.count() == 1
         assert invoices.summary(invoice, DAY).amounts.balance == 35000
+
+
+@pytest.mark.django_db
+def test_phase_8_independent_reference(sample: Sample) -> None:
+    from airworthiness_plus.commercial import quotes
+    from airworthiness_plus.commercial.models import Enquiry, Quote
+    from airworthiness_plus.sample import commercial
+
+    commercial.add(sample.ours, sample.planner)
+    with working_for(sample.ours.id, sample.reader.id):
+        assert [(q.number, quotes.total(q), q.valid_to) for q in Quote.objects.all()] == [
+            (23, 186000, date(2026, 12, 17)),
+            (22, 42000, date(2026, 12, 16)),
+            (21, 98000, date(2026, 12, 14)),
+            (20, 31500, date(2026, 12, 12)),
+            (19, 214000, date(2026, 11, 19)),
+        ]
+        summaries = [invoices.summary(i, DAY) for i in invoices.register()]
+        assert [
+            (
+                s.invoice.number,
+                s.amounts.net,
+                s.amounts.tax,
+                s.amounts.gross,
+                s.amounts.balance,
+                s.invoice.due_on,
+            )
+            for s in summaries
+        ] == [
+            (141, 214000, 42800, 256800, 256800, date(2026, 12, 5)),
+            (140, 36000, 7200, 43200, 0, date(2026, 10, 31)),
+            (139, 36000, 7200, 43200, 0, date(2026, 10, 31)),
+            (137, 18500, 3700, 22200, 22200, date(2026, 11, 4)),
+        ]
+        assert invoices.outstanding(
+            (s.amounts.balance, s.status == "Overdue") for s in summaries
+        ) == (279000, 22200)
+        assert list(
+            Enquiry.objects.filter(number__in=[34, 36]).values_list("number", "reply_by")
+        ) == [(36, date(2026, 11, 19)), (34, date(2026, 11, 17))]

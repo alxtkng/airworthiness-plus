@@ -1,7 +1,13 @@
-# Only pyproject.toml, uv.lock and src go into the image.
+# The CAA source is used only in the build stage to derive the signed-in directory.
 *
 !pyproject.toml
 !uv.lock
 !src
 src/**/__pycache__
 src/**/*.pyc
+
+!data/
+data/*
+!data/caa/
+data/caa/*
+!data/caa/marketplace5.json
