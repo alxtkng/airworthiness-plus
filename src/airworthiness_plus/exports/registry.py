@@ -29,6 +29,7 @@ from airworthiness_plus.defects.models import (
     FlightReport,
     FlightReportRelease,
     RepeatAction,
+    TechnicalLogRelease,
     TechnicalLogSystem,
 )
 from airworthiness_plus.directives.models import Applicability, Compliance, Directive, Source
@@ -254,6 +255,7 @@ REGISTRY: tuple[Exported, ...] = (
     Exported(FlightReport, _by("flight__aircraft")),
     Exported(FlightReportRelease, _by("report__flight__aircraft")),
     Exported(TechnicalLogSystem, _by("aircraft")),
+    Exported(TechnicalLogRelease, _by("release__work__aircraft")),
     Exported(FlightDetail, _by("flight__aircraft")),
     # What was done about the same defect on the aircraft's type.
     Exported(RepeatAction, lambda aircraft: Q(type_rating=aircraft.type_rating)),

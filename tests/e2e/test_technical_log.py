@@ -29,6 +29,16 @@ def test_technical_log_system_and_flight_details_are_recorded(
             },
             "Test Out of Hours Contact",
         )
+        page.get_by_role("link", name="Record the Current Aircraft Certificate", exact=True).click()
+        save(
+            page,
+            "Record the Current Aircraft Certificate",
+            {
+                "release": "[Release Reference WP-2026-043] · 100-Hour Check · 4 November 2026",
+                "source_reference": "Signed Test Log, Section 2",
+            },
+            "Signed Test Log, Section 2",
+        )
         page.get_by_role("link", name="Record a Flight", exact=True).click()
         save(
             page,

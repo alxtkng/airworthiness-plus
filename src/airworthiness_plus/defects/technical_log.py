@@ -23,6 +23,7 @@ from airworthiness_plus.defects.models import (
     Defect,
     FlightDetail,
     FlightEvent,
+    TechnicalLogRelease,
     TechnicalLogSystem,
 )
 from airworthiness_plus.releases.models import Release
@@ -151,12 +152,32 @@ def record_detail(
     )
 
 
+@transaction.atomic
+def record_current_release(
+    aircraft: Aircraft, *, release: Release, source_reference: str
+) -> TechnicalLogRelease:
+    """Transcribe the complete-aircraft certificate named in the signed log."""
+    Aircraft.objects.select_for_update().get(pk=aircraft.pk)
+    if release.work.aircraft_id != aircraft.pk or release.issued_on > aircraft_services.today():
+        raise RefusedError("Choose an Issued Certificate for This Aircraft")
+    source = source_reference.strip()
+    if not source:
+        raise RefusedError("Give the Technical Log Source Reference")
+    entry, created = TechnicalLogRelease.objects.get_or_create(
+        release=release,
+        defaults={"organisation_id": aircraft.organisation_id, "source_reference": source},
+    )
+    if not created and entry.source_reference != source:
+        raise RefusedError("This Certificate Has Already Been Recorded With Its Source")
+    return entry
+
+
 @dataclass(frozen=True)
 class Statement:
     """Sections 1, 2, 4 and 5 of the log for an aircraft on a day."""
 
     system: TechnicalLogSystem | None
-    release: Release | None
+    release: TechnicalLogRelease | None
     next_due: list[ForecastLine]
     deferred: list[Defect]
 
@@ -167,8 +188,9 @@ class Statement:
 
 def statement(aircraft: Aircraft, today: date) -> Statement:
     release = (
-        Release.objects.filter(work__aircraft=aircraft, issued_on__lte=today)
-        .order_by("-issued_on", "-id")
+        TechnicalLogRelease.objects.select_related("release")
+        .filter(release__work__aircraft=aircraft, release__issued_on__lte=today)
+        .order_by("-release__issued_on", "-recorded_at")
         .first()
     )
     deferred = list(

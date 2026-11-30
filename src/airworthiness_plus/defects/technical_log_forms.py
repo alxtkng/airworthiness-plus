@@ -1,9 +1,15 @@
 """Forms of the technical log system and the flight details (REQ-489 to REQ-494)."""
 
+from typing import Any, cast
+
 from django import forms
 
+from airworthiness_plus.aircraft import services as aircraft_services
+from airworthiness_plus.aircraft.models import Aircraft
 from airworthiness_plus.defects.models import LogBasis
+from airworthiness_plus.interface.formatting import long_date
 from airworthiness_plus.interface.forms import Form
+from airworthiness_plus.releases.models import Release
 
 
 class SystemForm(Form):
@@ -44,3 +50,26 @@ class DetailForm(Form):
     commander = forms.CharField(label="Commander", max_length=200)
     nil_defects = forms.BooleanField(label="Commander Signed for No Defects", required=False)
     source_reference = forms.CharField(label="Technical Log Page", max_length=150)
+
+
+class AircraftReleaseChoice(forms.ModelChoiceField):  # type: ignore[type-arg]
+    def label_from_instance(self, obj: Release) -> str:
+        return f"{obj.reference} · {obj.work.description} · {long_date(obj.issued_on)}"
+
+
+class CurrentReleaseForm(Form):
+    release = AircraftReleaseChoice(
+        label="Certificate for the Complete Aircraft",
+        queryset=Release.objects.none(),
+        help_text="Select the certificate identified in the signed aircraft technical log.",
+    )
+    source_reference = forms.CharField(label="Technical Log Source Reference", max_length=150)
+
+    def __init__(self, *args: Any, aircraft: Aircraft, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        field = cast(AircraftReleaseChoice, self.fields["release"])
+        field.queryset = (
+            Release.objects.select_related("work")
+            .filter(work__aircraft=aircraft, issued_on__lte=aircraft_services.today())
+            .order_by("-issued_on", "reference", "work__description")
+        )

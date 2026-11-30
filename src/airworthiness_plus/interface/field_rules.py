@@ -78,6 +78,7 @@ WRITES: dict[str, Sets] = {
     "plan_check_flight": (check_flights.PlanForm,),
     "record_check_flight_result": (check_flights.ResultForm,),
     "record_technical_log_system": (technical_log_forms.SystemForm,),
+    "record_technical_log_current_release": (technical_log_forms.CurrentReleaseForm,),
     "record_technical_log_flight_detail": (technical_log_forms.DetailForm,),
     "add_equipment_list": (equipment_lists.ListForm,),
     "notify_equipment_list": (equipment_lists.NoticeForm,),

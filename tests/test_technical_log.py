@@ -141,17 +141,43 @@ def test_the_log_shows_the_release_the_next_maintenance_and_the_deferred_defects
     cdef = fleet["G-CDEF"]
     releases = phase1.add_releases(sample.ours, sample.planner, fleet)
     system(sample, cdef)
+    assert technical_log.statement(cdef, TODAY).release is None
+    address = f"/aircraft/{cdef.id}/technical-log/current-release/"
+    release = next(r for r in releases if r.work.aircraft_id == cdef.id)
+    choice = {"release": str(release.pk), "source_reference": "Signed Section 2, Page 8"}
+    assert post(signed_in(sample.reader), address, **choice).status_code == 403
+    assert post(signed_in(sample.stranger), address, **choice).status_code in (403, 404)
+    wrong_aircraft = f"/aircraft/{fleet['G-BXYZ'].id}/technical-log/current-release/"
+    assert post(signed_in(sample.lucy), wrong_aircraft, **choice).status_code == 200
+    assert technical_log.statement(cdef, TODAY).release is None
+    assert post(signed_in(sample.lucy), address, **choice).status_code == 302
+    assert post(signed_in(sample.lucy), address, **choice).status_code == 302
     page = get(signed_in(sample.reader), f"/aircraft/{cdef.id}/technical-log/").content.decode()
     assert "[Sample Flying School], [Sample Address]" in page
     assert "Commercial Training Organisation" in page and "[Approval Reference]" in page
-    latest = max((r for r in releases if r.work.aircraft_id == cdef.id), key=lambda r: r.issued_on)
-    assert latest.reference in page
+    assert release.reference in page and "Signed Section 2, Page 8" in page
     assert "Next Scheduled Maintenance" in page
     assert "Deferred Defects" in page
     assert "Out of Hours Contact on the Inside Cover" in page
     statement = technical_log.statement(cdef, TODAY)
-    assert statement.release is not None and statement.release.reference == latest.reference
+    assert statement.release is not None and statement.release.release_id == release.pk
     assert statement.approval_needed
+    # A second work record can share both the reference and issue date. Only the
+    # certificate identified by the new signed source becomes current.
+    replacement = next(r for r in releases if r.pk != release.pk and r.work.aircraft_id == cdef.pk)
+    assert replacement.issued_on == release.issued_on
+    assert (
+        post(
+            signed_in(sample.lucy),
+            address,
+            release=str(replacement.pk),
+            source_reference="Signed Section 2, Page 9",
+        ).status_code
+        == 302
+    )
+    current = technical_log.statement(cdef, TODAY).release
+    assert current is not None and current.release_id == replacement.pk
+    assert technical_log.statement(cdef, date(2026, 11, 3)).release is None
 
 
 def test_each_flight_holds_what_section_3_asks_for_with_a_running_total(

@@ -31,7 +31,11 @@ from airworthiness_plus.defects.models import (
     FlightReport,
     FlightReportRelease,
 )
-from airworthiness_plus.defects.technical_log_forms import DetailForm, SystemForm
+from airworthiness_plus.defects.technical_log_forms import (
+    CurrentReleaseForm,
+    DetailForm,
+    SystemForm,
+)
 from airworthiness_plus.defects.views import _user
 from airworthiness_plus.interface.forms import Form
 
@@ -440,4 +444,23 @@ def record_flight_detail(request: HttpRequest, aircraft_id: UUID, flight_id: UUI
         "Record the Flight Details",
         "technical_log",
         subject=flight,
+    )
+
+
+@never_cache
+@requires(Action.RECORD_TECHNICAL_LOG_SYSTEM)
+@require_http_methods(["GET", "POST"])
+def record_current_release(request: HttpRequest, aircraft_id: UUID) -> HttpResponse:
+    """Identify the current aircraft certificate from the signed technical log (REQ-491)."""
+    aircraft = get_object_or_404(Aircraft, pk=aircraft_id)
+    form = CurrentReleaseForm(request.POST if request.method == "POST" else None, aircraft=aircraft)
+    if form.is_valid():
+        try:
+            log.record_current_release(aircraft, **form.cleaned_data)
+        except log.RefusedError as refusal:
+            form.add_error(None, str(refusal))
+        else:
+            return redirect("technical_log", aircraft_id=aircraft.pk)
+    return _form_page(
+        request, aircraft, form, "Record the Current Aircraft Certificate", "technical_log"
     )

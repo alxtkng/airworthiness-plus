@@ -463,3 +463,19 @@ class FlightDetail(Record):
                 name="flight_detail_is_complete",
             ),
         ]
+
+
+class TechnicalLogRelease(Record):
+    """The Section 2 source identifying a release for the complete aircraft."""
+
+    organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
+    release = models.OneToOneField("releases.Release", on_delete=models.PROTECT, related_name="+")
+    source_reference = models.CharField("Technical Log Source Reference", max_length=150)
+    recorded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=~Q(source_reference=""), name="technical_log_release_source"
+            ),
+        ]

@@ -729,3 +729,5 @@ Read in the UK text on 29 November 2026 for Phase 4.5. They add to Regulation Fa
 ### Technical Log Decisions
 
 Our system transcribes signed source pages. The manager records the operator’s choice or operational basis and each version of the log. People authorised to transcribe flight reports record the flight detail once, with a source reference. The same aircraft’s earlier and later entries constrain the running hours so a late transcription preserves their order.
+
+The signed Section 2 reference identifies the certificate for the complete aircraft. The manager selects the existing certificate and records its source. An ordinary work certificate becomes eligible for display as current only when explicitly identified this way. Where two identified certificates share an issue date, the more recently recorded identification stands.

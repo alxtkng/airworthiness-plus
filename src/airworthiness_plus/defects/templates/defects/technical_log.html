@@ -24,10 +24,12 @@
 {% if may_record_system %}<p><a href="{% url 'record_technical_log_system' aircraft.id %}">Record the Technical Log System</a></p>{% endif %}
 <h2>Current Certificate of Release to Service</h2>
 {% if log.release %}
-<p>{{ log.release.reference }}, issued {{ log.release.issued_on|long_date }}{% if log.release.incomplete %}. Limitations: {{ log.release.limitations }}{% endif %}</p>
+<p>{{ log.release.release.reference }}, issued {{ log.release.release.issued_on|long_date }}{% if log.release.release.incomplete %}. Limitations: {{ log.release.release.limitations }}{% endif %}</p>
+<p>Technical Log Source Reference · {{ log.release.source_reference }}</p>
 {% else %}
-<p>No Certificate of Release to Service Recorded</p>
+<p>No Current Aircraft Certificate Identified in the Technical Log</p>
 {% endif %}
+{% if may_record_system %}<p><a href="{% url 'record_technical_log_current_release' aircraft.id %}">Record the Current Aircraft Certificate</a></p>{% endif %}
 <h2>Next Scheduled Maintenance</h2>
 <ul>
 {% for line in log.next_due %}

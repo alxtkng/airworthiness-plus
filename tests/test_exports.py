@@ -71,7 +71,7 @@ from airworthiness_plus.planning import services as planning_services
 from airworthiness_plus.programme import services as programme_services
 from airworthiness_plus.programme.models import Basis
 from airworthiness_plus.releases import services as release_services
-from airworthiness_plus.releases.models import IssuedBy
+from airworthiness_plus.releases.models import IssuedBy, Release
 from airworthiness_plus.reviews import services as review_services
 from airworthiness_plus.sample import goods_in, phase1, suppliers, tools
 from airworthiness_plus.staffing import dispatch, roster
@@ -545,10 +545,16 @@ def fleet(sample: Sample) -> dict[str, Aircraft]:
             check, flown_on=date(2026, 11, 14), outcome="Not Satisfactory", findings="Trim Heavy"
         )
     # The technical log system and the details of a flight (REQ-489 to REQ-494).
+    from airworthiness_plus.defects.technical_log import record_current_release
     from airworthiness_plus.sample import procedures
 
     with working_for(sample.ours.id, sample.lucy.id):
         procedures.add_technical_log(sample.ours, sample.lucy)
+        release = Release.objects.filter(work__aircraft=cdef).order_by("issued_on", "pk").first()
+        assert release is not None
+        record_current_release(
+            cdef, release=release, source_reference="[Sample Technical Log Section 2]"
+        )
     return fleet
 
 
