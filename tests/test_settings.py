@@ -41,6 +41,7 @@ from tests.support import (
     add_sample_reviews,
     page,
     post,
+    sidebar_of,
     signed_in,
 )
 
@@ -69,8 +70,10 @@ def test_settings_stands_outside_the_groups_and_shows_what_is_set(sample: Sample
     crumb = body.split('aria-label="Location"', 1)[1].split("</nav>", 1)[0]
     assert crumb.count("<li>") == 1
     assert '<li><a href="/settings/" aria-current="location">Settings</a></li>' in crumb
-    sidebar = body.split('<nav aria-label="Sections">', 1)[1].split("</nav>", 1)[0]
-    assert '<a href="/settings/" aria-current="page">Settings</a>' in sidebar
+    # Settings stands at the foot of the sidebar, apart from the groups (REQ-421).
+    foot = sidebar_of(body, "Settings and Help")
+    assert '<a href="/settings/" aria-current="page">Settings</a>' in foot
+    assert "Settings" not in sidebar_of(body)
     for text in (
         "<h2>Organisation Details</h2>",
         "<dt>Organisation Name</dt><dd>[Your Organisation]</dd>",
