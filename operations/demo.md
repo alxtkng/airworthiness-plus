@@ -247,3 +247,5 @@ For a fictitious custody and release journey, issue a test work package and sele
 ## Compliance Monitoring and Actions
 
 Open Compliance Monitoring in the primary sample to see the 2025–2026 audit cycle and its findings. Open 2026-F04 to see its completed action awaiting independent verification. The Actions register also lists work arising from the hazard log.
+
+Open Hazard Log and select 2026-0007. The initial risk is 12 Unacceptable. Its residual risk of 6 Review requires endorsement by the Accountable Manager. The detail also shows the next review and the related action.

@@ -158,6 +158,8 @@ def endorse(hazard: Hazard, *, by: Person, on: date) -> None:
         raise RefusedError("This Risk Is Already Endorsed")
     if on < hazard.raised_on:
         raise RefusedError("A Risk Is Endorsed on or After the Day the Hazard Was Raised")
+    if by.role != "Accountable Manager" or by.left_on is not None:
+        raise RefusedError("Endorsement Requires the Current Accountable Manager")
     hazard.endorsed_by = by
     hazard.endorsed_on = on
     hazard.save(update_fields=["endorsed_by", "endorsed_on"])

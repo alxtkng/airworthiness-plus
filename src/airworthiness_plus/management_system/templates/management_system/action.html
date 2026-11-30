@@ -5,7 +5,7 @@
 {% if message %}<p role="alert">{{ message }}</p>{% endif %}
 <h1>{{ action.text }}</h1>
 <dl>
-{% if action.hazard %}<dt>Hazard</dt><dd>{{ action.hazard.reference }} {{ action.hazard.title }}</dd>{% endif %}
+{% if action.hazard %}<dt>Hazard</dt><dd><a href="{% url 'hazard' action.hazard.id %}">{{ action.hazard.reference }} {{ action.hazard.title }}</a></dd>{% endif %}
 {% if action.finding %}<dt>Finding</dt><dd><a href="{% url 'finding' action.finding.id %}">{{ action.finding.reference }} {{ action.finding.title }}</a></dd>{% endif %}
 <dt>Owner</dt><dd>{{ action.owner.full_name }}</dd>
 <dt>Due</dt><dd>{{ action.due_on|long_date }}</dd>

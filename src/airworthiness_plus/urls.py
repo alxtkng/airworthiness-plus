@@ -40,6 +40,21 @@ from airworthiness_plus.tooling import views as tooling
 
 urlpatterns: list[URLPattern | URLResolver] = [
     # The Management System (REQ-511 to REQ-533).
+    path("hazard-log/", management.hazard_log, name="hazard_log"),
+    path("hazard-log/add/", management.add_hazard, name="add_hazard"),
+    path("hazard-log/<uuid:hazard_id>/", management.hazard_page, name="hazard"),
+    path(
+        "hazard-log/<uuid:hazard_id>/second-assessment/",
+        management.second_assessment,
+        name="hazard_second_assessment",
+    ),
+    path("hazard-log/<uuid:hazard_id>/endorse/", management.endorse_hazard, name="endorse_hazard"),
+    path("hazard-log/<uuid:hazard_id>/review/", management.review_hazard, name="review_hazard"),
+    path(
+        "hazard-log/<uuid:hazard_id>/actions/add/",
+        management.add_hazard_action,
+        name="add_hazard_action",
+    ),
     path("actions/", management.actions_page, name="actions"),
     path("actions/<uuid:action_id>/", management.action_page, name="action"),
     path("actions/<uuid:action_id>/done/", management.action_done, name="action_done"),
