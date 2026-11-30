@@ -1,8 +1,8 @@
 {% extends "base.html" %}{% load writing %}
-{% block title %}Competency Assessment · {{ record.person.full_name }}{% endblock %}
+{% block title %}Competency Assessment for {{ record.person.full_name }}{% endblock %}
 {% block content %}
 <nav aria-label="Assessment Breadcrumb"><a href="{% url 'competency_assessments' %}">Competency Assessments</a></nav>
-<h1>Competency Assessment · {{ record.person.full_name }}</h1>
+<h1>Competency Assessment for {{ record.person.full_name }}</h1>
 <dl><dt>Position or Scope</dt><dd>{{ record.scope }}</dd><dt>Reason</dt><dd>{{ record.reason }}</dd><dt>Assessor</dt><dd>{{ record.assessor.full_name }}</dd><dt>Assessment Date</dt><dd>{{ record.scheduled_on|long_date }}</dd><dt>Licence</dt><dd>{{ record.person.licence|default:"None Recorded" }}</dd><dt>Result</dt><dd>{{ state }}</dd><dt>Organisation Minimum</dt><dd>{{ record.minimum }} on a Scale of 1 to 10</dd></dl>
 {% if record.evidence_reference %}<p>Earlier Assessment Evidence · {{ record.evidence_reference }} · {{ record.statement }} · {{ record.effect }}</p>{% endif %}
 <h2>Pre-Interview Checks</h2>
