@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Revisions{% endblock %}
+{% block content %}
+<h1 class="visually-hidden">Revisions</h1>
+<h2>Revisions</h2>
+<p>CAO.A.105: Prior Approval Before the Change, or the Organisation's Own Procedure, Sent to the Civil Aviation Authority Within 15 Days</p>
+{% if lines %}
+{% include "documentation/revision_table.html" with lines=lines with_document=True only %}
+{% else %}
+<p>No Revisions Recorded</p>
+{% endif %}
+{% endblock %}

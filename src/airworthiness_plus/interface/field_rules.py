@@ -25,6 +25,7 @@ from airworthiness_plus.customers import forms as customers
 from airworthiness_plus.defects import aircraft_records_forms
 from airworthiness_plus.defects import forms as defects
 from airworthiness_plus.directives import forms as directives
+from airworthiness_plus.documentation import forms as documentation
 from airworthiness_plus.imports import forms as imports
 from airworthiness_plus.logistics import forms as logistics
 from airworthiness_plus.maintenance_data import forms as maintenance_data
@@ -190,6 +191,15 @@ WRITES: dict[str, Sets] = {
     "record_check": (maintenance_data.CheckForm,),
     "customer_status": (maintenance_data.CustomerStatusForm,),
     "end_holding": (maintenance_data.EndHoldingForm,),
+    "add_document": (documentation.DocumentForm,),
+    "change_document": (documentation.ChangeDocumentForm,),
+    "start_revision": (documentation.RevisionForm, documentation.ExpositionRevisionForm),
+    "put_revision_in_review": (),
+    "return_revision_to_draft": (),
+    "record_revision_approval": (documentation.ApprovalForm,),
+    "issue_revision": (documentation.IssueForm,),
+    "withdraw_revision": (documentation.WithdrawForm,),
+    "record_revision_sent": (documentation.SubmissionForm,),
     "add_maintenance_authorisation": (people.MaintenanceAuthorisationForm,),
     "withdraw_maintenance_authorisation": (people.MaintenanceAuthorisationWithdrawalForm,),
     "record_maintenance_experience": (people.ExperienceEvidenceForm,),
@@ -337,6 +347,10 @@ READS = frozenset(
         "settings",
         "users",
         "access_log",
+        "manuals",
+        "document",
+        "revisions",
+        "exposition",
     }
 )
 

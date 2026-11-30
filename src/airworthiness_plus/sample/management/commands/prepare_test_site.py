@@ -34,6 +34,7 @@ from airworthiness_plus.sample import (
     build,
     calibration,
     counterfoil,
+    documentation,
     goods_in,
     impact,
     planning,
@@ -164,6 +165,20 @@ def bring_suppliers(administrator: User) -> str:
                     return f"Suppliers of the Sample Added, {count} Suppliers"
     except Exception as error:
         return f"Sample Suppliers Not Added: {type(error).__name__}"
+    return ""
+
+
+def bring_documentation(administrator: User) -> str:
+    """Add the Documentation sample (Phase 6) to an earlier primary test-site sample, once."""
+    try:
+        with working_for(administrator.organisation_id, administrator.id):
+            organisation = Organisation.objects.get(pk=administrator.organisation_id)
+            if organisation.approval_reference == build.APPROVAL_REFERENCE:
+                count = documentation.add(organisation, administrator)
+                if count:
+                    return f"Documentation of the Sample Added, {count} Controlled Documents"
+    except Exception as error:
+        return f"Sample Documentation Not Added: {type(error).__name__}"
     return ""
 
 
@@ -372,6 +387,8 @@ class Command(BaseCommand):
                 self.stdout.write(postings_result)
             if impact_result := bring_tool_impact(first):
                 self.stdout.write(impact_result)
+            if documentation_result := bring_documentation(first):
+                self.stdout.write(documentation_result)
             work_packages = bring_work_packages(first)
             if work_packages:
                 self.stdout.write(work_packages)
