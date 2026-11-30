@@ -402,7 +402,9 @@ def test_a_start_never_fails_because_a_user_name_of_the_second_sample_is_taken(
                 "Second Sample Organisation Not Set Up: One of Its User Names Is Already Taken",
             ]
         assert one("SELECT count(*) FROM organisations_organisation") == 1
-        assert one("SELECT count(*) FROM people_person") == 17
+        assert (
+            one("SELECT count(*) FROM people_person") == 18
+        )  # Includes the sample Safety Manager.
 
 
 @pytest.mark.django_db
