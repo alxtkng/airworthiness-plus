@@ -553,7 +553,19 @@ BOARD: tuple[Group, ...] = (
                 "customers",
                 inside=frozenset({"add_customer", "customer", "change_customer"}),
             ),
-            Item("Invoices"),
+            Item(
+                "Invoices",
+                "invoices",
+                inside=frozenset(
+                    {
+                        "invoice",
+                        "raise_invoice",
+                        "record_payment",
+                        "void_invoice",
+                        "withdraw_payment",
+                    }
+                ),
+            ),
         ),
     ),
     Group(

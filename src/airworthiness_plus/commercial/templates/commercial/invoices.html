@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load writing %}
+{% block title %}Invoices{% endblock %}
+{% block content %}
+<h1>Invoices</h1>
+{% if may_record %}<p><a href="{% url 'raise_invoice' %}">Raise an Invoice</a></p>{% endif %}
+<dl><dt>Unpaid</dt><dd>{{ unpaid|pounds }}</dd><dt>Overdue</dt><dd>{{ overdue|pounds }}</dd></dl>
+{% if rows %}<table><thead><tr><th scope="col">Invoice</th><th scope="col">Customer</th><th scope="col">Aircraft Registration</th><th scope="col">Work</th><th scope="col">Amount</th><th scope="col">Balance</th><th scope="col">Due</th><th scope="col">Status</th></tr></thead><tbody>
+{% for row in rows %}<tr><th scope="row"><a href="{% url 'invoice' row.invoice.id %}">{{ row.invoice.reference }}</a></th><td>{{ row.invoice.customer_name }}</td><td>{{ row.invoice.registration|default:'None' }}</td><td>{{ row.invoice.work }}</td><td>{{ row.amounts.gross|pounds }}</td><td>{{ row.amounts.balance|pounds }}</td><td>{{ row.invoice.due_on|long_date }}</td><td>{{ row.status }}</td></tr>{% endfor %}
+</tbody></table>{% else %}<p>No Invoices Recorded</p>{% endif %}
+<h2>Released Work Without an Invoice</h2>
+<ul>{% for one in unbilled %}<li>{{ one.reference }} — {{ one.registration }}, {{ one.maintenance }}</li>{% empty %}<li>None</li>{% endfor %}</ul>
+{% endblock %}

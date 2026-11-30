@@ -284,6 +284,7 @@ class Invoice(Record):
     raised_on = models.DateField("Raised")
     due_on = models.DateField("Due")
     value_added_tax_rate = models.PositiveIntegerField("Value Added Tax Rate")
+    sealed = models.BooleanField(default=False)
     voided_on = models.DateField("Made Void", null=True, blank=True)
     void_reason = models.CharField("Reason", max_length=200, blank=True)
 
@@ -304,7 +305,7 @@ class Invoice(Record):
             ),
             models.CheckConstraint(
                 condition=Q(voided_on__isnull=True, void_reason="")
-                | (Q(voided_on__gte=F("raised_on")) & ~Q(void_reason="")),
+                | (Q(voided_on__isnull=False, voided_on__gte=F("raised_on")) & ~Q(void_reason="")),
                 name="invoice_made_void_has_a_reason",
             ),
         ]
@@ -390,7 +391,10 @@ class Payment(Record):
             ),
             models.CheckConstraint(
                 condition=Q(withdrawn_on__isnull=True, withdrawal_reason="")
-                | (Q(withdrawn_on__gte=F("received_on")) & ~Q(withdrawal_reason="")),
+                | (
+                    Q(withdrawn_on__isnull=False, withdrawn_on__gte=F("received_on"))
+                    & ~Q(withdrawal_reason="")
+                ),
                 name="payment_withdrawn_has_a_reason",
             ),
         ]

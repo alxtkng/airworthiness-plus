@@ -18,6 +18,7 @@ from airworthiness_plus.commercial.models import (
     TERMS_DAYS,
     VALID_DAYS,
     Enquiry,
+    Invoice,
     Outcome,
     Quote,
     Settings,
@@ -98,7 +99,7 @@ def reply_by(organisation: Organisation, received_on: date) -> date:
     return rules.add_working_days(received_on, count, holidays(received_on))
 
 
-Numbered = type[Enquiry] | type[Quote]
+Numbered = type[Enquiry] | type[Quote] | type[Invoice]
 
 
 def _next_number(model: Numbered, organisation: Organisation, year: int) -> int:

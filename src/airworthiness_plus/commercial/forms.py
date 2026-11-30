@@ -10,6 +10,8 @@ from airworthiness_plus.commercial.models import (
     TERMS_DAYS,
     VALID_DAYS,
     Enquiry,
+    InvoiceKind,
+    Method,
     Outcome,
     Source,
 )
@@ -18,6 +20,7 @@ from airworthiness_plus.contracts.models import Contract, WorkOrder
 from airworthiness_plus.customers.models import Customer
 from airworthiness_plus.interface.formatting import long_date
 from airworthiness_plus.interface.forms import Form
+from airworthiness_plus.releases.models import Release
 from airworthiness_rules import money
 
 
@@ -142,6 +145,27 @@ class CloseEnquiryForm(Form):
         )
 
 
+def _priced_lines(form: Form, cleaned: dict[str, Any], document: str) -> dict[str, Any]:
+    lines = []
+    for number in range(1, MOST_LINES + 1):
+        description = (cleaned.get(f"line_{number}_description") or "").strip()
+        amount = cleaned.get(f"line_{number}_amount")
+        basis = cleaned.get(f"line_{number}_basis") or ""
+        quantity = cleaned.get(f"line_{number}_quantity") or ""
+        if not description:
+            if amount is not None or basis.strip() or quantity.strip():
+                form.add_error(f"line_{number}_description", "Say What This Line Is")
+            continue
+        if amount is None:
+            form.add_error(f"line_{number}_amount", "Give the Amount of This Line")
+            continue
+        lines.append(Line(description, amount, basis, quantity))
+    if not lines and not form.errors:
+        form.add_error("line_1_description", f"{document} Has at Least One Line")
+    cleaned["lines"] = lines
+    return cleaned
+
+
 class QuoteForm(Form):
     """Write a priced quote for work on an aircraft of the records (REQ-627).
 
@@ -166,25 +190,7 @@ class QuoteForm(Form):
         )
 
     def clean(self) -> dict[str, Any]:
-        cleaned = super().clean() or {}
-        lines = []
-        for number in range(1, MOST_LINES + 1):
-            description = (cleaned.get(f"line_{number}_description") or "").strip()
-            amount = cleaned.get(f"line_{number}_amount")
-            basis = cleaned.get(f"line_{number}_basis") or ""
-            quantity = cleaned.get(f"line_{number}_quantity") or ""
-            if not description:
-                if amount is not None or basis.strip() or quantity.strip():
-                    self.add_error(f"line_{number}_description", "Say What This Line Is")
-                continue
-            if amount is None:
-                self.add_error(f"line_{number}_amount", "Give the Amount of This Line")
-                continue
-            lines.append(Line(description, amount, basis, quantity))
-        if not lines and not self.errors:
-            self.add_error("line_1_description", "A Quote Has at Least One Line")
-        cleaned["lines"] = lines
-        return cleaned
+        return _priced_lines(self, super().clean() or {}, "A Quote")
 
     def values(self) -> dict[str, Any]:
         """Return what the service takes: the quote and its lines."""
@@ -236,3 +242,44 @@ class DeclineQuoteForm(Form):
     """Record that the customer declined a quote (REQ-628)."""
 
     declined_on = forms.DateField(label="Declined")
+
+
+class InvoiceForm(Form):
+    kind = forms.ChoiceField(label="For", choices=InvoiceKind.choices)
+    release = forms.ModelChoiceField(
+        label="Certificate for Released Work", queryset=Release.objects.all(), required=False
+    )
+    contract = forms.ModelChoiceField(
+        label="Contract for a Fee", queryset=Contract.objects.all(), required=False
+    )
+    customer = forms.ModelChoiceField(
+        label="Customer for Other Work", queryset=Customer.objects.all(), required=False
+    )
+    work = forms.CharField(label="Work", max_length=200)
+    raised_on = forms.DateField(label="Raised")
+
+    def clean(self) -> dict[str, Any]:
+        return _priced_lines(self, super().clean() or {}, "An Invoice")
+
+    def values(self) -> dict[str, Any]:
+        return {
+            key: self.cleaned_data[key]
+            for key in ("kind", "release", "contract", "customer", "work", "raised_on", "lines")
+        }
+
+
+InvoiceForm.base_fields.update(
+    {key: field for key, field in QuoteForm.base_fields.items() if key.startswith("line_")}
+)
+
+
+class ReceiptForm(Form):
+    received_on = forms.DateField(label="Received")
+    amount = AmountField(label="Amount in Pounds")
+    method = forms.ChoiceField(label="Payment Method", choices=Method.choices)
+    reference = forms.CharField(label="Payment Reference", max_length=100, required=False)
+
+
+class CorrectionForm(Form):
+    on = forms.DateField(label="Date")
+    reason = forms.CharField(label="Reason", max_length=200)
