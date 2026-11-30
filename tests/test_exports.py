@@ -544,6 +544,7 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
     """REQ-135. Every type of record, compared with the database, with its whole history."""
     from airworthiness_plus.commercial import services as commercial_services
     from airworthiness_plus.commercial.models import Source
+    from airworthiness_plus.commercial.quotes import Line, write_quote
     from tests.test_calibration import (
         certificate,
         complete_results,
@@ -570,6 +571,13 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
             name="[Prospective Customer]",
             source=Source.REFERRAL,
             received_on=date(2026, 11, 17),
+        )
+
+        write_quote(
+            fleet["G-EJKL"],
+            work="Sample inspection",
+            sent_on=date(2026, 11, 17),
+            lines=[Line("Labour", 12_500)],
         )
 
     card, user = make_job(sample, monkeypatch, fleet["G-EJKL"])
