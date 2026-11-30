@@ -562,7 +562,7 @@ BOARD: tuple[Group, ...] = (
                     }
                 ),
             ),
-            Item("Help"),
+            Item("Help", "help"),
         ),
     ),
 )

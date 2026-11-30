@@ -489,3 +489,11 @@ One row for each canvas page and shared part, with the same columns.
 ## Keeping It Current
 
 A pull request that adds or changes a page passes the accessibility checks and updates this audit (`CONTRIBUTING.md`). A new page or component passes the checklist in `Components.md` before it is merged or published.
+
+## Audit, Help
+
+Added 29 November 2026 with Help (REQ-660 to REQ-667). The columns are those of Audit, Application, above.
+
+| Route | Name | Templates | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `/help/` | help | `help/help.html` | Pass | Not Applicable | Pass | Pass | Manual | Pass | Pass | Pass | Pass | Not Applicable | Pass | Pass | Not Applicable | Pass | Not Applicable | Pass | Not Applicable | Not Applicable | Pass | Pass | Pass | Pass | New. One `h1`, four `h2` in order with `h3` under two; On This Page links each `h2` (SC 2.4.5, 2.4.6); the table of items and the table of limits always have the search, with its count in a live region; each item has an anchor; status dots carry their words; green only in the Status column. Walked by test_accessibility; the manual pass is still to be done |

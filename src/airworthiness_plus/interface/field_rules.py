@@ -285,6 +285,7 @@ READS = frozenset(
         "work_packages",
         "work_package",
         "dashboard",
+        "help",
         "transfers",
         "set_up_configuration",
         "aircraft_forecast",
