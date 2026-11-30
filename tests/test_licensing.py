@@ -151,7 +151,7 @@ def test_a_booked_result_is_recorded_once_and_then_kept_by_the_database(
         services.record_result(booked, multi_choice_mark=80, essay_mark=None)
         with pytest.raises(services.RefusedError, match="Already Recorded"):
             services.record_result(booked, multi_choice_mark=90, essay_mark=None)
-        with transaction.atomic(), pytest.raises(DatabaseError, match="not changed"):
+        with pytest.raises(DatabaseError, match="not changed"), transaction.atomic():
             ExaminationAttempt.objects.filter(pk=booked.pk).update(multi_choice_mark=95)
         sections = services.examination_sections(date(2026, 11, 25))
     line = next(line for line in sections[0].lines if line.module == "11B")
@@ -259,7 +259,7 @@ def test_a_confirmed_period_keeps_everything_but_its_last_day(trained: Sample) -
     """REQ-714. The database refuses a change to a confirmed period, except its last day."""
     with working_for(trained.ours.id, trained.planner.id):
         current = EmploymentPeriod.objects.get(employer="[Your Organisation]")
-        with transaction.atomic(), pytest.raises(DatabaseError, match="not changed"):
+        with pytest.raises(DatabaseError, match="not changed"), transaction.atomic():
             EmploymentPeriod.objects.filter(pk=current.pk).update(position="Engineer")
         with pytest.raises(services.RefusedError, match="Not After Today"):
             services.end_employment(current, last_day=date(2026, 11, 19))
@@ -334,9 +334,9 @@ def test_a_countersignature_is_confirmed_given_once_and_then_kept(trained: Sampl
         services.countersign(entry, countersigned_on=TODAY, supervision_confirmed=True)
         with pytest.raises(services.RefusedError, match="Already Countersigned"):
             services.countersign(entry, countersigned_on=TODAY, supervision_confirmed=True)
-        with transaction.atomic(), pytest.raises(DatabaseError, match="not changed"):
+        with pytest.raises(DatabaseError, match="not changed"), transaction.atomic():
             ExperienceEntry.objects.filter(pk=entry.pk).update(task_detail="Something Else")
-        with transaction.atomic(), pytest.raises(DatabaseError, match="not changed"):
+        with pytest.raises(DatabaseError, match="not changed"), transaction.atomic():
             ExperienceEntry.objects.filter(pk=entry.pk).update(countersigned_on=None)
 
 
@@ -344,7 +344,7 @@ def test_an_entry_cannot_be_changed_before_its_countersignature_either(trained: 
     """REQ-716. What the holder wrote is what the supervisor countersigns."""
     with working_for(trained.ours.id, trained.planner.id):
         entry = ExperienceEntry.objects.get(countersigned_on__isnull=True)
-        with transaction.atomic(), pytest.raises(DatabaseError, match="not changed"):
+        with pytest.raises(DatabaseError, match="not changed"), transaction.atomic():
             ExperienceEntry.objects.filter(pk=entry.pk).update(job_number="WP-2026-047")
 
 
@@ -462,8 +462,10 @@ def test_the_licence_tables_refuse_deletion(trained: Sample) -> None:
     with working_for(trained.ours.id, trained.planner.id):
         for table in ("licensing_examinationattempt", "licensing_experienceentry"):
             with (
+                pytest.raises(
+                    DatabaseError, match="permission denied|never changed in place or deleted"
+                ),
                 transaction.atomic(),
                 connection.cursor() as cursor,
-                pytest.raises(DatabaseError),
             ):
                 cursor.execute(f"DELETE FROM {table}")  # noqa: S608
