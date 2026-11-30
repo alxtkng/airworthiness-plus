@@ -1,0 +1,54 @@
+{% load writing %}{% for certificate, privileges_form in certificates %}
+<h2>{{ certificate.approval.approval }}, {{ certificate.approval.reference }}</h2>
+<dl>
+<dt>Certificate</dt><dd>{{ certificate.form }}</dd>
+<dt>Duration</dt><dd>Unlimited, {{ certificate.duration_point }}</dd>
+<dt>Privileges Held</dt><dd>{{ certificate.held_count }}</dd>
+</dl>
+<h3>Privileges of {{ certificate.approval.approval }}</h3>
+<table>
+<thead><tr><th scope="col">Privilege</th><th scope="col">Point</th><th scope="col">Held</th><th scope="col" data-detail>How It Is Held</th></tr></thead>
+<tbody>
+{% for line in certificate.privileges %}<tr><td>{{ line.name }}</td><td>{{ line.point }}</td><td>{% if line.held %}Yes{% else %}No{% endif %}</td><td>{% if line.recorded %}As Approved and Recorded{% else %}With the Approval{% endif %}</td></tr>
+{% endfor %}</tbody>
+</table>
+{% if privileges_form %}<form method="post" action="{% url 'set_approval_privileges' certificate.approval.id %}">
+{% csrf_token %}
+{% error_summary privileges_form %}{% if privileges_form.non_field_errors %}<p role="alert">{{ privileges_form.non_field_errors|join:", " }}</p>{% endif %}
+<fieldset><legend>Privileges Held That Need Specific Approval, {{ certificate.approval.approval }}</legend>
+{{ privileges_form.privileges }}
+</fieldset>
+<p><button type="submit">Record Privileges of {{ certificate.approval.approval }}</button></p>
+</form>{% endif %}
+<h3>Scope of Work of {{ certificate.approval.approval }}</h3>
+<p>{{ certificate.exact_limits }}</p>
+{% if certificate.scope %}
+<table>
+<thead><tr><th scope="col">Class</th><th scope="col">Rating</th><th scope="col">Maintenance</th><th scope="col">Management</th><th scope="col">Review</th><th scope="col" data-detail>Limitation</th><th scope="col" data-detail>In Scope From</th>{% if may_change_scope %}<th scope="col" data-detail>Remove From Scope</th>{% endif %}</tr></thead>
+<tbody>
+{% for row in certificate.scope %}<tr><td>{{ row.line.scope_class }}</td><td>{{ row.line.rating }}</td><td>{{ row.maintenance }}</td><td>{{ row.management }}</td><td>{{ row.review }}</td><td>{% if row.line.limitation %}{{ row.line.limitation }}{% else %}None Recorded{% endif %}</td><td>{% if row.line.in_scope_from %}{{ row.line.in_scope_from|long_date }}{% else %}Not Recorded{% endif %}</td>{% if may_change_scope %}<td><form method="post" action="{% url 'remove_scope_line' row.line.id %}">{% csrf_token %}<label for="remove-{{ row.line.id }}">Removed From Scope, {{ row.line.rating }}</label> <input type="date" name="on" id="remove-{{ row.line.id }}" required> <button type="submit">Remove {{ row.line.rating }} From the Scope</button></form></td>{% endif %}</tr>
+{% endfor %}</tbody>
+</table>
+{% else %}
+<p>No Scope of Work Recorded</p>
+{% endif %}
+{% if certificate.removed %}
+<h4>Removed From the Scope of {{ certificate.approval.approval }}</h4>
+<table>
+<thead><tr><th scope="col">Class</th><th scope="col">Rating</th><th scope="col">Removed From Scope</th><th scope="col" data-detail>Maintenance</th><th scope="col" data-detail>Management</th><th scope="col" data-detail>Review</th><th scope="col" data-detail>Limitation</th></tr></thead>
+<tbody>
+{% for row in certificate.removed %}<tr><td>{{ row.line.scope_class }}</td><td>{{ row.line.rating }}</td><td>{{ row.line.removed_on|long_date }}</td><td>{{ row.maintenance }}</td><td>{{ row.management }}</td><td>{{ row.review }}</td><td>{% if row.line.limitation %}{{ row.line.limitation }}{% else %}None Recorded{% endif %}</td></tr>
+{% endfor %}</tbody>
+</table>
+{% endif %}
+{% endfor %}
+{% if may_change_scope %}
+<h2>Add to the Scope of Work</h2>
+{% if scope_message %}<p role="alert">{{ scope_message }}</p>{% endif %}
+<form method="post" action="{% url 'add_scope_line' %}">
+{% csrf_token %}
+{% error_summary scope_form %}{% if scope_form.non_field_errors %}<p role="alert">{{ scope_form.non_field_errors|join:", " }}</p>{% endif %}
+{% for field in scope_form %}<p>{{ field.label_tag }}<br>{{ field }}{% if field.errors %} <span class="field-error" id="{{ field.auto_id }}_error"><span class="visually-hidden">Error, </span>{{ field.errors|join:", " }}</span>{% endif %}</p>
+{% endfor %}<p><button type="submit">Add to the Scope of Work</button></p>
+</form>
+{% endif %}

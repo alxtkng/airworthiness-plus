@@ -186,6 +186,9 @@ Each line is an address that changes something: the action it needs, the roles t
 | Check Imported Records | Continuing Airworthiness Manager, Airworthiness Review Staff, Planning and Records | `/imports/<uuid:load_id>/check/` | Record the values checked against the source. Each is ticked or given by hand | For Each Value Loaded: That It Agrees with the Source, or the Value in the Source |
 | Add to Problem Log | Administrator, Continuing Airworthiness Manager, Airworthiness Review Staff, Planning and Records | `/problem-log/add/` | Add an entry to the problem log | Problem |
 | Add to Problem Log | Administrator, Continuing Airworthiness Manager, Airworthiness Review Staff, Planning and Records | `/problem-log/<uuid:problem_id>/notes/` | Add the action, the solution or a note to an entry | Add; What Was Done or Found |
+| Change Organisation Record | Administrator | `/organisation/approvals/<uuid:approval_id>/privileges/` | Record the privileges of a Part-CAMO or Part-145 that need specific approval (REQ-682) | Privileges Held |
+| Change Organisation Record | Administrator | `/organisation/scope/add/` | Add a line to the scope of work of an approval held (REQ-683) | Approval; Class; Rating; Limitation; Maintenance; Management; Review; In Scope From |
+| Change Organisation Record | Administrator | `/organisation/scope/<uuid:line_id>/remove/` | Record that a line was taken out of the scope of work (REQ-684) | Removed From Scope |
 | Change Organisation Record | Administrator | `/organisation/approval/` | Record the written approval to keep records in the system | Approval Reference; Approval Dated |
 | Change Organisation Record | Administrator | `/organisation/parallel-run/` | Record the day the parallel run began | Parallel Run Started |
 | Change Organisation Record | Administrator | `/settings/details/` | Change the name and address of the organisation (REQ-211) | Organisation Name; Address |

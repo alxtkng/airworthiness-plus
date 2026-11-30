@@ -479,7 +479,15 @@ BOARD: tuple[Group, ...] = (
             Item(
                 "Approval and Scope",
                 "organisation",
-                inside=frozenset({"record_records_approval", "record_parallel_run"}),
+                inside=frozenset(
+                    {
+                        "record_records_approval",
+                        "record_parallel_run",
+                        "set_approval_privileges",
+                        "add_scope_line",
+                        "remove_scope_line",
+                    }
+                ),
             ),
             Item("Changes"),
             Item("Oversight"),

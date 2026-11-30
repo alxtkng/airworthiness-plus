@@ -224,6 +224,10 @@ WRITES: dict[str, Sets] = {
     "change_organisation_details": (organisations.DetailsForm,),
     "record_approval_held": (organisations.ApprovalHeldForm,),
     "end_approval_held": (organisations.EndApprovalForm,),
+    # Approval and Scope (REQ-682 to REQ-684).
+    "set_approval_privileges": (organisations.PrivilegesForm,),
+    "add_scope_line": (organisations.ScopeLineForm,),
+    "remove_scope_line": (organisations.RemoveScopeLineForm,),
     "set_lead_times": (organisations.LeadTimesForm,),
     "set_reweigh_threshold": (organisations.ReweighThresholdForm,),
     "set_deferral_limits": (organisations.DeferralLimitsForm,),

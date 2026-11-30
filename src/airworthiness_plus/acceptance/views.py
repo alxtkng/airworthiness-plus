@@ -1,7 +1,7 @@
 """The Problem Log and Organisation pages (REQ-172 to REQ-174)."""
 
 import uuid
-from typing import cast
+from typing import Any, cast
 
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -14,7 +14,7 @@ from airworthiness_plus.acceptance.models import NoteKind, Problem
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.accounts.permissions import requires
 from airworthiness_plus.accounts.roles import Action
-from airworthiness_plus.organisations import approvals
+from airworthiness_plus.organisations import approvals, scope_views
 from airworthiness_plus.organisations.models import Organisation
 
 
@@ -80,7 +80,7 @@ def _organisation(request: HttpRequest) -> Organisation:
     return Organisation.objects.get(pk=_user(request).organisation_id)
 
 
-def _organisation_page(request: HttpRequest, message: str = "") -> HttpResponse:
+def _organisation_page(request: HttpRequest, message: str = "", **forms: Any) -> HttpResponse:
     organisation = _organisation(request)
     return render(
         request,
@@ -92,8 +92,15 @@ def _organisation_page(request: HttpRequest, message: str = "") -> HttpResponse:
             "approval_form": ApprovalForm(),
             "run_form": ParallelRunForm(),
             "message": message,
+            # The certificate, privileges and scope of each approval (REQ-680 to REQ-684).
+            **scope_views.context(organisation, _user(request), **forms),
         },
     )
+
+
+def organisation_page_with(request: HttpRequest, message: str = "", **forms: Any) -> HttpResponse:
+    """Show Approval and Scope again, with a refused form or a message."""
+    return _organisation_page(request, message, **forms)
 
 
 @never_cache
