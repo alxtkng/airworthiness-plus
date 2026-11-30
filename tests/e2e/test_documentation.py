@@ -2,7 +2,7 @@
 
 from playwright.sync_api import Browser, expect
 
-from tests.e2e.browser import fill, save, signed_in, submit
+from tests.e2e.browser import fill, reveal, save, signed_in, submit
 from tests.e2e.conftest import Account
 
 
@@ -76,8 +76,8 @@ def test_notice_assignment_and_personal_acknowledgement(
         form.locator('[name="notice"]').select_option(label=option.inner_text())
         fill(form, {"audience": "All Staff", "due_on": "2026-11-25"})
         submit(page, form.get_by_role("button", name="Assign Reading"))
-        row = page.locator("main tbody tr").filter(has_text="Sample reading journey").first
-        submit(page, row.get_by_role("button", name="Acknowledge"))
+        row = page.locator("main tbody tr:not(.detail)").filter(has_text="Sample reading journey")
+        submit(page, reveal(row).get_by_role("button", name="Acknowledge"))
         page.reload()
         expect(row).to_contain_text("1 of ")
-        expect(row.get_by_role("button", name="Acknowledge")).to_have_count(0)
+        expect(reveal(row).get_by_role("button", name="Acknowledge")).to_have_count(0)

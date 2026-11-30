@@ -79,10 +79,10 @@ def test_only_the_continuing_airworthiness_manager_decides_applicability() -> No
     assert MATRIX[Action.CHANGE_MAINTENANCE_PROGRAMME] == {Role.CONTINUING_AIRWORTHINESS_MANAGER}
 
 
-def test_read_only_can_view_and_nothing_else() -> None:
+def test_read_only_can_view_and_acknowledge_own_reading() -> None:
     """REQ-007."""
     allowed = {action for action in Action if permitted([Role.READ_ONLY], action)}
-    assert allowed == {Action.VIEW_RECORDS}
+    assert allowed == {Action.VIEW_RECORDS, Action.ACKNOWLEDGE_READING}
 
 
 def test_the_administrator_does_not_change_airworthiness_records() -> None:
@@ -96,6 +96,8 @@ def test_the_administrator_does_not_change_airworthiness_records() -> None:
         Action.ADD_OR_CHANGE_PERSON,
         Action.MANAGE_TOOL_DELEGATIONS,
         Action.RECORD_CONTROLLED_DOCUMENT,
+        Action.ACKNOWLEDGE_READING,
+        Action.MANAGE_READING,
         Action.ADD_TO_PROBLEM_LOG,
     }
     for role in Role:
