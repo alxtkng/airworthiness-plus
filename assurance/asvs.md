@@ -387,3 +387,5 @@ Quarantine and Scrap, Alternative Tooling and Tooling Need Evaluations (REQ-460 
 Fabricated Parts (REQ-475 to REQ-478) adds three write routes to the generated inventory (8.1.2), each behind a server-side role check, CSRF protection and the maintenance approval check. PostgreSQL writes the names kept, refuses an inspection by whoever fabricated the part or dated before it, and refuses every update (8.2.2, 16.2.2, 16.4.2).
 
 Minimum Equipment Lists (REQ-479 to REQ-483) adds four write routes to the generated inventory (8.1.2), each behind a server-side role check and CSRF protection. PostgreSQL refuses a deferral linked outside its aircraft's list, chapter or interval, and every update (8.2.2, 16.2.2, 16.4.2).
+
+Maintenance Check Flights (REQ-484 to REQ-488) adds two write routes to the generated inventory (8.1.2), behind a server-side role check and CSRF protection. PostgreSQL refuses a flight before completion without a certificate after incomplete maintenance, a permit of another aircraft, and every update (8.2.2, 16.2.2, 16.4.2).

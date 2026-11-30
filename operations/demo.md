@@ -265,3 +265,7 @@ Open **Logistics → Stores → Fabricated Parts**. The exposition allows bushes
 ### Minimum Equipment Lists (Phase 4.5, Exposition D.2)
 
 Open **Defects → Minimum Equipment Lists**. G-BXYZ's [MEL Reference G-BXYZ], Revision 2, followed a master list change of 1 September 2026 and was notified on 2 October 2026. Open it for the landing light and radio items. As the Continuing Airworthiness Manager, **Record a Minimum Equipment List** for a fictitious revision after a master list change and see the 90-day notice due. On **Defects → Record a Defect**, defer a fictitious landing light defect by the Pilot-in-Command using the list, then return to the list and **Link a Deferral**: a limit beyond the item's 10 days is refused.
+
+### Maintenance Check Flights (Phase 4.5, Exposition D.13)
+
+Open **Aircraft → Maintenance Check Flights** as Planning and Records. **Plan a Maintenance Check Flight** for G-CDEF, chosen after the spinner replacement, on the WP-2026-043 certificate. Try the scenario the data requires before completion on the same certificate and read the refusal: it needs a certificate after incomplete maintenance. Try a diagnosis in flight on G-DGHI with its ferry permit: refused, because the permit is not for troubleshooting or checking systems. **Record the Result**.

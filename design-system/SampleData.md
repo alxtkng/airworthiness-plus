@@ -383,3 +383,7 @@ Added on 29 November 2026 (Phase 4.5, exposition D.2). No board shows a minimum 
 - G-BXYZ, [MEL Reference G-BXYZ], Revision 2, based on [Master List Reference], Revision [Revision], effective 1 October 2026 after a master list change effective 1 September 2026, notified to the Civil Aviation Authority on 2 October 2026, within the 90 days to 30 November 2026.
 - Items: 33-1 Landing Light, 2 installed, 1 required, Category C, 10 days, operational procedure Day Only; 23-2 Very High Frequency Radio, 2 installed, 1 required, Category C, 10 days, maintenance procedure Radio Isolated and Placarded.
 - No defect of the sample is deferred under the list: G-BXYZ's cabin entry step was deferred by certifying staff.
+
+## Maintenance Check Flights
+
+Added on 29 November 2026 (Phase 4.5, exposition D.13). The sample has none: no board shows one. Tests use G-CDEF with a made-up certificate after incomplete maintenance, Elevator Trim Rigging, Flight Check Outstanding, 12 November 2026.
