@@ -602,6 +602,142 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
         evidence="Acknowledged in writing",
     )
     submitted(writer, case + "close/", evidence="Reviewed the source and signed follow-up")
+    from airworthiness_plus.compliance import services as compliance_services
+    from airworthiness_plus.compliance.models import (
+        ArtefactType,
+        AuditEngagement,
+        AuditType,
+        AuditUniverseItem,
+        CAPAActionType,
+        CAPAItem,
+        ClauseType,
+        Control,
+        ControlAssessment,
+        ControlClauseLink,
+        ControlType,
+        EffectivenessRating,
+        EvidenceArtefact,
+        FindingLevel,
+        LineOfDefence,
+        RegulatoryClause,
+        RegulatoryFramework,
+        RiskTier,
+        Workpaper,
+    )
+    from airworthiness_plus.hazards import services as hazard_services
+    from airworthiness_plus.hazards.models import HazardControlLink
+
+    with working_for(sample.ours.id, sample.lucy.id):
+        audit = compliance_services.plan_audit(
+            sample.ours,
+            area="Maintenance Records",
+            audit_type=AuditType.PLANNED,
+            planned_on=date(2026, 12, 1),
+            auditor="Compliance Monitoring Manager",
+        )
+        finding = compliance_services.raise_finding(
+            sample.ours,
+            reference="2026-F99",
+            title="Fictitious export finding",
+            level=FindingLevel.LEVEL_2,
+            raised_on=date(2026, 11, 18),
+            owner="Continuing Airworthiness Manager",
+            due_on=date(2026, 12, 18),
+            audit_item=audit,
+        )
+        hazard = hazard_services.add_hazard(
+            sample.ours,
+            reference="2026-0099",
+            title="Fictitious export hazard",
+            source="Hazard Report",
+            raised_on=date(2026, 11, 18),
+            current_severity=2,
+            current_likelihood=2,
+            owner="Continuing Airworthiness Manager",
+        )
+        clause = RegulatoryClause.objects.create(
+            organisation=sample.ours,
+            framework=RegulatoryFramework.PART_CAO,
+            reference="CAO.A.100(b)",
+            title="Quality System Independent Audits",
+            clause_type=ClauseType.IR,
+        )
+        control = Control.objects.create(
+            organisation=sample.ours,
+            reference="CTRL-EXPORT-01",
+            title="Independent Compliance Audit Schedule",
+            control_type=ControlType.DETECTIVE,
+            owner="Compliance Monitoring Manager",
+            design_effectiveness=EffectivenessRating.EFFECTIVE,
+            operating_effectiveness=EffectivenessRating.EFFECTIVE,
+        )
+        ControlClauseLink.objects.create(
+            organisation=sample.ours,
+            control=control,
+            clause=clause,
+            rationale="Satisfies annual independent audit requirement",
+        )
+        ControlAssessment.objects.create(
+            organisation=sample.ours,
+            control=control,
+            assessed_on=date(2026, 11, 18),
+            assessor="Independent Auditor",
+            design_effectiveness=EffectivenessRating.EFFECTIVE,
+            operating_effectiveness=EffectivenessRating.EFFECTIVE,
+        )
+        universe = AuditUniverseItem.objects.create(
+            organisation=sample.ours,
+            reference="AU-EXPORT-01",
+            process_area="Maintenance Records",
+            line_of_defence=LineOfDefence.FIRST,
+            risk_tier=RiskTier.MEDIUM,
+            frequency_months=12,
+            owner="Continuing Airworthiness Manager",
+        )
+        engagement = AuditEngagement.objects.create(
+            organisation=sample.ours,
+            universe_item=universe,
+            reference="ENG-EXPORT-01",
+            title="Maintenance Records Audit",
+            scope="All Part-ML aircraft",
+            sampling_plan="100% sample",
+            lead_auditor="Independent Auditor",
+            planned_start=date(2026, 11, 10),
+            planned_end=date(2026, 11, 18),
+        )
+        workpaper = Workpaper.objects.create(
+            organisation=sample.ours,
+            engagement=engagement,
+            reference="WP-EXPORT-01",
+            title="Records Sampling",
+            prepared_by="Independent Auditor",
+            prepared_on=date(2026, 11, 15),
+        )
+        EvidenceArtefact.objects.create(
+            organisation=sample.ours,
+            workpaper=workpaper,
+            reference="EV-EXPORT-01",
+            title="Signed Records Export",
+            artefact_type=ArtefactType.RECORD_EXPORT,
+            sha256_digest="a" * 64,
+            collected_by="Independent Auditor",
+            collected_on=date(2026, 11, 15),
+        )
+        CAPAItem.objects.create(
+            organisation=sample.ours,
+            finding=finding,
+            reference="CAPA-EXPORT-01",
+            action_type=CAPAActionType.CORRECTIVE,
+            description="Corrective action for export finding",
+            owner="Continuing Airworthiness Manager",
+            due_on=date(2026, 12, 18),
+        )
+        HazardControlLink.objects.create(
+            organisation=sample.ours,
+            hazard=hazard,
+            control=control,
+            barrier_role="Preventive Barrier",
+        )
     with working_for(sample.ours.id, sample.lucy.id):
         export = build(sample.ours, by=sample.lucy)
     files = opened(export.content)
@@ -629,6 +765,16 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
             "defects_flightreportrelease",
             "planning_workcardsigningjob",
             "planning_workcardstepsignoff",
+            "compliance_regulatoryclause",
+            "compliance_control",
+            "compliance_controlclauselink",
+            "compliance_controlassessment",
+            "compliance_audituniverseitem",
+            "compliance_auditengagement",
+            "compliance_workpaper",
+            "compliance_evidenceartefact",
+            "compliance_capaitem",
+            "hazards_hazardcontrollink",
         }:
             assert held, one.table
         assert files[f"records/{one.table}.json"] == held, one.table

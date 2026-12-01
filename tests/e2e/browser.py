@@ -6,6 +6,8 @@ import time
 from collections.abc import Iterator, Mapping
 from contextlib import contextmanager
 from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
 
 from playwright.sync_api import Browser, Locator, Page, Route, expect
 
@@ -71,8 +73,17 @@ def sign_in_again(page: Page, account: Account, authenticator: Authenticator) ->
 
 
 @contextmanager
-def browser_page(browser: Browser, site: str, width: int = 1280) -> Iterator[Page]:
-    with browser.new_context(base_url=site, viewport={"width": width, "height": 850}) as context:
+def browser_page(
+    browser: Browser,
+    site: str,
+    width: int = 1280,
+    *,
+    storage_state: Path | str | None = None,
+) -> Iterator[Page]:
+    context_kwargs: dict[str, Any] = {"base_url": site, "viewport": {"width": width, "height": 850}}
+    if storage_state is not None:
+        context_kwargs["storage_state"] = storage_state
+    with browser.new_context(**context_kwargs) as context:
 
         def loopback_only(route: Route) -> None:
             if route.request.url.startswith(site + "/"):
@@ -86,15 +97,34 @@ def browser_page(browser: Browser, site: str, width: int = 1280) -> Iterator[Pag
         yield page
 
 
+def save_auth_state(browser: Browser, site: str, account: Account, path: Path) -> Path:
+    """Authenticate once and persist Playwright storageState for reuse across contexts."""
+    with browser_page(browser, site) as page:
+        sign_in(page, account)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        page.context.storage_state(path=path)
+    return path
+
+
 @contextmanager
 def signed_in(
-    browser: Browser, site: str, account: Account, width: int = 1280, *, returning: bool = False
+    browser: Browser,
+    site: str,
+    account: Account,
+    width: int = 1280,
+    *,
+    returning: bool = False,
+    storage_state: Path | str | None = None,
 ) -> Iterator[Page]:
-    with browser_page(browser, site, width) as page:
-        authenticator = sign_in(page, account)
-        if returning:
-            submit(page, page.get_by_role("button", name="Sign Out", exact=True))
-            sign_in_again(page, account, authenticator)
+    with browser_page(browser, site, width, storage_state=storage_state) as page:
+        if storage_state is not None:
+            page.goto("/dashboard/")
+            expect(page.locator("aside .roles")).to_have_text(str(account.role))
+        else:
+            authenticator = sign_in(page, account)
+            if returning:
+                submit(page, page.get_by_role("button", name="Sign Out", exact=True))
+                sign_in_again(page, account, authenticator)
         yield page
 
 

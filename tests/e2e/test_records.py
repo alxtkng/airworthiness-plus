@@ -1,5 +1,7 @@
 """Sample record workflows through rendered browser forms."""
 
+from typing import Literal
+
 import pytest
 from playwright.sync_api import Browser, Page, expect
 
@@ -1249,14 +1251,21 @@ def test_work_package_from_draft_to_release(
         expect(page.locator("section[aria-labelledby=tool-accountability]")).to_contain_text(
             "Returned to Quarantine bench"
         )
-        icons = page.locator('head link[rel="icon"]').evaluate_all(
-            "(links) => links.map((link) => link.href)"
-        )
-        assert len(icons) == 3
-        for url in icons:
-            response = page.request.get(url)
+        icons = page.locator('head link[rel="icon"]')
+        expect(icons).to_have_count(2)
+        schemes: tuple[Literal["light", "dark"], ...] = ("light", "dark")
+        for scheme in schemes:
+            page.emulate_media(color_scheme=scheme)
+            url = icons.evaluate_all(
+                "(links) => links.filter((link) => matchMedia(link.media).matches)"
+                ".map((link) => link.href)"
+            )
+            assert len(url) == 1
+            assert url[0].endswith(f"/favicon-{scheme}.svg")
+            response = page.request.get(url[0])
             assert response.ok
-            assert "image/" in response.headers["content-type"]
+            assert "image/svg+xml" in response.headers["content-type"]
+        page.emulate_media(color_scheme=None)
         page.get_by_role("link", name="Release Certificate", exact=True).click()
         expect(page.get_by_role("heading", name="TEST-PACKAGE-CRS")).to_be_visible()
 

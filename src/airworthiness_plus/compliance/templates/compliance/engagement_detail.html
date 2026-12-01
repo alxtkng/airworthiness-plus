@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Engagement {{ engagement.reference }}{% endblock %}
+{% block content %}
+<h1>Engagement {{ engagement.reference }}</h1>
+<p><a href="{% url 'compliance_engagements' %}">Back to Audit Engagements</a></p>
+
+<dl>
+<div><dt>Reference</dt><dd>{{ engagement.reference }}</dd></div>
+<div><dt>Engagement</dt><dd>{{ engagement.title }}</dd></div>
+<div><dt>Lead Auditor</dt><dd>{{ engagement.lead_auditor }}</dd></div>
+<div><dt>Planned Start</dt><dd>{{ engagement.planned_start|long_date }}</dd></div>
+<div><dt>Planned End</dt><dd>{{ engagement.planned_end|long_date }}</dd></div>
+<div><dt>Status</dt><dd>{{ engagement.status|status }}</dd></div>
+<div><dt>Scope</dt><dd>{{ engagement.scope|default:"Not Recorded" }}</dd></div>
+</dl>
+
+<h2>Workpapers and Evidence</h2>
+{% if workpapers %}
+{% for workpaper in workpapers %}
+<section>
+<h3>{{ workpaper.reference }} {{ workpaper.title }}</h3>
+<dl>
+<div><dt>Prepared By</dt><dd>{{ workpaper.prepared_by }}</dd></div>
+<div><dt>Prepared</dt><dd>{{ workpaper.prepared_on|long_date }}</dd></div>
+<div><dt>Test Procedure</dt><dd>{{ workpaper.procedure|default:"Not Recorded" }}</dd></div>
+<div><dt>Conclusion</dt><dd>{{ workpaper.conclusion|default:"Not Recorded" }}</dd></div>
+</dl>
+
+<details class="evidence-drawer"{% if active_workpaper_id == workpaper.id|stringformat:"s" %} open{% endif %}>
+<summary>Evidence Drawer ({{ workpaper.evidence.count }})</summary>
+{% if workpaper.evidence.all %}
+<table>
+<thead>
+<tr>
+<th scope="col">Reference</th>
+<th scope="col">Evidence</th>
+<th scope="col">Artefact Type</th>
+<th scope="col">Collected By</th>
+<th scope="col">Collected</th>
+<th scope="col">SHA-256 Digest</th>
+</tr>
+</thead>
+<tbody>
+{% for artefact in workpaper.evidence.all %}
+<tr>
+<td>{{ artefact.reference }}</td>
+<td>{{ artefact.title }}</td>
+<td>{{ artefact.artefact_type }}</td>
+<td>{{ artefact.collected_by }}</td>
+<td>{{ artefact.collected_on|long_date }}</td>
+<td><code>{{ artefact.sha256_digest|default:"Not Recorded" }}</code></td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p>No Evidence Attached</p>
+{% endif %}
+
+{% if may_execute %}
+<h4>Attach Evidence</h4>
+{% if active_workpaper_id == workpaper.id|stringformat:"s" %}{% error_summary evidence_form %}{% endif %}
+<form method="post" novalidate>
+{% csrf_token %}
+<input type="hidden" name="action" value="attach_evidence">
+<input type="hidden" name="workpaper_id" value="{{ workpaper.id }}">
+{{ evidence_form.as_p }}
+<p><button type="submit">Attach Evidence</button></p>
+</form>
+{% endif %}
+</details>
+</section>
+{% endfor %}
+{% else %}
+<p>No Workpapers Recorded</p>
+{% endif %}
+
+{% if may_execute %}
+<h2>Add a Workpaper</h2>
+{% error_summary workpaper_form %}
+<form method="post" novalidate>
+{% csrf_token %}
+<input type="hidden" name="action" value="add_workpaper">
+{{ workpaper_form.as_p }}
+<p><button type="submit">Add Workpaper</button></p>
+</form>
+{% endif %}
+{% endblock %}

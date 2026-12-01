@@ -162,7 +162,7 @@ The level is not yet met. It is met when every row below is Met or Not Applicabl
 | 6.2.12 | 2 | Partly Met | Checked against the 20,000 most common passwords, which come from breaches. A full set of breached passwords is not checked: it needs either a large file kept up to date or a request to another service |
 | 6.3.1 | 1 | Met | `test_sign_in: five_failures_lock_the_name_for_15_minutes`, `wrong_codes_count_towards_the_lock` |
 | 6.3.2 | 1 | Met | No default account; the first Administrator is made when the organisation is set up |
-| 6.3.3 | 2 | Met | A password and a code from an authenticator application, for every user |
+| 6.3.3 | 2 | Met | A password and a code from an authenticator application, for every user. A local-test-site-only bypass (`AIRWORTHINESS_LOCAL_TEST_SITE_BYPASS_2FA`) is off by default and refused at startup unless `ALLOWED_HOSTS` is strictly `localhost`, `127.0.0.1`, or `::1` (`tests/test_test_site.py`) |
 | 6.3.4 | 2 | Met | One way in (`test_sign_in: a_password_alone_signs_nobody_in`) |
 | 6.4.1 | 1 | Met | A first password is made by the system from the operating system's random source, passes the password rules, is shown once, works for 7 days and is changed before any page answers (`test_users: a_first_password_stops_working_after_7_days, a_first_password_is_changed_before_anything_else`) |
 | 6.4.2 | 1 | Met | None |

@@ -121,7 +121,7 @@ def test_the_fonts_stylesheet_and_script_are_the_applications_own() -> None:
     for name in (
         "interface/app.css",
         "interface/app.js",
-        "interface/fonts/Geist-Variable.woff2",
+        "interface/fonts/OpenSans-Variable.woff2",
         "interface/fonts/GeistMono-Variable.woff2",
         "interface/fonts/LICENSE.txt",
     ):
@@ -178,9 +178,12 @@ def test_the_sidebar_the_breadcrumb_and_the_tabs_say_where_a_page_is(
     body = page(client, "/reviews/")
     assert '<link rel="stylesheet" href="/static/interface/app.css">' in body
     assert '<script src="/static/interface/app.js" defer></script>' in body
+    assert '<p class="organisation"><svg ' in body
+    assert "><span>Airworthiness</span></p>" in body
     sidebar = body.split('<nav aria-label="Sections">', 1)[1].split("</nav>", 1)[0]
     assert re.findall(r"<h2>([^<]+)</h2>", sidebar) == [
         "Continuing Airworthiness",
+        "Management System",
         "Planning",
         "Logistics",
         "People",
@@ -188,7 +191,11 @@ def test_the_sidebar_the_breadcrumb_and_the_tabs_say_where_a_page_is(
         "Organisation",
         "Commercial",
     ]
-    assert re.findall(r'<a href="[^"]+"(?: aria-current="page")?>([^<]+)</a>', sidebar) == [
+    assert re.findall(
+        r'<a href="[^"]+"(?: aria-current="page")?>'
+        r'(?:<svg[^>]*><path d="[^"]+"></path></svg>)?<span>([^<]+)</span></a>',
+        sidebar,
+    ) == [
         "Dashboard",
         "Aircraft",
         "Defects",
@@ -196,6 +203,9 @@ def test_the_sidebar_the_breadcrumb_and_the_tabs_say_where_a_page_is(
         "Aircraft Configuration",
         "Release to Service",
         "Contracts",
+        "Hazard Log",
+        "Compliance Monitoring",
+        "Actions",
         "Work Packages",
         "Staffing and Capacity",
         "Goods In",
@@ -210,7 +220,8 @@ def test_the_sidebar_the_breadcrumb_and_the_tabs_say_where_a_page_is(
         "Customers",
         "Settings",
     ]
-    assert '<a href="/" aria-current="page">Aircraft</a>' in sidebar
+    assert '<a href="/" aria-current="page"><svg ' in sidebar
+    assert "<span>Aircraft</span></a>" in sidebar
     assert sidebar.count("aria-current") == 1
     crumb = body.split('aria-label="Location"', 1)[1].split("</nav>", 1)[0]
     assert "<li>Continuing Airworthiness</li>" in crumb
@@ -225,8 +236,8 @@ def test_the_sidebar_the_breadcrumb_and_the_tabs_say_where_a_page_is(
     # A section page keeps its heading for screen readers and does not show it.
     assert '<h1 class="visually-hidden">Airworthiness Reviews</h1>' in body
     # The Administrator also has Users; nobody else is shown it.
-    assert ">Users</a>" not in body
-    assert ">Users</a>" in page(signed_in(sample.administrator), "/organisation/")
+    assert "<span>Users</span></a>" not in body
+    assert "<span>Users</span></a>" in page(signed_in(sample.administrator), "/organisation/")
 
 
 @pytest.mark.django_db
@@ -279,7 +290,8 @@ def test_a_status_colour_always_has_its_word() -> None:
     for name in ("status-ok", "status-due", "status-stop"):
         uses = re.findall(rf"([a-z-]+):\s*var\(--{name}\)", STYLES)
         assert set(uses) == {"background"}, name
-    assert STYLES.count("var(--status-ok)") == 1
+    # Used for .status-ok::before and .risk-cell-acceptable (where text class is always shown).
+    assert STYLES.count("var(--status-ok)") == 2
 
 
 @pytest.mark.django_db

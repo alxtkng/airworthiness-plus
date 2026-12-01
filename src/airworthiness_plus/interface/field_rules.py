@@ -18,6 +18,7 @@ from airworthiness_plus.acceptance import forms as acceptance
 from airworthiness_plus.accounts import user_forms as accounts
 from airworthiness_plus.accounts.roles import MATRIX, Action, Role
 from airworthiness_plus.aircraft import forms as aircraft
+from airworthiness_plus.compliance import forms as compliance
 from airworthiness_plus.components import forms as components
 from airworthiness_plus.configuration import forms as configuration
 from airworthiness_plus.contracts import forms as contracts
@@ -25,6 +26,7 @@ from airworthiness_plus.customers import forms as customers
 from airworthiness_plus.defects import aircraft_records_forms
 from airworthiness_plus.defects import forms as defects
 from airworthiness_plus.directives import forms as directives
+from airworthiness_plus.hazards import forms as hazards
 from airworthiness_plus.imports import forms as imports
 from airworthiness_plus.logistics import forms as logistics
 from airworthiness_plus.maintenance_data import forms as maintenance_data
@@ -252,12 +254,36 @@ WRITES: dict[str, Sets] = {
     "code": ("Code From the Authenticator Application",),
     "set_up": ("Code From the Authenticator Application",),
     "sign_out": (),
+    "plan_compliance_audit": (compliance.PlanAuditForm,),
+    "complete_compliance_audit": (compliance.CompleteAuditForm,),
+    "raise_compliance_finding": (compliance.RaiseFindingForm,),
+    "compliance_finding": (compliance.UpdateFindingForm,),
+    "verify_compliance_finding": (compliance.VerifyFindingForm,),
+    "compliance_controls": (compliance.ControlForm, compliance.ControlClauseLinkForm),
+    "compliance_engagements": (compliance.AuditEngagementForm,),
+    "compliance_engagement_detail": (compliance.WorkpaperForm, compliance.EvidenceArtefactForm),
+    "add_hazard": (hazards.AddHazardForm,),
+    "hazard_detail": (hazards.SecondAssessmentForm,),
+    "close_hazard": (hazards.CloseHazardForm,),
+    "api_grc_hazards": (
+        "Reference; Title; Source; Raised On; Current Severity; Current Likelihood; Owner",
+    ),
+    "api_grc_controls": (
+        "Reference; Title; Control Type; Owner; Design Effectiveness; Operating Effectiveness",
+    ),
+    "api_grc_clauses": ("Framework; Clause Reference; Title; Clause Type",),
+    "api_grc_engagements": ("Reference; Title; Lead Auditor; Planned Start; Planned End",),
+    "api_grc_capa_items": ("Reference; Title; Action Type; Owner; Due On",),
 }
 
 # Every address that only shows something.
 READS = frozenset(
     {
         "home",
+        "api_grc_summary",
+        "compliance_monitoring",
+        "hazards",
+        "actions",
         "staff_roster",
         "dispatch_board",
         "load_and_capacity",

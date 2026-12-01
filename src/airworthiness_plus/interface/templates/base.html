@@ -4,9 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}{{ page_title }}{% endblock %} – Airworthiness+</title>
-<link rel="icon" type="image/png" sizes="16x16" href="{% static 'interface/brand/favicon-16.png' %}">
-<link rel="icon" type="image/png" sizes="32x32" href="{% static 'interface/brand/favicon-32.png' %}">
-<link rel="icon" type="image/svg+xml" sizes="any" href="{% static 'interface/brand/favicon.svg' %}">
+<link rel="icon" type="image/svg+xml" sizes="any" media="(prefers-color-scheme: light)" href="{% static 'interface/brand/favicon-light.svg' %}">
+<link rel="icon" type="image/svg+xml" sizes="any" media="(prefers-color-scheme: dark)" href="{% static 'interface/brand/favicon-dark.svg' %}">
 <link rel="stylesheet" href="{% static 'interface/app.css' %}">
 <script src="{% static 'interface/app.js' %}" defer></script>
 {% block scripts %}{% endblock %}
@@ -16,12 +15,12 @@
 {% if request.user.is_authenticated %}
 <div class="app">
 <aside class="sidebar">
-<p class="organisation"><img src="{% static 'interface/brand/favicon.svg' %}" width="24" height="24" alt=""><span>{{ request.user.organisation.name }}</span></p>
+<p class="organisation"><svg width="24" height="24" viewBox="0 0 608 608" fill="currentColor" aria-hidden="true"><rect x="392" y="128" width="88" height="64"/><rect x="304" y="224" width="176" height="64"/><rect x="216" y="320" width="264" height="64"/><rect x="128" y="416" width="352" height="64"/></svg><span>Airworthiness</span></p>
 <nav aria-label="Sections">
 {% for group, items in sidebar %}
 {% if group %}<h2>{{ group }}</h2>{% endif %}
 <ul>
-{% for item, current in items %}<li><a href="{% url item.address %}"{% if current %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+{% for item, current in items %}<li><a href="{% url item.address %}"{% if current %} aria-current="page"{% endif %}>{% if item.icon_path %}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="{{ item.icon_path }}"></path></svg>{% endif %}<span>{{ item.label }}</span></a></li>
 {% endfor %}</ul>
 {% endfor %}
 </nav>

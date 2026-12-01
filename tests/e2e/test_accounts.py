@@ -1,5 +1,8 @@
 """Browser workflows for user administration and session management."""
 
+from collections.abc import Callable
+from pathlib import Path
+
 from playwright.sync_api import Browser, Locator, Page, expect
 
 from airworthiness_plus.accounts.roles import Role
@@ -183,3 +186,21 @@ def test_display_settings_are_kept_and_applied(
         page.get_by_role("group", name="Density").get_by_label("Compact").check()
         submit(page, page.get_by_role("button", name="Save"))
         expect(page.locator("html")).not_to_have_attribute("data-appearance", "dark")
+
+
+def test_auth_state_reuses_persisted_session_across_contexts(
+    chromium: Browser,
+    live_site: str,
+    personas: dict[str, tuple[Account, ...]],
+    auth_state: Callable[[Account], Path],
+) -> None:
+    """Persist Playwright storageState once and reuse it across fresh browser contexts."""
+    account = personas["your-organisation"][-1]
+    state_path = auth_state(account)
+    assert state_path.is_file()
+    assert auth_state(account) == state_path
+
+    for _ in range(2):
+        with signed_in(chromium, live_site, account, storage_state=state_path) as page:
+            expect(page).to_have_url(live_site + "/dashboard/")
+            expect(page.locator("aside .roles")).to_have_text(str(account.role))

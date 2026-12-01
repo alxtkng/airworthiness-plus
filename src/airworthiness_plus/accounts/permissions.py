@@ -60,7 +60,14 @@ def requires(
             if not isinstance(user, User):
                 return redirect_to_login(request.get_full_path())
             if user.password_must_change:
-                return redirect("change_password")
+                if settings.LOCAL_TEST_SITE_BYPASS_PASSWORD_CHANGE:
+                    from airworthiness_plus.settings import validate_local_test_site_bypass_2fa
+
+                    validate_local_test_site_bypass_2fa(
+                        bypass=True, allowed_hosts=list(settings.ALLOWED_HOSTS)
+                    )
+                else:
+                    return redirect("change_password")
             if not user.may(action):
                 raise ActionRefusedError(action)
             return view(request, *args, **kwargs)

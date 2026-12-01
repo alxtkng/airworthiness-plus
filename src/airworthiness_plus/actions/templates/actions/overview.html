@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Actions{% endblock %}
+{% block content %}
+<h1 class="visually-hidden">Actions</h1>
+
+<dl>
+<div><dt>Open Actions</dt><dd>{{ open_count }}</dd></div>
+<div><dt>Due in 30 Days</dt><dd>{{ soon_count }}</dd></div>
+<div><dt>Overdue</dt><dd>{{ overdue_count }}</dd></div>
+<div><dt>Awaiting Verification</dt><dd>{{ awaiting_count }}</dd></div>
+</dl>
+
+<h2>Open Actions</h2>
+<p class="filter">
+<a href="{% url 'actions' %}?show=all&layout={{ layout }}"{% if show == "all" %} aria-current="page"{% endif %}>All</a>
+<a href="{% url 'actions' %}?show=soon&layout={{ layout }}"{% if show == "soon" %} aria-current="page"{% endif %}>Due in 30 Days</a>
+<a href="{% url 'actions' %}?show=hazard&layout={{ layout }}"{% if show == "hazard" %} aria-current="page"{% endif %}>From Hazards</a>
+<a href="{% url 'actions' %}?show=finding&layout={{ layout }}"{% if show == "finding" %} aria-current="page"{% endif %}>From Findings</a>
+<a href="{% url 'actions' %}?show=capa&layout={{ layout }}"{% if show == "capa" %} aria-current="page"{% endif %}>From CAPA</a>
+</p>
+<p class="filter">
+<a href="{% url 'actions' %}?show={{ show }}&layout=table"{% if layout == "table" %} aria-current="page"{% endif %}>Table</a>
+<a href="{% url 'actions' %}?show={{ show }}&layout=board"{% if layout == "board" %} aria-current="page"{% endif %}>Board</a>
+</p>
+<p role="status">{{ actions|length }} Open Actions Shown</p>
+{% if actions %}
+{% if layout == "board" %}
+<div class="capa-board">
+{% for column_title, column_items in board_columns %}
+<section>
+<h3>{{ column_title }} ({{ column_items|length }})</h3>
+{% if column_items %}
+<ul>
+{% for item in column_items %}
+<li>
+<p>{{ item.action }}</p>
+<p>
+{% if item.kind == "hazard" %}
+<a href="{% url 'hazard_detail' item.record_id %}">{{ item.source_label }}</a>
+{% elif item.kind == "finding" %}
+<a href="{% url 'compliance_finding' item.record_id %}">{{ item.source_label }}</a>
+{% else %}
+{{ item.source_label }}
+{% endif %}
+</p>
+<p>{{ item.owner }} · {{ item.due_on|long_date }}</p>
+<p>{{ item.status_text|status }}</p>
+</li>
+{% endfor %}
+</ul>
+{% else %}
+<p>None</p>
+{% endif %}
+</section>
+{% endfor %}
+</div>
+{% else %}
+<table>
+<thead>
+<tr>
+<th scope="col">Action</th>
+<th scope="col">From</th>
+<th scope="col">Owner</th>
+<th scope="col">Due</th>
+<th scope="col">Status</th>
+</tr>
+</thead>
+<tbody>
+{% for item in actions %}
+<tr>
+<td>{{ item.action }}</td>
+<td>
+{% if item.kind == "hazard" %}
+<a href="{% url 'hazard_detail' item.record_id %}">{{ item.source_label }}</a>
+{% elif item.kind == "finding" %}
+<a href="{% url 'compliance_finding' item.record_id %}">{{ item.source_label }}</a>
+{% else %}
+{{ item.source_label }}
+{% endif %}
+</td>
+<td>{{ item.owner }}</td>
+<td>{{ item.due_on|long_date }}</td>
+<td>{{ item.status_text|status }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endif %}
+{% else %}
+<p>No Open Actions in This View</p>
+{% endif %}
+{% endblock %}

@@ -2,9 +2,11 @@
 
 from datetime import datetime, timedelta
 
+from django.conf import settings
 from django.contrib.auth import login, logout
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
+from django.urls import reverse
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST
 
@@ -67,12 +69,32 @@ def sign_in_page(request: HttpRequest) -> HttpResponse:
     """Show passkey sign-in and accept a password for the authenticator fallback."""
     if request.user.is_authenticated and request.method == "GET":
         return redirect("dashboard")
+    if (
+        request.method == "GET"
+        and settings.LOCAL_TEST_SITE_AUTO_LOGIN_USER
+        and request.GET.get("manual") != "1"
+    ):
+        from airworthiness_plus.settings import validate_local_test_site_bypass_2fa
+
+        validate_local_test_site_bypass_2fa(bypass=True, allowed_hosts=list(settings.ALLOWED_HOSTS))
+        auto_user = sign_in.auto_login_user(
+            settings.LOCAL_TEST_SITE_AUTO_LOGIN_USER, address_of(request)
+        )
+        if auto_user is not None:
+            return _complete(request, auto_user)
     failed = False
     if request.method == "POST":
         username = request.POST.get("username", "").strip()
         password = request.POST.get("password", "")
         user = sign_in.check_password_for(username, password, address_of(request))
         if user is not None:
+            if settings.LOCAL_TEST_SITE_BYPASS_2FA:
+                from airworthiness_plus.settings import validate_local_test_site_bypass_2fa
+
+                validate_local_test_site_bypass_2fa(
+                    bypass=True, allowed_hosts=list(settings.ALLOWED_HOSTS)
+                )
+                return _complete(request, user)
             request.session[PENDING_KEY] = user.username
             request.session[PENDING_AT_KEY] = sign_in.current_time().isoformat()
             request.session[PENDING_HASH_KEY] = user.get_session_auth_hash()
@@ -134,7 +156,12 @@ def sign_out(request: HttpRequest) -> HttpResponse:
     if isinstance(user, User):
         sign_in.log_signed_out(user, address_of(request))
     logout(request)
-    response = redirect("sign_in")
+    target = (
+        f"{reverse('sign_in')}?manual=1"
+        if settings.LOCAL_TEST_SITE_AUTO_LOGIN_USER
+        else reverse("sign_in")
+    )
+    response = redirect(target)
     # Ask the browser to forget what it holds of the session (OWASP ASVS 5.0, 14.3.1).
     response["Clear-Site-Data"] = '"cache", "storage"'
     return response

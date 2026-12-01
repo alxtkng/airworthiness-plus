@@ -16,7 +16,7 @@ from django.db import models
 
 
 class Role(models.TextChoices):
-    """The roles in the private beta slice (REQ-007)."""
+    """The roles in the organisation, including Three Lines governance (REQ-007, REQ-433)."""
 
     ADMINISTRATOR = "Administrator", "Administrator"
     CONTINUING_AIRWORTHINESS_MANAGER = (
@@ -26,6 +26,12 @@ class Role(models.TextChoices):
     AIRWORTHINESS_REVIEW_STAFF = "Airworthiness Review Staff", "Airworthiness Review Staff"
     PLANNING_AND_RECORDS = "Planning and Records", "Planning and Records"
     READ_ONLY = "Read Only", "Read Only"
+    COMPLIANCE_MONITORING_MANAGER = (
+        "Compliance Monitoring Manager",
+        "Compliance Monitoring Manager",
+    )
+    SAFETY_MANAGER = "Safety Manager", "Safety Manager"
+    INDEPENDENT_AUDITOR = "Independent Auditor", "Independent Auditor"
 
 
 class Action(Enum):
@@ -81,6 +87,11 @@ class Action(Enum):
     ADD_TO_PROBLEM_LOG = "Add to Problem Log"
     IMPORT_RECORDS = "Import Records"
     CHECK_IMPORTED_RECORDS = "Check Imported Records"
+    MANAGE_COMPLIANCE_MONITORING = "Manage Compliance Monitoring"
+    MANAGE_HAZARD_LOG = "Manage Hazard Log"
+    MANAGE_CONTROLS_AND_CLAUSES = "Manage Controls and Clauses"
+    EXECUTE_AUDIT_ENGAGEMENT = "Execute Audit Engagement"
+    VERIFY_COMPLIANCE_FINDING = "Verify Compliance Finding"
 
 
 _ADMINISTRATOR = Role.ADMINISTRATOR
@@ -88,10 +99,17 @@ _MANAGER = Role.CONTINUING_AIRWORTHINESS_MANAGER
 _REVIEW = Role.AIRWORTHINESS_REVIEW_STAFF
 _RECORDS = Role.PLANNING_AND_RECORDS
 _READ_ONLY = Role.READ_ONLY
+_CMM = Role.COMPLIANCE_MONITORING_MANAGER
+_SAFETY = Role.SAFETY_MANAGER
+_AUDITOR = Role.INDEPENDENT_AUDITOR
 
 MATRIX: dict[Action, frozenset[Role]] = {
-    Action.VIEW_RECORDS: frozenset({_ADMINISTRATOR, _MANAGER, _REVIEW, _RECORDS, _READ_ONLY}),
-    Action.EXPORT_RECORDS: frozenset({_ADMINISTRATOR, _MANAGER, _REVIEW, _RECORDS}),
+    Action.VIEW_RECORDS: frozenset(
+        {_ADMINISTRATOR, _MANAGER, _REVIEW, _RECORDS, _READ_ONLY, _CMM, _SAFETY, _AUDITOR}
+    ),
+    Action.EXPORT_RECORDS: frozenset(
+        {_ADMINISTRATOR, _MANAGER, _REVIEW, _RECORDS, _CMM, _SAFETY, _AUDITOR}
+    ),
     Action.MANAGE_USERS_AND_ROLES: frozenset({_ADMINISTRATOR}),
     Action.CHANGE_ORGANISATION_RECORD: frozenset({_ADMINISTRATOR}),
     Action.ADD_OR_CHANGE_PERSON: frozenset({_ADMINISTRATOR}),
@@ -137,9 +155,16 @@ MATRIX: dict[Action, frozenset[Role]] = {
     Action.ISSUE_AIRWORTHINESS_REVIEW_CERTIFICATE: frozenset({_REVIEW}),
     Action.EXTEND_AIRWORTHINESS_REVIEW_CERTIFICATE: frozenset({_MANAGER, _REVIEW}),
     Action.RECORD_COPY_SENT_TO_THE_AUTHORITY: frozenset({_MANAGER, _REVIEW, _RECORDS}),
-    Action.ADD_TO_PROBLEM_LOG: frozenset({_ADMINISTRATOR, _MANAGER, _REVIEW, _RECORDS}),
+    Action.ADD_TO_PROBLEM_LOG: frozenset(
+        {_ADMINISTRATOR, _MANAGER, _REVIEW, _RECORDS, _CMM, _SAFETY, _AUDITOR}
+    ),
     Action.IMPORT_RECORDS: frozenset({_MANAGER}),
     Action.CHECK_IMPORTED_RECORDS: frozenset({_MANAGER, _REVIEW, _RECORDS}),
+    Action.MANAGE_COMPLIANCE_MONITORING: frozenset({_ADMINISTRATOR, _MANAGER, _CMM}),
+    Action.MANAGE_HAZARD_LOG: frozenset({_ADMINISTRATOR, _MANAGER, _SAFETY}),
+    Action.MANAGE_CONTROLS_AND_CLAUSES: frozenset({_CMM, _SAFETY}),
+    Action.EXECUTE_AUDIT_ENGAGEMENT: frozenset({_CMM, _AUDITOR}),
+    Action.VERIFY_COMPLIANCE_FINDING: frozenset({_CMM, _AUDITOR}),
 }
 
 

@@ -6,7 +6,10 @@ from airworthiness_plus.acceptance import views as acceptance
 from airworthiness_plus.accounts import passkey_views
 from airworthiness_plus.accounts import user_views as users
 from airworthiness_plus.accounts import views as accounts
+from airworthiness_plus.actions import views as actions
 from airworthiness_plus.aircraft import views as aircraft
+from airworthiness_plus.compliance import api_views as grc_api
+from airworthiness_plus.compliance import views as compliance
 from airworthiness_plus.components import views as components
 from airworthiness_plus.configuration import views as configuration
 from airworthiness_plus.contracts import views as contracts
@@ -16,6 +19,7 @@ from airworthiness_plus.defects import aircraft_records, maintenance_history
 from airworthiness_plus.defects import views as defects
 from airworthiness_plus.directives import views as directives
 from airworthiness_plus.exports import views as exports
+from airworthiness_plus.hazards import views as hazards
 from airworthiness_plus.imports import views as imports
 from airworthiness_plus.logistics import allocation_views
 from airworthiness_plus.logistics import stores_views as stores
@@ -762,6 +766,70 @@ urlpatterns: list[URLPattern | URLResolver] = [
         settings.set_deferral_limits,
         name="set_deferral_limits",
     ),
+    path(
+        "management-system/compliance-monitoring/",
+        compliance.compliance_monitoring,
+        name="compliance_monitoring",
+    ),
+    path(
+        "management-system/compliance-monitoring/audits/plan/",
+        compliance.plan_audit,
+        name="plan_compliance_audit",
+    ),
+    path(
+        "management-system/compliance-monitoring/audits/<uuid:audit_id>/complete/",
+        compliance.complete_audit,
+        name="complete_compliance_audit",
+    ),
+    path(
+        "management-system/compliance-monitoring/findings/raise/",
+        compliance.raise_finding,
+        name="raise_compliance_finding",
+    ),
+    path(
+        "management-system/compliance-monitoring/findings/<uuid:finding_id>/",
+        compliance.finding_detail,
+        name="compliance_finding",
+    ),
+    path(
+        "management-system/compliance-monitoring/findings/<uuid:finding_id>/verify/",
+        compliance.verify_finding,
+        name="verify_compliance_finding",
+    ),
+    path(
+        "management-system/compliance-monitoring/controls/",
+        compliance.compliance_controls,
+        name="compliance_controls",
+    ),
+    path(
+        "management-system/compliance-monitoring/engagements/",
+        compliance.compliance_engagements,
+        name="compliance_engagements",
+    ),
+    path(
+        "management-system/compliance-monitoring/engagements/<uuid:engagement_id>/",
+        compliance.compliance_engagement_detail,
+        name="compliance_engagement_detail",
+    ),
+    path("management-system/hazards/", hazards.hazard_log, name="hazards"),
+    path("management-system/hazards/add/", hazards.add_hazard, name="add_hazard"),
+    path(
+        "management-system/hazards/<uuid:hazard_id>/",
+        hazards.hazard_detail,
+        name="hazard_detail",
+    ),
+    path(
+        "management-system/hazards/<uuid:hazard_id>/close/",
+        hazards.close_hazard,
+        name="close_hazard",
+    ),
+    path("management-system/actions/", actions.actions_overview, name="actions"),
+    path("api/v1/grc/summary/", grc_api.grc_summary, name="api_grc_summary"),
+    path("api/v1/grc/hazards/", grc_api.hazards_collection, name="api_grc_hazards"),
+    path("api/v1/grc/controls/", grc_api.controls_collection, name="api_grc_controls"),
+    path("api/v1/grc/clauses/", grc_api.clauses_collection, name="api_grc_clauses"),
+    path("api/v1/grc/engagements/", grc_api.engagements_collection, name="api_grc_engagements"),
+    path("api/v1/grc/capa-items/", grc_api.capa_items_collection, name="api_grc_capa_items"),
     path("users/", users.users_page, name="users"),
     path("users/access-log/", users.access_log, name="access_log"),
     path("users/add/", users.add_user, name="add_user"),

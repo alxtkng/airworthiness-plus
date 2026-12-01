@@ -96,6 +96,8 @@ def test_the_administrator_does_not_change_airworthiness_records() -> None:
         Action.ADD_OR_CHANGE_PERSON,
         Action.MANAGE_TOOL_DELEGATIONS,
         Action.ADD_TO_PROBLEM_LOG,
+        Action.MANAGE_COMPLIANCE_MONITORING,
+        Action.MANAGE_HAZARD_LOG,
     }
     for role in Role:
         if role is not Role.ADMINISTRATOR:
@@ -121,6 +123,32 @@ def test_two_roles_give_what_either_gives() -> None:
     assert permitted(lucy, Action.ISSUE_AIRWORTHINESS_REVIEW_CERTIFICATE)
     assert permitted(lucy, Action.DECIDE_DIRECTIVE_APPLICABILITY)
     assert not permitted(lucy, Action.MANAGE_USERS_AND_ROLES)
+
+
+def test_three_lines_roles_and_actions() -> None:
+    """REQ-433. Three Lines roles and their GRC/audit actions."""
+    assert MATRIX[Action.MANAGE_CONTROLS_AND_CLAUSES] == {
+        Role.COMPLIANCE_MONITORING_MANAGER,
+        Role.SAFETY_MANAGER,
+    }
+    assert MATRIX[Action.EXECUTE_AUDIT_ENGAGEMENT] == {
+        Role.COMPLIANCE_MONITORING_MANAGER,
+        Role.INDEPENDENT_AUDITOR,
+    }
+    assert MATRIX[Action.VERIFY_COMPLIANCE_FINDING] == {
+        Role.COMPLIANCE_MONITORING_MANAGER,
+        Role.INDEPENDENT_AUDITOR,
+    }
+    assert permitted([Role.COMPLIANCE_MONITORING_MANAGER], Action.MANAGE_COMPLIANCE_MONITORING)
+    assert permitted([Role.SAFETY_MANAGER], Action.MANAGE_HAZARD_LOG)
+    assert permitted([Role.INDEPENDENT_AUDITOR], Action.EXECUTE_AUDIT_ENGAGEMENT)
+
+
+def test_first_line_roles_cannot_verify_findings_or_execute_audits() -> None:
+    """REQ-434. First-line operational roles cannot verify findings or execute audits."""
+    for role in (Role.CONTINUING_AIRWORTHINESS_MANAGER, Role.PLANNING_AND_RECORDS):
+        assert not permitted([role], Action.VERIFY_COMPLIANCE_FINDING)
+        assert not permitted([role], Action.EXECUTE_AUDIT_ENGAGEMENT)
 
 
 @pytest.fixture

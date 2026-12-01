@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Controls and Clauses{% endblock %}
+{% block content %}
+<h1>Controls and Clauses</h1>
+<p><a href="{% url 'compliance_monitoring' %}">Back to Compliance Monitoring</a></p>
+
+<h2>Controls</h2>
+{% if controls %}
+<table>
+<thead>
+<tr>
+<th scope="col">Reference</th>
+<th scope="col">Control</th>
+<th scope="col">Control Type</th>
+<th scope="col">Owner</th>
+<th scope="col">Design Effectiveness</th>
+<th scope="col">Operating Effectiveness</th>
+<th scope="col">Regulatory Clauses</th>
+<th scope="col">Hazards</th>
+</tr>
+</thead>
+<tbody>
+{% for control in controls %}
+<tr>
+<td>{{ control.reference }}</td>
+<td>{{ control.title }}</td>
+<td>{{ control.control_type }}</td>
+<td>{{ control.owner }}</td>
+<td>{{ control.design_effectiveness|status }}</td>
+<td>{{ control.operating_effectiveness|status }}</td>
+<td>{% for link in control.clause_links.all %}{{ link.clause.framework }} {{ link.clause.reference }}{% if not forloop.last %}, {% endif %}{% empty %}None{% endfor %}</td>
+<td>{% for link in control.hazard_links.all %}<a href="{% url 'hazard_detail' link.hazard.id %}">{{ link.hazard.reference }}</a>{% if not forloop.last %}, {% endif %}{% empty %}None{% endfor %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p>No Controls Recorded</p>
+{% endif %}
+
+{% if may_manage %}
+<h2>Add a Control</h2>
+{% error_summary control_form %}
+<form method="post" novalidate>
+{% csrf_token %}
+<input type="hidden" name="action" value="add_control">
+{{ control_form.as_p }}
+<p><button type="submit">Add Control</button></p>
+</form>
+
+<h2>Link a Control to a Regulatory Clause</h2>
+{% error_summary link_form %}
+<form method="post" novalidate>
+{% csrf_token %}
+<input type="hidden" name="action" value="link_clause">
+{{ link_form.as_p }}
+<p><button type="submit">Link Clause</button></p>
+</form>
+{% endif %}
+{% endblock %}

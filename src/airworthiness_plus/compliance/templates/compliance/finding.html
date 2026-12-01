@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Finding {{ finding.reference }}{% endblock %}
+{% block content %}
+<h1>Finding {{ finding.reference }}</h1>
+<p><a href="{% url 'compliance_monitoring' %}">Back to Compliance Monitoring</a></p>
+<dl>
+<div><dt>Reference</dt><dd>{{ finding.reference }}</dd></div>
+<div><dt>Finding</dt><dd>{{ finding.title }}</dd></div>
+<div><dt>From</dt><dd>{{ finding.source|default:"Not Recorded" }}</dd></div>
+<div><dt>Level</dt><dd>{{ finding.level }}</dd></div>
+<div><dt>Raised</dt><dd>{{ finding.raised_on|long_date }}</dd></div>
+<div><dt>Owner</dt><dd>{{ finding.owner }}</dd></div>
+<div><dt>Corrective Action Due</dt><dd>{{ finding.due_on|long_date }}</dd></div>
+<div><dt>Status</dt><dd>{{ finding.status|status }}</dd></div>
+{% if finding.verified_on %}
+<div><dt>Verified</dt><dd>{{ finding.verified_on|long_date }}</dd></div>
+<div><dt>Verified By</dt><dd>{{ finding.verified_by }}</dd></div>
+<div><dt>Verification Notes</dt><dd>{{ finding.verification_notes|default:"None" }}</dd></div>
+{% endif %}
+</dl>
+
+{% if not is_closed and may_manage %}
+<h2>Root Cause and Corrective Action</h2>
+{% error_summary form %}
+<form method="post" novalidate>
+{% csrf_token %}
+{{ form.as_p }}
+<p>
+<button type="submit">Save Response</button>
+<a href="{% url 'verify_compliance_finding' finding.id %}">Verify and Close Finding</a>
+</p>
+</form>
+{% else %}
+<h2>Root Cause and Corrective Action</h2>
+<dl>
+<div><dt>Immediate Action</dt><dd>{{ finding.immediate_action|default:"None" }}</dd></div>
+<div><dt>Root Cause</dt><dd>{{ finding.root_cause|default:"Not Yet Recorded" }}</dd></div>
+<div><dt>Corrective Action Plan</dt><dd>{{ finding.corrective_action_plan|default:"Not Yet Recorded" }}</dd></div>
+{% if finding.plan_accepted_on %}<div><dt>Plan Accepted</dt><dd>{{ finding.plan_accepted_on|long_date }}</dd></div>{% endif %}
+{% if finding.action_submitted_on %}<div><dt>Action Submitted</dt><dd>{{ finding.action_submitted_on|long_date }}</dd></div>{% endif %}
+</dl>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Hazard {{ hazard.reference }}{% endblock %}
+{% block content %}
+<h1>Hazard {{ hazard.reference }}</h1>
+<dl>
+<div><dt>Hazard</dt><dd>{{ hazard.title }}</dd></div>
+<div><dt>Source</dt><dd>{{ hazard.source }}</dd></div>
+<div><dt>Scope and Context</dt><dd>{{ hazard.scope_context|default:"Not Set" }}</dd></div>
+<div><dt>Raised</dt><dd>{{ hazard.raised_on|long_date }}</dd></div>
+<div><dt>Existing Mitigation</dt><dd>{{ hazard.existing_mitigation|default:"None in Place" }}</dd></div>
+<div><dt>Current Risk</dt><dd>{{ current.label|status }} ({{ current.detail }})</dd></div>
+<div><dt>Further Mitigation</dt><dd>{{ hazard.further_mitigation|default:"Not Set" }}</dd></div>
+<div><dt>Revised Risk</dt><dd>{% if revised %}{{ revised.label|status }} ({{ revised.detail }}){% else %}Not Set{% endif %}</dd></div>
+<div><dt>Treatment Strategy</dt><dd>{{ hazard.treatment_strategy }}</dd></div>
+<div><dt>Appetite Status</dt><dd>{{ appetite_status|status }} (Appetite 1–{{ risk_appetite_max }}, Tolerance 1–{{ risk_tolerance_max }})</dd></div>
+<div><dt>Owner</dt><dd>{{ hazard.owner }}</dd></div>
+<div><dt>Action Due</dt><dd>{% if hazard.action_due_on %}{{ hazard.action_due_on|long_date }}{% else %}Not Set{% endif %}</dd></div>
+<div><dt>Second Assessor</dt><dd>{{ hazard.second_assessor|default:"Awaiting" }}</dd></div>
+<div><dt>Accountable Manager Endorsement</dt><dd>{% if hazard.endorsed_by %}{{ hazard.endorsed_by }}{% if hazard.endorsed_on %} ({{ hazard.endorsed_on|long_date }}){% endif %}{% else %}Not Endorsed{% endif %}</dd></div>
+<div><dt>Status</dt><dd>{{ hazard.status|status }}</dd></div>
+{% if hazard.closed_on %}
+<div><dt>Closed</dt><dd>{{ hazard.closed_on|long_date }}</dd></div>
+{% endif %}
+</dl>
+
+<h2>Bowtie</h2>
+<dl>
+<div><dt>Causes</dt><dd>{{ hazard.bowtie_causes|default:"Not Set" }}</dd></div>
+<div><dt>Top Event</dt><dd>{{ hazard.bowtie_top_event|default:"Not Set" }}</dd></div>
+<div><dt>Consequences</dt><dd>{{ hazard.bowtie_consequences|default:"Not Set" }}</dd></div>
+</dl>
+
+{% if control_links %}
+<h2>Linked Controls</h2>
+<table>
+<thead>
+<tr>
+<th scope="col">Reference</th>
+<th scope="col">Control</th>
+<th scope="col">Type</th>
+<th scope="col">Barrier Role</th>
+<th scope="col">Design Effectiveness</th>
+<th scope="col">Operating Effectiveness</th>
+</tr>
+</thead>
+<tbody>
+{% for link in control_links %}
+<tr>
+<td class="reference">{{ link.control.reference }}</td>
+<td>{{ link.control.title }}</td>
+<td>{{ link.control.control_type }}</td>
+<td>{{ link.barrier_role|default:"Not Set" }}</td>
+<td>{{ link.control.design_effectiveness }}</td>
+<td>{{ link.control.operating_effectiveness }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endif %}
+
+{% if not is_closed and may_manage %}
+<h2>Second Assessment and Mitigation</h2>
+<form method="post">
+{% csrf_token %}
+{{ form.as_p }}
+<p><button type="submit">Save Assessment</button></p>
+</form>
+<p><a href="{% url 'close_hazard' hazard.id %}">Close Hazard</a></p>
+{% endif %}
+{% endblock %}

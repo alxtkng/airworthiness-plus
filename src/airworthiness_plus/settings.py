@@ -7,6 +7,8 @@ developer's machine, the pipeline and the server except through it.
 
 from pathlib import Path
 
+from django.core.exceptions import ImproperlyConfigured
+
 from airworthiness_plus.environment import flag, listed, optional, required
 from airworthiness_plus.history.sql import APPLICATION_ROLE
 
@@ -16,6 +18,34 @@ SECRET_KEY = required("AIRWORTHINESS_SECRET_KEY")
 DEBUG = flag("AIRWORTHINESS_DEBUG")
 ALLOWED_HOSTS = listed("AIRWORTHINESS_ALLOWED_HOSTS")
 SYNTHETIC_WORK_CARD_ATTESTATION = flag("AIRWORTHINESS_SYNTHETIC_WORK_CARD_ATTESTATION")
+LOCAL_TEST_SITE_BYPASS_2FA = flag("AIRWORTHINESS_LOCAL_TEST_SITE_BYPASS_2FA")
+LOCAL_TEST_SITE_BYPASS_PASSWORD_CHANGE = flag(
+    "AIRWORTHINESS_LOCAL_TEST_SITE_BYPASS_PASSWORD_CHANGE"
+)
+LOCAL_TEST_SITE_AUTO_LOGIN_USER = optional("AIRWORTHINESS_LOCAL_TEST_SITE_AUTO_LOGIN_USER")
+
+_LOCAL_BYPASS_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
+
+
+def validate_local_test_site_bypass_2fa(*, bypass: bool, allowed_hosts: list[str]) -> None:
+    """Refuse local test-site sign-in bypasses unless ALLOWED_HOSTS is strictly local loopback."""
+    if not bypass:
+        return
+    if not allowed_hosts or not set(allowed_hosts).issubset(_LOCAL_BYPASS_HOSTS):
+        raise ImproperlyConfigured(
+            "Local test-site sign-in bypasses are only permitted when "
+            "AIRWORTHINESS_ALLOWED_HOSTS is restricted to localhost."
+        )
+
+
+validate_local_test_site_bypass_2fa(
+    bypass=(
+        LOCAL_TEST_SITE_BYPASS_2FA
+        or LOCAL_TEST_SITE_BYPASS_PASSWORD_CHANGE
+        or bool(LOCAL_TEST_SITE_AUTO_LOGIN_USER)
+    ),
+    allowed_hosts=ALLOWED_HOSTS,
+)
 
 # The administration interface is deliberately absent: there is no vendor or
 # support route into an organisation's records (REQ-004, threat TH-024).
@@ -31,6 +61,9 @@ INSTALLED_APPS = [
     "airworthiness_plus.interface",
     "airworthiness_plus.customers",
     "airworthiness_plus.defects",
+    "airworthiness_plus.actions",
+    "airworthiness_plus.compliance",
+    "airworthiness_plus.hazards",
     "airworthiness_plus.components",
     "airworthiness_plus.modifications",
     "airworthiness_plus.configuration",

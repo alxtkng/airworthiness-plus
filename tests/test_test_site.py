@@ -537,3 +537,124 @@ def test_the_generated_secrets_are_random_and_cover_every_secret() -> None:
         assert len(made[0][name]) >= 24 and made[0][name] != made[1][name], name
     assert len(made[0]["AIRWORTHINESS_SECRET_KEY"]) >= 50
     assert len(set(made[0].values())) == len(made[0])
+
+
+@pytest.mark.django_db
+def test_local_test_site_2fa_bypass_allowed_only_for_localhost(
+    sample: Any, settings: Any, client: Any
+) -> None:
+    """REQ-432: Local 2FA bypass is off by default and signs in only when localhost-restricted."""
+    assert settings.LOCAL_TEST_SITE_BYPASS_2FA is False
+
+    test_password = secrets.token_urlsafe(18)
+    with working_for(sample.ours.id, sample.administrator.id):
+        sample.administrator.set_password(test_password)
+        sample.administrator.save(update_fields=["password"])
+
+    # Default (bypass off): redirects to authenticator setup.
+    response = client.post(
+        "/sign-in/",
+        {"username": sample.administrator.username, "password": test_password},
+        secure=True,
+    )
+    assert response.status_code == 302
+    assert response["Location"] == "/sign-in/set-up/"
+
+    # Enabled with strictly local ALLOWED_HOSTS: signs directly into dashboard.
+    settings.LOCAL_TEST_SITE_BYPASS_2FA = True
+    settings.ALLOWED_HOSTS = ["localhost"]
+    client_local = client.__class__()
+    bypass_response = client_local.post(
+        "/sign-in/",
+        {"username": sample.administrator.username, "password": test_password},
+        secure=True,
+        HTTP_HOST="localhost",
+    )
+    assert bypass_response.status_code == 302
+    assert bypass_response["Location"] == "/dashboard/"
+
+    assert settings.LOCAL_TEST_SITE_BYPASS_PASSWORD_CHANGE is False
+    with working_for(sample.ours.id, sample.administrator.id):
+        sample.administrator.password_must_change = True
+        sample.administrator.save(update_fields=["password_must_change"])
+    assert (
+        client_local.get("/dashboard/", secure=True, HTTP_HOST="localhost").headers["Location"]
+        == "/account/password/"
+    )
+    settings.LOCAL_TEST_SITE_BYPASS_PASSWORD_CHANGE = True
+    assert client_local.get("/dashboard/", secure=True, HTTP_HOST="localhost").status_code == 200
+
+
+@pytest.mark.parametrize(
+    "bad_hosts",
+    [
+        [],
+        ["*"],
+        ["localhost", ".trycloudflare.com"],
+        ["app.airworthiness.example"],
+    ],
+)
+def test_local_test_site_2fa_bypass_refused_for_non_local_hosts(
+    bad_hosts: list[str],
+) -> None:
+    """REQ-432: Startup validation refuses the 2FA bypass for any non-local host."""
+    from django.core.exceptions import ImproperlyConfigured
+
+    from airworthiness_plus.settings import validate_local_test_site_bypass_2fa
+
+    with pytest.raises(ImproperlyConfigured, match="restricted to localhost"):
+        validate_local_test_site_bypass_2fa(bypass=True, allowed_hosts=bad_hosts)
+
+
+@pytest.mark.django_db
+def test_local_test_site_auto_login_allowed_only_for_localhost(
+    sample: Any, settings: Any, client: Any
+) -> None:
+    """REQ-432: Local auto-login is off by default and signs in only when localhost-restricted."""
+    assert settings.LOCAL_TEST_SITE_AUTO_LOGIN_USER == ""
+
+    # Default (auto-login off): renders sign-in form.
+    assert client.get("/sign-in/", secure=True).status_code == 200
+
+    # Enabled with strictly local ALLOWED_HOSTS: GET /sign-in/ signs directly into dashboard.
+    settings.LOCAL_TEST_SITE_AUTO_LOGIN_USER = sample.administrator.username
+    settings.ALLOWED_HOSTS = ["localhost"]
+    client_local = client.__class__()
+    response = client_local.get("/sign-in/", secure=True, HTTP_HOST="localhost")
+    assert response.status_code == 302
+    assert response["Location"] == "/dashboard/"
+
+    # Signing out redirects to ?manual=1 so the user is not immediately auto-logged back in.
+    sign_out_response = client_local.post("/sign-out/", secure=True, HTTP_HOST="localhost")
+    assert sign_out_response.status_code == 302
+    assert sign_out_response["Location"] == "/sign-in/?manual=1"
+    manual_response = client_local.get("/sign-in/?manual=1", secure=True, HTTP_HOST="localhost")
+    assert manual_response.status_code == 200
+
+
+@pytest.mark.parametrize(
+    "bad_hosts",
+    [
+        [],
+        ["*"],
+        ["localhost", ".trycloudflare.com"],
+        ["app.airworthiness.example"],
+    ],
+)
+def test_local_test_site_auto_login_refused_for_non_local_hosts(
+    bad_hosts: list[str], settings: Any
+) -> None:
+    """REQ-432: Auto-login refuses to run when ALLOWED_HOSTS includes any non-local host."""
+    from django.contrib.auth.models import AnonymousUser
+    from django.core.exceptions import ImproperlyConfigured
+    from django.test import RequestFactory
+
+    from airworthiness_plus.accounts.views import sign_in_page
+
+    settings.LOCAL_TEST_SITE_AUTO_LOGIN_USER = "accountable.manager@your-organisation.example"
+    settings.ALLOWED_HOSTS = bad_hosts
+    request = RequestFactory().get("/sign-in/")
+    request.user = AnonymousUser()
+
+    with pytest.raises(ImproperlyConfigured, match="restricted to localhost"):
+        sign_in_page(request)

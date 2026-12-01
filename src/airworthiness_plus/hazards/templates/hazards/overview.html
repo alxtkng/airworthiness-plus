@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Hazard Log{% endblock %}
+{% block content %}
+<h1 class="visually-hidden">Hazard Log</h1>
+{% if may_manage %}
+<p><a href="{% url 'add_hazard' %}">Add a Hazard</a></p>
+{% endif %}
+
+<dl>
+<div><dt>Unacceptable at Current Risk</dt><dd>{{ unacceptable_count }}</dd></div>
+<div><dt>Awaiting Second Assessment</dt><dd>{{ awaiting_count }}</dd></div>
+<div><dt>Risk Appetite</dt><dd>1–{{ risk_appetite_max }}</dd></div>
+<div><dt>Risk Tolerance</dt><dd>1–{{ risk_tolerance_max }}</dd></div>
+</dl>
+
+<h2>Open Hazards</h2>
+<p>
+<a href="{% url 'hazards' %}?risk=all&matrix={{ matrix_view }}"{% if risk_filter == "all" %} aria-current="page"{% endif %}>All</a>
+<a href="{% url 'hazards' %}?risk=Unacceptable&matrix={{ matrix_view }}"{% if risk_filter == "Unacceptable" %} aria-current="page"{% endif %}>Unacceptable</a>
+<a href="{% url 'hazards' %}?risk=Review&matrix={{ matrix_view }}"{% if risk_filter == "Review" %} aria-current="page"{% endif %}>Review</a>
+<a href="{% url 'hazards' %}?risk=Acceptable&matrix={{ matrix_view }}"{% if risk_filter == "Acceptable" %} aria-current="page"{% endif %}>Acceptable</a>
+</p>
+<p role="status">{{ hazards|length }} Hazards Shown</p>
+{% if hazards %}
+<table>
+<thead>
+<tr>
+<th scope="col">Reference</th>
+<th scope="col">Hazard</th>
+<th scope="col">Current Risk</th>
+<th scope="col">Revised Risk</th>
+<th scope="col">Appetite</th>
+<th scope="col">Treatment</th>
+<th scope="col">Owner</th>
+<th scope="col">Next Review</th>
+<th scope="col">Status</th>
+</tr>
+</thead>
+<tbody>
+{% for line in hazards %}
+<tr>
+<td><a href="{% url 'hazard_detail' line.hazard.id %}">{{ line.hazard.reference }}</a></td>
+<td>{{ line.hazard.title }}</td>
+<td>{{ line.current.label|status }}</td>
+<td>{% if line.revised %}{{ line.revised.label|status }}{% else %}Not Set{% endif %}</td>
+<td>{{ line.appetite_status|status }}</td>
+<td>{{ line.hazard.treatment_strategy }}</td>
+<td>{{ line.hazard.owner }}</td>
+<td>{% if line.hazard.next_review_on %}{{ line.hazard.next_review_on|long_date }}{% else %}Not Set{% endif %}</td>
+<td>{{ line.status_text|status }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p>No Hazards in This View</p>
+{% endif %}
+
+<h2>Risk Tolerability Matrix</h2>
+<p>
+<a href="{% url 'hazards' %}?risk={{ risk_filter }}&matrix=now"{% if matrix_view == "now" %} aria-current="page"{% endif %}>Current Risk</a>
+<a href="{% url 'hazards' %}?risk={{ risk_filter }}&matrix=after"{% if matrix_view == "after" %} aria-current="page"{% endif %}>After Further Mitigation</a>
+</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Severity</th>
+{% for value, label in likelihoods %}
+<th scope="col">{{ label }} ({{ value }})</th>
+{% endfor %}
+</tr>
+</thead>
+<tbody>
+{% for row in matrix %}
+<tr>
+<th scope="row">{{ row.label }} ({{ row.severity }})</th>
+{% for cell in row.cells %}
+<td class="risk-cell-{{ cell.risk_class|lower }}">{{ cell.index }} {{ cell.risk_class }}{% if cell.count %}: {{ cell.count }}{% endif %}</td>
+{% endfor %}
+</tr>
+{% endfor %}
+</tbody>
+</table>
+
+<h2>Risk Classes</h2>
+<table>
+<thead>
+<tr>
+<th scope="col">Class</th>
+<th scope="col">Meaning</th>
+<th scope="col">Response</th>
+</tr>
+</thead>
+<tbody>
+{% for cls, meaning, response in class_defs %}
+<tr>
+<td>{{ cls|status }}</td>
+<td>{{ meaning }}</td>
+<td>{{ response }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Audit Engagements{% endblock %}
+{% block content %}
+<h1>Audit Engagements</h1>
+<p><a href="{% url 'compliance_monitoring' %}">Back to Compliance Monitoring</a></p>
+
+<h2>Audit Universe</h2>
+{% if universe_items %}
+<table>
+<thead>
+<tr>
+<th scope="col">Reference</th>
+<th scope="col">Process Area</th>
+<th scope="col">Line of Defence</th>
+<th scope="col">Risk Tier</th>
+<th scope="col">Frequency</th>
+<th scope="col">Owner</th>
+</tr>
+</thead>
+<tbody>
+{% for item in universe_items %}
+<tr>
+<td>{{ item.reference }}</td>
+<td>{{ item.process_area }}</td>
+<td>{{ item.line_of_defence }}</td>
+<td>{{ item.risk_tier }}</td>
+<td>{{ item.frequency_months }} Months</td>
+<td>{{ item.owner }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p>No Audit Universe Items Recorded</p>
+{% endif %}
+
+<h2>Engagements</h2>
+{% if engagements %}
+<table>
+<thead>
+<tr>
+<th scope="col">Reference</th>
+<th scope="col">Engagement</th>
+<th scope="col">Lead Auditor</th>
+<th scope="col">Planned Start</th>
+<th scope="col">Planned End</th>
+<th scope="col">Status</th>
+</tr>
+</thead>
+<tbody>
+{% for engagement in engagements %}
+<tr>
+<td><a href="{% url 'compliance_engagement_detail' engagement.id %}">{{ engagement.reference }}</a></td>
+<td>{{ engagement.title }}</td>
+<td>{{ engagement.lead_auditor }}</td>
+<td>{{ engagement.planned_start|long_date }}</td>
+<td>{{ engagement.planned_end|long_date }}</td>
+<td>{{ engagement.status|status }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p>No Audit Engagements Recorded</p>
+{% endif %}
+
+{% if may_execute %}
+<h2>Start an Audit Engagement</h2>
+{% error_summary form %}
+<form method="post" novalidate>
+{% csrf_token %}
+{{ form.as_p }}
+<p><button type="submit">Start Engagement</button></p>
+</form>
+{% endif %}
+{% endblock %}

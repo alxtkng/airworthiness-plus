@@ -434,3 +434,41 @@ Every page meets WCAG 2.2 at Level AA (ISO/IEC 40500:2025), in the application a
 | REQ-408 | Density is Compact or Comfortable. Compact is one-line tables and targets of 24 pixels or more; Comfortable gives 44 pixel targets and taller rows, for gloves and tablets | Accessibility.md, Display Settings; WCAG 2.2 SC 2.5.8, 2.5.5 | Must | Test |
 | REQ-409 | Reduce Motion is System, On or Off. System follows `prefers-reduced-motion` | Accessibility.md, Display Settings; WCAG 2.2 SC 2.3.3 | Must | Test |
 | REQ-410 | Display settings belong to the person's account and apply to every page they open. Until a person chooses, the device decides. Choosing changes nothing for anyone else | Accessibility.md, Display Settings; Decisions.md, Accessibility | Must | Test |
+
+### Management System, Compliance Monitoring
+
+| ID | Requirement | Source | Priority | Verification |
+|---|---|---|---|---|
+| REQ-420 | The compliance monitoring audit programme records each audit area, audit type (Planned or Unannounced), planned date, auditor, completion date, and next due date (within 12 months of completion) | CAO.A.100(b), AMC1 CAO.A.100(b); canvas/Audit.dc.html | Must | Test |
+| REQ-421 | An audit of the Compliance Monitoring System itself requires an independent auditor and refuses the Compliance Monitoring Manager as auditor | AMC1 CAO.A.100(b); canvas/Audit.dc.html | Must | Test |
+| REQ-422 | A compliance finding records its reference, title, level (Level 1 or Level 2), source audit or origin, raised date, owner, and corrective action due date | CAO.A.100(d), CAO.B.050, CAMO.B.350; canvas/Audit.dc.html | Must | Test |
+| REQ-423 | A Level 1 finding requires immediate action recorded at raising; a Level 2 finding sets a corrective action due date within 3 months unless extended with an accepted plan | CAO.B.050, CAMO.B.350; canvas/Audit.dc.html | Must | Test |
+| REQ-424 | Each finding progresses from Open to Awaiting Verification to Closed, recording root cause, immediate action, corrective action plan, and verification; closed findings cannot be altered | CAO.A.100(d); canvas/Audit.dc.html | Must | Test |
+| REQ-425 | Only Administrator or Continuing Airworthiness Manager may plan or complete audits and raise, update, or verify findings; other roles may view only, and records are isolated per organisation | CAP 562 C-90; REQ-006 | Must | Test |
+
+### Management System, Hazard Log and Actions
+
+| ID | Requirement | Source | Priority | Verification |
+|---|---|---|---|---|
+| REQ-426 | The Hazard Log records each hazard's reference, description, source, raised date, existing mitigation, current severity and likelihood, further mitigation, revised risk, owner, action due date, and review dates, sorted highest current risk first | CAP 795, CAMO.A.200(a)(3), 145.A.200(a)(3); canvas/Main.dc.html | Must | Test |
+| REQ-427 | The 5x5 CAP 795 Risk Tolerability Matrix computes risk index (severity multiplied by likelihood) and class (Unacceptable, Review, Acceptable) for current and revised risk | CAP 795; canvas/Main.dc.html | Must | Test |
+| REQ-428 | An Unacceptable hazard requires further mitigation and an action due date when raised; an independent second assessor (not the owner) is required before mitigation progresses or closes | CAP 795; canvas/Main.dc.html | Must | Test |
+| REQ-429 | A Review-class hazard requires Accountable Manager endorsement before closing; Unacceptable hazards cannot be closed without further mitigation; closed hazards cannot be altered | CAP 795; canvas/Main.dc.html | Must | Test |
+| REQ-430 | Only Administrator or Continuing Airworthiness Manager may add, assess, or close hazards; other roles may view only, and records are isolated per organisation | CAP 562 C-90; REQ-006 | Must | Test |
+| REQ-431 | Open Actions aggregates open mitigation actions from Hazards and open corrective actions from Compliance Findings, showing due countdown, overdue status, awaiting verification, and filtering by source or 30-day window | canvas/Actions.dc.html; Decisions.md, Management System | Must | Test |
+| REQ-432 | A local-test-site-only 2FA bypass (`AIRWORTHINESS_LOCAL_TEST_SITE_BYPASS_2FA`) is disabled by default, allows password-only sign-in only when `ALLOWED_HOSTS` is strictly local loopback (`localhost`, `127.0.0.1`, `::1`), and refuses startup on any non-local or production host | OWASP ASVS 5.0 6.3.3; threat TH-001 | Must | Test |
+
+### GRC Governance, Controls, Risk Lifecycle and Audit
+
+| ID | Requirement | Source | Priority | Verification |
+|---|---|---|---|---|
+| REQ-433 | Three Lines roles (`Compliance Monitoring Manager`, `Safety Manager`, `Independent Auditor`) are defined in `accounts.roles` and `design-system/Decisions.md`, with fine-grained actions (`MANAGE_CONTROLS_AND_CLAUSES`, `EXECUTE_AUDIT_ENGAGEMENT`, `VERIFY_COMPLIANCE_FINDING`) | IIA Global Internal Audit Standards 2024; ISO 19011:2018; CAO.A.100(b); ADR-0017 | Must | Test |
+| REQ-434 | Only `Independent Auditor` or `Compliance Monitoring Manager` may verify and close compliance findings (`VERIFY_COMPLIANCE_FINDING`), and first-line operational roles cannot verify their own findings or CAPA items | IIA 2024; AMC1 CAO.A.100(b); ADR-0017 | Must | Test |
+| REQ-435 | Backend GRC and audit APIs are versioned under `/api/v1/` and remain backwards-compatible for iPad and offline hangar sync | AGENTS.md §3; ADR-0017 | Must | Test |
+| REQ-436 | Each `Organisation` stores `risk_appetite_max` and `risk_tolerance_max` thresholds on a 1–25 scale with database constraint `1 <= risk_appetite_max <= risk_tolerance_max <= 25` | ISO 31000:2018; COSO ERM 2017; ADR-0018 | Must | Test |
+| REQ-437 | Each `Hazard` supports Scope/Context, Inherent Risk vs. Residual Risk, 4 Ts Risk Treatment (`Terminate`, `Treat`, `Transfer`, `Tolerate`) with formal toleration endorsement, Bowtie structure (causes, top event, consequences), linked `Control` records, and `superseded_by` immutability | ISO 31000:2018; IEC 31010:2019; CAP 795; ADR-0018 | Must | Test |
+| REQ-438 | `RegulatoryClause` stores UK CAA / EU 1321/2014 (`Part-CAO`, `Part-CAMO`, `Part-145`, `Part-ML`) and `ICAO Doc 9859` clauses per organisation with `superseded_by` immutability | UK CAA EU 1321/2014; ICAO Doc 9859; ADR-0018 | Must | Test |
+| REQ-439 | `Control` and `ControlAssessment` record Preventive, Detective, and Corrective controls, many-to-many links to `RegulatoryClause`, and separate Design Effectiveness and Operating Effectiveness ratings (`Effective`, `Partially Effective`, `Ineffective`, `Not Assessed`) | COSO Internal Control 2013; ADR-0018 | Must | Test |
+| REQ-440 | `AuditUniverseItem`, `AuditEngagement`, `Workpaper`, and `EvidenceArtefact` (with SHA-256 digest) implement the ISO 19011:2018 and IIA 2024 audit lifecycle as immutable `Record` models protected by PostgreSQL triggers | ISO 19011:2018; IIA 2024; CAO.A.100(b); ADR-0018 | Must | Test |
+| REQ-441 | `Finding` supports `Level 1`, `Level 2`, and `Observation`, Root Cause Analysis method, Preventive Action Plan, and `superseded_by` immutability; `CAPAItem` tracks Corrective and Preventive actions linked to `Finding` or `Hazard` with independent verification | CAO.B.050; CAMO.B.350; ISO 19011:2018; ADR-0018 | Must | Test |
+| REQ-442 | All new GRC and audit `Record` models are registered in `exports.registry` and included in organisation exports | REQ-134 to REQ-136; ADR-0018 | Must | Test |

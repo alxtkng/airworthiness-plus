@@ -248,3 +248,19 @@ def chromium() -> Iterator[Browser]:
             yield browser
         finally:
             browser.close()
+
+
+@pytest.fixture
+def auth_state(chromium: Browser, live_site: str, tmp_path: Path) -> Any:
+    """Authenticate once per account and reuse persisted Playwright storageState."""
+    from tests.e2e.browser import save_auth_state
+
+    cached: dict[str, Path] = {}
+
+    def for_account(account: Account) -> Path:
+        if account.username not in cached:
+            state_path = tmp_path / "auth-states" / f"{len(cached)}.json"
+            cached[account.username] = save_auth_state(chromium, live_site, account, state_path)
+        return cached[account.username]
+
+    return for_account

@@ -73,6 +73,13 @@ The aircraft's product structure, on the Configuration tab of each aircraft reco
 - ARIA tree roles: `tree`, `treeitem` with `aria-level`, `group`.
 
 
+## GRC and Audit Patterns
+
+- **5×5 Risk Matrix:** A table of severity rows (5 to 1) against likelihood columns (1 to 5) using `.risk-cell-unacceptable`, `.risk-cell-review`, and `.risk-cell-acceptable` with `forced-colors` borders. Every cell states both the numeric index and risk class in text, never colour alone. Organisation Risk Appetite and Risk Tolerance thresholds sit in the summary strip above the register.
+- **Control-to-Regulation Cross-Mapping:** An expandable or tabular view linking each `Control` (Preventive, Detective, Corrective) to multiple `RegulatoryClause` records (`Part-CAO`, `Part-CAMO`, `Part-145`, `Part-ML`, `ICAO Doc 9859`) with Design and Operating Effectiveness ratings (`Effective`, `Partially Effective`, `Ineffective`, `Not Assessed`).
+- **Evidence and Workpaper Drawer:** A native `<details class="evidence-drawer">` disclosure panel on engagements and findings for inspecting timestamped `EvidenceArtefact` records (with SHA-256 digests) and attaching new evidence without leaving the record.
+- **CAPA Remediation Board:** A `.capa-board` grid grouping open actions across stages (`Open`, `In Progress`, `Awaiting Verification`, `Overdue`) with a server-side `Table` and `Board` toggle so every action is reachable by keyboard and single pointer without dragging (WCAG 2.2 SC 2.5.7).
+
 ## Accessibility Checklist
 
 Every new page or component passes these before it is merged or published, in the application and on the canvas. Each is a rule of `Accessibility.md` and a requirement; the success criterion is in brackets.

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Add a Hazard{% endblock %}
+{% block content %}
+<h1>Add a Hazard</h1>
+<form method="post">
+{% csrf_token %}
+{{ form.as_p }}
+<p><button type="submit">Save Hazard</button></p>
+</form>
+{% endblock %}

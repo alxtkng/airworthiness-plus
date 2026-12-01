@@ -5,9 +5,9 @@
    value below differs from the token. Components follow design-system/Components.md. */
 
 @font-face {
-  font-family: "Geist";
-  src: url("fonts/Geist-Variable.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Open Sans";
+  src: url("fonts/OpenSans-Variable.woff2") format("woff2");
+  font-weight: 300 800;
   font-display: swap;
 }
 
@@ -55,7 +55,7 @@
   --control-height: 40px;
   --row-padding: 12px;
   --motion: 120ms;
-  --sans: Geist, system-ui, sans-serif;
+  --sans: "Open Sans", system-ui, sans-serif;
   --mono: "Geist Mono", ui-monospace, monospace;
 }
 
@@ -219,11 +219,17 @@ a {
 }
 
 .sidebar li a {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   padding: var(--space-2);
   border-radius: var(--material-base);
   color: var(--gray-900);
   text-decoration: none;
+}
+
+.sidebar li a svg {
+  flex: none;
 }
 
 .sidebar li a:hover {
@@ -333,7 +339,7 @@ h1 {
   margin: 0;
   font-size: calc(24px * var(--text-scale));
   line-height: calc(32px * var(--text-scale));
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.96px;
 }
 
@@ -351,7 +357,7 @@ h2 {
   margin: var(--space-10) 0 var(--space-3);
   font-size: calc(16px * var(--text-scale));
   line-height: calc(24px * var(--text-scale));
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.32px;
 }
 
@@ -359,7 +365,7 @@ h3 {
   margin: var(--space-6) 0 var(--space-3);
   font-size: calc(14px * var(--text-scale));
   line-height: calc(20px * var(--text-scale));
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.28px;
 }
 
@@ -1152,4 +1158,93 @@ tr.detail form input:not([type="checkbox"]):not([type="hidden"]) {
 .flight-report-text {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+/* Risk tolerability matrix cells: colour reinforces the text class, never replaces it. */
+
+.risk-cell-unacceptable {
+  background: color-mix(in srgb, var(--status-stop) 14%, transparent);
+  box-shadow: inset var(--space-1) 0 0 var(--status-stop-edge);
+}
+
+.risk-cell-review {
+  background: color-mix(in srgb, var(--status-due) 16%, transparent);
+  box-shadow: inset var(--space-1) 0 0 var(--status-due-edge);
+}
+
+.risk-cell-acceptable {
+  background: color-mix(in srgb, var(--status-ok) 14%, transparent);
+  box-shadow: inset var(--space-1) 0 0 var(--status-ok-edge);
+}
+
+/* CAPA and Actions board layout. */
+
+.capa-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-items: start;
+  gap: var(--space-4);
+  margin: var(--space-4) 0;
+}
+
+.capa-board > section {
+  min-width: 0;
+  padding: var(--space-4);
+  background: var(--background-200);
+  border: var(--hairline) solid var(--gray-400);
+  border-radius: var(--material-medium);
+}
+
+.capa-board > section h3 {
+  margin: 0 0 var(--space-3);
+}
+
+.capa-board ul {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.capa-board li {
+  padding: var(--space-3);
+  background: var(--background-100);
+  border: var(--hairline) solid var(--gray-400);
+  border-radius: var(--material-base);
+}
+
+.capa-board li p {
+  margin: var(--space-1) 0;
+  overflow-wrap: anywhere;
+}
+
+/* Evidence drawer disclosure. */
+
+.evidence-drawer {
+  margin: var(--space-4) 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--background-200);
+  border: var(--hairline) solid var(--gray-400);
+  border-radius: var(--material-base);
+}
+
+.evidence-drawer summary {
+  font-weight: 500;
+  color: var(--gray-1000);
+}
+
+@media (forced-colors: active) {
+  .risk-cell-unacceptable,
+  .risk-cell-review,
+  .risk-cell-acceptable {
+    forced-color-adjust: none;
+    border: var(--hairline) solid CanvasText;
+  }
+
+  .capa-board > section,
+  .capa-board li,
+  .evidence-drawer {
+    border-color: CanvasText;
+  }
 }

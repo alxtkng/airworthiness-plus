@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Verify and Close Finding {{ finding.reference }}{% endblock %}
+{% block content %}
+<h1>Verify and Close Finding {{ finding.reference }}</h1>
+<dl>
+<div><dt>Finding</dt><dd>{{ finding.title }}</dd></div>
+<div><dt>Level</dt><dd>{{ finding.level }}</dd></div>
+<div><dt>Root Cause</dt><dd>{{ finding.root_cause|default:"Not Yet Recorded" }}</dd></div>
+<div><dt>Corrective Action Plan</dt><dd>{{ finding.corrective_action_plan|default:"Not Yet Recorded" }}</dd></div>
+</dl>
+{% error_summary form %}
+<form method="post" novalidate>
+{% csrf_token %}
+{{ form.as_p }}
+<p><button type="submit">Verify and Close</button> <a href="{% url 'compliance_finding' finding.id %}">Cancel</a></p>
+</form>
+{% endblock %}

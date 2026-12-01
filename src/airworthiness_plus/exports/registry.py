@@ -15,6 +15,19 @@ from airworthiness_plus.acceptance.models import Problem, ProblemNote
 from airworthiness_plus.accounts.models import User
 from airworthiness_plus.aircraft import services as aircraft_services
 from airworthiness_plus.aircraft.models import Aircraft, Counter, UtilisationEntry
+from airworthiness_plus.compliance.models import (
+    AuditEngagement,
+    AuditItem,
+    AuditUniverseItem,
+    CAPAItem,
+    Control,
+    ControlAssessment,
+    ControlClauseLink,
+    EvidenceArtefact,
+    Finding,
+    RegulatoryClause,
+    Workpaper,
+)
 from airworthiness_plus.components.models import Component, Installation
 from airworthiness_plus.configuration.models import Baseline, Position, Transfer, TransferItem
 from airworthiness_plus.contracts.models import Contract, WorkOrder
@@ -29,6 +42,7 @@ from airworthiness_plus.defects.models import (
     RepeatAction,
 )
 from airworthiness_plus.directives.models import Applicability, Compliance, Directive, Source
+from airworthiness_plus.hazards.models import Hazard, HazardControlLink
 from airworthiness_plus.imports.models import Load, LoadedValue, ValueCheck
 from airworthiness_plus.logistics.models import (
     Receipt,
@@ -335,4 +349,17 @@ REGISTRY: tuple[Exported, ...] = (
     Exported(PublishedRoster, None),
     Exported(Settings, None),
     Exported(Shift, None),
+    Exported(AuditItem, None),
+    Exported(Finding, None),
+    Exported(Hazard, None),
+    Exported(RegulatoryClause, None),
+    Exported(Control, None),
+    Exported(ControlClauseLink, None),
+    Exported(ControlAssessment, None),
+    Exported(AuditUniverseItem, None),
+    Exported(AuditEngagement, None),
+    Exported(Workpaper, None),
+    Exported(EvidenceArtefact, None),
+    Exported(CAPAItem, None),
+    Exported(HazardControlLink, None),
 )

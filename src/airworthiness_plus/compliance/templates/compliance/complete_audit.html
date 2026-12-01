@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Record Audit Completion{% endblock %}
+{% block content %}
+<h1>Record Audit Completion</h1>
+<dl>
+<div><dt>Area</dt><dd>{{ audit.area }}</dd></div>
+<div><dt>Audit Type</dt><dd>{{ audit.audit_type }}</dd></div>
+<div><dt>Planned</dt><dd>{{ audit.planned_on|long_date }}</dd></div>
+<div><dt>Auditor</dt><dd>{{ audit.auditor }}</dd></div>
+</dl>
+{% error_summary form %}
+<form method="post" novalidate>
+{% csrf_token %}
+{{ form.as_p }}
+<p><button type="submit">Record Completion</button> <a href="{% url 'compliance_monitoring' %}">Cancel</a></p>
+</form>
+{% endblock %}

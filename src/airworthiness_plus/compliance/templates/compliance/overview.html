@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Compliance Monitoring{% endblock %}
+{% block content %}
+<h1 class="visually-hidden">Compliance Monitoring</h1>
+<p>
+<a href="{% url 'compliance_controls' %}">Controls and Clauses</a>
+<a href="{% url 'compliance_engagements' %}">Audit Engagements</a>
+{% if may_manage %}
+<a href="{% url 'plan_compliance_audit' %}">Plan an Audit</a>
+<a href="{% url 'raise_compliance_finding' %}">Raise a Finding</a>
+{% endif %}
+</p>
+
+<dl>
+<div><dt>Audits Complete</dt><dd>{{ audits_done }} of {{ audits_total }}</dd></div>
+<div><dt>Findings Open</dt><dd>{{ open_count }}</dd></div>
+<div><dt>Level 1 Findings Open</dt><dd>{{ level_1_open }}</dd></div>
+</dl>
+
+<h2>Findings</h2>
+<p>
+<a href="{% url 'compliance_monitoring' %}?view=all"{% if view == "all" %} aria-current="page"{% endif %}>All</a>
+<a href="{% url 'compliance_monitoring' %}?view=open"{% if view == "open" %} aria-current="page"{% endif %}>Open</a>
+<a href="{% url 'compliance_monitoring' %}?view=closed"{% if view == "closed" %} aria-current="page"{% endif %}>Closed</a>
+</p>
+{% if findings %}
+<table>
+<thead>
+<tr>
+<th scope="col">Reference</th>
+<th scope="col">Finding</th>
+<th scope="col">Level</th>
+<th scope="col">Raised</th>
+<th scope="col">Corrective Action Due</th>
+<th scope="col">Owner</th>
+<th scope="col">Status</th>
+</tr>
+</thead>
+<tbody>
+{% for line in findings %}
+<tr>
+<td><a href="{% url 'compliance_finding' line.finding.id %}">{{ line.finding.reference }}</a></td>
+<td>{{ line.finding.title }}</td>
+<td>{{ line.finding.level }}</td>
+<td>{{ line.finding.raised_on|long_date }}</td>
+<td>{{ line.finding.due_on|long_date }}</td>
+<td>{{ line.finding.owner }}</td>
+<td>{{ line.status_text|status }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p>No Findings in This View</p>
+{% endif %}
+
+<h2>Audit Programme</h2>
+{% if audits %}
+<table>
+<thead>
+<tr>
+<th scope="col">Area</th>
+<th scope="col">Planned</th>
+<th scope="col">Audit Type</th>
+<th scope="col">Auditor</th>
+<th scope="col">Completed</th>
+<th scope="col">Findings</th>
+<th scope="col">Next Due</th>
+<th scope="col">Status</th>
+</tr>
+</thead>
+<tbody>
+{% for line in audits %}
+<tr>
+<td>{{ line.audit.area }}</td>
+<td>{{ line.audit.planned_on|long_date }}</td>
+<td>{{ line.audit.audit_type }}</td>
+<td>{{ line.audit.auditor }}</td>
+<td>{% if line.audit.completed_on %}{{ line.audit.completed_on|long_date }}{% else %}Not Yet Done{% if may_manage %} (<a href="{% url 'complete_compliance_audit' line.audit.id %}">Record Completion</a>){% endif %}{% endif %}</td>
+<td>{{ line.finding_count }}</td>
+<td>{% if line.audit.next_due_on %}{{ line.audit.next_due_on|long_date }}{% else %}Within 12 Months of Completion{% endif %}</td>
+<td>{{ line.status_text|status }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p>No Audits Planned</p>
+{% endif %}
+
+<h2>Finding Levels</h2>
+<table>
+<thead>
+<tr>
+<th scope="col">Level</th>
+<th scope="col">Meaning</th>
+<th scope="col">Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Level 1</td>
+<td>Significant Non-Compliance That Lowers Safety or Seriously Endangers Flight Safety</td>
+<td>Immediate Action, Activity Stopped or Limited Until Corrected</td>
+</tr>
+<tr>
+<td>Level 2</td>
+<td>Non-Compliance That May Lower Safety or Endanger Flight Safety</td>
+<td>Corrective Action Within 3 Months, Extendable With an Accepted Plan</td>
+</tr>
+</tbody>
+</table>
+{% endblock %}

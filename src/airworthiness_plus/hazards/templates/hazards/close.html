@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load writing %}
+{% block title %}Close Hazard {{ hazard.reference }}{% endblock %}
+{% block content %}
+<h1>Close Hazard {{ hazard.reference }}</h1>
+<p>{{ hazard.title }}</p>
+<form method="post">
+{% csrf_token %}
+{{ form.as_p }}
+<p><button type="submit">Close Hazard</button></p>
+</form>
+{% endblock %}

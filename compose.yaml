@@ -64,8 +64,11 @@ services:
       - "-"
     environment:
       AIRWORTHINESS_SECRET_KEY: ${AIRWORTHINESS_SECRET_KEY:?Run scripts/local_test_site_env.py first}
-      # This computer, and the public link of a demo (the share profile below).
-      AIRWORTHINESS_ALLOWED_HOSTS: localhost,.trycloudflare.com
+      # This computer only when 2FA bypass is active; pass .trycloudflare.com with --profile share.
+      AIRWORTHINESS_ALLOWED_HOSTS: ${AIRWORTHINESS_ALLOWED_HOSTS:-localhost}
+      AIRWORTHINESS_LOCAL_TEST_SITE_BYPASS_2FA: ${AIRWORTHINESS_LOCAL_TEST_SITE_BYPASS_2FA:-true}
+      AIRWORTHINESS_LOCAL_TEST_SITE_BYPASS_PASSWORD_CHANGE: ${AIRWORTHINESS_LOCAL_TEST_SITE_BYPASS_PASSWORD_CHANGE:-true}
+      AIRWORTHINESS_LOCAL_TEST_SITE_AUTO_LOGIN_USER: ${AIRWORTHINESS_LOCAL_TEST_SITE_AUTO_LOGIN_USER:-}
       AIRWORTHINESS_DATABASE_NAME: airworthiness
       AIRWORTHINESS_DATABASE_HOST: database
       AIRWORTHINESS_DATABASE_PORT: "5432"

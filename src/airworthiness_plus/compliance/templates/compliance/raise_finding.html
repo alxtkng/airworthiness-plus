@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Raise a Finding{% endblock %}
+{% block content %}
+<h1>Raise a Finding</h1>
+{% error_summary form %}
+<form method="post" novalidate>
+{% csrf_token %}
+{{ form.as_p }}
+<p><button type="submit">Raise Finding</button> <a href="{% url 'compliance_monitoring' %}">Cancel</a></p>
+</form>
+{% endblock %}

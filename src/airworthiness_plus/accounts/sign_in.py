@@ -181,6 +181,25 @@ def check_password_for(username: str, password: str, address: str | None = None)
         return user
 
 
+def auto_login_user(username: str, address: str | None = None) -> User | None:
+    """Return an active user for local test-site auto-login, logging the sign-in."""
+    cleaned = username.strip()
+    if not cleaned or "\x00" in cleaned or len(cleaned) > USERNAME_LENGTH:
+        return None
+    with _checking(cleaned):
+        user = _find(cleaned, active_only=True)
+        if user is None:
+            return None
+        _log(
+            AccessKind.SIGNED_IN,
+            cleaned,
+            user=user,
+            detail="Local Test Site Auto-Login",
+            address=address,
+        )
+        return user
+
+
 def _password_still_valid(user: User, proof: str | None) -> bool:
     return user.is_active and (
         proof is None or constant_time_compare(proof, user.get_session_auth_hash())

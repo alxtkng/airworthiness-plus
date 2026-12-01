@@ -76,6 +76,10 @@ class Organisation(Record):
     # no longer in the records: the next serial still follows it (REQ-154). Set
     # by the owner of the records, never by the application, and never lowered.
     certificate_serial_floor = models.PositiveIntegerField(default=0)
+    # Risk Appetite and Risk Tolerance thresholds on the 1-25 CAP 795 / ISO 31000
+    # matrix (REQ-436). Ours, set per organisation.
+    risk_appetite_max = models.PositiveSmallIntegerField(db_default=4)
+    risk_tolerance_max = models.PositiveSmallIntegerField(db_default=9)
 
     class Meta:
         constraints = [
@@ -149,6 +153,14 @@ class Organisation(Record):
                 condition=~Q(privileges__contains=[Privilege.PERMIT_TO_FLY])
                 | Q(privileges__contains=[Privilege.AIRWORTHINESS_REVIEW]),
                 name="organisation_permit_to_fly_needs_review",
+            ),
+            models.CheckConstraint(
+                condition=Q(
+                    risk_appetite_max__gte=1,
+                    risk_appetite_max__lte=F("risk_tolerance_max"),
+                    risk_tolerance_max__lte=25,
+                ),
+                name="organisation_risk_appetite_within_tolerance_and_bounds",
             ),
         ]
 
