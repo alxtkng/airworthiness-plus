@@ -8,17 +8,23 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from django.db import IntegrityError, transaction
+from django.db.models import Q
 
 from airworthiness_plus.compliance.models import (
+    AccountableManagerReview,
     ArtefactType,
     AuditEngagement,
     AuditItem,
+    AuditMethod,
+    AuditReport,
+    AuditScope,
     AuditType,
     AuditUniverseItem,
     CAPAActionType,
     CAPAItem,
     CAPAStatus,
     ClauseType,
+    ConclusionRating,
     Control,
     ControlAssessment,
     ControlClauseLink,
@@ -28,8 +34,10 @@ from airworthiness_plus.compliance.models import (
     EvidenceArtefact,
     Finding,
     FindingLevel,
+    FindingSourceType,
     FindingStatus,
     LineOfDefence,
+    OperationalGate,
     RCAMethod,
     RegulatoryClause,
     RegulatoryFramework,
@@ -42,6 +50,27 @@ from airworthiness_rules.dates import uk_today, utc_now
 
 LEAD_DAYS = 30
 LEVEL_2_MAX_DAYS = 92
+
+FINDING_DUE_DAYS: dict[tuple[str, str], int] = {
+    (FindingLevel.LEVEL_1, "High"): 1,
+    (FindingLevel.LEVEL_1, "Medium"): 1,
+    (FindingLevel.LEVEL_1, "Low"): 1,
+    (FindingLevel.LEVEL_2, "High"): 7,
+    (FindingLevel.LEVEL_2, "Medium"): 30,
+    (FindingLevel.LEVEL_2, "Low"): 90,
+    (FindingLevel.LEVEL_3, "High"): 365,
+    (FindingLevel.LEVEL_3, "Medium"): 365,
+    (FindingLevel.LEVEL_3, "Low"): 365,
+    (FindingLevel.OBSERVATION, "Low"): 365,
+}
+
+
+def default_finding_due_date(level: str, raised_on: date, *, risk_tier: str = "Low") -> date:
+    """Return the default finding due date in days for a given level and risk tier."""
+    days = FINDING_DUE_DAYS.get((level, risk_tier))
+    if days is None:
+        days = FINDING_DUE_DAYS.get((level, "Low"), 90)
+    return raised_on + timedelta(days=days)
 
 
 class RefusedError(Exception):
@@ -79,6 +108,11 @@ def plan_audit(
     audit_type: str,
     planned_on: date,
     auditor: str,
+    audit_scope: str = AuditScope.VERTICAL,
+    functional_area: str = "",
+    audit_method: str = AuditMethod.SYSTEM,
+    is_remote: bool = False,
+    is_night_shift: bool = False,
 ) -> AuditItem:
     """Add an audit to the Compliance Monitoring audit programme (REQ-420, REQ-421)."""
     clean_area = area.strip()
@@ -89,6 +123,10 @@ def plan_audit(
         raise RefusedError("Enter an auditor.")
     if audit_type not in AuditType.values:
         raise RefusedError("Choose a valid audit type.")
+    if audit_scope not in AuditScope.values:
+        raise RefusedError("Choose Vertical or Horizontal audit scope.")
+    if audit_method not in AuditMethod.values:
+        raise RefusedError("Choose a valid audit method.")
     _check_independent_auditor(clean_area, clean_auditor)
     return AuditItem.objects.create(
         organisation=organisation,
@@ -96,6 +134,11 @@ def plan_audit(
         audit_type=audit_type,
         planned_on=planned_on,
         auditor=clean_auditor,
+        audit_scope=audit_scope,
+        functional_area=functional_area.strip(),
+        audit_method=audit_method,
+        is_remote=is_remote,
+        is_night_shift=is_night_shift,
     )
 
 
@@ -119,18 +162,26 @@ def raise_finding(
     level: str,
     raised_on: date,
     owner: str,
-    due_on: date,
+    due_on: date | None = None,
+    risk_tier: str = "Low",
     audit_item: AuditItem | None = None,
     engagement: AuditEngagement | None = None,
+    regulation: str = "",
+    finding_source: str = FindingSourceType.INTERNAL,
     source: str = "",
+    problem_statement: str = "",
+    erc_initial: str = "",
+    operational_gate: str = OperationalGate.CONTINUE,
+    gate_rationale: str = "",
     immediate_action: str = "",
     rca_method: str = "",
     preventive_action_plan: str = "",
 ) -> Finding:
-    """Raise a compliance finding (Level 1, Level 2, or Observation) (REQ-422, REQ-423, REQ-441)."""
+    """Raise a compliance finding (Level 1, Level 2, or Level 3) (REQ-422, REQ-423, REQ-441)."""
     clean_ref = reference.strip()
     clean_title = title.strip()
     clean_owner = owner.strip()
+    clean_regulation = regulation.strip()
     clean_source = source.strip()
     clean_immediate = immediate_action.strip()
     clean_rca_method = rca_method.strip()
@@ -143,7 +194,13 @@ def raise_finding(
     if not clean_owner:
         raise RefusedError("Enter a finding owner.")
     if level not in FindingLevel.values:
-        raise RefusedError("Choose Level 1, Level 2, or Observation.")
+        raise RefusedError("Choose Level 1, Level 2, or Level 3.")
+    if due_on is None:
+        due_on = default_finding_due_date(level, raised_on, risk_tier=risk_tier)
+    if finding_source not in FindingSourceType.values:
+        raise RefusedError("Choose a valid finding source type.")
+    if operational_gate not in OperationalGate.values:
+        raise RefusedError("Choose a valid operational gate.")
     if clean_rca_method and clean_rca_method not in RCAMethod.values:
         raise RefusedError("Choose a valid root cause analysis method.")
     if due_on < raised_on:
@@ -173,11 +230,17 @@ def raise_finding(
             engagement=engagement,
             reference=clean_ref,
             title=clean_title,
+            regulation=clean_regulation,
+            finding_source=finding_source,
             source=clean_source,
             level=level,
             raised_on=raised_on,
             owner=clean_owner,
             due_on=due_on,
+            problem_statement=problem_statement.strip(),
+            erc_initial=erc_initial.strip(),
+            operational_gate=operational_gate,
+            gate_rationale=gate_rationale.strip(),
             rca_method=clean_rca_method,
             immediate_action=clean_immediate,
             preventive_action_plan=clean_preventive,
@@ -315,7 +378,13 @@ def finding_lines(organisation: Organisation, *, view: str = "all") -> list[Find
     as_of = today()
     qs = Finding.objects.filter(organisation=organisation).select_related("audit_item")
     if view == "open":
-        qs = qs.filter(status__in=[FindingStatus.OPEN, FindingStatus.AWAITING_VERIFICATION])
+        qs = qs.filter(
+            status__in=[
+                FindingStatus.OPEN,
+                FindingStatus.EXTENDED,
+                FindingStatus.AWAITING_VERIFICATION,
+            ]
+        )
     elif view == "closed":
         qs = qs.filter(status=FindingStatus.CLOSED)
 
@@ -329,12 +398,270 @@ def finding_lines(organisation: Organisation, *, view: str = "all") -> list[Find
             days = (finding.due_on - as_of).days
             if days < 0:
                 status_text = f"Overdue by {abs(days)} Days"
+            elif finding.status == FindingStatus.EXTENDED:
+                status_text = "Extended"
             elif days <= LEAD_DAYS:
                 status_text = f"Due in {days} Days"
             else:
                 status_text = "Open"
         lines.append(FindingLine(finding=finding, status_text=status_text))
     return lines
+
+
+@dataclass(frozen=True)
+class MatrixClauseRow:
+    """One Part-145 Section A clause row in the CAP 2375 Table 1 Regulatory Matrix."""
+
+    clause: str
+    title: str
+    exposition_chapter: str
+    applicability: str
+    functional_areas: str
+    open_findings: list[Finding]
+
+
+PART_145_SECTION_A_MATRIX: tuple[tuple[str, str, str, str, str], ...] = (
+    ("145.A.10", "Scope", "1.9", "Core", "Base Maintenance, Line Maintenance, Quality"),
+    ("145.A.15", "Application for an Organisation Certificate", "1.1", "Core", "Quality"),
+    (
+        "145.A.20",
+        "Terms of Approval and Scope of Work",
+        "1.9",
+        "Core",
+        "Base Maintenance, Line Maintenance, Quality",
+    ),
+    (
+        "145.A.25",
+        "Facilities",
+        "1.8, 2.7",
+        "Core",
+        "Base Maintenance, Line Maintenance, Receiving and Storage",
+    ),
+    (
+        "145.A.30",
+        "Personnel",
+        "1.3, 1.4, 1.7, 3.6, 3.9, 3.12-3.14, 3.17, 3.19",
+        "Core",
+        "All Functional Areas",
+    ),
+    (
+        "145.A.35",
+        "Certifying Staff and Support Staff",
+        "1.6, 3.9, 3.10",
+        "Core",
+        "Base Maintenance, Line Maintenance, Quality",
+    ),
+    (
+        "145.A.37",
+        "Airworthiness Review Staff",
+        "1.6.2, 1.9.8, 2.29, 3.11",
+        "Optional",
+        "Airworthiness Review",
+    ),
+    (
+        "145.A.40",
+        "Equipment and Tools",
+        "2.4, 2.5, 2.6",
+        "Core",
+        "Base Maintenance, Line Maintenance, Receiving and Storage",
+    ),
+    (
+        "145.A.42",
+        "Components",
+        "2.2, 2.3, 2.19, 2.20, 2.30, 2.34",
+        "Core",
+        "Receiving and Storage, Base Maintenance, Line Maintenance",
+    ),
+    (
+        "145.A.45",
+        "Maintenance Data",
+        "2.8, 2.27",
+        "Core",
+        "Base Maintenance, Line Maintenance, Quality",
+    ),
+    ("145.A.47", "Production Planning", "2.22, 2.26, 2.28", "Core", "Base Maintenance, Planning"),
+    (
+        "145.A.48",
+        "Performance of Maintenance",
+        "2.13, 2.23, 2.25",
+        "Core",
+        "Base Maintenance, Line Maintenance",
+    ),
+    (
+        "145.A.50",
+        "Certification of Maintenance",
+        "2.16",
+        "Core",
+        "Base Maintenance, Line Maintenance",
+    ),
+    ("145.A.55", "Record-Keeping", "2.14, 2.21, 3.22", "Core", "All Functional Areas"),
+    ("145.A.60", "Occurrence Reporting", "2.18", "Core", "All Functional Areas"),
+    (
+        "145.A.65",
+        "Maintenance Procedures",
+        "Part 2",
+        "Core",
+        "Base Maintenance, Line Maintenance",
+    ),
+    (
+        "145.A.70",
+        "Maintenance Organisation Exposition",
+        "Part 0, 1.10, 1.11",
+        "Core",
+        "Quality",
+    ),
+    (
+        "145.A.75",
+        "Privileges",
+        "1.9, 5.2, 5.3",
+        "Core",
+        "Base Maintenance, Line Maintenance",
+    ),
+    ("145.A.85", "Changes to the Organisation", "1.10, 1.11, 3.5", "Core", "Quality"),
+    ("145.A.90", "Continued Validity", "1.1", "Core", "Quality"),
+    ("145.A.95", "Findings and Observations", "3.8.3", "Core", "Quality"),
+    ("145.A.120", "Means of Compliance", "1.12, 5.5", "Core", "Quality"),
+    ("145.A.140", "Access", "1.1.1", "Core", "All Functional Areas"),
+    (
+        "145.A.155",
+        "Immediate Reaction to a Safety Problem",
+        "1.1.2, 3.7",
+        "Core",
+        "All Functional Areas",
+    ),
+    ("145.A.200", "Management System", "Part 3 (3.1-3.8)", "Core", "All Functional Areas"),
+    (
+        "145.A.200A",
+        "Information Security Management System",
+        "To Be Checked",
+        "To Be Checked",
+        "UK Civil Aviation Authority applicability pending",
+    ),
+    (
+        "145.A.202",
+        "Internal Safety Reporting Scheme",
+        "3.2",
+        "To Be Checked",
+        "UK text alignment check",
+    ),
+    (
+        "145.A.205",
+        "Contracting and Subcontracting",
+        "2.1, 5.2, 5.4",
+        "Optional",
+        "Subcontracting",
+    ),
+)
+
+
+def part145_regulatory_matrix(organisation: Organisation) -> list[MatrixClauseRow]:
+    """Return the 28 verbatim Part-145 Section A clauses with linked open findings."""
+    open_findings = list(
+        Finding.objects.filter(organisation=organisation).exclude(status=FindingStatus.CLOSED)
+    )
+    rows: list[MatrixClauseRow] = []
+    for clause, title, moe, app, areas in PART_145_SECTION_A_MATRIX:
+        linked = [f for f in open_findings if f.regulation.startswith(clause)]
+        rows.append(
+            MatrixClauseRow(
+                clause=clause,
+                title=title,
+                exposition_chapter=moe,
+                applicability=app,
+                functional_areas=areas,
+                open_findings=linked,
+            )
+        )
+    return rows
+
+
+@dataclass(frozen=True)
+class AccountableManagerCheckStatus:
+    """Half-yearly Accountable Manager review status (minimum twice per year)."""
+
+    status_label: str
+    detail: str
+    last_review_date: date | None
+    next_due_date: date | None
+
+
+def _add_six_months(on_date: date) -> date:
+    """Return the calendar date six months after ``on_date``."""
+    month = on_date.month + 6
+    year = on_date.year + (month - 1) // 12
+    month = ((month - 1) % 12) + 1
+    day = (
+        min(on_date.day, 28)
+        if month == 2
+        else min(on_date.day, 30 if month in (4, 6, 9, 11) else 31)
+    )
+    return date(year, month, day)
+
+
+def accountable_manager_check_status(organisation: Organisation) -> AccountableManagerCheckStatus:
+    """Evaluate if the Accountable Manager checked Compliance Monitoring within 6 months."""
+    as_of = today()
+    latest = (
+        AccountableManagerReview.objects.filter(organisation=organisation, signed_off=True)
+        .order_by("-review_date", "-id")
+        .first()
+    )
+    if latest is None:
+        return AccountableManagerCheckStatus(
+            status_label="Overdue",
+            detail="No signed-off Accountable Manager review recorded (minimum: twice per year).",
+            last_review_date=None,
+            next_due_date=None,
+        )
+    next_due = _add_six_months(latest.review_date)
+    days_remaining = (next_due - as_of).days
+    if days_remaining < 0:
+        return AccountableManagerCheckStatus(
+            status_label=f"Overdue by {abs(days_remaining)} Days",
+            detail="Minimum requirement: at least twice per year (every 6 months).",
+            last_review_date=latest.review_date,
+            next_due_date=next_due,
+        )
+    if days_remaining <= LEAD_DAYS:
+        return AccountableManagerCheckStatus(
+            status_label=f"Due in {days_remaining} Days",
+            detail="Minimum requirement: at least twice per year (every 6 months).",
+            last_review_date=latest.review_date,
+            next_due_date=next_due,
+        )
+    return AccountableManagerCheckStatus(
+        status_label="Compliant",
+        detail="Minimum requirement met: at least twice per year (every 6 months).",
+        last_review_date=latest.review_date,
+        next_due_date=next_due,
+    )
+
+
+@transaction.atomic
+def add_accountable_manager_review(
+    organisation: Organisation,
+    *,
+    review_date: date,
+    period_covered: str,
+    cm_manager: str,
+    accountable_manager: str,
+    summary: str,
+    signed_off: bool = False,
+) -> AccountableManagerReview:
+    """Record a periodic Compliance Feedback Review with the Accountable Manager."""
+    clean_period = _require_text(period_covered, "Enter the period covered.")
+    clean_cm = _require_text(cm_manager, "Enter the Compliance Monitoring Manager.")
+    clean_am = _require_text(accountable_manager, "Enter the Accountable Manager.")
+    clean_summary = _require_text(summary, "Enter a summary of actions.")
+    return AccountableManagerReview.objects.create(
+        organisation=organisation,
+        review_date=review_date,
+        period_covered=clean_period,
+        cm_manager=clean_cm,
+        accountable_manager=clean_am,
+        summary=clean_summary,
+        signed_off=signed_off,
+    )
 
 
 def _require_text(value: str, message: str) -> str:
@@ -862,3 +1189,301 @@ def import_part_145_clauses_from_xlsx(
         existing_refs.add(ref)
         created.append(clause)
     return created
+
+
+def _add_years(on_date: date, years: int) -> date:
+    try:
+        return on_date.replace(year=on_date.year + years)
+    except ValueError:
+        return on_date.replace(year=on_date.year + years, day=28)
+
+
+def engagement_findings(engagement: AuditEngagement) -> list[Finding]:
+    """Return active findings linked to an engagement or its parent programme audit item."""
+    query = Q(engagement=engagement)
+    if engagement.audit_item_id is not None:
+        query |= Q(audit_item_id=engagement.audit_item_id)
+    return list(
+        Finding.objects.filter(
+            organisation=engagement.organisation,
+            superseded_by__isnull=True,
+        )
+        .filter(query)
+        .order_by("reference", "id")
+    )
+
+
+def get_or_init_audit_report(engagement: AuditEngagement) -> AuditReport:
+    """Return the existing AuditReport or an unsaved draft pre-populated from the engagement."""
+    existing = AuditReport.objects.filter(engagement=engagement).first()
+    if existing is not None:
+        return existing
+    audit_item = engagement.audit_item
+    return AuditReport(
+        organisation=engagement.organisation,
+        engagement=engagement,
+        audit_objectives=engagement.scope,
+        operational_area=audit_item.area if audit_item is not None else engagement.title,
+        functional_areas=audit_item.functional_area if audit_item is not None else "",
+        audit_mode=audit_item.audit_type if audit_item is not None else AuditType.PLANNED,
+        night_shift=audit_item.is_night_shift if audit_item is not None else False,
+        audit_method=audit_item.audit_method if audit_item is not None else AuditMethod.SYSTEM,
+        is_remote=audit_item.is_remote if audit_item is not None else False,
+        report_writer=engagement.lead_auditor,
+    )
+
+
+@transaction.atomic
+def save_audit_report(
+    engagement: AuditEngagement,
+    *,
+    audit_objectives: str = "",
+    audit_client: str = "Internal Compliance Monitoring Programme",
+    operational_area: str = "",
+    functional_areas: str = "",
+    audit_mode: str = AuditType.PLANNED,
+    night_shift: bool = False,
+    audit_method: str = AuditMethod.SYSTEM,
+    is_remote: bool = False,
+    remote_methodology_statement: str = "",
+    audit_team: str = "",
+    report_writer: str = "",
+    auditees: str = "",
+    audit_criteria: str = "",
+    undocumented_practices_found: bool = False,
+    undocumented_practices_notes: str = "",
+    conclusion_rating: str = "",
+    criteria_fulfilment: str = "",
+    scope_limitations: str = "",
+    diverging_opinions: str = "",
+    sampling_disclaimer: str = (
+        "Audit conclusions are based on a sample of available objective evidence "
+        "rather than 100 per cent inspection."
+    ),
+) -> AuditReport:
+    """Create or update a draft AuditReport for an AuditEngagement."""
+    report = AuditReport.objects.filter(engagement=engagement).first()
+    if report is not None and report.report_issued_on is not None:
+        raise RefusedError("Issued audit reports are immutable and cannot be modified.")
+    if audit_mode not in AuditType.values:
+        raise RefusedError("Choose a valid audit mode.")
+    if audit_method not in AuditMethod.values:
+        raise RefusedError("Choose a valid audit method.")
+    clean_rating = conclusion_rating.strip()
+    if clean_rating and clean_rating not in ConclusionRating.values:
+        raise RefusedError("Choose Satisfactory, Needs Improvement, or Unsatisfactory.")
+
+    if report is None:
+        report = AuditReport(organisation=engagement.organisation, engagement=engagement)
+
+    report.audit_objectives = audit_objectives.strip()
+    report.audit_client = audit_client.strip() or "Internal Compliance Monitoring Programme"
+    report.operational_area = operational_area.strip()
+    report.functional_areas = functional_areas.strip()
+    report.audit_mode = audit_mode
+    report.night_shift = night_shift
+    report.audit_method = audit_method
+    report.is_remote = is_remote
+    report.remote_methodology_statement = remote_methodology_statement.strip()
+    report.audit_team = audit_team.strip()
+    report.report_writer = report_writer.strip()
+    report.auditees = auditees.strip()
+    report.audit_criteria = audit_criteria.strip()
+    report.undocumented_practices_found = undocumented_practices_found
+    report.undocumented_practices_notes = undocumented_practices_notes.strip()
+    report.conclusion_rating = clean_rating
+    report.criteria_fulfilment = criteria_fulfilment.strip()
+    report.scope_limitations = scope_limitations.strip()
+    report.diverging_opinions = diverging_opinions.strip()
+    report.sampling_disclaimer = (
+        sampling_disclaimer.strip()
+        or "Audit conclusions are based on a sample of available objective evidence "
+        "rather than 100 per cent inspection."
+    )
+    report.save()
+    return report
+
+
+@transaction.atomic
+def issue_audit_report(engagement: AuditEngagement, *, issued_on: date) -> AuditReport:
+    """Validate, lock an immutable snapshot, and issue the Audit Report."""
+    report = AuditReport.objects.filter(engagement=engagement).first()
+    if report is None:
+        raise RefusedError("Save the audit report before issuing.")
+    if report.report_issued_on is not None:
+        raise RefusedError("This audit report has already been issued.")
+
+    required_fields: list[tuple[str, str]] = [
+        (report.audit_objectives, "Enter the audit objectives."),
+        (report.audit_client, "Enter the audit client."),
+        (report.operational_area, "Enter the operational area."),
+        (report.functional_areas, "Enter the functional areas covered."),
+        (report.report_writer, "Enter the report writer."),
+        (report.auditees, "Enter the auditees."),
+        (report.audit_criteria, "Enter the audit criteria."),
+        (report.conclusion_rating, "Select an audit conclusion rating."),
+        (report.criteria_fulfilment, "Enter the criteria fulfilment statement."),
+    ]
+    for value, message in required_fields:
+        if not value.strip():
+            raise RefusedError(message)
+
+    if report.conclusion_rating not in ConclusionRating.values:
+        raise RefusedError("Select a valid audit conclusion rating.")
+    if report.is_remote and not report.remote_methodology_statement.strip():
+        raise RefusedError(
+            "Remote audits require an explicit Remote Audit Methodology Statement (CAP 2375 3.8.1)."
+        )
+    if report.undocumented_practices_found and not report.undocumented_practices_notes.strip():
+        raise RefusedError("Record details of any undocumented practices found (CAP 2375 3.8.1).")
+
+    workpapers = list(
+        Workpaper.objects.filter(
+            engagement=engagement,
+            organisation=engagement.organisation,
+            superseded_by__isnull=True,
+        ).prefetch_related("evidence")
+    )
+    findings = engagement_findings(engagement)
+
+    has_level_1 = any(f.level == FindingLevel.LEVEL_1 for f in findings)
+    if has_level_1:
+        report.am_notified_on = issued_on
+        report.caa_notified_on = issued_on
+        for finding in findings:
+            if finding.level == FindingLevel.LEVEL_1:
+                updated_fields: list[str] = []
+                if finding.am_notified_on is None:
+                    finding.am_notified_on = issued_on
+                    updated_fields.append("am_notified_on")
+                if finding.caa_notified_on is None:
+                    finding.caa_notified_on = issued_on
+                    updated_fields.append("caa_notified_on")
+                if updated_fields:
+                    finding.save(update_fields=updated_fields)
+
+    report.distributed_to_owners_on = issued_on if findings else None
+
+    if findings and all(
+        f.status == FindingStatus.CLOSED and f.verified_on is not None for f in findings
+    ):
+        latest_closure = max(f.verified_on for f in findings if f.verified_on is not None)
+        retention_base = max(latest_closure, issued_on)
+    else:
+        retention_base = issued_on
+    report.retention_until = _add_years(retention_base, 2)
+
+    retention_notice = (
+        "This Audit Report, together with notifications, checklists, and programme records, "
+        "must be retained for at least 2 years from the date of finding closure "
+        "(or 2 years from report issue if no findings were raised)."
+    )
+
+    workpaper_snapshots = [
+        {
+            "reference": wp.reference,
+            "title": wp.title,
+            "procedure": wp.procedure,
+            "sample_tested": wp.sample_tested,
+            "conclusion": wp.conclusion,
+            "prepared_by": wp.prepared_by,
+            "prepared_on": wp.prepared_on.isoformat(),
+            "evidence": [
+                {
+                    "reference": art.reference,
+                    "title": art.title,
+                    "artefact_type": art.artefact_type,
+                    "sha256_digest": art.sha256_digest,
+                    "collected_by": art.collected_by,
+                    "collected_on": art.collected_on.isoformat(),
+                }
+                for art in wp.evidence.all()
+            ],
+        }
+        for wp in workpapers
+    ]
+
+    finding_snapshots = [
+        {
+            "id": str(f.id),
+            "reference": f.reference,
+            "title": f.title,
+            "regulation": f.regulation,
+            "level": f.level,
+            "owner": f.owner,
+            "due_on": f.due_on.isoformat(),
+            "status": f.status,
+        }
+        for f in findings
+    ]
+
+    report.report_issued_on = issued_on
+    report.snapshot = {
+        "issued_on": issued_on.isoformat(),
+        "engagement": {
+            "reference": engagement.reference,
+            "title": engagement.title,
+            "scope": engagement.scope,
+            "lead_auditor": engagement.lead_auditor,
+            "planned_start": engagement.planned_start.isoformat(),
+            "planned_end": engagement.planned_end.isoformat(),
+            "actual_start": engagement.actual_start.isoformat()
+            if engagement.actual_start
+            else None,
+            "actual_end": engagement.actual_end.isoformat() if engagement.actual_end else None,
+        },
+        "section_1_header": {
+            "audit_objectives": report.audit_objectives,
+            "audit_client": report.audit_client,
+            "operational_area": report.operational_area,
+            "functional_areas": report.functional_areas,
+            "audit_mode": report.audit_mode,
+            "night_shift": report.night_shift,
+            "audit_method": report.audit_method,
+            "is_remote": report.is_remote,
+            "remote_methodology_statement": report.remote_methodology_statement,
+            "audit_team": report.audit_team,
+            "report_writer": report.report_writer,
+            "auditees": report.auditees,
+            "report_issued_on": issued_on.isoformat(),
+        },
+        "section_2_criteria_and_evidence": {
+            "audit_criteria": report.audit_criteria,
+            "undocumented_practices_found": report.undocumented_practices_found,
+            "undocumented_practices_notes": report.undocumented_practices_notes,
+            "workpapers": workpaper_snapshots,
+        },
+        "section_3_findings": finding_snapshots,
+        "section_4_conclusions": {
+            "conclusion_rating": report.conclusion_rating,
+            "criteria_fulfilment": report.criteria_fulfilment,
+            "scope_limitations": report.scope_limitations,
+            "diverging_opinions": report.diverging_opinions,
+            "sampling_disclaimer": report.sampling_disclaimer,
+        },
+        "section_5_issuance": {
+            "report_issued_on": issued_on.isoformat(),
+            "distributed_to_owners_on": (
+                report.distributed_to_owners_on.isoformat()
+                if report.distributed_to_owners_on
+                else None
+            ),
+            "am_notified_on": report.am_notified_on.isoformat() if report.am_notified_on else None,
+            "caa_notified_on": (
+                report.caa_notified_on.isoformat() if report.caa_notified_on else None
+            ),
+            "retention_until": report.retention_until.isoformat(),
+            "retention_notice": retention_notice,
+        },
+    }
+    report.save()
+
+    if engagement.audit_item is not None:
+        engagement.audit_item.report_issued_on = issued_on
+        engagement.audit_item.save(update_fields=["report_issued_on"])
+
+    if engagement.status in (EngagementStatus.PLANNED, EngagementStatus.FIELDWORK):
+        engagement.status = EngagementStatus.REPORTING
+        engagement.save(update_fields=["status"])
+
+    return report

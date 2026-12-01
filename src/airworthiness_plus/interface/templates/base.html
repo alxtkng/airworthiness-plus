@@ -15,7 +15,7 @@
 {% if request.user.is_authenticated %}
 <div class="app">
 <aside class="sidebar">
-<p class="organisation"><svg width="24" height="24" viewBox="0 0 608 608" fill="currentColor" aria-hidden="true"><rect x="392" y="128" width="88" height="64"/><rect x="304" y="224" width="176" height="64"/><rect x="216" y="320" width="264" height="64"/><rect x="128" y="416" width="352" height="64"/></svg><span>Airworthiness</span></p>
+<p class="organisation"><svg width="26" height="26" viewBox="128 128 352 352" fill="currentColor" aria-hidden="true"><rect x="392" y="128" width="88" height="64"/><rect x="304" y="224" width="176" height="64"/><rect x="216" y="320" width="264" height="64"/><rect x="128" y="416" width="352" height="64"/></svg><span>Airworthiness</span></p>
 <nav aria-label="Sections">
 {% for group, items in sidebar %}
 {% if group %}<h2>{{ group }}</h2>{% endif %}
@@ -25,15 +25,17 @@
 {% endfor %}
 </nav>
 <div class="account">
-<p>{{ request.user.full_name }}</p>
+<details>
+<summary>{{ request.user.full_name }}</summary>
 <p class="roles">{{ request.user.roles|join:", " }}</p>
 <p><a href="{% url 'change_password' %}">Change Password</a></p>
 <p><a href="{% url 'passkey_settings' %}">Passkeys</a></p>
-<p><a href="{% url 'display_settings' %}">Display</a></p>
 <form method="post" action="{% url 'sign_out' %}">
 {% csrf_token %}
 <button type="submit">Sign Out</button>
 </form>
+</details>
+<p><a href="{% url 'display_settings' %}">Settings</a></p>
 </div>
 </aside>
 <div class="page">

@@ -15,10 +15,11 @@ class AuditType(models.TextChoices):
 
 
 class FindingLevel(models.TextChoices):
-    """Regulatory finding severity under CAO.B.050, CAMO.B.350, and ISO 19011."""
+    """Regulatory finding severity under 145.A.95, 145.B.350, and ISO 19011."""
 
     LEVEL_1 = "Level 1", "Level 1"
     LEVEL_2 = "Level 2", "Level 2"
+    LEVEL_3 = "Level 3", "Level 3"
     OBSERVATION = "Observation", "Observation"
 
 
@@ -26,8 +27,40 @@ class FindingStatus(models.TextChoices):
     """Lifecycle status of a compliance finding."""
 
     OPEN = "Open", "Open"
+    EXTENDED = "Extended", "Extended"
     AWAITING_VERIFICATION = "Awaiting Verification", "Awaiting Verification"
     CLOSED = "Closed", "Closed"
+
+
+class AuditScope(models.TextChoices):
+    """Whether an audit is Vertical (product line) or Horizontal (process)."""
+
+    VERTICAL = "Vertical", "Vertical"
+    HORIZONTAL = "Horizontal", "Horizontal"
+
+
+class AuditMethod(models.TextChoices):
+    """Audit method under CAP 2375 3.8.1 and 3.8.2."""
+
+    SYSTEM = "System", "System / Procedure"
+    SAMPLING = "Sampling", "Product Sampling"
+    TRAIL = "Trail", "Trail / Investigation"
+
+
+class FindingSourceType(models.TextChoices):
+    """Origin of a finding under CAP 2375 3.8.3."""
+
+    INTERNAL = "Internal", "Internal Audit"
+    CAA = "CAA", "Civil Aviation Authority Audit"
+    EXTERNAL = "External", "Customer / Subcontractor"
+
+
+class OperationalGate(models.TextChoices):
+    """CAP 1760 Stage 3 operational decision gate."""
+
+    CONTINUE = "Continue", "Continue"
+    CONTINUE_WITH_CONTROLS = "Continue with Controls", "Continue with Controls"
+    STOP = "STOP", "Stop"
 
 
 class RegulatoryFramework(models.TextChoices):
@@ -124,6 +157,14 @@ class CAPAStatus(models.TextChoices):
     IN_PROGRESS = "In Progress", "In Progress"
     AWAITING_VERIFICATION = "Awaiting Verification", "Awaiting Verification"
     CLOSED = "Closed", "Closed"
+
+
+class ConclusionRating(models.TextChoices):
+    """Overall audit conclusion rating under IIA Standard 14.5."""
+
+    SATISFACTORY = "Satisfactory", "Satisfactory"
+    NEEDS_IMPROVEMENT = "Needs Improvement", "Needs Improvement"
+    UNSATISFACTORY = "Unsatisfactory", "Unsatisfactory"
 
 
 class RegulatoryClause(Record):
@@ -319,6 +360,16 @@ class AuditItem(Record):
     auditor = models.CharField("Auditor", max_length=200)
     completed_on = models.DateField("Completed", null=True, blank=True)
     next_due_on = models.DateField("Next Due", null=True, blank=True)
+    audit_scope = models.CharField(
+        "Audit Scope", max_length=20, choices=AuditScope.choices, default=AuditScope.VERTICAL
+    )
+    functional_area = models.CharField("Functional Area", max_length=120, blank=True)
+    audit_method = models.CharField(
+        "Audit Method", max_length=30, choices=AuditMethod.choices, default=AuditMethod.SYSTEM
+    )
+    is_remote = models.BooleanField("Remote Audit", default=False)
+    is_night_shift = models.BooleanField("Night Shift", default=False)
+    report_issued_on = models.DateField("Report Issued", null=True, blank=True)
 
     class Meta:
         ordering = ["planned_on", "area", "id"]
@@ -437,11 +488,33 @@ class Finding(Record):
     )
     reference = models.CharField("Reference", max_length=40)
     title = models.CharField("Finding", max_length=200)
+    regulation = models.CharField("Regulation", max_length=80, blank=True)
+    finding_source = models.CharField(
+        "Source Type",
+        max_length=30,
+        choices=FindingSourceType.choices,
+        default=FindingSourceType.INTERNAL,
+    )
     source = models.CharField("From", max_length=200, blank=True)
     level = models.CharField("Level", max_length=20, choices=FindingLevel.choices)
     raised_on = models.DateField("Raised")
     owner = models.CharField("Owner", max_length=200)
     due_on = models.DateField("Corrective Action Due")
+
+    problem_statement = models.TextField("Problem Statement", blank=True)
+    erc_initial = models.CharField("Initial Event Risk Classification", max_length=80, blank=True)
+    erc_final = models.CharField("Final Event Risk Classification", max_length=80, blank=True)
+    operational_gate = models.CharField(
+        "Operational Gate",
+        max_length=40,
+        choices=OperationalGate.choices,
+        default=OperationalGate.CONTINUE,
+    )
+    gate_rationale = models.TextField("Gate Rationale", blank=True)
+    human_factors = models.TextField("Human Factors", blank=True)
+    direct_cause = models.TextField("Direct Cause", blank=True)
+    causal_factors = models.TextField("Causal Factors", blank=True)
+    contributing_factors = models.TextField("Contributing Factors", blank=True)
 
     rca_method = models.CharField(
         "Root Cause Method", max_length=20, choices=RCAMethod.choices, blank=True
@@ -450,6 +523,9 @@ class Finding(Record):
     immediate_action = models.TextField("Immediate Action", blank=True)
     corrective_action_plan = models.TextField("Corrective Action Plan", blank=True)
     preventive_action_plan = models.TextField("Preventive Action Plan", blank=True)
+    effectiveness_outcome = models.TextField("Effectiveness Verification", blank=True)
+    am_notified_on = models.DateField("Accountable Manager Notified", null=True, blank=True)
+    caa_notified_on = models.DateField("Civil Aviation Authority Notified", null=True, blank=True)
     plan_accepted_on = models.DateField("Plan Accepted", null=True, blank=True)
     action_submitted_on = models.DateField("Action Submitted", null=True, blank=True)
     verified_on = models.DateField("Verified", null=True, blank=True)
@@ -585,3 +661,133 @@ class CAPAItem(Record):
 
     def __str__(self) -> str:
         return f"{self.reference} ({self.action_type})"
+
+
+class AccountableManagerReview(Record):
+    """Periodic Compliance Feedback Review with Accountable Manager (CAP 2375 3.8.3)."""
+
+    organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
+    review_date = models.DateField("Review Date")
+    period_covered = models.CharField("Period Covered", max_length=80)
+    cm_manager = models.CharField("Compliance Monitoring Manager", max_length=200)
+    accountable_manager = models.CharField("Accountable Manager", max_length=200)
+    summary = models.TextField("Summary of Actions")
+    signed_off = models.BooleanField("Signed Off", default=False)
+
+    class Meta:
+        ordering = ["-review_date", "id"]
+        constraints = [
+            models.CheckConstraint(
+                condition=~Q(period_covered="")
+                & ~Q(cm_manager="")
+                & ~Q(accountable_manager="")
+                & ~Q(summary=""),
+                name="am_review_has_required_fields",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"Accountable Manager Review {self.period_covered} ({self.review_date})"
+
+
+class AuditReport(Record):
+    """Formal Audit Report built from an AuditEngagement (CAP 2375 3.8.1 & 3.8.2, ISO 19011)."""
+
+    organisation = models.ForeignKey(Organisation, on_delete=models.PROTECT, related_name="+")
+    engagement = models.OneToOneField(
+        AuditEngagement, on_delete=models.PROTECT, related_name="audit_report"
+    )
+
+    # Section 1: Header, Scope & Participants
+    audit_objectives = models.TextField("Audit Objectives", blank=True)
+    audit_client = models.CharField(
+        "Audit Client",
+        max_length=200,
+        blank=True,
+        default="Internal Compliance Monitoring Programme",
+    )
+    operational_area = models.CharField("Operational Area", max_length=200, blank=True)
+    functional_areas = models.CharField("Functional Areas", max_length=250, blank=True)
+    audit_mode = models.CharField(
+        "Audit Mode", max_length=20, choices=AuditType.choices, default=AuditType.PLANNED
+    )
+    night_shift = models.BooleanField("Night Shift Coverage", default=False)
+    audit_method = models.CharField(
+        "Audit Method", max_length=30, choices=AuditMethod.choices, default=AuditMethod.SYSTEM
+    )
+    is_remote = models.BooleanField("Remote Audit", default=False)
+    remote_methodology_statement = models.TextField(
+        "Remote Audit Methodology Statement", blank=True
+    )
+    audit_team = models.TextField("Audit Team", blank=True)
+    report_writer = models.CharField("Report Writer", max_length=200, blank=True)
+    auditees = models.TextField("Auditees", blank=True)
+    report_issued_on = models.DateField("Report Issue Date", null=True, blank=True)
+
+    # Section 2: Audit Criteria, Evidence & Checklists
+    audit_criteria = models.TextField("Audit Criteria", blank=True)
+    undocumented_practices_found = models.BooleanField(
+        "Undocumented Practices Found", default=False
+    )
+    undocumented_practices_notes = models.TextField("Undocumented Practices Notes", blank=True)
+
+    # Section 4: Conclusions, Limitations & Disclaimers
+    conclusion_rating = models.CharField(
+        "Audit Conclusion Rating",
+        max_length=30,
+        choices=ConclusionRating.choices,
+        blank=True,
+    )
+    criteria_fulfilment = models.TextField("Criteria Fulfilment Statement", blank=True)
+    scope_limitations = models.TextField("Scope Limitations", blank=True)
+    diverging_opinions = models.TextField("Unresolved Diverging Opinions", blank=True)
+    sampling_disclaimer = models.TextField(
+        "Sampling Disclaimer",
+        default=(
+            "Audit conclusions are based on a sample of available objective evidence "
+            "rather than 100 per cent inspection."
+        ),
+    )
+
+    # Section 5: Issuance, Distribution & Retention
+    distributed_to_owners_on = models.DateField(
+        "Distributed to Finding Owners", null=True, blank=True
+    )
+    am_notified_on = models.DateField("Accountable Manager Notified", null=True, blank=True)
+    caa_notified_on = models.DateField("Civil Aviation Authority Notified", null=True, blank=True)
+    retention_until = models.DateField("Retain Until", null=True, blank=True)
+    snapshot = models.JSONField("Issued Snapshot", default=dict, blank=True)
+
+    class Meta:
+        ordering = ["-report_issued_on", "id"]
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(report_issued_on__isnull=True)
+                | (
+                    ~Q(audit_objectives="")
+                    & ~Q(audit_client="")
+                    & ~Q(operational_area="")
+                    & ~Q(functional_areas="")
+                    & ~Q(report_writer="")
+                    & ~Q(auditees="")
+                    & ~Q(audit_criteria="")
+                    & ~Q(conclusion_rating="")
+                    & ~Q(criteria_fulfilment="")
+                ),
+                name="issued_audit_report_has_required_fields",
+            ),
+            models.CheckConstraint(
+                condition=Q(report_issued_on__isnull=True)
+                | Q(is_remote=False)
+                | ~Q(remote_methodology_statement=""),
+                name="issued_remote_audit_report_has_methodology_statement",
+            ),
+        ]
+
+    @property
+    def is_issued(self) -> bool:
+        """Return True once the Audit Report has been issued and locked."""
+        return self.report_issued_on is not None
+
+    def __str__(self) -> str:
+        return f"Audit Report for {self.engagement.reference}"

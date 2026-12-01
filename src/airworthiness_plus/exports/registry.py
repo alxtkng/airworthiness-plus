@@ -16,8 +16,10 @@ from airworthiness_plus.accounts.models import User
 from airworthiness_plus.aircraft import services as aircraft_services
 from airworthiness_plus.aircraft.models import Aircraft, Counter, UtilisationEntry
 from airworthiness_plus.compliance.models import (
+    AccountableManagerReview,
     AuditEngagement,
     AuditItem,
+    AuditReport,
     AuditUniverseItem,
     CAPAItem,
     Control,
@@ -351,6 +353,8 @@ REGISTRY: tuple[Exported, ...] = (
     Exported(Shift, None),
     Exported(AuditItem, None),
     Exported(Finding, None),
+    Exported(AccountableManagerReview, None),
+    Exported(AuditReport, None),
     Exported(Hazard, None),
     Exported(RegulatoryClause, None),
     Exported(Control, None),

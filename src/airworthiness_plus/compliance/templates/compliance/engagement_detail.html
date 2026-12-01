@@ -49,7 +49,7 @@
 <td>{{ artefact.artefact_type }}</td>
 <td>{{ artefact.collected_by }}</td>
 <td>{{ artefact.collected_on|long_date }}</td>
-<td><code>{{ artefact.sha256_digest|default:"Not Recorded" }}</code></td>
+<td>{{ artefact.sha256_digest|default:"Not Recorded" }}</td>
 </tr>
 {% endfor %}
 </tbody>
@@ -86,4 +86,192 @@
 <p><button type="submit">Add Workpaper</button></p>
 </form>
 {% endif %}
+
+<section id="audit-report-builder">
+<h2>Audit Report</h2>
+{% if audit_report.is_issued %}
+<p><strong>Issued (Immutable Snapshot):</strong> Issued on {{ audit_report.report_issued_on|long_date }}.</p>
+
+<h3>Section 1: Header, Scope and Participants</h3>
+<dl>
+<div><dt>Audit Reference</dt><dd>{{ engagement.reference }}</dd></div>
+<div><dt>Title</dt><dd>{{ engagement.title }}</dd></div>
+<div><dt>Audit Objectives</dt><dd>{{ audit_report.audit_objectives }}</dd></div>
+<div><dt>Audit Client</dt><dd>{{ audit_report.audit_client }}</dd></div>
+<div><dt>Operational Area</dt><dd>{{ audit_report.operational_area }}</dd></div>
+<div><dt>Functional Areas</dt><dd>{{ audit_report.functional_areas }}</dd></div>
+<div><dt>Audit Mode</dt><dd>{{ audit_report.audit_mode }}{% if audit_report.night_shift %} (Night Shift Coverage){% endif %}</dd></div>
+<div><dt>Audit Method</dt><dd>{{ audit_report.get_audit_method_display }}</dd></div>
+<div><dt>Remote Audit</dt><dd>{% if audit_report.is_remote %}Yes: {{ audit_report.remote_methodology_statement }}{% else %}No{% endif %}</dd></div>
+<div><dt>Lead Auditor</dt><dd>{{ engagement.lead_auditor }}</dd></div>
+<div><dt>Audit Team</dt><dd>{{ audit_report.audit_team|default:"Not Recorded" }}</dd></div>
+<div><dt>Report Writer</dt><dd>{{ audit_report.report_writer }}</dd></div>
+<div><dt>Auditees</dt><dd>{{ audit_report.auditees }}</dd></div>
+<div><dt>Report Issue Date</dt><dd>{{ audit_report.report_issued_on|long_date }}</dd></div>
+</dl>
+
+<h3>Section 2: Audit Criteria, Evidence and Checklists</h3>
+<dl>
+<div><dt>Audit Criteria</dt><dd>{{ audit_report.audit_criteria }}</dd></div>
+<div><dt>Undocumented Practices Found</dt><dd>{% if audit_report.undocumented_practices_found %}Yes: {{ audit_report.undocumented_practices_notes }}{% else %}No{% endif %}</dd></div>
+</dl>
+{% if audit_report.snapshot.section_2_criteria_and_evidence.workpapers %}
+<table>
+<thead>
+<tr>
+<th scope="col">Workpaper</th>
+<th scope="col">Test Procedure</th>
+<th scope="col">Sample Tested</th>
+<th scope="col">Conclusion</th>
+<th scope="col">Evidence and SHA-256 Digests</th>
+</tr>
+</thead>
+<tbody>
+{% for wp in audit_report.snapshot.section_2_criteria_and_evidence.workpapers %}
+<tr>
+<td>{{ wp.reference }} {{ wp.title }}</td>
+<td>{{ wp.procedure|default:"Not Recorded" }}</td>
+<td>{{ wp.sample_tested|default:"Not Recorded" }}</td>
+<td>{{ wp.conclusion|default:"Not Recorded" }}</td>
+<td>
+{% if wp.evidence %}
+<ul>
+{% for art in wp.evidence %}
+<li>{{ art.reference }} {{ art.title }} ({{ art.artefact_type }}): {{ art.sha256_digest|default:"Not Recorded" }}</li>
+{% endfor %}
+</ul>
+{% else %}
+No Evidence Attached
+{% endif %}
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endif %}
+
+<h3>Section 3: Findings and Action Plans</h3>
+{% if audit_report.snapshot.section_3_findings %}
+<table>
+<thead>
+<tr>
+<th scope="col">Reference</th>
+<th scope="col">Regulation</th>
+<th scope="col">Level</th>
+<th scope="col">Owner</th>
+<th scope="col">Rectification Deadline</th>
+<th scope="col">Status</th>
+</tr>
+</thead>
+<tbody>
+{% for item in audit_report.snapshot.section_3_findings %}
+<tr>
+<td><a href="{% url 'compliance_finding' item.id %}">{{ item.reference }}</a></td>
+<td>{{ item.regulation|default:"Not Recorded" }}</td>
+<td>{{ item.level }}</td>
+<td>{{ item.owner }}</td>
+<td>{{ item.due_on }}</td>
+<td>{{ item.status }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p>No Findings Raised</p>
+{% endif %}
+
+<h3>Section 4: Conclusions, Limitations and Disclaimers</h3>
+<dl>
+<div><dt>Audit Conclusion Rating</dt><dd>{{ audit_report.conclusion_rating }}</dd></div>
+<div><dt>Criteria Fulfilment Statement</dt><dd>{{ audit_report.criteria_fulfilment }}</dd></div>
+<div><dt>Scope Limitations</dt><dd>{{ audit_report.scope_limitations|default:"None Recorded" }}</dd></div>
+<div><dt>Unresolved Diverging Opinions</dt><dd>{{ audit_report.diverging_opinions|default:"None Recorded" }}</dd></div>
+<div><dt>Sampling Disclaimer</dt><dd>{{ audit_report.sampling_disclaimer }}</dd></div>
+</dl>
+
+<h3>Section 5: Issuance, Distribution and Retention</h3>
+<dl>
+<div><dt>Distributed to Finding Owners</dt><dd>{% if audit_report.distributed_to_owners_on %}{{ audit_report.distributed_to_owners_on|long_date }}{% else %}No Findings to Distribute{% endif %}</dd></div>
+<div><dt>Accountable Manager Notified</dt><dd>{% if audit_report.am_notified_on %}{{ audit_report.am_notified_on|long_date }}{% else %}Not Required (No Level 1 Findings){% endif %}</dd></div>
+<div><dt>Civil Aviation Authority Notified</dt><dd>{% if audit_report.caa_notified_on %}{{ audit_report.caa_notified_on|long_date }}{% else %}Not Required (No Level 1 Findings){% endif %}</dd></div>
+<div><dt>Retain Until</dt><dd>{{ audit_report.retention_until|long_date }}</dd></div>
+</dl>
+<p>{{ audit_report.snapshot.section_5_issuance.retention_notice }}</p>
+
+{% else %}
+{% error_summary report_form %}
+<form method="post" novalidate>
+{% csrf_token %}
+
+<h3>Section 1: Header, Scope and Participants</h3>
+<p>{{ report_form.audit_objectives.label_tag }}<br>{{ report_form.audit_objectives }}</p>
+<p>{{ report_form.audit_client.label_tag }}<br>{{ report_form.audit_client }}</p>
+<p>{{ report_form.operational_area.label_tag }}<br>{{ report_form.operational_area }}</p>
+<p>{{ report_form.functional_areas.label_tag }}<br>{{ report_form.functional_areas }}</p>
+<p>{{ report_form.audit_mode.label_tag }}<br>{{ report_form.audit_mode }}</p>
+<p>{{ report_form.night_shift }} {{ report_form.night_shift.label_tag }}</p>
+<p>{{ report_form.audit_method.label_tag }}<br>{{ report_form.audit_method }}</p>
+<p>{{ report_form.is_remote }} {{ report_form.is_remote.label_tag }}</p>
+<p>{{ report_form.remote_methodology_statement.label_tag }}<br>{{ report_form.remote_methodology_statement }}</p>
+<p>{{ report_form.audit_team.label_tag }}<br>{{ report_form.audit_team }}</p>
+<p>{{ report_form.report_writer.label_tag }}<br>{{ report_form.report_writer }}</p>
+<p>{{ report_form.auditees.label_tag }}<br>{{ report_form.auditees }}</p>
+
+<h3>Section 2: Audit Criteria, Evidence and Checklists</h3>
+<p>{{ report_form.audit_criteria.label_tag }}<br>{{ report_form.audit_criteria }}</p>
+<p>{{ report_form.undocumented_practices_found }} {{ report_form.undocumented_practices_found.label_tag }}</p>
+<p>{{ report_form.undocumented_practices_notes.label_tag }}<br>{{ report_form.undocumented_practices_notes }}</p>
+{% if workpapers %}
+<p>Auto-pulled workpapers and evidence SHA-256 digests: {{ workpapers.count }} workpaper(s) will be locked into the report snapshot on issuance.</p>
+{% endif %}
+
+<h3>Section 3: Findings and Action Plans</h3>
+{% if findings %}
+<table>
+<thead>
+<tr>
+<th scope="col">Reference</th>
+<th scope="col">Regulation</th>
+<th scope="col">Level</th>
+<th scope="col">Owner</th>
+<th scope="col">Rectification Deadline</th>
+<th scope="col">Status</th>
+</tr>
+</thead>
+<tbody>
+{% for finding in findings %}
+<tr>
+<td><a href="{% url 'compliance_finding' finding.id %}">{{ finding.reference }}</a></td>
+<td>{{ finding.regulation|default:"Not Recorded" }}</td>
+<td>{{ finding.level }}</td>
+<td>{{ finding.owner }}</td>
+<td>{{ finding.due_on|long_date }}</td>
+<td>{{ finding.status }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p>No Findings Linked to This Engagement</p>
+{% endif %}
+
+<h3>Section 4: Conclusions, Limitations and Disclaimers</h3>
+<p>{{ report_form.conclusion_rating.label_tag }}<br>{{ report_form.conclusion_rating }}</p>
+<p>{{ report_form.criteria_fulfilment.label_tag }}<br>{{ report_form.criteria_fulfilment }}</p>
+<p>{{ report_form.scope_limitations.label_tag }}<br>{{ report_form.scope_limitations }}</p>
+<p>{{ report_form.diverging_opinions.label_tag }}<br>{{ report_form.diverging_opinions }}</p>
+<p>{{ report_form.sampling_disclaimer.label_tag }}<br>{{ report_form.sampling_disclaimer }}</p>
+
+<h3>Section 5: Issuance, Distribution and Retention</h3>
+<p>Retention rule: Audit Reports, notifications, checklists, and programme records are retained for at least 2 years from the date of finding closure (or 2 years from report issue if no findings were raised).</p>
+{% if may_execute %}
+<p>{{ report_form.report_issued_on.label_tag }}<br>{{ report_form.report_issued_on }}</p>
+<p>
+<button type="submit" name="action" value="save_report">Save Draft Report</button>
+<button type="submit" name="action" value="issue_report">Issue Audit Report</button>
+</p>
+{% endif %}
+</form>
+{% endif %}
+</section>
 {% endblock %}

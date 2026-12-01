@@ -261,7 +261,11 @@ WRITES: dict[str, Sets] = {
     "verify_compliance_finding": (compliance.VerifyFindingForm,),
     "compliance_controls": (compliance.ControlForm, compliance.ControlClauseLinkForm),
     "compliance_engagements": (compliance.AuditEngagementForm,),
-    "compliance_engagement_detail": (compliance.WorkpaperForm, compliance.EvidenceArtefactForm),
+    "compliance_engagement_detail": (
+        compliance.WorkpaperForm,
+        compliance.EvidenceArtefactForm,
+        compliance.AuditReportForm,
+    ),
     "add_hazard": (hazards.AddHazardForm,),
     "hazard_detail": (hazards.SecondAssessmentForm,),
     "close_hazard": (hazards.CloseHazardForm,),

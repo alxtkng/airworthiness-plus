@@ -3,112 +3,337 @@
 {% block title %}Compliance Monitoring{% endblock %}
 {% block content %}
 <h1 class="visually-hidden">Compliance Monitoring</h1>
-<p>
-<a href="{% url 'compliance_controls' %}">Controls and Clauses</a>
-<a href="{% url 'compliance_engagements' %}">Audit Engagements</a>
-{% if may_manage %}
-<a href="{% url 'plan_compliance_audit' %}">Plan an Audit</a>
-<a href="{% url 'raise_compliance_finding' %}">Raise a Finding</a>
-{% endif %}
-</p>
 
-<dl>
-<div><dt>Audits Complete</dt><dd>{{ audits_done }} of {{ audits_total }}</dd></div>
-<div><dt>Findings Open</dt><dd>{{ open_count }}</dd></div>
-<div><dt>Level 1 Findings Open</dt><dd>{{ level_1_open }}</dd></div>
-</dl>
+<nav class="tabs" aria-label="Compliance Monitoring Views">
+  <a href="{% url 'compliance_monitoring' %}?tab=programme&amp;year={{ year }}"{% if tab == "programme" %} aria-current="page"{% endif %}>Audit Programme</a>
+  <a href="{% url 'compliance_monitoring' %}?tab=findings&amp;year={{ year }}"{% if tab == "findings" %} aria-current="page"{% endif %}>Findings</a>
+  <a href="{% url 'compliance_monitoring' %}?tab=reports&amp;year={{ year }}"{% if tab == "reports" %} aria-current="page"{% endif %}>Audit Reports</a>
+  <a href="{% url 'compliance_monitoring' %}?tab=feedback&amp;year={{ year }}"{% if tab == "feedback" %} aria-current="page"{% endif %}>Accountable Manager Feedback</a>
+</nav>
 
-<h2>Findings</h2>
-<p>
-<a href="{% url 'compliance_monitoring' %}?view=all"{% if view == "all" %} aria-current="page"{% endif %}>All</a>
-<a href="{% url 'compliance_monitoring' %}?view=open"{% if view == "open" %} aria-current="page"{% endif %}>Open</a>
-<a href="{% url 'compliance_monitoring' %}?view=closed"{% if view == "closed" %} aria-current="page"{% endif %}>Closed</a>
+{% if tab == "programme" %}
+<div class="controls-row">
+  <h2>Audit Programme</h2>
+  <form method="get" class="year-picker">
+    <input type="hidden" name="tab" value="programme" />
+    <label for="programme-year">Year</label>
+    <select id="programme-year" name="year" onchange="this.form.submit()">
+      {% for y in year_choices %}
+      <option value="{{ y }}"{% if y == year %} selected{% endif %}>{{ y }}</option>
+      {% endfor %}
+    </select>
+  </form>
+</div>
+
+<h3>Vertical Audits</h3>
+<div class="table-box dispatch-timeline">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Product Line</th>
+        {% for num, label in months %}<th scope="col">{{ label }}</th>{% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in vertical_rows %}
+      <tr>
+        <th scope="row">{{ row.line.audit.area }}</th>
+        {% for block_cls in row.months %}
+        <td>{% if block_cls %}<span class="dispatch-block {{ block_cls }}" title="{{ row.line.status_text }}"></span>{% endif %}</td>
+        {% endfor %}
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="13">No Vertical Audits Planned for {{ year }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    {% if may_manage %}
+    <tfoot>
+      <tr>
+        <td colspan="13">
+          <details>
+            <summary class="add-row-btn">+ Add Vertical Audit</summary>
+            <form method="post" class="inline-form">
+              {% csrf_token %}
+              <input type="hidden" name="form_kind" value="add_audit" />
+              <input type="hidden" name="audit_scope" value="Vertical" />
+              <input type="hidden" name="year" value="{{ year }}" />
+              <label>Product Line <input type="text" name="area" placeholder="A2 Aeroplanes 5,700 Kilograms or Less" required /></label>
+              <label>Month
+                <select name="month">
+                  {% for num, label in months %}<option value="{{ num }}">{{ label }}</option>{% endfor %}
+                </select>
+              </label>
+              <label>Auditor <input type="text" name="auditor" placeholder="Independent Auditor" required /></label>
+              <button type="submit" class="btn btn-primary">Add</button>
+            </form>
+          </details>
+        </td>
+      </tr>
+    </tfoot>
+    {% endif %}
+  </table>
+</div>
+
+<h3 class="section-gap">Horizontal Audits</h3>
+<div class="table-box dispatch-timeline">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Process</th>
+        {% for num, label in months %}<th scope="col">{{ label }}</th>{% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in horizontal_rows %}
+      <tr>
+        <th scope="row">{{ row.line.audit.area }}</th>
+        {% for block_cls in row.months %}
+        <td>{% if block_cls %}<span class="dispatch-block {{ block_cls }}" title="{{ row.line.status_text }}"></span>{% endif %}</td>
+        {% endfor %}
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="13">No Horizontal Audits Planned for {{ year }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    {% if may_manage %}
+    <tfoot>
+      <tr>
+        <td colspan="13">
+          <details>
+            <summary class="add-row-btn">+ Add Horizontal Audit</summary>
+            <form method="post" class="inline-form">
+              {% csrf_token %}
+              <input type="hidden" name="form_kind" value="add_audit" />
+              <input type="hidden" name="audit_scope" value="Horizontal" />
+              <input type="hidden" name="year" value="{{ year }}" />
+              <label>Process <input type="text" name="area" placeholder="Management System" required /></label>
+              <label>Month
+                <select name="month">
+                  {% for num, label in months %}<option value="{{ num }}">{{ label }}</option>{% endfor %}
+                </select>
+              </label>
+              <label>Auditor <input type="text" name="auditor" placeholder="Independent Auditor" required /></label>
+              <button type="submit" class="btn btn-primary">Add</button>
+            </form>
+          </details>
+        </td>
+      </tr>
+    </tfoot>
+    {% endif %}
+  </table>
+</div>
+
+<div class="legend" aria-label="Audit Status Legend">
+  <span class="legend-item"><span class="status-box status-open"></span>Planned</span>
+  <span class="legend-item"><span class="status-box status-due"></span>In Progress / Reporting / Follow-Up</span>
+  <span class="legend-item"><span class="status-box status-stop"></span>Overdue</span>
+  <span class="legend-item"><span class="status-box status-ok"></span>Closed</span>
+</div>
+
+{% elif tab == "findings" %}
+<div class="controls-row">
+  <h2>Findings</h2>
+  {% if may_manage %}
+  <p>
+    <a href="{% url 'raise_compliance_finding' %}">Raise a Finding</a>
+    <a href="{% url 'compliance_controls' %}">Controls and Clauses</a>
+    <a href="{% url 'compliance_engagements' %}">Audit Engagements</a>
+  </p>
+  {% endif %}
+</div>
+<p class="filter-links">
+  <a href="{% url 'compliance_monitoring' %}?tab=findings&amp;year={{ year }}&amp;view=all"{% if view == "all" %} aria-current="page"{% endif %}>All</a>
+  <a href="{% url 'compliance_monitoring' %}?tab=findings&amp;year={{ year }}&amp;view=open"{% if view == "open" %} aria-current="page"{% endif %}>Open</a>
+  <a href="{% url 'compliance_monitoring' %}?tab=findings&amp;year={{ year }}&amp;view=closed"{% if view == "closed" %} aria-current="page"{% endif %}>Closed</a>
 </p>
 {% if findings %}
-<table>
-<thead>
-<tr>
-<th scope="col">Reference</th>
-<th scope="col">Finding</th>
-<th scope="col">Level</th>
-<th scope="col">Raised</th>
-<th scope="col">Corrective Action Due</th>
-<th scope="col">Owner</th>
-<th scope="col">Status</th>
-</tr>
-</thead>
-<tbody>
-{% for line in findings %}
-<tr>
-<td><a href="{% url 'compliance_finding' line.finding.id %}">{{ line.finding.reference }}</a></td>
-<td>{{ line.finding.title }}</td>
-<td>{{ line.finding.level }}</td>
-<td>{{ line.finding.raised_on|long_date }}</td>
-<td>{{ line.finding.due_on|long_date }}</td>
-<td>{{ line.finding.owner }}</td>
-<td>{{ line.status_text|status }}</td>
-</tr>
-{% endfor %}
-</tbody>
-</table>
+<div class="table-box">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th scope="col"><span class="visually-hidden">Details</span></th>
+        <th scope="col">Reference</th>
+        <th scope="col">Regulation</th>
+        <th scope="col">Level</th>
+        <th scope="col">Raised</th>
+        <th scope="col">Corrective Action Due</th>
+        <th scope="col">Owner</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for line in findings %}
+      <tr>
+        <td>
+          <details>
+            <summary class="disclosure-btn" aria-label="Show Details for {{ line.finding.reference }}">&rsaquo;</summary>
+            <div class="detail-row-inline">
+              <dl class="detail-grid">
+                <div><dt>Finding</dt><dd>{{ line.finding.title }}</dd></div>
+                <div><dt>Source</dt><dd>{{ line.finding.source|default:"Not Recorded" }}</dd></div>
+                <div><dt>Operational Gate</dt><dd>{{ line.finding.operational_gate }}</dd></div>
+                {% if line.finding.root_cause %}<div><dt>Root Cause Statement</dt><dd>{{ line.finding.root_cause }}</dd></div>{% endif %}
+              </dl>
+              <p><a href="{% url 'compliance_finding' line.finding.id %}">Open Root Cause and Closure Record</a></p>
+            </div>
+          </details>
+        </td>
+        <td><a href="{% url 'compliance_finding' line.finding.id %}">{{ line.finding.reference }}</a></td>
+        <td>{{ line.finding.regulation|default:"Not Linked" }}</td>
+        <td>
+          {% if line.finding.level == "Level 1" %}
+          <span class="level-badge level-1">Level 1</span>
+          {% elif line.finding.level == "Level 2" %}
+          <span class="level-badge level-2">Level 2</span>
+          {% else %}
+          <span class="level-badge level-3">{{ line.finding.level }}</span>
+          {% endif %}
+        </td>
+        <td>{{ line.finding.raised_on|long_date }}</td>
+        <td>{{ line.finding.due_on|long_date }}</td>
+        <td>{{ line.finding.owner }}</td>
+        <td>{{ line.status_text|status }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
 {% else %}
 <p>No Findings in This View</p>
 {% endif %}
 
-<h2>Audit Programme</h2>
-{% if audits %}
-<table>
-<thead>
-<tr>
-<th scope="col">Area</th>
-<th scope="col">Planned</th>
-<th scope="col">Audit Type</th>
-<th scope="col">Auditor</th>
-<th scope="col">Completed</th>
-<th scope="col">Findings</th>
-<th scope="col">Next Due</th>
-<th scope="col">Status</th>
-</tr>
-</thead>
-<tbody>
-{% for line in audits %}
-<tr>
-<td>{{ line.audit.area }}</td>
-<td>{{ line.audit.planned_on|long_date }}</td>
-<td>{{ line.audit.audit_type }}</td>
-<td>{{ line.audit.auditor }}</td>
-<td>{% if line.audit.completed_on %}{{ line.audit.completed_on|long_date }}{% else %}Not Yet Done{% if may_manage %} (<a href="{% url 'complete_compliance_audit' line.audit.id %}">Record Completion</a>){% endif %}{% endif %}</td>
-<td>{{ line.finding_count }}</td>
-<td>{% if line.audit.next_due_on %}{{ line.audit.next_due_on|long_date }}{% else %}Within 12 Months of Completion{% endif %}</td>
-<td>{{ line.status_text|status }}</td>
-</tr>
-{% endfor %}
-</tbody>
-</table>
+{% elif tab == "feedback" %}
+<h2>Accountable Manager Feedback</h2>
+<div class="summary-strip" role="status">
+  <span>Accountable Manager Check (Minimum Every 6 Months): <strong>{{ am_check.status_label|status }}</strong></span>
+  <span>Last Checked: <strong>{% if am_check.last_review_date %}{{ am_check.last_review_date|long_date }}{% else %}Not Yet Recorded{% endif %}</strong></span>
+  <span>Next Due: <strong>{% if am_check.next_due_date %}{{ am_check.next_due_date|long_date }}{% else %}Immediate{% endif %}</strong></span>
+  <span>Open Findings: <strong>{{ open_count }}</strong></span>
+  <span>Level 1 Findings Open: <strong>{{ level_1_open }}</strong></span>
+</div>
+
+<h3>Escalated Findings and Compliance Alerts</h3>
+{% if escalated_findings %}
+<div class="table-box">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th scope="col">Reference</th>
+        <th scope="col">Level</th>
+        <th scope="col">Finding</th>
+        <th scope="col">Due</th>
+        <th scope="col">Operational Gate</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for line in escalated_findings %}
+      <tr>
+        <td><a href="{% url 'compliance_finding' line.finding.id %}">{{ line.finding.reference }}</a></td>
+        <td>{{ line.finding.level }}</td>
+        <td>{{ line.finding.title }}</td>
+        <td>{{ line.finding.due_on|long_date }}</td>
+        <td>{{ line.finding.operational_gate }}</td>
+        <td>{{ line.status_text|status }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
 {% else %}
-<p>No Audits Planned</p>
+<p>No Escalated Findings</p>
 {% endif %}
 
-<h2>Finding Levels</h2>
-<table>
-<thead>
-<tr>
-<th scope="col">Level</th>
-<th scope="col">Meaning</th>
-<th scope="col">Response</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Level 1</td>
-<td>Significant Non-Compliance That Lowers Safety or Seriously Endangers Flight Safety</td>
-<td>Immediate Action, Activity Stopped or Limited Until Corrected</td>
-</tr>
-<tr>
-<td>Level 2</td>
-<td>Non-Compliance That May Lower Safety or Endanger Flight Safety</td>
-<td>Corrective Action Within 3 Months, Extendable With an Accepted Plan</td>
-</tr>
-</tbody>
-</table>
+<h3 class="section-gap">Periodic Accountable Manager Review Log</h3>
+<div class="table-box">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th scope="col">Review Date</th>
+        <th scope="col">Period Covered</th>
+        <th scope="col">Compliance Monitoring Manager</th>
+        <th scope="col">Accountable Manager</th>
+        <th scope="col">Summary of Actions</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for review in am_reviews %}
+      <tr>
+        <td>{{ review.review_date|long_date }}</td>
+        <td>{{ review.period_covered }}</td>
+        <td>{{ review.cm_manager }}</td>
+        <td>{{ review.accountable_manager }}</td>
+        <td>{{ review.summary }}</td>
+        <td>{% if review.signed_off %}{{ "Signed Off"|status }}{% else %}{{ "Draft"|status }}{% endif %}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="6">No Accountable Manager Reviews Recorded</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    {% if may_manage %}
+    <tfoot>
+      <tr>
+        <td colspan="6">
+          <details>
+            <summary class="add-row-btn">+ Record Accountable Manager Review</summary>
+            <form method="post" class="inline-form">
+              {% csrf_token %}
+              <input type="hidden" name="form_kind" value="add_am_review" />
+              <label>Review Date <input type="date" name="review_date" required /></label>
+              <label>Period Covered <input type="text" name="period_covered" placeholder="Quarter 4 2026" required /></label>
+              <label>Summary <input type="text" name="summary" placeholder="Reviewed annual compliance and open findings" required /></label>
+              <button type="submit" class="btn btn-primary">Save</button>
+            </form>
+          </details>
+        </td>
+      </tr>
+    </tfoot>
+    {% endif %}
+  </table>
+</div>
+{% elif tab == "reports" %}
+<div class="controls-row">
+  <h2>Audit Reports</h2>
+  <a href="{% url 'compliance_engagements' %}" class="btn btn-primary">Manage Engagements</a>
+</div>
+<div class="table-box">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Reference</th>
+        <th scope="col">Engagement</th>
+        <th scope="col">Lead Auditor</th>
+        <th scope="col">Conclusion Rating</th>
+        <th scope="col">Report Issued</th>
+        <th scope="col">Retain Until</th>
+        <th scope="col">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for engagement in engagements %}
+      <tr>
+        <td><a href="{% url 'compliance_engagement_detail' engagement.id %}#audit-report-builder">{{ engagement.reference }}</a></td>
+        <td>{{ engagement.title }}</td>
+        <td>{{ engagement.lead_auditor }}</td>
+        <td>{% if engagement.audit_report %}{{ engagement.audit_report.conclusion_rating|default:"Draft" }}{% else %}Not Started{% endif %}</td>
+        <td>{% if engagement.audit_report and engagement.audit_report.report_issued_on %}{{ engagement.audit_report.report_issued_on|long_date }}{% else %}Not Issued{% endif %}</td>
+        <td>{% if engagement.audit_report and engagement.audit_report.retention_until %}{{ engagement.audit_report.retention_until|long_date }}{% else %}Not Set{% endif %}</td>
+        <td><a href="{% url 'compliance_engagement_detail' engagement.id %}#audit-report-builder">{% if engagement.audit_report and engagement.audit_report.is_issued %}View Issued Report{% else %}Open Audit Report Builder{% endif %}</a></td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="7">No Audit Engagements Recorded</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
 {% endblock %}

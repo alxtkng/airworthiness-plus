@@ -7,7 +7,9 @@ from django import forms
 from airworthiness_plus.compliance.models import (
     ArtefactType,
     AuditItem,
+    AuditMethod,
     AuditType,
+    ConclusionRating,
     Control,
     ControlType,
     FindingLevel,
@@ -33,10 +35,11 @@ class CompleteAuditForm(Form):
 
 
 class RaiseFindingForm(Form):
-    """Raise a Level 1 or Level 2 compliance finding."""
+    """Raise a Level 1, Level 2, or Level 3 compliance finding."""
 
     reference = forms.CharField(label="Reference", max_length=40)
     title = forms.CharField(label="Finding", max_length=200)
+    regulation = forms.CharField(label="Regulation", max_length=80, required=False)
     audit_item = forms.ModelChoiceField(
         label="Audit",
         queryset=AuditItem.objects.none(),
@@ -44,9 +47,21 @@ class RaiseFindingForm(Form):
     )
     source = forms.CharField(label="From", max_length=200, required=False)
     level = forms.ChoiceField(label="Level", choices=FindingLevel.choices)
+    risk_tier = forms.ChoiceField(
+        label="Risk Tier",
+        choices=[
+            ("High", "High (7 Days for Level 2)"),
+            ("Medium", "Medium (30 Days for Level 2)"),
+            ("Low", "Low (90 Days for Level 2)"),
+        ],
+        initial="Low",
+        required=False,
+    )
     raised_on = forms.DateField(label="Raised")
     owner = forms.CharField(label="Owner", max_length=200)
-    due_on = forms.DateField(label="Corrective Action Due")
+    due_on = forms.DateField(
+        label="Corrective Action Due (Leave blank for automatic SLA)", required=False
+    )
     immediate_action = forms.CharField(
         label="Immediate Action",
         widget=forms.Textarea(attrs={"rows": 3}),
@@ -154,3 +169,77 @@ class EvidenceArtefactForm(Form):
     collected_by = forms.CharField(label="Collected By", max_length=200)
     collected_on = forms.DateField(label="Collected")
     sha256_digest = forms.CharField(label="SHA-256 Digest", max_length=64, required=False)
+
+
+class AuditReportForm(Form):
+    """Build and issue a formal Audit Report for an engagement."""
+
+    # Section 1: Header, Scope & Participants
+    audit_objectives = forms.CharField(
+        label="Audit Objectives", widget=forms.Textarea(attrs={"rows": 3}), required=False
+    )
+    audit_client = forms.CharField(
+        label="Audit Client",
+        max_length=200,
+        required=False,
+        initial="Internal Compliance Monitoring Programme",
+    )
+    operational_area = forms.CharField(label="Operational Area", max_length=200, required=False)
+    functional_areas = forms.CharField(label="Functional Areas", max_length=250, required=False)
+    audit_mode = forms.ChoiceField(label="Audit Mode", choices=AuditType.choices)
+    night_shift = forms.BooleanField(label="Night Shift Coverage", required=False)
+    audit_method = forms.ChoiceField(label="Audit Method", choices=AuditMethod.choices)
+    is_remote = forms.BooleanField(label="Remote Audit", required=False)
+    remote_methodology_statement = forms.CharField(
+        label="Remote Audit Methodology Statement",
+        widget=forms.Textarea(attrs={"rows": 2}),
+        required=False,
+    )
+    audit_team = forms.CharField(
+        label="Audit Team", widget=forms.Textarea(attrs={"rows": 2}), required=False
+    )
+    report_writer = forms.CharField(label="Report Writer", max_length=200, required=False)
+    auditees = forms.CharField(
+        label="Auditees", widget=forms.Textarea(attrs={"rows": 2}), required=False
+    )
+
+    # Section 2: Audit Criteria, Evidence & Checklists
+    audit_criteria = forms.CharField(
+        label="Audit Criteria (Regulatory Clauses and Exposition Chapters)",
+        widget=forms.Textarea(attrs={"rows": 3}),
+        required=False,
+    )
+    undocumented_practices_found = forms.BooleanField(
+        label="Undocumented Practices Found", required=False
+    )
+    undocumented_practices_notes = forms.CharField(
+        label="Undocumented Practices Notes",
+        widget=forms.Textarea(attrs={"rows": 2}),
+        required=False,
+    )
+
+    # Section 4: Conclusions, Limitations & Disclaimers
+    conclusion_rating = forms.ChoiceField(
+        label="Audit Conclusion Rating",
+        choices=[("", "Select Rating"), *ConclusionRating.choices],
+        required=False,
+    )
+    criteria_fulfilment = forms.CharField(
+        label="Criteria Fulfilment Statement",
+        widget=forms.Textarea(attrs={"rows": 3}),
+        required=False,
+    )
+    scope_limitations = forms.CharField(
+        label="Scope Limitations", widget=forms.Textarea(attrs={"rows": 2}), required=False
+    )
+    diverging_opinions = forms.CharField(
+        label="Unresolved Diverging Opinions",
+        widget=forms.Textarea(attrs={"rows": 2}),
+        required=False,
+    )
+    sampling_disclaimer = forms.CharField(
+        label="Sampling Disclaimer",
+        widget=forms.Textarea(attrs={"rows": 2}),
+        required=False,
+    )
+    report_issued_on = forms.DateField(label="Report Issue Date", required=False)

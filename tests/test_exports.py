@@ -774,6 +774,8 @@ def test_the_export_of_an_organisation_is_every_record_as_the_database_holds_it(
             "compliance_workpaper",
             "compliance_evidenceartefact",
             "compliance_capaitem",
+            "compliance_accountablemanagerreview",
+            "compliance_auditreport",
             "hazards_hazardcontrollink",
         }:
             assert held, one.table
